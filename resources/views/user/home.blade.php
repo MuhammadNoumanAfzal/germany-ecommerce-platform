@@ -119,11 +119,10 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays -->
-        <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 via-45% to-black/10 sm:to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
 
         <!-- Overlaid Animated Content -->
         <div class="absolute inset-0 z-20 w-full h-full flex items-center">
@@ -205,11 +204,10 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays -->
-        <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 via-45% to-black/10 sm:to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
 
         <!-- Overlaid Animated Content -->
         <div class="absolute inset-0 z-20 w-full h-full flex items-center">
@@ -291,11 +289,10 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays -->
-        <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black/92 via-black/60 via-45% to-black/10 sm:to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
 
         <!-- Overlaid Animated Content -->
         <div class="absolute inset-0 z-20 w-full h-full flex items-center">

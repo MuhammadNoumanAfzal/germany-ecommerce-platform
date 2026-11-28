@@ -510,18 +510,70 @@
 
     <!-- ================= FLOATING WHATSAPP CONCIERGE BUTTON ================= -->
     <a 
-        href="https://wa.me/923214700545?text={{ urlencode('Assalam-o-Alaikum By Zunash Concierge! I would like assistance with an inquiry or order.') }}" 
+        href="https://wa.me/493089652410?text={{ urlencode('Guten Tag Maison MEHAAJ Concierge! I would like assistance with an inquiry or order.') }}" 
         target="_blank" 
         rel="noopener noreferrer" 
         class="fixed bottom-6 right-6 z-40 group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-2xl hover:shadow-[#25D366]/40 hover:scale-110 active:scale-95 transition-all duration-300 no-print print:hidden"
-        aria-label="Chat with By Zunash Concierge on WhatsApp"
-        title="Chat on WhatsApp (+92 321 4700545)"
+        aria-label="Chat with Maison MEHAAJ Concierge on WhatsApp"
+        title="Chat on WhatsApp (+49 30 8965 2410)"
     >
         <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
         <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-white rounded-full flex items-center justify-center shadow-xs">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
         </span>
     </a>
+
+    <!-- ================= GOOGLE TRANSLATE ENGINE ================= -->
+    <div id="google_translate_element" style="display:none !important;" aria-hidden="true"></div>
+    <script type="text/javascript">
+        window.getMehaajLanguage = function() {
+            var stored = localStorage.getItem('mehaaj_lang');
+            if (stored) return stored;
+            var match = document.cookie.match(/googtrans=\/[^/]+\/([a-z]{2})/i);
+            if (match && match[1]) return match[1].toLowerCase();
+            return 'de';
+        };
+
+        window.setMehaajLanguage = function(langCode) {
+            localStorage.setItem('mehaaj_lang', langCode);
+            var host = window.location.hostname;
+            var parts = host.split('.');
+            var baseDomain = parts.length > 1 ? '.' + parts.slice(-2).join('.') : host;
+            
+            if (langCode === 'de') {
+                // Return to original base German language
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + host;
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + baseDomain;
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host;
+            } else {
+                var val = '/auto/' + langCode;
+                document.cookie = 'googtrans=' + val + '; path=/;';
+                document.cookie = 'googtrans=' + val + '; path=/; domain=' + host;
+                document.cookie = 'googtrans=' + val + '; path=/; domain=' + baseDomain;
+                document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host;
+            }
+
+            // Try triggering existing combo element if rendered
+            var combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = langCode;
+                combo.dispatchEvent(new Event('change'));
+            }
+
+            // Reload page to guarantee clean full-DOM translation across hardcoded content
+            window.location.reload();
+        };
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'de',
+                includedLanguages: 'de,nl,en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 
     <!-- Smooth Auto-Scroll & Viewport Management -->
     <script>

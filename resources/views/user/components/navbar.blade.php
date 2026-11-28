@@ -428,6 +428,86 @@
                     </span>
                 </button>
 
+                <!-- Luxury Language Switcher Dropdown (Desktop & Tablet) -->
+                <div 
+                    x-data="{ 
+                        langOpen: false,
+                        currentLang: window.getMehaajLanguage ? window.getMehaajLanguage() : 'de',
+                        languages: [
+                            { code: 'de', label: 'Deutsch', short: 'DE', flag: '🇩🇪', sub: 'Deutschland / Österreich' },
+                            { code: 'nl', label: 'Nederlands', short: 'NL', flag: '🇳🇱', sub: 'Nederland / België' },
+                            { code: 'en', label: 'English', short: 'EN', flag: '🇬🇧', sub: 'International' }
+                        ],
+                        changeLang(code) {
+                            this.currentLang = code;
+                            this.langOpen = false;
+                            if (window.setMehaajLanguage) {
+                                window.setMehaajLanguage(code);
+                            }
+                        }
+                    }" 
+                    @click.outside="langOpen = false"
+                    class="relative hidden md:block"
+                >
+                    <button 
+                        type="button" 
+                        @click="langOpen = !langOpen"
+                        class="h-9 px-2.5 rounded-full flex items-center gap-1.5 transition-colors focus:outline-none cursor-pointer border shadow-2xs"
+                        :class="(isHome && !isScrolled) 
+                            ? 'text-white border-white/20 hover:border-gold/50 hover:bg-white/15 drop-shadow-sm' 
+                            : 'text-stone-900 dark:text-[#FAF7F2] border-stone-200 dark:border-[#C5A16B]/30 hover:border-[#C5A16B] hover:bg-stone-100 dark:hover:bg-white/10'"
+                        aria-label="Select Language"
+                        title="Language: German, Dutch, English"
+                    >
+                        <span class="text-xs" x-text="languages.find(l => l.code === currentLang)?.flag || '🇩🇪'"></span>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider" x-text="languages.find(l => l.code === currentLang)?.short || 'DE'"></span>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-[#C5A16B] transition-transform duration-200" :class="langOpen ? 'rotate-180' : ''"></i>
+                    </button>
+
+                    <div 
+                        x-show="langOpen" 
+                        x-cloak
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave="transition ease-in duration-100"
+                        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                        class="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-[#C5A16B]/40 shadow-2xl p-1.5 z-50 text-stone-900 dark:text-[#FAF7F2] overflow-hidden"
+                    >
+                        <div class="px-2.5 py-1 text-[9px] uppercase tracking-widest font-mono font-bold text-[#C5A16B] border-b border-stone-100 dark:border-white/10 mb-1">
+                            Sprache / Language
+                        </div>
+                        
+                        <template x-for="lang in languages" :key="lang.code">
+                            <button 
+                                type="button" 
+                                @click="changeLang(lang.code)"
+                                class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer"
+                                :class="currentLang === lang.code 
+                                    ? 'bg-[#180205] dark:bg-[#2A040B] text-[#E5C287] font-bold shadow-2xs' 
+                                    : 'hover:bg-stone-100 dark:hover:bg-white/10 text-stone-800 dark:text-[#DECFBE]'"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm" x-text="lang.flag"></span>
+                                    <div>
+                                        <span class="block text-xs font-semibold leading-tight" x-text="lang.label"></span>
+                                        <span class="block text-[9.5px] opacity-70 font-light" x-text="lang.sub"></span>
+                                    </div>
+                                </div>
+                                <div x-show="currentLang === lang.code" class="text-[#E5C287]">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </button>
+                        </template>
+
+                        <div class="mt-1 pt-1 border-t border-stone-100 dark:border-white/10 px-2 py-0.5 flex items-center justify-between text-[9px] text-stone-400 dark:text-stone-500 font-mono">
+                            <span>Google Translation</span>
+                            <i data-lucide="globe" class="w-2.5 h-2.5 text-[#C5A16B]"></i>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -738,13 +818,48 @@
                 </nav>
             </div>
 
-            <!-- Drawer Footer -->
-            <div class="pt-6 border-t border-ivory-200 dark:border-white/10 space-y-1">
-                <div class="text-xs text-muted dark:text-ivory-400">
-                    Nationwide Cash on Delivery Across Pakistan
+            <!-- Mobile Language Selector & Drawer Footer -->
+            <div class="pt-5 border-t border-ivory-200 dark:border-white/10 space-y-3">
+                <div>
+                    <span class="text-[10px] uppercase font-mono font-bold tracking-wider text-[#C5A16B] block mb-1.5">
+                        Sprache wählen / Language
+                    </span>
+                    <div class="grid grid-cols-3 gap-1.5" x-data="{ currentLang: window.getMehaajLanguage ? window.getMehaajLanguage() : 'de' }">
+                        <button 
+                            type="button" 
+                            @click="if (window.setMehaajLanguage) window.setMehaajLanguage('de')"
+                            class="py-1.5 px-2 rounded-xl text-center text-xs font-bold border transition-all cursor-pointer"
+                            :class="currentLang === 'de' 
+                                ? 'bg-[#180205] dark:bg-[#2A040B] text-[#E5C287] border-[#C5A16B] shadow-xs' 
+                                : 'bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-[#DECFBE] border-transparent'"
+                        >
+                            🇩🇪 DE
+                        </button>
+                        <button 
+                            type="button" 
+                            @click="if (window.setMehaajLanguage) window.setMehaajLanguage('nl')"
+                            class="py-1.5 px-2 rounded-xl text-center text-xs font-bold border transition-all cursor-pointer"
+                            :class="currentLang === 'nl' 
+                                ? 'bg-[#180205] dark:bg-[#2A040B] text-[#E5C287] border-[#C5A16B] shadow-xs' 
+                                : 'bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-[#DECFBE] border-transparent'"
+                        >
+                            🇳🇱 NL
+                        </button>
+                        <button 
+                            type="button" 
+                            @click="if (window.setMehaajLanguage) window.setMehaajLanguage('en')"
+                            class="py-1.5 px-2 rounded-xl text-center text-xs font-bold border transition-all cursor-pointer"
+                            :class="currentLang === 'en' 
+                                ? 'bg-[#180205] dark:bg-[#2A040B] text-[#E5C287] border-[#C5A16B] shadow-xs' 
+                                : 'bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-[#DECFBE] border-transparent'"
+                        >
+                            🇬🇧 EN
+                        </button>
+                    </div>
                 </div>
-                <div class="text-[11px] text-muted-dark dark:text-ivory-300 font-serif italic">
-                    Handcrafted luxury leather goods.
+
+                <div class="text-[11px] text-stone-500 dark:text-[#DECFBE] font-serif italic">
+                    Maison MEHAAJ • Handgefertigte Haute Maroquinerie
                 </div>
             </div>
         </div>

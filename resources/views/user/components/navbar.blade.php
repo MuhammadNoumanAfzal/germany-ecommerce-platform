@@ -54,7 +54,7 @@
         'fixed top-0 left-0 right-0': isHome,
         'sticky top-0': !isHome,
         'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white border-b border-transparent': isHome && !isScrolled,
-        'bg-white/95 dark:bg-[#161210]/95 backdrop-blur-md shadow-xs border-b border-ivory-300/80 dark:border-white/10 text-espresso-900 dark:text-[#F7F4EE]': !isHome || isScrolled
+        'bg-white/95 dark:bg-[#140105]/95 backdrop-blur-md shadow-xs border-b border-ivory-300/80 dark:border-[#C5A16B]/25 text-espresso-900 dark:text-[#FAF7F2]': !isHome || isScrolled
     }"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" @click.outside="collectionsOpen = false">
@@ -387,7 +387,7 @@
                         x-text="$store.wishlist.count" 
                         x-cloak
                         class="absolute top-1 right-1 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-white bg-chocolate-700 rounded-full ring-2"
-                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#161210]'"
+                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#140105]'"
                     ></span>
                 </a>
 
@@ -406,7 +406,7 @@
                         x-text="$store.cart.count" 
                         x-cloak
                         class="absolute top-1 right-1 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-espresso-950 bg-gold rounded-full ring-2"
-                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#161210]'"
+                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#140105]'"
                     ></span>
                 </button>
 
@@ -442,7 +442,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-4"
-        class="bg-white/95 dark:bg-[#1E1815]/95 backdrop-blur-md border-t border-b border-ivory-300 dark:border-white/10 py-4 px-4 sm:px-6 shadow-md relative z-50 text-espresso-900 dark:text-ivory-100"
+        class="bg-white/95 dark:bg-[#180205]/95 backdrop-blur-md border-t border-b border-ivory-300 dark:border-[#C5A16B]/25 py-4 px-4 sm:px-6 shadow-md relative z-50 text-espresso-900 dark:text-ivory-100"
     >
         <div class="max-w-3xl mx-auto relative">
             <form action="{{ route('search') }}" method="GET" class="relative flex items-center">
@@ -454,7 +454,7 @@
                     @input="onSearchInput()"
                     aria-label="Search fine leather catalog"
                     placeholder="Search fine leather belts, wallets, handbags, and accessories..." 
-                    class="w-full pl-12 pr-28 py-3.5 bg-white dark:bg-[#161210] border border-ivory-300 dark:border-white/10 rounded-xl text-sm text-espresso-900 dark:text-ivory-100 placeholder-muted focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold shadow-xs"
+                    class="w-full pl-12 pr-28 py-3.5 bg-white dark:bg-[#1A0206] border border-ivory-300 dark:border-[#C5A16B]/30 rounded-xl text-sm text-espresso-900 dark:text-ivory-100 placeholder-muted focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold shadow-xs"
                     autofocus
                     autocomplete="off"
                 >
@@ -503,11 +503,11 @@
                 x-transition:enter="transition ease-out duration-200"
                 x-transition:enter-start="opacity-0 translate-y-2"
                 x-transition:enter-end="opacity-100 translate-y-0"
-                class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-[#1A1412] rounded-2xl shadow-2xl border border-ivory-300 dark:border-white/10 overflow-hidden z-50 max-h-[70vh] overflow-y-auto scrollbar-thin divide-y divide-ivory-200 dark:divide-white/5"
+                class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-[#180205] rounded-2xl shadow-2xl border border-ivory-300 dark:border-[#C5A16B]/30 overflow-hidden z-50 max-h-[70vh] overflow-y-auto scrollbar-thin divide-y divide-ivory-200 dark:divide-white/5"
             >
                 <!-- If No Matches -->
                 <div x-show="!searchLoading && searchResults.total === 0" class="p-8 text-center">
-                    <div class="w-12 h-12 rounded-full bg-ivory-100 dark:bg-[#251D18] text-muted mx-auto flex items-center justify-center mb-2.5">
+                    <div class="w-12 h-12 rounded-full bg-ivory-100 dark:bg-[#220308] text-muted mx-auto flex items-center justify-center mb-2.5">
                         <i data-lucide="search-x" class="w-6 h-6"></i>
                     </div>
                     <h4 class="font-serif font-bold text-sm text-espresso-950 dark:text-white">No creations found matching "<span x-text="searchQuery"></span>"</h4>
@@ -524,7 +524,7 @@
                         <template x-for="item in searchResults.products" :key="'sp-' + item.id">
                             <a 
                                 :href="item.url" 
-                                class="flex items-center gap-3 p-2 rounded-xl hover:bg-ivory-100 dark:hover:bg-[#251D18] transition-all group border border-transparent hover:border-ivory-300 dark:hover:border-white/10"
+                                class="flex items-center gap-3 p-2 rounded-xl hover:bg-ivory-100 dark:hover:bg-[#220308] transition-all group border border-transparent hover:border-ivory-300 dark:hover:border-[#C5A16B]/20"
                             >
                                 <div class="w-12 h-12 rounded-lg bg-ivory-50 dark:bg-black/30 overflow-hidden shrink-0 border border-ivory-200 dark:border-white/10 shadow-xs">
                                     <img :src="item.image" :alt="item.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
@@ -540,7 +540,7 @@
                 </div>
 
                 <!-- Matched Categories -->
-                <div x-show="searchResults.categories && searchResults.categories.length > 0" class="p-3 bg-ivory-50/50 dark:bg-[#161210]/50">
+                <div x-show="searchResults.categories && searchResults.categories.length > 0" class="p-3 bg-ivory-50/50 dark:bg-[#140105]/60">
                     <div class="px-2 py-0.5 text-[10px] uppercase tracking-wider font-bold text-gold-700 dark:text-gold">
                         Collections
                     </div>
@@ -548,7 +548,7 @@
                         <template x-for="cat in searchResults.categories" :key="'sc-' + cat.id">
                             <a 
                                 :href="cat.url" 
-                                class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#251D18] border border-ivory-300 dark:border-white/10 text-espresso-900 dark:text-white hover:border-gold hover:text-gold-700 transition-colors inline-flex items-center gap-1.5"
+                                class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#220308] border border-ivory-300 dark:border-[#C5A16B]/25 text-espresso-900 dark:text-white hover:border-gold hover:text-gold-700 transition-colors inline-flex items-center gap-1.5"
                             >
                                 <i data-lucide="folder" class="w-3 h-3 text-gold-600"></i>
                                 <span x-text="cat.name"></span>
@@ -558,7 +558,7 @@
                 </div>
 
                 <!-- Full Search Page Link Footer -->
-                <div class="p-2.5 bg-ivory-100/60 dark:bg-[#120E0C] text-center">
+                <div class="p-2.5 bg-ivory-100/60 dark:bg-[#140105] text-center">
                     <a 
                         :href="'{{ route('search') }}?q=' + encodeURIComponent(searchQuery)" 
                         class="text-xs font-bold text-espresso-950 dark:text-gold hover:underline inline-flex items-center gap-1.5"
@@ -603,7 +603,7 @@
                 x-transition:leave="transition ease-in-out duration-300 transform"
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="-translate-x-full"
-                class="relative max-w-xs w-full bg-white dark:bg-[#161210] h-full shadow-2xl flex flex-col justify-between py-6 px-6 z-10 overflow-y-auto"
+                class="relative max-w-xs w-full bg-white dark:bg-[#160205] dark:border-r dark:border-[#C5A16B]/30 h-full shadow-2xl flex flex-col justify-between py-6 px-6 z-10 overflow-y-auto"
             >
             <div>
                 <!-- Drawer Header -->

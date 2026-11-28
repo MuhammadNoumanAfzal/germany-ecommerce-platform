@@ -470,7 +470,7 @@
                         <span class="text-xs uppercase tracking-widest text-gold-600 font-serif font-bold">
                             {{ $product['category_name'] }} • Pure Full-Grain
                         </span>
-                        <span class="text-[11px] font-mono text-muted uppercase tracking-wider bg-ivory-100 dark:bg-[#251E1A] dark:text-gray-300 px-2 py-0.5 rounded border border-ivory-200 dark:border-white/10">
+                        <span class="text-[11px] font-mono text-muted uppercase tracking-wider bg-ivory-100 dark:bg-[#220308] dark:text-gray-300 px-2 py-0.5 rounded border border-ivory-200 dark:border-white/10">
                             SKU: {{ $product['sku'] ?? ('BZ-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT)) }}
                         </span>
                     </div>
@@ -701,7 +701,7 @@
                             </div>
 
                             <!-- Live Debossed Leather Plate Preview -->
-                            <div class="p-3 rounded-xl bg-[#120B08] border border-amber-900/50 flex flex-col items-center justify-center">
+                            <div class="p-3 rounded-xl bg-[#180205] border border-amber-900/50 flex flex-col items-center justify-center">
                                 <span class="text-[9px] uppercase tracking-widest text-gold-400/70 mb-1">Deboss Preview on Hide</span>
                                 <div class="font-serif text-lg tracking-[0.25em] font-bold text-[#E5C158] uppercase drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] select-none">
                                     <span x-text="engravedName.trim() ? engravedName.trim().toUpperCase() : 'YOUR NAME'"></span>
@@ -718,7 +718,7 @@
                 @endif
 
                 <!-- Prepaid Faster Dispatch Banner (BT10 Voucher) -->
-                <div class="p-3.5 rounded-2xl bg-[#FFF9F2] dark:bg-[#201815] border border-amber-300/70 dark:border-amber-700/40 flex items-center gap-3 shadow-2xs">
+                <div class="p-3.5 rounded-2xl bg-[#FFF9F2] dark:bg-[#220308] border border-amber-300/70 dark:border-amber-700/40 flex items-center gap-3 shadow-2xs">
                     <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center shrink-0 text-xl shadow-inner">
                         📦
                     </div>
@@ -818,8 +818,7 @@
                             <button 
                                 type="button" 
                                 @click="buyNow('prepaid')" 
-                                @click="buyNow()" 
-                                class="w-full h-12 px-6 bg-[#1a1412] hover:bg-black text-white text-xs uppercase tracking-widest font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md"
+                                class="w-full h-12 px-6 bg-[#180205] hover:bg-[#25040A] text-white text-xs uppercase tracking-widest font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md border border-[#C5A16B]/30"
                             >
                                 <span>BUY IT NOW</span>
                             </button>
@@ -850,7 +849,7 @@
 
                 <!-- ADD-ONS CROSS-SELL MODULE ("ADD THESE & GET EXTRA 15% OFF") -->
                 @if($addonsData->count() > 0)
-                    <div class="p-4 rounded-2xl bg-white dark:bg-[#1E1714] border border-ivory-300 dark:border-white/10 shadow-sm space-y-3">
+                    <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-ivory-300 dark:border-white/10 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
                             <h4 class="text-xs uppercase tracking-wider font-extrabold text-espresso-950 dark:text-white">
                                 ADD THESE & GET EXTRA {{ (int)($product['addon_discount_percent'] ?? 15) }}% OFF
@@ -916,7 +915,7 @@
 
                 <!-- GIFT SET / BUNDLE UPGRADE ("Buying it as a gift? Get the [Set] instead") -->
                 @if(!empty($companionGiftSet))
-                    <div class="p-4 rounded-2xl bg-[#FBF7F0] dark:bg-[#1D1613] border border-amber-900/20 dark:border-gold/30 shadow-2xs space-y-3">
+                    <div class="p-4 rounded-2xl bg-[#FBF7F0] dark:bg-[#1E0308] border border-amber-900/20 dark:border-gold/30 shadow-2xs space-y-3">
                         <div class="flex items-start gap-3">
                             <div class="w-16 h-16 rounded-xl overflow-hidden bg-white shrink-0 border border-amber-900/10 shadow-inner">
                                 <img src="{{ asset($companionGiftSet['image']) }}" alt="{{ $companionGiftSet['title'] }}" class="w-full h-full object-cover">
@@ -953,7 +952,7 @@
                 @endif
 
                 <!-- Doorstep Inspection & Authenticity Guarantee (Bold & High Contrast for Pakistani Shoppers) -->
-                <div class="p-4 rounded-2xl bg-[#F7F2EB] dark:bg-[#201815] border-2 border-tan-400/60 dark:border-gold/40 text-xs space-y-1.5 shadow-2xs">
+                <div class="p-4 rounded-2xl bg-[#F7F2EB] dark:bg-[#220308] border-2 border-tan-400/60 dark:border-gold/40 text-xs space-y-1.5 shadow-2xs">
                     <div class="flex items-center gap-2 font-bold text-sm text-espresso-950 dark:text-white">
                         <i data-lucide="shield-check" class="w-4 h-4 text-tan-700 dark:text-gold shrink-0"></i>
                         <span>100% Full-Grain Hide • Open Parcel Inspection</span>
@@ -1066,7 +1065,7 @@
                     type="button" 
                     @click="activeTab = 'specifications'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
                     class="font-serif text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'specifications' ? 'text-[#120B08] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
+                    :class="activeTab === 'specifications' ? 'text-[#180205] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
                 >
                     Craftsmanship & Specs
                 </button>
@@ -1074,7 +1073,7 @@
                     type="button" 
                     @click="activeTab = 'description'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
                     class="font-serif text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'description' ? 'text-[#120B08] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
+                    :class="activeTab === 'description' ? 'text-[#180205] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
                 >
                     The Atelier Story
                 </button>
@@ -1082,7 +1081,7 @@
                     type="button" 
                     @click="activeTab = 'care'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
                     class="font-serif text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'care' ? 'text-[#120B08] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
+                    :class="activeTab === 'care' ? 'text-[#180205] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
                 >
                     Leather Care Guide
                 </button>
@@ -1090,7 +1089,7 @@
                     type="button" 
                     @click="activeTab = 'shipping'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
                     class="font-serif text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'shipping' ? 'text-[#120B08] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
+                    :class="activeTab === 'shipping' ? 'text-[#180205] dark:text-white border-b-2 border-gold-600 font-black -mb-[2px]' : 'text-[#2D211A] dark:text-[#E8DCCF] hover:text-[#8C6B38] dark:hover:text-gold border-b-2 border-transparent'"
                 >
                     Delivery & Returns
                 </button>
@@ -1116,7 +1115,7 @@
                         </ul>
                     </div>
 
-                    <div class="bg-ivory-50/60 dark:bg-[#1A1412] p-6 rounded-2xl border border-ivory-300 dark:border-white/10">
+                    <div class="bg-ivory-50/60 dark:bg-[#1E0308] p-6 rounded-2xl border border-ivory-300 dark:border-white/10">
                         <h3 class="font-serif text-base font-bold text-espresso-950 dark:text-white mb-4 flex items-center gap-2">
                             <i data-lucide="layers" class="w-4 h-4 text-gold-600"></i>
                             <span>Technical Specifications</span>
@@ -1145,7 +1144,7 @@
                             {!! $product['description'] !!}
                         </div>
                     @else
-                        <div class="space-y-3.5 bg-white dark:bg-[#1A1412] p-6 sm:p-8 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs">
+                        <div class="space-y-3.5 bg-white dark:bg-[#1E0308] p-6 sm:p-8 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs">
                             <h3 class="text-lg sm:text-xl text-espresso-950 dark:text-white font-serif font-bold">
                                 Handcrafted with 100% Pure Genuine Cowhide Leather
                             </h3>
@@ -1156,7 +1155,7 @@
                     @endif
 
                     <!-- Genuine Leather Guarantee Card (Easy Wording) -->
-                    <div class="p-5 sm:p-6 rounded-3xl bg-ivory-100/90 dark:bg-[#201815] border border-gold/40 flex items-start gap-4 text-xs sm:text-sm text-espresso-950 dark:text-white shadow-2xs">
+                    <div class="p-5 sm:p-6 rounded-3xl bg-ivory-100/90 dark:bg-[#220308] border border-gold/40 flex items-start gap-4 text-xs sm:text-sm text-espresso-950 dark:text-white shadow-2xs">
                         <div class="w-11 h-11 rounded-2xl bg-gold/15 text-gold-700 dark:text-gold flex items-center justify-center shrink-0">
                             <i data-lucide="shield-check" class="w-6 h-6"></i>
                         </div>
@@ -1174,13 +1173,13 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 w-full">
                         
                         <!-- 1. Daily Dusting -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tan-100 to-tan-200/80 dark:from-[#30221B] dark:to-[#221713] text-tan-800 dark:text-gold flex items-center justify-center shadow-2xs border border-tan-300/40 dark:border-gold/20">
                                         <i data-lucide="sparkles" class="w-6 h-6 text-tan-700 dark:text-gold"></i>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#251C17] text-tan-800 dark:text-gold-300 border border-tan-200 dark:border-gold/20 font-mono">Routine Care</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#25040A] text-tan-800 dark:text-gold-300 border border-tan-200 dark:border-gold/20 font-mono">Routine Care</span>
                                 </div>
                                 <h4 class="font-serif font-bold text-espresso-950 dark:text-white text-base sm:text-lg mb-2">1. Daily Dusting</h4>
                                 <p class="text-xs sm:text-[13px] text-[#5C5046] dark:text-[#C5B8AC] leading-relaxed">
@@ -1193,13 +1192,13 @@
                         </div>
 
                         <!-- 2. Leather Conditioning -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200/80 dark:from-[#352516] dark:to-[#24170E] text-amber-800 dark:text-amber-400 flex items-center justify-center shadow-2xs border border-amber-300/40 dark:border-amber-500/20">
                                         <i data-lucide="droplet" class="w-6 h-6 text-amber-700 dark:text-amber-400"></i>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-[#251A10] text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/20 font-mono">Every 3–6 Mo</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-[#25040A] text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/20 font-mono">Every 3–6 Mo</span>
                                 </div>
                                 <h4 class="font-serif font-bold text-espresso-950 dark:text-white text-base sm:text-lg mb-2">2. Conditioning</h4>
                                 <p class="text-xs sm:text-[13px] text-[#5C5046] dark:text-[#C5B8AC] leading-relaxed">
@@ -1212,13 +1211,13 @@
                         </div>
 
                         <!-- 3. Safe Storage -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-espresso-100 to-tan-100 dark:from-[#2B201B] dark:to-[#1F1714] text-espresso-800 dark:text-gold flex items-center justify-center shadow-2xs border border-espresso-200/40 dark:border-gold/20">
                                         <i data-lucide="box" class="w-6 h-6 text-espresso-800 dark:text-gold"></i>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#251C17] text-tan-800 dark:text-gold-300 border border-tan-200 dark:border-gold/20 font-mono">Dust Protection</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF6F0] dark:bg-[#25040A] text-tan-800 dark:text-gold-300 border border-tan-200 dark:border-gold/20 font-mono">Dust Protection</span>
                                 </div>
                                 <h4 class="font-serif font-bold text-espresso-950 dark:text-white text-base sm:text-lg mb-2">3. Proper Storage</h4>
                                 <p class="text-xs sm:text-[13px] text-[#5C5046] dark:text-[#C5B8AC] leading-relaxed">
@@ -1233,7 +1232,7 @@
                     </div>
 
                     <!-- Climate Care Tip Banner -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-ivory-50/90 dark:bg-[#1C1613] border border-[#E7DFD5] dark:border-white/10 flex items-start sm:items-center gap-3.5 text-xs text-espresso-900 dark:text-ivory shadow-xs">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-ivory-50/90 dark:bg-[#1E0308] border border-[#E7DFD5] dark:border-white/10 flex items-start sm:items-center gap-3.5 text-xs text-espresso-900 dark:text-ivory shadow-xs">
                         <div class="w-8 h-8 rounded-xl bg-gold/15 text-gold-700 dark:text-gold flex items-center justify-center shrink-0">
                             <i data-lucide="info" class="w-4 h-4"></i>
                         </div>
@@ -1256,7 +1255,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 w-full">
                         
                         <!-- 1. Delivery Card -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-2xs border border-emerald-500/20">
@@ -1287,7 +1286,7 @@
                         </div>
 
                         <!-- 2. COD & Inspection Card -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-2xs border border-amber-500/20">
@@ -1311,7 +1310,7 @@
                         </div>
 
                         <!-- 3. 7-Day Exchange Card -->
-                        <div class="bg-white dark:bg-[#1A1412] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#2E241F] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-[#E8DFD5] dark:border-[#C5A16B]/25 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-2xs border border-blue-500/20">
@@ -1647,7 +1646,7 @@
             x-transition:leave="transition ease-in duration-200 transform"
             x-transition:leave-start="translate-y-0 opacity-100"
             x-transition:leave-end="translate-y-full opacity-0"
-            class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 dark:bg-[#120B08]/98 backdrop-blur-md border-t border-ivory-300 dark:border-white/10 p-2.5 shadow-2xl"
+            class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/98 dark:bg-[#120104]/98 backdrop-blur-md border-t border-ivory-300 dark:border-white/10 p-2.5 shadow-2xl"
         >
             <div class="flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2 min-w-0">
@@ -1677,7 +1676,7 @@
                         @click="buyNow('cod')" 
                         class="px-3.5 py-2.5 bg-black hover:bg-neutral-900 text-white text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all active:scale-95 flex items-center gap-1.5 shadow-md border border-white/10"
                         @click="buyNow()" 
-                        class="px-4 py-2.5 bg-[#1a1412] hover:bg-black text-white text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all active:scale-95 flex items-center gap-1.5 shadow-md border border-white/10"
+                        class="px-4 py-2.5 bg-[#180205] hover:bg-[#25040A] text-white text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all active:scale-95 flex items-center gap-1.5 shadow-md border border-[#C5A16B]/30"
                     >
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-white"></i>
                         <span>Buy with Cash on Delivery</span>

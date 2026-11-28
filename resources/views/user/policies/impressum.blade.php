@@ -53,7 +53,7 @@
 @endpush
 
 @section('content')
-<div class="bg-[#FBF8F3] dark:bg-[#120E0C] min-h-screen text-black dark:text-ivory">
+<div class="bg-[#FBF8F3] dark:bg-[#120104] min-h-screen text-black dark:text-ivory">
 
     <!-- ========================================================
          HERO SECTION: SIGNATURE MAISON MEHAAJ MAROON LUXURY
@@ -108,7 +108,7 @@
             <aside class="lg:col-span-4 reveal-left">
                 <div class="sticky top-24 space-y-5">
                     
-                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1A1412] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1E0308] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
                         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-crimson-800 dark:text-gold mb-3 font-bold pb-2 border-b border-crimson-100 dark:border-white/10">
                             <i data-lucide="compass" class="w-4 h-4 text-crimson-700 dark:text-gold"></i>
                             <span>Inhaltsübersicht</span>
@@ -160,7 +160,7 @@
             <main class="lg:col-span-8 space-y-7">
 
                 <!-- 1. Angaben gemäß § 5 DDG (Rich Maroon Featured Box) -->
-                <article id="anbieter" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="anbieter" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Rechtliche Kennzeichnung
                     </div>
@@ -188,7 +188,7 @@
                 </article>
 
                 <!-- 2. Kontakt & Concierge -->
-                <article id="kontakt" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="kontakt" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/40 dark:text-gold dark:border-amber-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Kommunikation
                     </div>
@@ -197,7 +197,7 @@
                     </h2>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1F1614] border border-crimson-200 dark:border-crimson-900/40">
+                        <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1E0308] border border-crimson-200 dark:border-crimson-900/40">
                             <div class="w-8 h-8 rounded-lg bg-crimson-700 text-white flex items-center justify-center mb-2">
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                             </div>
@@ -222,7 +222,7 @@
                 </article>
 
                 <!-- 3. Register & Umsatzsteuer-ID -->
-                <article id="register" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="register" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-100 text-blue-950 border border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Handelsregister & Fiskal
                     </div>
@@ -231,14 +231,14 @@
                     </h2>
                     
                     <div class="space-y-4 text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal">
-                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140F0D] border-l-4 border-l-crimson-700 border border-black/10 dark:border-white/10">
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border-l-4 border-l-crimson-700 border border-black/10 dark:border-white/10">
                             <strong class="font-bold text-black dark:text-white block mb-1 text-base">Registereintragung:</strong>
                             Eintragung im Handelsregister.<br>
                             Registergericht: Amtsgericht München / Frankfurt am Main<br>
                             Registernummer: <span class="font-mono font-bold text-crimson-800 dark:text-gold text-base">HRB 284910</span> (Zentralregister Bayern)
                         </div>
 
-                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140F0D] border-l-4 border-l-gold border border-black/10 dark:border-white/10">
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border-l-4 border-l-gold border border-black/10 dark:border-white/10">
                             <strong class="font-bold text-black dark:text-white block mb-1 text-base">Umsatzsteuer-Identifikationsnummer (§ 27 a UStG):</strong>
                             USt-IdNr.: <span class="font-mono font-bold text-crimson-800 dark:text-gold text-lg">DE 364 892 105</span><br>
                             Wirtschafts-Identifikationsnummer gemäß § 139 c AO: DE-364892105-W
@@ -247,7 +247,7 @@
                 </article>
 
                 <!-- 4. Verantwortlich nach § 18 MStV -->
-                <article id="redaktion" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="redaktion" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-purple-100 text-purple-950 border border-purple-300 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Publikation
                     </div>
@@ -262,7 +262,7 @@
                 </article>
 
                 <!-- 5. EU-Streitschlichtung (ODR) -->
-                <article id="streitschlichtung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="streitschlichtung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Verbraucherschutz
                     </div>
@@ -276,7 +276,7 @@
                                 https://ec.europa.eu/consumers/odr
                             </a>
                         </p>
-                        <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#1F1A12] border border-amber-300 dark:border-amber-900/40 text-sm leading-relaxed">
+                        <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#1E0308] border border-amber-300 dark:border-amber-900/40 text-sm leading-relaxed">
                             <strong class="font-bold text-amber-950 dark:text-gold block mb-1">Verbraucherstreitbeilegung / Universalschlichtungsstelle:</strong>
                             Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Als engagiertes europäisches Luxus-Atelier lösen wir jedes Anliegen im direkten und persönlichen Dialog über unseren persönlichen WhatsApp Concierge.
                         </div>
@@ -284,7 +284,7 @@
                 </article>
 
                 <!-- 6. Haftung für Inhalte & Links -->
-                <article id="haftung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="haftung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-stone-200 text-stone-900 border border-stone-400 dark:bg-white/10 dark:text-ivory-200 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Rechtshinweise
                     </div>

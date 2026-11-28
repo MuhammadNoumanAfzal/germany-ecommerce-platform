@@ -292,23 +292,24 @@
 }
 
 /* ========================================================
-   BY ZUNASH BESPOKE WARM DARK ATELIER THEME
-   (Organic Smoked Espresso & Champagne Gold - Not Harsh Black)
+   MAISON MEHAAJ HAUTE MAROQUINERIE DARK ATELIER THEME
+   (Obsidian Velvet Maroon & Warm Champagne Gold)
    ======================================================== */
 html.dark {
   color-scheme: dark;
-  background-color: #161210;
-  color: #F7F4EE;
+  background-color: #120104;
+  color: #FAF7F2;
 }
 
 html.dark body {
-  background-color: #161210;
-  color: #F7F4EE;
+  background-color: #120104;
+  color: #FAF7F2;
 }
 
 /* Card & Surface Overrides */
 html.dark .bg-white {
-  background-color: #1E1815 !important;
+  background-color: #1E0308 !important;
+  border-color: rgba(197, 161, 107, 0.22) !important;
 }
 
 html.dark .bg-ivory-50,
@@ -316,17 +317,17 @@ html.dark .bg-ivory,
 html.dark .bg-ivory-100,
 html.dark [class*="bg-ivory-50"],
 html.dark [class*="bg-ivory-100"] {
-  background-color: #1E1714 !important;
+  background-color: #180205 !important;
 }
 
 html.dark .bg-ivory-200,
 html.dark [class*="bg-ivory-200"] {
-  background-color: #241C18 !important;
+  background-color: #220308 !important;
 }
 
 html.dark .bg-ivory-300,
 html.dark [class*="bg-ivory-300"] {
-  background-color: #2F241F !important;
+  background-color: #2D050D !important;
 }
 
 /* Light warm sections & canvas overrides */
@@ -335,61 +336,72 @@ html.dark [class*="bg-[#FAF8F5]"],
 html.dark [class*="bg-[#FAF9F5]"],
 html.dark [class*="bg-[#F7F5F0]"],
 html.dark [class*="bg-[#FAF7F0]"],
+html.dark [class*="bg-[#FBF8F3]"],
+html.dark [class*="bg-[#FBF7F0]"],
 html.dark .bg-warm-canvas {
-  background-color: #191411 !important;
-  color: #F7F4EE !important;
+  background-color: #140105 !important;
+  color: #FAF7F2 !important;
 }
 
 /* Header & Sticky Navigation in Dark Mode */
 html.dark header,
 html.dark header.sticky,
 html.dark header > div {
-  background-color: #161210 !important;
-  color: #F7F4EE !important;
+  background-color: #140105 !important;
+  border-color: rgba(197, 161, 107, 0.25) !important;
+  color: #FAF7F2 !important;
 }
 
 html.dark header nav a,
 html.dark header nav button,
 html.dark header .nav-link,
 html.dark header button:not(.bg-gold):not([class*="bg-gold"]) {
-  color: #E8E0D4 !important;
+  color: #FAF7F2 !important;
 }
 
 html.dark header nav a:hover,
 html.dark header nav button:hover,
 html.dark header button:not(.bg-gold):not([class*="bg-gold"]):hover {
-  color: #C5A16B !important;
+  color: #E5C287 !important;
 }
 
 /* Headings & Text Color */
 html.dark .text-espresso-900,
 html.dark .text-espresso-950,
-html.dark .text-espresso {
-  color: #F7F4EE !important;
+html.dark .text-espresso,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5 {
+  color: #FAF7F2 !important;
 }
 
 html.dark .text-espresso-800 {
-  color: #E8E0D4 !important;
+  color: #F0E6D8 !important;
 }
 
 html.dark .text-espresso-700 {
-  color: #D6CCC0 !important;
+  color: #DECFBE !important;
 }
 
 html.dark .text-muted,
 html.dark .text-muted-dark {
-  color: #A39786 !important;
+  color: #C8B5A3 !important;
 }
 
 html.dark .text-muted-light {
-  color: #8C8070 !important;
+  color: #A69280 !important;
 }
 
 /* Borders & Dividers */
 html.dark .border-ivory-200,
 html.dark .border-ivory-300,
-html.dark .border-ivory-300\/80 {
-  border-color: rgba(255, 255, 255, 0.08) !important;
+html.dark .border-ivory-300\/80,
+html.dark .border-stone-100,
+html.dark .border-stone-200,
+html.dark .border-stone-300 {
+  border-color: rgba(197, 161, 107, 0.22) !important;
 }
 
 /* Form Controls & Inputs */
@@ -400,14 +412,14 @@ html.dark input[type="tel"],
 html.dark input[type="number"],
 html.dark textarea,
 html.dark select {
-  background-color: #241C18 !important;
-  color: #F7F4EE !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: #1A0206 !important;
+  color: #FAF7F2 !important;
+  border-color: rgba(197, 161, 107, 0.35) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #8C8070 !important;
+  color: #A69280 !important;
 }
 
 /* Shadow elevation for dark theme */
@@ -416,24 +428,30 @@ html.dark .shadow-sm,
 html.dark .shadow-md,
 html.dark .shadow-lg,
 html.dark .shadow-xl {
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.75), 0 0 15px -3px rgba(197, 161, 107, 0.08) !important;
 }
 
 /* Mega-Menu in Dark Mode */
 html.dark .byzunash-mega-menu,
 html.dark header div[x-show="collectionsOpen"] {
-  background-color: #1A1411 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: linear-gradient(to bottom, #180205, #240309, #180205) !important;
+  border-color: rgba(197, 161, 107, 0.35) !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px -5px rgba(197, 161, 107, 0.15) !important;
 }
 
 html.dark .byzunash-mega-menu a,
 html.dark header div[x-show="collectionsOpen"] a {
-  color: #E8E0D4 !important;
+  color: #FAF7F2 !important;
+}
+
+html.dark .byzunash-mega-menu a:hover,
+html.dark header div[x-show="collectionsOpen"] a:hover {
+  color: #E5C287 !important;
 }
 
 html.dark .byzunash-mega-menu h4,
 html.dark header div[x-show="collectionsOpen"] h4 {
-  color: #F7F4EE !important;
+  color: #FAF7F2 !important;
 }
 
 /* ========================================================

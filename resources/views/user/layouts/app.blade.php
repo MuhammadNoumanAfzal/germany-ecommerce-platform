@@ -225,7 +225,7 @@
     
     @stack('styles')
 </head>
-<body class="antialiased bg-[#FAF8F5] dark:bg-[#161210] text-espresso-900 dark:text-[#F7F4EE] selection:bg-gold selection:text-white flex flex-col min-h-screen transition-colors duration-300">
+<body class="antialiased bg-[#FAF8F5] dark:bg-[#120104] text-espresso-900 dark:text-[#FAF7F2] selection:bg-gold selection:text-white flex flex-col min-h-screen transition-colors duration-300">
     
     <!-- Main Navigation Bar -->
     <x-user.components.navbar />
@@ -274,7 +274,7 @@
                 x-transition:leave="transform transition ease-in duration-250 sm:duration-300"
                 x-transition:leave-start="translate-x-0"
                 x-transition:leave-end="translate-x-full"
-                class="w-screen max-w-md bg-white dark:bg-[#161210] shadow-2xl flex flex-col h-full border-l border-ivory-300 dark:border-white/10"
+                class="w-screen max-w-md bg-white dark:bg-[#180205] shadow-2xl flex flex-col h-full border-l border-ivory-300 dark:border-[#C5A16B]/30"
             >
                 <!-- Drawer Header (Maison MEHAAJ Luxury Theme) -->
                 <div class="px-5 py-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#180205] via-[#240307] to-[#180205] border-b border-[#C5A16B]/30 flex items-center justify-between flex-shrink-0 text-white">

@@ -36,7 +36,7 @@
 @endpush
 
 @section('content')
-<div class="bg-[#FBF8F3] dark:bg-[#120E0C] min-h-screen text-black dark:text-ivory" x-data="{ copied: false }">
+<div class="bg-[#FBF8F3] dark:bg-[#120104] min-h-screen text-black dark:text-ivory" x-data="{ copied: false }">
 
     <!-- ========================================================
          HERO SECTION: SIGNATURE MAISON MEHAAJ MAROON LUXURY
@@ -91,7 +91,7 @@
             <aside class="lg:col-span-4 reveal-left">
                 <div class="sticky top-24 space-y-5">
                     
-                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1A1412] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1E0308] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
                         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-crimson-800 dark:text-gold mb-3 font-bold pb-2 border-b border-crimson-100 dark:border-white/10">
                             <i data-lucide="repeat" class="w-4 h-4 text-crimson-700 dark:text-gold"></i>
                             <span>Retouren-Leitfaden</span>
@@ -137,7 +137,7 @@
             <main class="lg:col-span-8 space-y-7">
 
                 <!-- 1. Widerrufsbelehrung Gesetzestext -->
-                <article id="widerrufsrecht" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="widerrufsrecht" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         § 355 BGB Belehrung
                     </div>
@@ -170,7 +170,7 @@
                 </article>
 
                 <!-- 2. Widerrufsfolgen -->
-                <article id="folgen" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="folgen" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/40 dark:text-gold dark:border-amber-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Rückzahlung & Fristen
                     </div>
@@ -182,7 +182,7 @@
                         <p>
                             Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist.
                         </p>
-                        <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#1F1A12] border-l-4 border-l-amber-600 border border-amber-300 dark:border-amber-900/40">
+                        <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#1E0308] border-l-4 border-l-amber-600 border border-amber-300 dark:border-amber-900/40">
                             <strong class="font-bold text-amber-950 dark:text-gold block mb-1">Rückzahlungsmethode:</strong>
                             Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben (Kreditkarte, PayPal, Klarna, SEPA), es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart.
                         </div>
@@ -193,7 +193,7 @@
                 </article>
 
                 <!-- 3. Ablauf Schritt-für-Schritt (With Colorful Number Badges) -->
-                <article id="ablauf" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="ablauf" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-100 text-emerald-950 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Komfortable Rücksendung
                     </div>
@@ -202,7 +202,7 @@
                     </h2>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1F1614] border border-crimson-200 dark:border-crimson-900/40">
+                        <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1E0308] border border-crimson-200 dark:border-crimson-900/40">
                             <div class="w-8 h-8 rounded-full bg-crimson-700 text-white flex items-center justify-center font-bold text-sm mb-2.5 shadow-xs">1</div>
                             <strong class="font-bold text-crimson-950 dark:text-white block mb-1 text-base">Label anfordern</strong>
                             <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal leading-relaxed">
@@ -210,7 +210,7 @@
                             </p>
                         </div>
 
-                        <div class="p-5 rounded-xl bg-amber-50/60 dark:bg-[#1E1A14] border border-amber-200 dark:border-amber-900/40">
+                        <div class="p-5 rounded-xl bg-amber-50/60 dark:bg-[#1E0308] border border-amber-200 dark:border-amber-900/40">
                             <div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-sm mb-2.5 shadow-xs">2</div>
                             <strong class="font-bold text-amber-950 dark:text-white block mb-1 text-base">Sicher verpacken</strong>
                             <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal leading-relaxed">
@@ -237,7 +237,7 @@
                 </article>
 
                 <!-- 4. Ausschlussgründe -->
-                <article id="ausschluss" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="ausschluss" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-purple-100 text-purple-950 border border-purple-300 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Ausnahmen
                     </div>
@@ -254,7 +254,7 @@
                 </article>
 
                 <!-- 5. Muster-Widerrufsformular (In Rich Maroon Highlighted Box) -->
-                <article id="formular" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="formular" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="flex items-center justify-between mb-3.5">
                         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider font-bold">
                             Gesetzliches Formular

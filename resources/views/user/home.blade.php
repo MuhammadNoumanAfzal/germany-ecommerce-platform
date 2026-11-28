@@ -668,7 +668,7 @@
      E. BESTSELLERS SECTION (The Flagship Edit)
      ======================================================== -->
 @if($bestsellers->isNotEmpty())
-<section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#161210] border-b border-[#EAE4DC] dark:border-white/10">
+<section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#120104] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-2.5 sm:mb-3.5 reveal gap-2">
@@ -712,7 +712,7 @@
 <!-- ========================================================
      F. MAISON MEHAAJ: THE ART OF THE SILHOUETTE (Editorial Showcase)
      ======================================================== -->
-<section class="pt-3.5 pb-5 sm:pt-4 sm:pb-6 lg:pt-4 lg:pb-6 bg-[#FAF8F5] dark:bg-[#140F0D] border-b border-[#EAE4DC] dark:border-white/10 relative overflow-hidden">
+<section class="pt-3.5 pb-5 sm:pt-4 sm:pb-6 lg:pt-4 lg:pb-6 bg-[#FAF8F5] dark:bg-[#140105] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20 relative overflow-hidden">
     <!-- Ambient subtle background glow -->
     <div class="absolute -top-32 -left-32 w-80 h-80 bg-crimson-600/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -808,7 +808,7 @@
                 </div>
 
                 <!-- Story & Metric Card below the photo (Crisp Solid Black Font) -->
-                <div class="flex-1 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1C1613] border border-[#EAE4DC] dark:border-white/10 shadow-md flex flex-col justify-between">
+                <div class="flex-1 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1E0308] border border-[#EAE4DC] dark:border-[#C5A16B]/20 shadow-md flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="text-[10.5px] uppercase tracking-[0.2em] font-bold text-crimson-700 dark:text-gold-400">
@@ -1045,7 +1045,7 @@
      H. NEW ARRIVALS SECTION (Latest Atelier Drops)
      ======================================================== -->
 @if($newArrivals->isNotEmpty())
-<section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#161210] border-b border-[#EAE4DC] dark:border-white/10">
+<section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#120104] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-2.5 sm:mb-3.5 reveal gap-2">
@@ -1284,7 +1284,7 @@
 <!-- ========================================================
      J. PATRON IMPRESSIONS & ACCLAIM (The Voice of European Patrons)
      ======================================================== -->
-<section class="py-7 sm:py-8 lg:py-10 bg-[#FAF7F2] dark:bg-[#15100E] border-b border-[#EAE4DC] dark:border-white/10 relative overflow-hidden">
+<section class="py-7 sm:py-8 lg:py-10 bg-[#FAF7F2] dark:bg-[#140105] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20 relative overflow-hidden">
     <!-- Ambient subtle brand glows -->
     <div class="absolute -top-32 -left-20 w-80 h-80 bg-crimson-600/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-20 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1308,7 +1308,7 @@
 
             <!-- Rating Trust Seal & All Reviews Link -->
             <div class="flex items-center gap-2.5">
-                <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E1714] border border-[#EAE4DC] dark:border-white/10 shadow-xs">
+                <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E0308] border border-[#EAE4DC] dark:border-[#C5A16B]/20 shadow-xs">
                     <div class="flex items-center text-gold">
                         @for($i = 1; $i <= 5; $i++)
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-[#C5A16B] text-[#C5A16B]"></i>
@@ -1321,7 +1321,7 @@
 
                 <a 
                     href="{{ route('reviews') }}" 
-                    class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-bold text-black dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors py-1.5 px-3.5 rounded-xl border border-black/15 dark:border-white/15 hover:border-crimson-600/30 bg-white dark:bg-[#1E1714] shadow-xs group whitespace-nowrap"
+                    class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-bold text-black dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors py-1.5 px-3.5 rounded-xl border border-black/15 dark:border-[#C5A16B]/25 hover:border-crimson-600/30 bg-white dark:bg-[#1E0308] shadow-xs group whitespace-nowrap"
                 >
                     <span>All Reviews</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
@@ -1333,7 +1333,7 @@
             <!-- 4-Card Luxury Grid (Zero horizontal cutoffs or empty black space) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4.5">
                 @foreach($testimonials as $t)
-                    <div class="group relative flex flex-col justify-between p-4.5 sm:p-5 rounded-2xl bg-white dark:bg-[#1C1613] border border-[#EAE4DC] dark:border-white/10 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+                    <div class="group relative flex flex-col justify-between p-4.5 sm:p-5 rounded-2xl bg-white dark:bg-[#1E0308] border border-[#EAE4DC] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
                         <!-- Top Accent Highlight -->
                         <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-crimson-600 via-gold to-crimson-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
@@ -1422,7 +1422,7 @@
             </div>
         @else
             <!-- Elegant Empty State on Home -->
-            <div class="py-8 text-center bg-white dark:bg-[#1C1613] rounded-2xl border border-[#EAE4DC] dark:border-white/10 p-6 max-w-xl mx-auto shadow-xs">
+            <div class="py-8 text-center bg-white dark:bg-[#1E0308] rounded-2xl border border-[#EAE4DC] dark:border-[#C5A16B]/20 p-6 max-w-xl mx-auto shadow-xs">
                 <div class="w-10 h-10 rounded-full bg-crimson-50 dark:bg-white/5 text-crimson-700 dark:text-gold mx-auto flex items-center justify-center mb-2.5 border border-crimson-200/50">
                     <i data-lucide="star" class="w-4 h-4 fill-crimson-600 dark:fill-gold"></i>
                 </div>
@@ -1446,7 +1446,7 @@
 <!-- ========================================================
      K. NEWSLETTER SIGNUP (The MEHAAJ Dispatch • Der Private Zirkel)
      ======================================================== -->
-<section class="py-8 sm:py-9 lg:py-10 bg-[#F4EFE8] dark:bg-[#16110F] border-b border-[#DFD5C7] dark:border-white/10 relative overflow-hidden">
+<section class="py-8 sm:py-9 lg:py-10 bg-[#F4EFE8] dark:bg-[#140105] border-b border-[#DFD5C7] dark:border-[#C5A16B]/20 relative overflow-hidden">
     <!-- Subtle Ambient Glow -->
     <div class="absolute -top-32 -left-20 w-80 h-80 bg-crimson-600/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-20 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1459,7 +1459,7 @@
 <!-- ========================================================
      L. ATELIER VISUAL CHRONICLE (The Maison MEHAAJ Journal)
      ======================================================== -->
-<section class="py-8 sm:py-10 lg:py-12 bg-[#FAF7F2] dark:bg-[#15100E] border-t border-[#EAE4DC] dark:border-white/10 relative overflow-hidden">
+<section class="py-8 sm:py-10 lg:py-12 bg-[#FAF7F2] dark:bg-[#120104] border-t border-[#EAE4DC] dark:border-[#C5A16B]/20 relative overflow-hidden">
     <!-- Ambient brand glows -->
     <div class="absolute -top-32 -left-20 w-80 h-80 bg-crimson-600/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-20 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1487,7 +1487,7 @@
                 href="https://instagram.com" 
                 target="_blank" 
                 rel="noopener" 
-                class="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-bold text-black dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors py-2 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1E1714] shadow-xs group whitespace-nowrap"
+                class="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-bold text-black dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors py-2 px-3.5 rounded-xl border border-black/15 dark:border-[#C5A16B]/25 bg-white dark:bg-[#1E0308] shadow-xs group whitespace-nowrap"
             >
                 <svg class="w-3.5 h-3.5 fill-current text-crimson-600 dark:text-gold" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 <span>Follow @MehaajOfficial</span>
@@ -1499,7 +1499,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             
             <!-- Frame 1: Pocket Architecture in Motion -->
-            <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
                     src="{{ asset('images/brand/chronicle-pocket-architecture.webp') }}" 
                     alt="Maison MEHAAJ 8mm Pocket Architecture in tailored European suit" 
@@ -1535,7 +1535,7 @@
             </div>
 
             <!-- Frame 2: Die Werkstatt / Master Artisan Bench -->
-            <div class="reveal delay-150 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <div class="reveal delay-150 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
                     src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" 
                     alt="Master leather craftsman hand-burnishing edges" 
@@ -1568,7 +1568,7 @@
             </div>
 
             <!-- Frame 3: Hair-On Cowhide Travel Silhouettes -->
-            <div class="reveal delay-225 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <div class="reveal delay-225 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
                     src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
                     alt="Holstein Friesian & Brown Swiss cowhide duffle bags on travertine" 
@@ -1601,7 +1601,40 @@
             </div>
 
             <!-- Frame 4: Couture Statement in Munich Gallery -->
-            <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+                <img 
+                    src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
+                    alt="Holstein Friesian & Brown Swiss cowhide duffle bags on travertine" 
+                    width="400" 
+                    height="500" 
+                    loading="lazy" 
+                    decoding="async" 
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
+
+                <div class="absolute top-3 left-3 z-10">
+                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
+                        03 • CONTINENTAL TRAVEL
+                    </span>
+                </div>
+
+                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
+                        Hair-On Cowhide Carryalls
+                    </h3>
+                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
+                        100% authentic unclipped cowhide with solid palladium fittings.
+                    </p>
+                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
+                        <span>Unique Natural Pattern</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frame 4: Couture Statement in Munich Gallery -->
+            <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
                     src="{{ asset('images/brand/chronicle-couture-runway.webp') }}" 
                     alt="Model in European gallery carrying Maison MEHAAJ monochrome tote" 

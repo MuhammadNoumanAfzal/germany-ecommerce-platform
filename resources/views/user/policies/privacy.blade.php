@@ -36,7 +36,7 @@
 @endpush
 
 @section('content')
-<div class="bg-[#FBF8F3] dark:bg-[#120E0C] min-h-screen text-black dark:text-ivory">
+<div class="bg-[#FBF8F3] dark:bg-[#120104] min-h-screen text-black dark:text-ivory">
 
     <!-- ========================================================
          HERO SECTION: SIGNATURE MAISON MEHAAJ MAROON LUXURY
@@ -91,7 +91,7 @@
             <aside class="lg:col-span-4 reveal-left">
                 <div class="sticky top-24 space-y-5">
                     
-                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1A1412] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1E0308] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
                         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-crimson-800 dark:text-gold mb-3 font-bold pb-2 border-b border-crimson-100 dark:border-white/10">
                             <i data-lucide="shield" class="w-4 h-4 text-crimson-700 dark:text-gold"></i>
                             <span>DSGVO Abschnitte</span>
@@ -140,7 +140,7 @@
             <main class="lg:col-span-8 space-y-7">
 
                 <!-- 1. Überblick -->
-                <article id="ueberblick" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="ueberblick" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Art. 13 DSGVO
                     </div>
@@ -154,7 +154,7 @@
                         </p>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1E1513] border border-crimson-200 dark:border-crimson-900/40">
+                            <div class="p-5 rounded-xl bg-crimson-50/60 dark:bg-[#1E0308] border border-crimson-200 dark:border-crimson-900/40">
                                 <div class="w-7 h-7 rounded-lg bg-crimson-700 text-white flex items-center justify-center mb-2">
                                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                                 </div>
@@ -163,7 +163,7 @@
                                     Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber Maison MEHAAJ. Die Kontaktdaten finden Sie im Impressum sowie im folgenden Abschnitt.
                                 </p>
                             </div>
-                            <div class="p-5 rounded-xl bg-amber-50/60 dark:bg-[#1E1A14] border border-amber-200 dark:border-amber-900/40">
+                            <div class="p-5 rounded-xl bg-amber-50/60 dark:bg-[#1E0308] border border-amber-200 dark:border-amber-900/40">
                                 <div class="w-7 h-7 rounded-lg bg-amber-700 text-white flex items-center justify-center mb-2">
                                     <i data-lucide="package-check" class="w-4 h-4"></i>
                                 </div>
@@ -177,7 +177,7 @@
                 </article>
 
                 <!-- 2. Verantwortlicher (Featured Card) -->
-                <article id="verantwortlicher" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="verantwortlicher" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-100 text-blue-950 border border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Verantwortliche Stelle
                     </div>
@@ -197,7 +197,7 @@
                 </article>
 
                 <!-- 3. Hosting & SSL (Featured Maroon Security Box) -->
-                <article id="hosting" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
+                <article id="hosting" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-100 text-emerald-950 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Infrastruktur & Sicherheit
                     </div>
@@ -223,7 +223,7 @@
                 </article>
 
                 <!-- 4. Datenerfassung -->
-                <article id="datenerfassung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="datenerfassung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-purple-100 text-purple-950 border border-purple-300 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Datenerhebung
                     </div>
@@ -232,12 +232,12 @@
                     </h2>
                     
                     <div class="space-y-4 text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal">
-                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140F0D] border-l-4 border-l-crimson-700 border border-black/10 dark:border-white/10">
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border-l-4 border-l-crimson-700 border border-black/10 dark:border-white/10">
                             <strong class="font-bold text-black dark:text-white block mb-1 text-base">Cookies & Lokale Speicherung:</strong>
                             Unsere Website verwendet technisch notwendige Cookies zur Gewährleistung der Warenkorbfunktion, der Session-Sicherheit und der Spracheinstellungen. Die Rechtsgrundlage hierfür ist § 25 Abs. 2 TDDDG i. V. m. Art. 6 Abs. 1 lit. f DSGVO.
                         </div>
 
-                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140F0D] border-l-4 border-l-gold border border-black/10 dark:border-white/10">
+                        <div class="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border-l-4 border-l-gold border border-black/10 dark:border-white/10">
                             <strong class="font-bold text-black dark:text-white block mb-1 text-base">Bestellabwicklung & Kundenkonto:</strong>
                             Wenn Sie in unserem Atelier bestellen, erfassen wir Name, Rechnungs- und Lieferadresse, E-Mail-Adresse und Telefonnummer. Diese Daten verarbeiten wir zur Vertragserfüllung gemäß Art. 6 Abs. 1 lit. b DSGVO. Die Daten werden zur Zustellung an geprüfte Versanddienstleister (DHL Express / UPS) übermittelt.
                         </div>
@@ -245,7 +245,7 @@
                 </article>
 
                 <!-- 5. Sichere Zahlungsdienste -->
-                <article id="zahlung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="zahlung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/40 dark:text-gold dark:border-amber-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Payment Gateways
                     </div>
@@ -275,7 +275,7 @@
                 </article>
 
                 <!-- 6. Ihre Betroffenenrechte -->
-                <article id="rechte" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
+                <article id="rechte" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1E0308] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs reveal">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
                         Betroffenenrechte
                     </div>
@@ -286,11 +286,11 @@
                     <div class="space-y-4 text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal">
                         <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                            <div class="p-4 rounded-xl bg-crimson-50/60 dark:bg-[#1E1513] border border-crimson-200 dark:border-crimson-900/40">
+                            <div class="p-4 rounded-xl bg-crimson-50/60 dark:bg-[#1E0308] border border-crimson-200 dark:border-crimson-900/40">
                                 <strong class="font-bold text-crimson-950 dark:text-gold block text-sm mb-1">Auskunftsrecht (Art. 15 DSGVO)</strong>
                                 <span class="text-xs sm:text-sm text-black dark:text-ivory-300">Unentgeltliche Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten Daten.</span>
                             </div>
-                            <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-[#1E1A14] border border-amber-200 dark:border-amber-900/40">
+                            <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-[#1E0308] border border-amber-200 dark:border-amber-900/40">
                                 <strong class="font-bold text-amber-950 dark:text-gold block text-sm mb-1">Berichtigung & Löschung (Art. 16, 17)</strong>
                                 <span class="text-xs sm:text-sm text-black dark:text-ivory-300">Recht auf Berichtigung unrichtiger oder unverzügliche Löschung Ihrer Daten.</span>
                             </div>

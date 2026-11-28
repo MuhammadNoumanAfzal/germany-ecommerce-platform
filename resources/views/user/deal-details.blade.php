@@ -84,7 +84,7 @@
 <!-- ========================================================
      BREADCRUMB & ATELIER PATH
      ======================================================== -->
-<nav class="bg-[#FAF8F5] dark:bg-[#14100E] border-b border-[#ECE6DE] dark:border-white/10 py-3">
+<nav class="bg-[#FAF8F5] dark:bg-[#140105] border-b border-[#ECE6DE] dark:border-white/10 py-3">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ol class="flex items-center gap-2 text-xs text-[#8F8379] dark:text-[#A09387]">
             <li>
@@ -105,14 +105,14 @@
 <!-- ========================================================
      HERO: COMBINATION SHOWCASE & VALUE FRAMING
      ======================================================== -->
-<section class="py-8 sm:py-12 bg-white dark:bg-[#0F0C0A]">
+<section class="py-8 sm:py-12 bg-white dark:bg-[#120104]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
             <!-- Left: High-Class Single Combination Visual (7 Cols) -->
             <div class="lg:col-span-7 space-y-4" x-data="{ activeImg: '{{ asset($deal->image ?: 'images/brand/artisan-craft.jpg') }}' }">
                 <!-- Main Combo Image -->
-                <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-[#F7F5F0] dark:bg-[#181310] border border-ivory-300 dark:border-white/10 shadow-sm group">
+                <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-[#F7F5F0] dark:bg-[#180205] border border-ivory-300 dark:border-white/10 shadow-sm group">
                     <img 
                         :src="activeImg" 
                         alt="{{ $deal->title }}" 
@@ -157,7 +157,7 @@
                         type="button" 
                         @click="activeImg = '{{ asset($deal->image ?: 'images/brand/artisan-craft.jpg') }}'"
                         :class="activeImg === '{{ asset($deal->image ?: 'images/brand/artisan-craft.jpg') }}' ? 'ring-2 ring-gold border-gold' : 'opacity-70 hover:opacity-100'"
-                        class="w-20 h-16 rounded-xl overflow-hidden border border-ivory-300 dark:border-white/10 shrink-0 transition-all bg-[#FAF8F5] dark:bg-[#181310] relative text-left"
+                        class="w-20 h-16 rounded-xl overflow-hidden border border-ivory-300 dark:border-white/10 shrink-0 transition-all bg-[#FAF8F5] dark:bg-[#180205] relative text-left"
                     >
                         <img src="{{ asset($deal->image ?: 'images/brand/artisan-craft.jpg') }}" alt="Combination View" class="w-full h-full object-cover">
                         <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[8px] text-white text-center py-0.5 font-bold uppercase">Combo</span>
@@ -169,7 +169,7 @@
                             type="button" 
                             @click="activeImg = '{{ asset($item->image) }}'"
                             :class="activeImg === '{{ asset($item->image) }}' ? 'ring-2 ring-gold border-gold' : 'opacity-70 hover:opacity-100'"
-                            class="w-20 h-16 rounded-xl overflow-hidden border border-ivory-300 dark:border-white/10 shrink-0 transition-all bg-[#FAF8F5] dark:bg-[#181310] relative text-left"
+                            class="w-20 h-16 rounded-xl overflow-hidden border border-ivory-300 dark:border-white/10 shrink-0 transition-all bg-[#FAF8F5] dark:bg-[#180205] relative text-left"
                         >
                             <img src="{{ asset($item->image) }}" alt="{{ $item->name }}" class="w-full h-full object-cover">
                             <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[8px] text-white text-center py-0.5 truncate px-1">
@@ -220,7 +220,7 @@
                     </div>
 
                     <!-- Deal Price Box (High-Impact Value Framing) -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#181310] border border-ivory-300 dark:border-white/10 mb-5">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#180205] border border-ivory-300 dark:border-white/10 mb-5">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <span class="text-[10px] uppercase font-bold tracking-wider text-[#8F8379] dark:text-[#A09387]">
                                 Exclusive Curated Price
@@ -261,7 +261,7 @@
                         </span>
                         <div class="grid grid-cols-1 gap-2">
                             @foreach($deal->products as $item)
-                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-[#201A16] border border-ivory-200 dark:border-white/10 text-xs">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-[#220308] border border-ivory-200 dark:border-white/10 text-xs">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <div class="w-8 h-8 rounded-lg overflow-hidden bg-[#FAF8F5] shrink-0 border border-ivory-200">
                                             <img src="{{ asset($item->image) }}" alt="{{ $item->name }}" class="w-full h-full object-cover">
@@ -349,7 +349,7 @@
 <!-- ========================================================
      DETAILED CREATIONS BREAKDOWN: EACH PRODUCT IN DETAIL
      ======================================================== -->
-<section class="py-12 bg-[#FAF8F5] dark:bg-[#14100E] border-t border-b border-[#ECE6DE] dark:border-white/10">
+<section class="py-12 bg-[#FAF8F5] dark:bg-[#140105] border-t border-b border-[#ECE6DE] dark:border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -366,12 +366,12 @@
 
         <div class="space-y-8">
             @foreach($deal->products as $index => $product)
-                <div class="bg-white dark:bg-[#1A1513] rounded-2xl border border-ivory-300 dark:border-white/10 p-6 sm:p-8 shadow-xs">
+                <div class="bg-white dark:bg-[#1E0308] rounded-2xl border border-ivory-300 dark:border-white/10 p-6 sm:p-8 shadow-xs">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
                         <!-- Product Thumbnail & Gallery -->
                         <div class="lg:col-span-4 space-y-3">
-                            <div class="aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] dark:bg-[#120E0C] border border-ivory-200 dark:border-white/10">
+                            <div class="aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] dark:bg-[#120104] border border-ivory-200 dark:border-white/10">
                                 <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
                             </div>
                             <div class="text-center">
@@ -432,7 +432,7 @@
 
                             <!-- Key Specifications Grid -->
                             @if(!empty($product->specifications))
-                                <div class="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120E0C] border border-ivory-200 dark:border-white/10">
+                                <div class="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#120104] border border-ivory-200 dark:border-white/10">
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-[#8F8379] dark:text-[#A09387] block mb-2">
                                         Material & Atelier Specifications:
                                     </span>
@@ -478,7 +478,7 @@
      MORE CURATED SETS & DEALS
      ======================================================== -->
 @if(!empty($otherDeals) && count($otherDeals) > 0)
-<section class="py-12 bg-white dark:bg-[#0F0C0A]">
+<section class="py-12 bg-white dark:bg-[#120104]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between mb-8">
             <div>
@@ -497,7 +497,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             @foreach($otherDeals as $other)
-                <div class="group bg-white dark:bg-[#181310] rounded-xl border border-ivory-300 dark:border-white/10 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col">
+                <div class="group bg-white dark:bg-[#180205] rounded-xl border border-ivory-300 dark:border-white/10 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col">
                     <div class="relative w-full h-44 bg-[#F7F5F0] overflow-hidden">
                         <img src="{{ asset($other->image ?: 'images/brand/artisan-craft.jpg') }}" alt="{{ $other->title }}" class="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500">
                         <div class="absolute top-2.5 left-2.5 z-10">
@@ -551,7 +551,7 @@
     x-transition:leave="transition ease-in duration-200 transform"
     x-transition:leave-start="translate-y-0 opacity-100"
     x-transition:leave-end="translate-y-full opacity-0"
-    class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#181310]/95 backdrop-blur-md border-t border-ivory-300 dark:border-white/10 p-3 shadow-2xl"
+    class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#180205]/95 backdrop-blur-md border-t border-ivory-300 dark:border-white/10 p-3 shadow-2xl"
 >
     <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">

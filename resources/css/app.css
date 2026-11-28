@@ -345,11 +345,18 @@ html.dark .bg-warm-canvas {
 
 /* Header & Sticky Navigation in Dark Mode */
 html.dark header,
-html.dark header.sticky,
-html.dark header > div {
+html.dark header.sticky {
   background-color: #140105 !important;
+  background-image: none !important;
   border-color: rgba(197, 161, 107, 0.25) !important;
   color: #FAF7F2 !important;
+  width: 100% !important;
+}
+
+html.dark header > div:first-child {
+  background-color: transparent !important;
+  background-image: none !important;
+  background: transparent !important;
 }
 
 html.dark header nav a,
@@ -365,33 +372,51 @@ html.dark header button:not(.bg-gold):not([class*="bg-gold"]):hover {
   color: #E5C287 !important;
 }
 
-/* Headings & Text Color */
+/* Headings & Text Color (High-Contrast Luxury Hierarchy) */
 html.dark .text-espresso-900,
 html.dark .text-espresso-950,
 html.dark .text-espresso,
+html.dark .text-stone-900,
+html.dark .text-stone-800,
+html.dark .text-stone-700,
+html.dark .text-black,
 html.dark h1,
 html.dark h2,
 html.dark h3,
 html.dark h4,
-html.dark h5 {
+html.dark h5,
+html.dark h6 {
   color: #FAF7F2 !important;
 }
 
-html.dark .text-espresso-800 {
+html.dark .text-espresso-800,
+html.dark .text-stone-600 {
   color: #F0E6D8 !important;
 }
 
-html.dark .text-espresso-700 {
+html.dark .text-espresso-700,
+html.dark .text-stone-500,
+html.dark .text-stone-400,
+html.dark .text-muted,
+html.dark .text-muted-dark,
+html.dark .text-muted-light,
+html.dark .text-black\/75,
+html.dark .text-black\/70,
+html.dark .text-black\/60,
+html.dark [class*="text-black/"] {
   color: #DECFBE !important;
 }
 
-html.dark .text-muted,
-html.dark .text-muted-dark {
-  color: #C8B5A3 !important;
+html.dark .text-ivory-300,
+html.dark .text-ivory-400 {
+  color: #EBD9B4 !important;
 }
 
-html.dark .text-muted-light {
-  color: #A69280 !important;
+html.dark .text-ivory,
+html.dark .text-ivory-50,
+html.dark .text-ivory-100,
+html.dark .text-ivory-200 {
+  color: #FAF7F2 !important;
 }
 
 /* Borders & Dividers */

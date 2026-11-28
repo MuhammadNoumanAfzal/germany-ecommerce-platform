@@ -49,15 +49,15 @@
         isHome: {{ request()->routeIs('home') ? 'true' : 'false' }}
     }" 
     @scroll.window="isScrolled = (window.pageYOffset > 25)"
-    class="transition-all duration-300 w-full z-40 no-print print:hidden"
+    class="transition-all duration-300 w-full inset-x-0 z-40 no-print print:hidden"
     :class="{
         'fixed top-0 left-0 right-0': isHome,
-        'sticky top-0': !isHome,
-        'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white border-b border-transparent': isHome && !isScrolled,
-        'bg-white/95 dark:bg-[#140105]/95 backdrop-blur-md shadow-xs border-b border-ivory-300/80 dark:border-[#C5A16B]/25 text-espresso-900 dark:text-[#FAF7F2]': !isHome || isScrolled
+        'sticky top-0 left-0 right-0': !isHome,
+        'bg-gradient-to-b from-black/80 via-black/40 to-transparent dark:from-[#140105] dark:via-[#140105] dark:to-[#140105] dark:bg-[#140105] text-white border-b border-transparent dark:border-[#C5A16B]/25': isHome && !isScrolled,
+        'bg-white/95 dark:bg-[#140105] backdrop-blur-md shadow-xs border-b border-ivory-300/80 dark:border-[#C5A16B]/25 text-espresso-900 dark:text-[#FAF7F2]': !isHome || isScrolled
     }"
 >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" @click.outside="collectionsOpen = false">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative bg-transparent" @click.outside="collectionsOpen = false">
         <div class="flex items-center justify-between h-16 lg:h-20 transition-all duration-200">
             
             <!-- Mobile Left Controls: Back Button on inner pages + Menu Toggle -->

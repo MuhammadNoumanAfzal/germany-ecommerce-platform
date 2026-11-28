@@ -1678,8 +1678,8 @@
                     <span class="font-serif text-xs sm:text-sm font-bold text-white block leading-tight">
                         Join the Maison MEHAAJ Circle on Instagram
                     </span>
-                    <span class="text-[11px] text-ivory-200/90 font-light">
-                        Tag <strong class="font-semibold text-gold">#MehaajLuxury</strong> or <strong class="font-semibold text-gold">#LuxuryInYourPocket</strong> to be featured in our European chronicle.
+                    <span class="text-[11px] text-[#FAF7F2] font-normal">
+                        Tag <strong class="font-bold text-[#E5C287]">#MehaajLuxury</strong> or <strong class="font-bold text-[#E5C287]">#LuxuryInYourPocket</strong> to be featured in our European chronicle.
                     </span>
                 </div>
             </div>

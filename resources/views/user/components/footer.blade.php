@@ -1,47 +1,47 @@
 <!-- =========================================================================
      TOP TRUST PROTOCOL STRIP (CLEAN WHITE GERMAN & EU TRUST STANDARDS)
      ========================================================================= -->
-<div class="bg-white border-y border-stone-200 py-6 sm:py-7 relative z-20 shadow-xs no-print print:hidden">
+<div class="bg-white dark:bg-[#120104] border-y border-stone-200 dark:border-[#C5A16B]/20 py-6 sm:py-7 relative z-20 shadow-xs no-print print:hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-left">
             
-            <div class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80 hover:border-[#38050E]/30 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 border border-[#38050E]/15 flex items-center justify-center text-[#38050E] flex-shrink-0 shadow-2xs">
-                    <i data-lucide="truck" class="w-4.5 h-4.5 text-[#38050E]"></i>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 hover:border-[#38050E]/30 dark:hover:border-[#C5A16B]/50 transition-all shadow-xs">
+                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 dark:bg-[#C5A16B]/15 border border-[#38050E]/15 dark:border-[#C5A16B]/30 flex items-center justify-center text-[#38050E] dark:text-[#E5C287] flex-shrink-0 shadow-2xs">
+                    <i data-lucide="truck" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-tight">DHL Express Dispatch</h4>
-                    <p class="text-[11px] text-stone-600 font-normal mt-0.5">Tracked to Germany, Austria &amp; EU</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">DHL Express Dispatch</h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Tracked to Germany, Austria &amp; EU</p>
                 </div>
             </div>
 
-            <div class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80 hover:border-[#38050E]/30 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 border border-[#38050E]/15 flex items-center justify-center text-[#38050E] flex-shrink-0 shadow-2xs">
-                    <i data-lucide="shield-check" class="w-4.5 h-4.5 text-[#38050E]"></i>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 hover:border-[#38050E]/30 dark:hover:border-[#C5A16B]/50 transition-all shadow-xs">
+                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 dark:bg-[#C5A16B]/15 border border-[#38050E]/15 dark:border-[#C5A16B]/30 flex items-center justify-center text-[#38050E] dark:text-[#E5C287] flex-shrink-0 shadow-2xs">
+                    <i data-lucide="shield-check" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-tight">30-Tage EU-Garantie</h4>
-                    <p class="text-[11px] text-stone-600 font-normal mt-0.5">Doorstep inspection peace of mind</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">30-Tage EU-Garantie</h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Doorstep inspection peace of mind</p>
                 </div>
             </div>
 
-            <div class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80 hover:border-[#38050E]/30 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 border border-[#38050E]/15 flex items-center justify-center text-[#38050E] flex-shrink-0 shadow-2xs">
-                    <i data-lucide="award" class="w-4.5 h-4.5 text-[#38050E]"></i>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 hover:border-[#38050E]/30 dark:hover:border-[#C5A16B]/50 transition-all shadow-xs">
+                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 dark:bg-[#C5A16B]/15 border border-[#38050E]/15 dark:border-[#C5A16B]/30 flex items-center justify-center text-[#38050E] dark:text-[#E5C287] flex-shrink-0 shadow-2xs">
+                    <i data-lucide="award" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-tight">100% Vollnarbenleder</h4>
-                    <p class="text-[11px] text-stone-600 font-normal mt-0.5">DIN-certified genuine hides, 0% PU</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">100% Vollnarbenleder</h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">DIN-certified genuine hides, 0% PU</p>
                 </div>
             </div>
 
-            <div class="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80 hover:border-[#38050E]/30 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 border border-[#38050E]/15 flex items-center justify-center text-[#38050E] flex-shrink-0 shadow-2xs">
-                    <i data-lucide="lock" class="w-4.5 h-4.5 text-[#38050E]"></i>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 hover:border-[#38050E]/30 dark:hover:border-[#C5A16B]/50 transition-all shadow-xs">
+                <div class="w-9 h-9 rounded-xl bg-[#38050E]/10 dark:bg-[#C5A16B]/15 border border-[#38050E]/15 dark:border-[#C5A16B]/30 flex items-center justify-center text-[#38050E] dark:text-[#E5C287] flex-shrink-0 shadow-2xs">
+                    <i data-lucide="lock" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-tight">DSGVO &amp; SSL Shield</h4>
-                    <p class="text-[11px] text-stone-600 font-normal mt-0.5">Strict European data privacy</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">DSGVO &amp; SSL Shield</h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Strict European data privacy</p>
                 </div>
             </div>
 

@@ -55,21 +55,21 @@
     :style="isTilting 
         ? `transform: perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px) scale(1.015); transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;` 
         : 'transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;'"
-    class="group relative flex flex-col bg-white rounded-xl border {{ $isOutOfStock ? 'border-ivory-300 opacity-95' : 'border-ivory-300 hover:border-gold-500/50' }} overflow-hidden shadow-xs hover:shadow-2xl hover:z-20 h-full will-change-transform"
+    class="group relative flex flex-col bg-white rounded-2xl border {{ $isOutOfStock ? 'border-stone-200 opacity-95' : 'border-stone-200/90 hover:border-[#C5A16B]/50' }} overflow-hidden shadow-xs hover:shadow-[0_12px_35px_rgba(0,0,0,0.08)] hover:z-20 h-full will-change-transform transition-all"
 >
     <!-- Image & Badges Container -->
-    <div class="relative w-full aspect-square bg-[#F7F5F0] overflow-hidden">
+    <div class="relative w-full aspect-square bg-[#FAF8F5] overflow-hidden">
         <!-- Badges -->
         <div class="absolute top-3 left-3 z-10 pointer-events-none">
             @if($isOutOfStock)
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-rose-900/90 text-rose-100 border-rose-700/60">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#1E0205]/90 text-stone-200 border-stone-600/60">
                     <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                    Sold Out
+                    Ausverkauft
                 </span>
             @elseif($isOnDemand)
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-amber-950/90 text-amber-200 border-amber-600/50">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#38050E]/90 text-[#E5C287] border-[#C5A16B]/50">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    On Demand
+                    Maßanfertigung
                 </span>
             @elseif(!empty($product['badge']))
                 <x-user.components.product-badge :badge="$product['badge']" />
@@ -80,14 +80,14 @@
         <button 
             type="button"
             @click.stop="$store.wishlist.toggle(product)"
-            class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-ivory-300 flex items-center justify-center text-espresso-900 transition-all duration-200 hover:scale-110 hover:bg-white shadow-xs focus:outline-none"
-            aria-label="Save to wishlist"
-            :aria-label="$store.wishlist.has(product.id) ? 'Remove from wishlist' : 'Save to wishlist'"
+            class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-stone-200 flex items-center justify-center text-stone-800 transition-all duration-200 hover:scale-110 hover:bg-white shadow-xs focus:outline-none"
+            aria-label="Auf Wunschliste setzen"
+            :aria-label="$store.wishlist.has(product.id) ? 'Von Wunschliste entfernen' : 'Auf Wunschliste setzen'"
         >
             <i 
                 data-lucide="heart" 
                 class="w-4 h-4 transition-colors duration-200"
-                :class="$store.wishlist.has(product.id) ? 'fill-red-500 text-red-500' : 'text-espresso-700 hover:text-gold-600'"
+                :class="$store.wishlist.has(product.id) ? 'fill-red-600 text-red-600' : 'text-stone-600 hover:text-[#8A1A28]'"
             ></i>
         </button>
 
@@ -145,57 +145,57 @@
             @if($isOutOfStock)
                 <a 
                     href="{{ route('product.details', $product['slug']) }}"
-                    class="w-full py-2 px-3 bg-zinc-900/95 backdrop-blur-sm text-ivory text-[11px] uppercase tracking-widest font-semibold rounded-lg shadow-lg hover:bg-gold-600 hover:text-espresso-950 transition-all flex items-center justify-center gap-1.5 border border-zinc-700"
+                    class="w-full py-2 px-3 bg-[#180205]/95 backdrop-blur-sm text-stone-200 text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:bg-[#35040B] transition-all flex items-center justify-center gap-1.5 border border-stone-700"
                 >
-                    <i data-lucide="bell" class="w-3.5 h-3.5 text-gold-400"></i>
-                    <span>Notify When In Stock</span>
+                    <i data-lucide="bell" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                    <span>Benachrichtigen</span>
                 </a>
             @elseif($isOnDemand)
                 <a 
                     href="{{ route('product.details', $product['slug']) }}"
-                    class="w-full py-2 px-3 bg-amber-950/95 backdrop-blur-sm text-amber-200 text-[11px] uppercase tracking-widest font-semibold rounded-lg shadow-lg hover:bg-gold-500 hover:text-espresso-950 transition-all flex items-center justify-center gap-1.5 border border-gold/40"
+                    class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-[#E5C287] text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
                 >
-                    <i data-lucide="hammer" class="w-3.5 h-3.5 text-gold-400"></i>
-                    <span>Order On Demand</span>
+                    <i data-lucide="hammer" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                    <span>Maßanfertigung</span>
                 </a>
             @else
                 <button 
                     type="button" 
                     @click.stop="$store.cart.addItem(product)"
-                    aria-label="Quick Add to Bag"
-                    class="w-full py-2 px-3 bg-espresso-950/95 backdrop-blur-sm text-ivory text-[11px] uppercase tracking-widest font-semibold rounded-lg shadow-lg hover:bg-gold-500 hover:text-espresso-950 active:scale-95 transition-all flex items-center justify-center gap-1.5 border border-gold/40"
+                    aria-label="In den Warenkorb"
+                    class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-white text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] active:scale-95 transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
                 >
-                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
-                    <span>Quick Add to Bag</span>
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                    <span>In den Warenkorb</span>
                 </button>
             @endif
         </div>
     </div>
 
     <!-- Product Details -->
-    <div class="p-3 sm:p-3.5 flex flex-col flex-grow justify-between bg-white">
+    <div class="p-3.5 sm:p-4 flex flex-col flex-grow justify-between bg-white">
         <div>
             <!-- Category Tag -->
             <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] uppercase tracking-[0.16em] text-gold-700 font-semibold font-sans block truncate">
+                <span class="text-[9.5px] uppercase font-mono tracking-widest text-[#8A1A28] font-bold block truncate">
                     {{ $product['category_name'] ?? $product['category'] }}
                     @if(!empty($product['subcategory_name']))
-                        <span class="text-gray-400 font-normal">/</span> {{ $product['subcategory_name'] }}
+                        <span class="text-stone-300 font-normal">/</span> {{ $product['subcategory_name'] }}
                     @endif
                 </span>
                 @if($isOutOfStock)
-                    <span class="text-[10px] font-bold text-rose-700 uppercase tracking-wider font-sans">
-                        Out of stock
+                    <span class="text-[9.5px] font-bold font-mono text-rose-700 uppercase tracking-wider">
+                        Vergriffen
                     </span>
                 @elseif($isOnDemand)
-                    <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider font-sans">
+                    <span class="text-[9.5px] font-bold font-mono text-amber-800 uppercase tracking-wider">
                         Bespoke
                     </span>
                 @endif
             </div>
 
             <!-- Title -->
-            <h3 class="font-serif text-[14px] sm:text-[15px] font-bold text-espresso-950 group-hover:text-gold-600 transition-colors line-clamp-1 mb-1.5 leading-snug">
+            <h3 class="font-serif text-[15px] sm:text-[16px] font-bold text-stone-900 group-hover:text-[#8A1A28] transition-colors line-clamp-1 mb-1.5 leading-snug">
                 <a href="{{ route('product.details', $product['slug']) }}">
                     {{ $product['name'] }}
                 </a>
@@ -211,23 +211,23 @@
                             title="{{ $c['name'] }}"
                         ></span>
                     @endforeach
-                    <span class="text-[10px] text-muted-dark font-sans">({{ count($product['colors']) }} colors)</span>
+                    <span class="text-[10px] text-stone-400 font-mono">({{ count($product['colors']) }} Varianten)</span>
                 </div>
             @endif
         </div>
 
         <!-- Price & Details Button Section -->
-        <div class="pt-2 border-t border-ivory-200 flex flex-col gap-2 mt-auto">
+        <div class="pt-2.5 border-t border-stone-100 flex flex-col gap-2 mt-auto">
             <div class="flex items-baseline justify-between gap-1">
                 <div class="flex flex-col">
-                    <span class="text-[9px] uppercase tracking-wider text-muted-dark font-medium leading-none mb-0.5">Price</span>
+                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-mono leading-none mb-0.5">Preis inkl. MwSt.</span>
                     <div class="flex items-baseline gap-1.5 flex-wrap">
-                        <span class="font-sans text-[14px] sm:text-[15px] font-bold text-espresso-950 tracking-tight">
-                            <span class="text-[10px] font-semibold text-gold-700 mr-0.5">PKR</span>{{ number_format($product['price']) }}
+                        <span class="font-serif text-[16px] sm:text-[17px] font-bold text-[#1E0205] tracking-tight">
+                            {{ number_format($product['price'], 2, ',', '.') }} €
                         </span>
                         @if(!empty($product['original_price']))
-                            <span class="text-[10px] sm:text-[11px] text-muted-light line-through font-sans">
-                                {{ number_format($product['original_price']) }}
+                            <span class="text-[11px] text-stone-400 line-through font-mono">
+                                {{ number_format($product['original_price'], 2, ',', '.') }} €
                             </span>
                         @endif
                     </div>
@@ -237,10 +237,10 @@
             <!-- Details Button - Full Width Touch Target -->
             <a 
                 href="{{ route('product.details', $product['slug']) }}" 
-                class="w-full py-1.5 px-2 rounded-lg bg-ivory-100 hover:bg-espresso-950 text-espresso-950 hover:text-white border border-ivory-300 hover:border-espresso-950 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 group/btn shadow-2xs active:scale-[0.98]"
+                class="w-full py-2 px-2.5 rounded-xl bg-[#FAF8F5] hover:bg-[#1E0205] text-stone-800 hover:text-white border border-stone-200/90 hover:border-[#1E0205] text-[10px] sm:text-[11px] font-serif font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 group/btn shadow-2xs active:scale-[0.98]"
             >
-                <span>View Details</span>
-                <i data-lucide="arrow-right" class="w-3 h-3 text-gold-600 group-hover/btn:text-gold-300 transition-transform group-hover/btn:translate-x-0.5"></i>
+                <span>Meisterstück ansehen</span>
+                <i data-lucide="arrow-right" class="w-3 h-3 text-[#8A1A28] group-hover/btn:text-[#E5C287] transition-transform group-hover/btn:translate-x-0.5"></i>
             </a>
         </div>
     </div>

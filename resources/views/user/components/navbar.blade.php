@@ -1,4 +1,5 @@
 <header 
+    class="no-print print:hidden"
     x-data="{ 
         mobileMenuOpen: false, 
         searchOpen: false, 

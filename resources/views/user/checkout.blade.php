@@ -114,7 +114,7 @@
 
 
     <!-- =========================================================================
-         SUCCESS: ORDER CONFIRMATION VIEW (Bestellbestätigung)
+         SUCCESS: ORDER CONFIRMATION VIEW (Bestellbestätigung - Screen Display Only)
          ========================================================================= -->
     <div 
         id="order-confirmation-receipt"
@@ -123,7 +123,7 @@
         x-transition:enter="transition ease-out duration-500"
         x-transition:enter-start="opacity-0 translate-y-6 scale-98"
         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+        class="no-print print:hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
     >
         <div class="bg-white rounded-3xl border border-[#C5A16B]/30 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
             <!-- Top Luxury Bar -->
@@ -258,6 +258,167 @@
                 </a>
             </div>
 
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         OFFICIAL GERMAN INVOICE / AUFTRAGSBESTÄTIGUNG (PRINT ONLY: CLEAN DIN A4)
+         ========================================================================= -->
+    <div 
+        id="official-print-invoice"
+        x-show="orderPlaced" 
+        x-cloak
+        class="hidden print:block w-full max-w-[210mm] mx-auto bg-white text-black p-4 text-[12px] leading-relaxed"
+        style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; page-break-inside: avoid; break-inside: avoid;"
+    >
+        <!-- Stationery Header -->
+        <div class="border-b-2 border-stone-900 pb-4 mb-5 flex justify-between items-start">
+            <div>
+                <div class="font-serif text-2xl font-bold tracking-wider text-[#1E0205]">MAISON MEHAAJ</div>
+                <div class="text-[11px] uppercase tracking-widest text-stone-600 font-semibold">Feintäschnerei &amp; Lederatelier München</div>
+                <div class="text-[9.5px] text-stone-500 mt-1">
+                    Maison MEHAAJ GmbH i.G. • Maximilianstraße 35 • 80539 München • Deutschland
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="text-lg font-bold uppercase tracking-wider text-stone-900 font-serif">Auftragsbestätigung</div>
+                <div class="text-[11px] font-mono text-stone-600">Rechnungsbeleg gem. § 14 UStG</div>
+                <div class="mt-1 text-xs">
+                    <strong>Auftrag-Nr.:</strong> <span class="font-mono font-bold" x-text="orderNumber"></span>
+                </div>
+                <div class="text-xs">
+                    <strong>Datum:</strong> <span x-text="placedOrderDate || new Date().toLocaleDateString('de-DE')"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address & Meta Grid (DIN 5008 Compliant) -->
+        <div class="grid grid-cols-2 gap-8 mb-6 pb-4 border-b border-stone-200">
+            <!-- Left: Customer -->
+            <div>
+                <div class="text-[10px] uppercase font-mono tracking-wider text-stone-500 mb-1">Empfänger &amp; Lieferanschrift:</div>
+                <div class="font-bold text-sm text-stone-900" x-text="firstName + ' ' + lastName"></div>
+                <div class="text-xs text-stone-800" x-text="address"></div>
+                <div class="text-xs text-stone-800" x-text="postalCode + ' ' + city"></div>
+                <div class="text-xs text-stone-900 font-semibold" x-text="country"></div>
+                <div class="text-[11px] text-stone-600 mt-2">
+                    E-Mail: <span x-text="email"></span> <span x-show="phone" x-text="'• Tel: ' + phone"></span>
+                </div>
+            </div>
+
+            <!-- Right: Order Protocol -->
+            <div class="text-right space-y-1 text-xs">
+                <div>
+                    <span class="text-stone-500">Zahlungsart:</span>
+                    <strong class="text-stone-900 ml-1" x-text="{
+                        'card': 'Kreditkarte (3D-Secure)',
+                        'paypal': 'PayPal (Käuferschutz)',
+                        'klarna': 'Klarna Rechnungskauf (30 Tage)',
+                        'sepa': 'SEPA-Lastschrift',
+                        'vorkasse': 'Vorkasse / Banküberweisung'
+                    }[paymentMethod] || 'Kreditkarte'"></strong>
+                </div>
+                <div>
+                    <span class="text-stone-500">Lieferung:</span>
+                    <strong class="text-stone-900 ml-1">DHL Express (Klimaneutral)</strong>
+                </div>
+                <div>
+                    <span class="text-stone-500">USt-IdNr. des Verkäufers:</span>
+                    <span class="font-mono text-stone-800 ml-1">DE 349 281 904</span>
+                </div>
+                <div>
+                    <span class="text-stone-500">Status:</span>
+                    <strong class="text-emerald-700 ml-1">Auftrag verbindlich erfasst</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Position Table -->
+        <div class="mb-5">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="border-b-2 border-stone-900 text-[10.5px] uppercase font-mono tracking-wider text-stone-700 bg-stone-100">
+                        <th class="py-2 px-2 text-center w-12">Pos.</th>
+                        <th class="py-2 px-3">Artikelbezeichnung / Spezifikation</th>
+                        <th class="py-2 px-2 text-center w-16">Menge</th>
+                        <th class="py-2 px-3 text-right w-24">Einzelpreis</th>
+                        <th class="py-2 px-3 text-right w-28">Gesamt (Brutto)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200">
+                    <template x-for="(item, index) in placedOrderItems" :key="'print-' + item.key">
+                        <tr>
+                            <td class="py-2 px-2 text-center font-mono text-stone-500" x-text="index + 1"></td>
+                            <td class="py-2 px-3">
+                                <div class="font-bold text-stone-900" x-text="item.name"></div>
+                                <div class="text-[10px] text-stone-600 space-x-2">
+                                    <span x-show="item.variant" x-text="'Ausführung: ' + item.variant"></span>
+                                    <span x-show="item.engraved_name" x-text="'• Gravur: ' + item.engraved_name" class="font-semibold text-stone-800"></span>
+                                </div>
+                            </td>
+                            <td class="py-2 px-2 text-center font-mono" x-text="item.quantity"></td>
+                            <td class="py-2 px-3 text-right font-mono" x-text="formatCurrency(item.price)"></td>
+                            <td class="py-2 px-3 text-right font-mono font-bold text-stone-900" x-text="formatCurrency(item.price * item.quantity)"></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="flex justify-end mb-6">
+            <div class="w-72 space-y-1.5 text-xs">
+                <div class="flex justify-between text-stone-600">
+                    <span>Warenwert (Netto):</span>
+                    <span class="font-mono text-stone-900" x-text="formatCurrency(placedOrderTotal - (placedOrderTotal * (19 / 119)))"></span>
+                </div>
+                <div class="flex justify-between text-stone-600">
+                    <span>Zzgl. 19% Mehrwertsteuer (MwSt.):</span>
+                    <span class="font-mono text-stone-900 font-semibold" x-text="formatCurrency(placedOrderTotal * (19 / 119))"></span>
+                </div>
+                <div class="flex justify-between text-emerald-800" x-show="placedOrderDiscount > 0">
+                    <span>Rabatt / Nachlass:</span>
+                    <span class="font-mono" x-text="'- ' + formatCurrency(placedOrderDiscount)"></span>
+                </div>
+                <div class="flex justify-between text-stone-600">
+                    <span>DHL Express Versand (DE &amp; EU):</span>
+                    <span class="font-mono font-semibold text-stone-900">0,00 € (Kostenlos)</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t-2 border-stone-900 text-sm font-bold text-stone-950">
+                    <span>Rechnungs-Gesamtbetrag:</span>
+                    <span class="font-serif text-base" x-text="formatCurrency(placedOrderTotal)"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Notes & Guarantee Notice -->
+        <div class="border-t border-stone-200 pt-3 mb-6 text-[10px] text-stone-600 leading-relaxed">
+            <p>
+                <strong>Hinweise zum Kaufvertrag:</strong> Das Leistungsdatum entspricht dem Bestelldatum. Die gelieferte Ware bleibt bis zur vollständigen Bezahlung unser Eigentum. Ihnen steht die gesetzliche Widerrufsfrist sowie unsere erweiterte 30-Tage europäische Manufakturgarantie zur Verfügung. Bei Fragen zu Retouren oder Pflege wenden Sie sich bitte an unser Atelier (concierge@mehaaj.com).
+            </p>
+        </div>
+
+        <!-- German Stationery Legal Footer -->
+        <div class="border-t border-stone-300 pt-3 text-[9px] text-stone-500 leading-tight grid grid-cols-3 gap-4">
+            <div>
+                <strong>Maison MEHAAJ GmbH i.G.</strong><br>
+                Maximilianstraße 35<br>
+                80539 München, Deutschland<br>
+                E-Mail: concierge@mehaaj.com
+            </div>
+            <div>
+                <strong>Registergericht &amp; Geschäftsführung</strong><br>
+                Amtsgericht München • HRB 284910<br>
+                Geschäftsführer: M. Nouman Afzal<br>
+                USt-IdNr.: DE 349 281 904
+            </div>
+            <div>
+                <strong>Bankverbindung</strong><br>
+                Deutsche Bank München<br>
+                IBAN: DE89 7001 0080 0987 6543 21<br>
+                BIC: DEUTDEDBMUC
+            </div>
         </div>
     </div>
 

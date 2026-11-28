@@ -173,9 +173,30 @@
             display: none !important;
         }
         @media print {
-            .no-print, [no-print], .print\:hidden, a[href*="wa.me"], a[href*="whatsapp"] {
+            header, footer, nav, aside,
+            .no-print, [no-print], .print\:hidden,
+            a[href*="wa.me"], a[href*="whatsapp"],
+            #whatsapp-button, .trust-strip, .mobile-nav,
+            [role="dialog"], #byzunash-announcement-bar {
                 display: none !important;
                 visibility: hidden !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            main {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 8mm 10mm 8mm 10mm;
             }
         }
     </style>

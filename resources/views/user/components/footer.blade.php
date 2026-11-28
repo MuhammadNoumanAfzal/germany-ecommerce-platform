@@ -1,7 +1,7 @@
 <!-- =========================================================================
      TOP TRUST PROTOCOL STRIP (CLEAN WHITE GERMAN & EU TRUST STANDARDS)
      ========================================================================= -->
-<div class="bg-white border-y border-stone-200 py-6 sm:py-7 relative z-20 shadow-xs">
+<div class="bg-white border-y border-stone-200 py-6 sm:py-7 relative z-20 shadow-xs no-print print:hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-left">
             
@@ -49,7 +49,7 @@
     </div>
 </div>
 
-<footer class="bg-gradient-to-b from-[#130205] to-[#0A0102] text-ivory border-t border-[#6E101D]/80 shadow-[0_-10px_35px_rgba(110,16,29,0.25)] relative overflow-hidden pt-10 sm:pt-12 lg:pt-14 pb-8 sm:pb-10">
+<footer class="no-print print:hidden bg-gradient-to-b from-[#130205] to-[#0A0102] text-ivory border-t border-[#6E101D]/80 shadow-[0_-10px_35px_rgba(110,16,29,0.25)] relative overflow-hidden pt-10 sm:pt-12 lg:pt-14 pb-8 sm:pb-10">
     <!-- Ambient Brand Lighting -->
     <div class="absolute -top-32 -left-32 w-80 h-80 bg-[#8B0000]/20 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>

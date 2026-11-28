@@ -866,65 +866,95 @@
 <!-- ========================================================
      G. BESPOKE LEATHER PAIRING (The Continental Travel Set)
      ======================================================== -->
-<section class="py-10 sm:py-12 lg:py-14 bg-gradient-to-br from-[#120D0B] via-[#18110E] to-[#0E0A08] text-ivory border-y border-gold/30 relative overflow-hidden">
-    <!-- Ambient Subtle Brand Glows -->
-    <div class="absolute -top-36 -left-20 w-96 h-96 bg-crimson-600/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-36 -right-20 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+<section class="py-12 sm:py-14 lg:py-16 bg-gradient-to-br from-[#220307] via-[#3A060D] to-[#160205] text-ivory border-y border-[#70101D]/70 relative overflow-hidden">
+    <!-- Ambient Luxury Blood-Red / Maroon & Gold Atmospheric Glows -->
+    <div class="absolute -top-36 -left-20 w-[480px] h-[480px] bg-[#8B0000]/30 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute -bottom-36 -right-20 w-[480px] h-[480px] bg-[#660B14]/40 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] h-[350px] bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            <!-- Left Column: Compelling Gift Narrative & CTA -->
+            <!-- Left Column: Compelling Gift Narrative & Value Matrix -->
             <div class="lg:col-span-7 reveal-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-gold/40 text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-3 shadow-sm backdrop-blur-sm">
-                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <!-- Brand Eyebrow Badge with Pulsing Crimson Jewel -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/45 border border-gold/40 text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-3.5 shadow-md backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-[#E31B23] animate-pulse"></span>
                     <span>Curated Atelier Pairing • Das Kontinentale Duett</span>
                 </div>
 
-                <h2 class="font-serif text-2xl sm:text-3xl lg:text-[40px] font-bold text-white mb-3 tracking-tight leading-tight">
-                    The Continental Travel & Pocket Duet.
+                <!-- Headline with Editorial Contrast -->
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-white mb-3.5 tracking-tight leading-[1.12]">
+                    The Continental Travel <span class="italic font-serif font-light text-gold-300 block sm:inline">&amp; Pocket Duet.</span>
                 </h2>
 
-                <p class="text-xs sm:text-sm text-ivory-200/85 font-light max-w-xl mb-6 leading-relaxed">
-                    The quintessential pairing for effortless European distinction. Combining our celebrated Reversible Calfskin Belt with the RFID-Shielded Heritage Bifold Wallet — presented in a gold-embossed keepsake presentation box.
+                <p class="text-xs sm:text-sm text-ivory-200/90 font-light max-w-xl mb-6 leading-relaxed">
+                    The quintessential pairing for effortless European distinction. Unifying our celebrated Reversible Full-Grain Calfskin Belt with the RFID-Shielded Heritage Bifold — presented in an embossed rigid keepsake presentation box with complimentary priority insured dispatch.
                 </p>
 
-                <!-- Value Proposition Grid (Dark Glassmorphic Architectural Chips) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 max-w-lg">
-                    <div class="flex items-center gap-2.5 text-xs text-ivory/90 bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-sm px-4 py-3 rounded-xl border border-white/10 hover:border-gold/40 transition-colors shadow-sm">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span>Dual-Tone Reversible Calfskin Belt</span>
+                <!-- Value Proposition Grid (Refined Dark Glassmorphic Architectural Cards) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 max-w-xl">
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                        <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="repeat" class="w-4 h-4 text-gold-300"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Dual-Tone Reversible Belt</div>
+                            <div class="text-[11px] text-ivory/70 mt-0.5">Formal Black to Cognac Brown in a 360° twist</div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-ivory/90 bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-sm px-4 py-3 rounded-xl border border-white/10 hover:border-gold/40 transition-colors shadow-sm">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span>RFID-Shielded Full-Grain Bifold</span>
+
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                        <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-gold-300"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">RFID-Shielded Slim Bifold</div>
+                            <div class="text-[11px] text-ivory/70 mt-0.5">Ultra-slim 8mm suiting fit with certified bank protection</div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-ivory/90 bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-sm px-4 py-3 rounded-xl border border-white/10 hover:border-gold/40 transition-colors shadow-sm">
-                        <i data-lucide="gift" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span>Gold-Stamped Rigid Keepsake Box</span>
+
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                        <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="gift" class="w-4 h-4 text-gold-300"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Gold-Embossed Gift Box</div>
+                            <div class="text-[11px] text-ivory/70 mt-0.5">Rigid keepsake presentation case included complimentary</div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-ivory/90 bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-sm px-4 py-3 rounded-xl border border-white/10 hover:border-gold/40 transition-colors shadow-sm">
-                        <i data-lucide="truck" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span>Pan-European Tracked Express Dispatch</span>
+
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                        <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="truck" class="w-4 h-4 text-gold-300"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Insured Priority Dispatch</div>
+                            <div class="text-[11px] text-ivory/70 mt-0.5">Express courier delivery with 30-day doorstep guarantee</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Action Button -->
-                <div>
+                <!-- Action Button & Trust Seal -->
+                <div class="flex flex-wrap items-center gap-4">
                     <a 
                         href="{{ route('deals') }}" 
-                        class="inline-flex items-center gap-2.5 px-6 py-3 bg-gold hover:bg-gold-light text-espresso-950 text-xs font-serif font-bold uppercase tracking-widest rounded-xl shadow-lg transition-all active:scale-95 group cursor-pointer"
+                        class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-gold via-gold-light to-gold hover:from-gold-light hover:to-gold text-espresso-950 text-xs font-serif font-bold uppercase tracking-widest rounded-xl shadow-[0_10px_25px_rgba(212,175,55,0.25)] hover:shadow-[0_12px_30px_rgba(212,175,55,0.4)] transition-all active:scale-95 group cursor-pointer"
                     >
-                        <span>Explore Curated Deals & Pairings</span>
+                        <span>Explore Curated Deals &amp; Pairings</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                     </a>
+                    <span class="inline-flex items-center gap-2 text-xs text-gold-300/90 font-mono">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-gold"></i>
+                        <span>Atelier Certified • Complimentary Gift Box Included</span>
+                    </span>
                 </div>
             </div>
 
-            <!-- Right Column: Elevated Luxury Dual-Piece Showcase Card -->
+            <!-- Right Column: Elevated Luxury Dual-Piece Showcase Card with NEW High-Res Photography -->
             <div class="lg:col-span-5 reveal-right">
-                <div class="relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-5 border border-gold/40 shadow-2xl group overflow-hidden">
-                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold/40 via-gold to-gold/40"></div>
+                <div class="relative bg-gradient-to-b from-black/65 via-black/45 to-black/80 rounded-2xl p-5 sm:p-6 border border-gold/40 shadow-2xl backdrop-blur-xl group overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
 
                     <!-- Top Hallmark -->
                     <div class="flex items-center justify-between mb-4">
@@ -937,54 +967,68 @@
                         </span>
                     </div>
 
-                    <!-- Split visual showing the 2 items in the set -->
+                    <!-- Dual Product Visual Showcase with Crisp High-Resolution Imagery -->
                     <div class="grid grid-cols-2 gap-3.5 mb-4">
-                        <!-- Belt Preview -->
-                        <div class="relative aspect-square rounded-xl overflow-hidden bg-black/60 border border-white/10 group-hover:border-gold/30 transition-all">
+                        <!-- Product 1: High-Res Reversible Calfskin Belt -->
+                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/70 border border-white/10 group-hover:border-gold/40 transition-all duration-500 shadow-md">
                             <picture>
-                                <source srcset="{{ asset('images/products/prod-reversible-belt-thumb.webp') }}" type="image/webp">
+                                <source srcset="{{ asset('images/products/prod-reversible-belt.webp') }}" type="image/webp">
                                 <img 
-                                    src="{{ asset('images/products/prod-reversible-belt-thumb.jpg') }}" 
-                                    alt="Reversible Calfskin Belt" 
-                                    width="300"
-                                    height="300"
+                                    src="{{ asset('images/products/prod-reversible-belt.jpg') }}" 
+                                    alt="Maison MEHAAJ Reversible Full-Grain Calfskin Belt" 
+                                    width="400"
+                                    height="500"
                                     loading="lazy"
                                     decoding="async"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                 >
                             </picture>
-                            <div class="absolute bottom-2 left-2 z-10 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[9px] font-semibold text-ivory border border-white/10">
-                                Reversible Belt
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
+                            <div class="absolute top-2.5 left-2.5">
+                                <span class="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[8.5px] font-mono uppercase text-gold-300 border border-gold/30">
+                                    Piece 01
+                                </span>
+                            </div>
+                            <div class="absolute bottom-2.5 inset-x-2.5">
+                                <div class="text-[11px] font-serif font-bold text-white drop-shadow-sm">Reversible Belt</div>
+                                <div class="text-[9px] text-ivory/70 line-clamp-1">Dual-Tone Calfskin</div>
                             </div>
                         </div>
 
-                        <!-- Wallet Preview -->
-                        <div class="relative aspect-square rounded-xl overflow-hidden bg-black/60 border border-white/10 group-hover:border-gold/30 transition-all">
+                        <!-- Product 2: Suiting Architecture / Heritage Pocket Wallet -->
+                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/70 border border-white/10 group-hover:border-gold/40 transition-all duration-500 shadow-md">
                             <picture>
-                                <source srcset="{{ asset('images/products/prod-bifold-wallet-thumb.webp') }}" type="image/webp">
+                                <source srcset="{{ asset('images/brand/mehaaj-pocket-wallet.webp') }}" type="image/webp">
                                 <img 
-                                    src="{{ asset('images/products/prod-bifold-wallet-thumb.jpg') }}" 
-                                    alt="Heritage Bifold Leather Wallet" 
-                                    width="300"
-                                    height="300"
+                                    src="{{ asset('images/brand/mehaaj-pocket-wallet.jpg') }}" 
+                                    alt="Maison MEHAAJ Heritage Leather Wallet - Luxury in suiting pocket" 
+                                    width="400"
+                                    height="500"
                                     loading="lazy"
                                     decoding="async"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                                 >
                             </picture>
-                            <div class="absolute bottom-2 left-2 z-10 px-2.5 py-1 rounded bg-black/80 backdrop-blur-md text-[9px] font-semibold text-ivory border border-white/10">
-                                Heritage Bifold
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
+                            <div class="absolute top-2.5 left-2.5">
+                                <span class="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[8.5px] font-mono uppercase text-gold-300 border border-gold/30">
+                                    Piece 02
+                                </span>
+                            </div>
+                            <div class="absolute bottom-2.5 inset-x-2.5">
+                                <div class="text-[11px] font-serif font-bold text-white drop-shadow-sm">Heritage Bifold</div>
+                                <div class="text-[9px] text-ivory/70 line-clamp-1">8mm Suiting Fit</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Box presentation description footer -->
-                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-ivory/80">
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="package" class="w-3.5 h-3.5 text-gold"></i>
-                            <span>Rigid Embossed Keepsake Case</span>
+                    <div class="pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-ivory/85">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="package-check" class="w-4 h-4 text-gold"></i>
+                            <span class="text-xs font-light">Rigid Embossed Keepsake Case</span>
                         </span>
-                        <span class="text-[10px] text-gold-400 font-mono font-bold uppercase tracking-wider">Ready to Gift</span>
+                        <span class="text-[10px] text-gold-300 font-mono font-bold uppercase tracking-wider bg-gold/10 px-2 py-0.5 rounded border border-gold/20">Ready to Gift</span>
                     </div>
                 </div>
             </div>

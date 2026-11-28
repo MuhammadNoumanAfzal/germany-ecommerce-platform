@@ -344,7 +344,7 @@
                         </span>
                         <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
                         <span class="flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i>
                             <span>Hand-Burnished Wax Edges</span>
                         </span>
                     </div>
@@ -1085,156 +1085,157 @@
 <!-- ========================================================
      I. THE MEHAAJ COMMITMENT (Deutsche Qualitätsnorm • German Standards Protocol)
      ======================================================== -->
-<section class="py-10 sm:py-12 lg:py-14 bg-[#F6F1EA] dark:bg-[#16110E] border-b border-[#E2D8CC] dark:border-white/10 relative overflow-hidden">
+<section class="py-10 sm:py-12 lg:py-14 bg-gradient-to-br from-[#240307] via-[#3A060D] to-[#160205] text-ivory border-y border-[#70101D]/70 relative overflow-hidden">
     <!-- Ambient Subtle Brand Glows -->
-    <div class="absolute -top-36 -left-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-36 -right-24 w-96 h-96 bg-crimson-600/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-36 -left-20 w-[450px] h-[450px] bg-[#8B0000]/30 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute -bottom-36 -right-20 w-[450px] h-[450px] bg-[#660B14]/40 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] h-[350px] bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Section Header: German Standards Protocol -->
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-gold/40 text-gold-700 dark:text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-2.5 shadow-2xs backdrop-blur-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 border border-gold/40 text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-2.5 shadow-md backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E31B23] animate-pulse"></span>
                 <span>Deutsche Präzision • German Standards Protocol</span>
             </div>
-            <h2 class="font-serif text-2xl sm:text-3xl lg:text-[38px] font-bold text-black dark:text-ivory tracking-tight leading-tight">
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-[38px] font-bold text-white tracking-tight leading-tight">
                 Engineered for Distinction. 
-                <span class="italic font-light text-crimson-700 dark:text-gold-400">Certified for Europe.</span>
+                <span class="italic font-serif font-light text-gold-300">Certified for Europe.</span>
             </h2>
-            <p class="text-xs sm:text-sm text-black/75 dark:text-ivory-300 font-light mt-2 leading-relaxed">
+            <p class="text-xs sm:text-sm text-ivory-200/85 font-light mt-2 leading-relaxed max-w-xl mx-auto">
                 Maison MEHAAJ products adhere to rigorous German leathercraft benchmarks — zero synthetic fillers, precision millimeter tolerances, and insured trans-continental logistics.
             </p>
         </div>
 
-        <!-- 3 Clean & Elevated Architectural Pillars -->
+        <!-- 3 Compact & Elevated Luxury Architectural Pillars -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
             
             <!-- Pillar 1: Material Reinheit (100% Genuine Hides) -->
-            <div class="reveal delay-75 group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#1E1714] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold via-crimson-600 to-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="reveal delay-75 group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-black/60 via-black/45 to-black/75 backdrop-blur-xl border border-white/10 hover:border-gold/50 shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
 
                 <div>
                     <!-- Top Bar: Icon Halo & Standard Hallmark -->
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gold/10 dark:bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-2xs group-hover:scale-105 transition-transform">
-                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-sm group-hover:scale-105 transition-transform">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] dark:bg-white/5 border border-[#DFD5C7] dark:border-white/10 text-[9.5px] font-mono uppercase font-bold text-black/60 dark:text-ivory-400">
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono uppercase font-bold text-gold-300/90 tracking-wider">
                             DIN EN ISO 14931
                         </span>
                     </div>
 
-                    <span class="text-[10.5px] uppercase tracking-[0.2em] font-mono font-bold text-gold-700 dark:text-gold-400 block mb-1">
+                    <span class="text-[10px] uppercase tracking-[0.22em] font-mono font-semibold text-gold-300/80 block mb-1">
                         Pillar 01 • Material Reinheit
                     </span>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-black dark:text-ivory mb-2 group-hover:text-crimson-700 dark:group-hover:text-gold transition-colors">
-                        100% Full-Grain & Hair-On Hides
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-white mb-2 leading-tight group-hover:text-gold-200 transition-colors">
+                        100% Full-Grain &amp; Hair-On Hides
                     </h3>
-                    <p class="text-xs sm:text-[13px] text-black/75 dark:text-ivory-300 leading-relaxed font-light mb-5">
-                        We reject plastic PU shortcuts and reconstituted leather dust. Every piece is cut from uncompromised full-grain bovine hides, vegetable-tanned to preserve organic breathability and age into a rich amber patina over decades.
+                    <p class="text-xs sm:text-[13px] text-ivory-200/80 leading-relaxed font-light mb-4">
+                        We reject plastic PU shortcuts and reconstituted leather dust. Every piece is cut from uncompromised bovine hides, vegetable-tanned to age into an amber patina over decades.
                     </p>
                 </div>
 
-                <!-- Clean Specification Badges -->
-                <div class="pt-4 border-t border-[#EAE3D6] dark:border-white/10 space-y-2">
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>0% PU Plastic:</strong> Pure full-grain leather only</span>
+                <!-- Compact Specification Micro-List -->
+                <div class="pt-3.5 border-t border-white/10 space-y-2">
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">0% PU Fillers:</strong> Pure full-grain leather only</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>100% Genuine:</strong> Authentic hair-on cowhide</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">100% Authentic:</strong> Natural hair-on cowhide</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>Decades Heirloom:</strong> Matures with personal patina</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">Heirloom Grade:</strong> Matures with personal patina</span>
                     </div>
                 </div>
             </div>
 
             <!-- Pillar 2: Pocket Architecture (8mm Precision Tolerances) -->
-            <div class="reveal delay-150 group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#1E1714] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold via-crimson-600 to-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="reveal delay-150 group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-black/60 via-black/45 to-black/75 backdrop-blur-xl border border-white/10 hover:border-gold/50 shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
 
                 <div>
                     <!-- Top Bar: Icon Halo & Standard Hallmark -->
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gold/10 dark:bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-2xs group-hover:scale-105 transition-transform">
-                            <i data-lucide="layers" class="w-6 h-6"></i>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-sm group-hover:scale-105 transition-transform">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] dark:bg-white/5 border border-[#DFD5C7] dark:border-white/10 text-[9.5px] font-mono uppercase font-bold text-black/60 dark:text-ivory-400">
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono uppercase font-bold text-gold-300/90 tracking-wider">
                             8mm Profile Spec
                         </span>
                     </div>
 
-                    <span class="text-[10.5px] uppercase tracking-[0.2em] font-mono font-bold text-gold-700 dark:text-gold-400 block mb-1">
+                    <span class="text-[10px] uppercase tracking-[0.22em] font-mono font-semibold text-gold-300/80 block mb-1">
                         Pillar 02 • Pocket Architecture
                     </span>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-black dark:text-ivory mb-2 group-hover:text-crimson-700 dark:group-hover:text-gold transition-colors">
-                        Ultra-Slim 8mm & RFID Shielding
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-white mb-2 leading-tight group-hover:text-gold-200 transition-colors">
+                        Ultra-Slim 8mm &amp; RFID Shielding
                     </h3>
-                    <p class="text-xs sm:text-[13px] text-black/75 dark:text-ivory-300 leading-relaxed font-light mb-5">
+                    <p class="text-xs sm:text-[13px] text-ivory-200/80 leading-relaxed font-light mb-4">
                         Engineered specifically for tailored European suiting. Calibrated to an ultra-slim 8mm profile that glides into breast pockets with zero bulge, equipped with certified RFID bank frequency protection.
                     </p>
                 </div>
 
-                <!-- Clean Specification Badges -->
-                <div class="pt-4 border-t border-[#EAE3D6] dark:border-white/10 space-y-2">
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>8 mm Ultra-Slim:</strong> Calibrated for suit pockets</span>
+                <!-- Compact Specification Micro-List -->
+                <div class="pt-3.5 border-t border-white/10 space-y-2">
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">8 mm Ultra-Slim:</strong> Calibrated for suit pockets</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>13.56 MHz RFID:</strong> European bank card security</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">13.56 MHz RFID:</strong> European bank card security</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>Zero Bulk:</strong> Hand-skived and beveled edges</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">Zero Bulge:</strong> Hand-skived feather edges</span>
                     </div>
                 </div>
             </div>
 
             <!-- Pillar 3: Pan-European Logistics & Guarantee -->
-            <div class="reveal delay-225 group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#1E1714] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold via-crimson-600 to-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="reveal delay-225 group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-black/60 via-black/45 to-black/75 backdrop-blur-xl border border-white/10 hover:border-gold/50 shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
 
                 <div>
                     <!-- Top Bar: Icon Halo & Standard Hallmark -->
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gold/10 dark:bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-2xs group-hover:scale-105 transition-transform">
-                            <i data-lucide="truck" class="w-6 h-6"></i>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shadow-sm group-hover:scale-105 transition-transform">
+                            <i data-lucide="truck" class="w-5 h-5"></i>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] dark:bg-white/5 border border-[#DFD5C7] dark:border-white/10 text-[9.5px] font-mono uppercase font-bold text-black/60 dark:text-ivory-400">
+                        <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] font-mono uppercase font-bold text-gold-300/90 tracking-wider">
                             EU Consumer Law
                         </span>
                     </div>
 
-                    <span class="text-[10.5px] uppercase tracking-[0.2em] font-mono font-bold text-gold-700 dark:text-gold-400 block mb-1">
+                    <span class="text-[10px] uppercase tracking-[0.22em] font-mono font-semibold text-gold-300/80 block mb-1">
                         Pillar 03 • European Logistics
                     </span>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-black dark:text-ivory mb-2 group-hover:text-crimson-700 dark:group-hover:text-gold transition-colors">
-                        Tracked Germany Dispatch & 30-Day Guarantee
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-white mb-2 leading-tight group-hover:text-gold-200 transition-colors">
+                        Tracked Germany Dispatch &amp; 30-Day Guarantee
                     </h3>
-                    <p class="text-xs sm:text-[13px] text-black/75 dark:text-ivory-300 leading-relaxed font-light mb-5">
+                    <p class="text-xs sm:text-[13px] text-ivory-200/80 leading-relaxed font-light mb-4">
                         Direct parcel updates with express courier dispatch across Germany, Austria, and the EU. Backed by full 30-day doorstep inspection rights and personal WhatsApp atelier concierge.
                     </p>
                 </div>
 
-                <!-- Clean Specification Badges -->
-                <div class="pt-4 border-t border-[#EAE3D6] dark:border-white/10 space-y-2">
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>DHL / UPS Express:</strong> Insured pan-European dispatch</span>
+                <!-- Compact Specification Micro-List -->
+                <div class="pt-3.5 border-t border-white/10 space-y-2">
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">DHL / UPS Express:</strong> Insured pan-European dispatch</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>30 Tage Garantie:</strong> Doorstep inspection rights</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">30 Tage Garantie:</strong> Doorstep inspection rights</span>
                     </div>
-                    <div class="flex items-center gap-2.5 text-xs text-black/85 dark:text-ivory-200">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                        <span><strong>WhatsApp Concierge:</strong> Bespoke sizing & tracking</span>
+                    <div class="flex items-center gap-2.5 text-xs text-ivory/90">
+                        <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <span><strong class="text-white font-medium">WhatsApp Concierge:</strong> Bespoke sizing &amp; tracking</span>
                     </div>
                 </div>
             </div>
@@ -1242,32 +1243,32 @@
         </div>
 
         <!-- Clean Luxury Quality Protocol Assurance Strip -->
-        <div class="mt-6 sm:mt-7 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1E1714] border border-[#DFD5C7] dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left reveal">
+        <div class="mt-6 sm:mt-7 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-black/60 via-black/45 to-black/60 border border-gold/30 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left backdrop-blur-xl reveal">
             <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center flex-shrink-0 shadow-2xs">
+                <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center flex-shrink-0 shadow-sm">
                     <i data-lucide="award" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <span class="font-serif text-sm font-bold text-black dark:text-ivory block leading-tight">
+                    <span class="font-serif text-sm font-bold text-white block leading-tight">
                         Maison MEHAAJ German Standards Commitment
                     </span>
-                    <span class="text-xs text-black/65 dark:text-ivory-400 font-light">
+                    <span class="text-xs text-ivory-200/70 font-light">
                         Every seam locked with wax-burnished thread. Compliant with strict EU consumer transparency directives.
                     </span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center md:justify-end gap-4 text-xs text-black/80 dark:text-ivory-300">
-                <span class="inline-flex items-center gap-1.5 font-medium">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-4 text-xs text-ivory-200/90 font-medium">
+                <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
                     <span>Sattlernaht Hand-Stitching</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 font-medium">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
-                    <span>Palladium & Solid Brass</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                    <span>Palladium &amp; Solid Brass</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 font-medium">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
                     <span>Doorstep Quality Inspection</span>
                 </span>
             </div>
@@ -1402,7 +1403,7 @@
                         <span>Fast Tracked Dispatch across Europe</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-medium">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
                         <span>30-Day European Guarantee</span>
                     </span>
                 </div>
@@ -1484,7 +1485,7 @@
                 rel="noopener" 
                 class="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider font-bold text-black dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors py-2 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1E1714] shadow-xs group whitespace-nowrap"
             >
-                <i data-lucide="instagram" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
+                <svg class="w-3.5 h-3.5 fill-current text-crimson-600 dark:text-gold" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 <span>Follow @MehaajOfficial</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
             </a>
@@ -1496,7 +1497,7 @@
             <!-- Frame 1: Pocket Architecture in Motion -->
             <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/hero/slide-mehaaj-2.webp') }}" 
+                    src="{{ asset('images/brand/mehaaj-pocket-wallet.webp') }}" 
                     alt="Maison MEHAAJ 8mm Pocket Architecture in tailored European suit" 
                     width="400" 
                     height="500" 
@@ -1633,8 +1634,8 @@
         <!-- Bottom Community Strip -->
         <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-crimson-600/10 dark:bg-crimson-900/30 text-crimson-700 dark:text-gold-300 flex items-center justify-center border border-crimson-200 dark:border-crimson-800/40 shadow-xs flex-shrink-0">
-                    <i data-lucide="camera" class="w-4.5 h-4.5"></i>
+                <div class="w-9 h-9 rounded-xl bg-crimson-600/10 dark:bg-crimson-900/30 text-crimson-700 dark:text-gold-300 flex items-center justify-center border border-crimson-200 dark:border-crimson-800/40 shadow-xs flex-shrink-0 p-2">
+                    <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </div>
                 <div>
                     <span class="font-serif text-xs sm:text-sm font-bold text-black dark:text-ivory block leading-tight">
@@ -1652,7 +1653,7 @@
                 rel="noopener" 
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-espresso-950 dark:bg-gold text-white dark:text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider hover:bg-crimson-700 dark:hover:bg-gold-light transition-colors shadow-xs flex-shrink-0"
             >
-                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 <span>Explore @MehaajOfficial</span>
             </a>
         </div>

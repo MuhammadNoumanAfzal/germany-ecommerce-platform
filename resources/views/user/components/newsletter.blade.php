@@ -27,14 +27,14 @@
             this.email = '';
         }
     }" 
-    class="relative overflow-hidden bg-gradient-to-br from-[#140F0D] via-[#1B1310] to-[#0E0A08] py-9 sm:py-11 lg:py-12 px-6 sm:px-9 lg:px-12 text-ivory rounded-3xl border border-gold/40 shadow-2xl reveal"
+    class="relative overflow-hidden bg-gradient-to-br from-[#240307] via-[#38060D] to-[#140204] py-9 sm:py-11 lg:py-12 px-6 sm:px-9 lg:px-12 text-ivory rounded-3xl border border-[#6D0D19]/70 shadow-2xl reveal"
 >
     <!-- Top Brand Accent Strip -->
-    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#C8102E] via-50% to-transparent"></div>
 
     <!-- Ambient Subtle Brand Glows -->
     <div class="absolute -top-32 -right-32 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-crimson-600/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-[#8B0000]/25 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="relative z-10 max-w-4xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
@@ -90,7 +90,7 @@
 
                         <button 
                             type="submit" 
-                            class="px-6 py-2.5 bg-gold hover:bg-gold-light text-espresso-950 font-serif font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-95 group cursor-pointer"
+                            class="px-6 py-2.5 bg-gradient-to-r from-gold via-gold-light to-gold hover:from-gold-light hover:to-gold text-[#1D0306] font-serif font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-95 group cursor-pointer"
                         >
                             <span>Subscribe</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>

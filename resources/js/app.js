@@ -53,7 +53,20 @@ import {
     ZoomIn,
     HelpCircle,
     Shield,
-    FileText
+    FileText,
+    Compass,
+    Repeat,
+    BadgeCheck,
+    PackageCheck,
+    PenTool,
+    Camera,
+    MessageCircle,
+    ArrowUpRight,
+    ArrowLeft,
+    Bell,
+    SearchX,
+    Hammer,
+    Folder
 } from 'lucide';
 
 const iconSet = {
@@ -107,7 +120,20 @@ const iconSet = {
     ZoomIn,
     HelpCircle,
     Shield,
-    FileText
+    FileText,
+    Compass,
+    Repeat,
+    BadgeCheck,
+    PackageCheck,
+    PenTool,
+    Camera,
+    MessageCircle,
+    ArrowUpRight,
+    ArrowLeft,
+    Bell,
+    SearchX,
+    Hammer,
+    Folder
 };
 
 window.Alpine = Alpine;

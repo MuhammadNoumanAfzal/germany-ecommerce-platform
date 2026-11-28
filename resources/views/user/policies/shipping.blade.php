@@ -1,8 +1,8 @@
 @extends('user.layouts.app')
 
-@section('title', 'Shipping & Nationwide Delivery Policy | By Zunash Luxury Leather Pakistan')
-@section('meta_description', 'Information regarding delivery times, TCS/Leopards courier partners, and nationwide Cash on Delivery coverage across Pakistan.')
-@section('meta_keywords', 'by zunash shipping, cash on delivery delivery time pakistan, courier delivery karachi lahore islamabad, tcs leopards delivery')
+@section('title', 'Zahlung, Versand & Zollfrei in der EU | Maison MEHAAJ Germany')
+@section('meta_description', 'Versand- und Zahlungsbedingungen der Maison MEHAAJ. 100% zollfreie EU-Lieferung mit DHL Express, versichertem Versand aus Deutschland und flexiblen Zahlungsmethoden wie Klarna & PayPal.')
+@section('meta_keywords', 'versand mehaaj, zollfrei eu, dhl express deutschland, klarna rechnung lederwaren, zahlungsmethoden online shop deutschland')
 @section('canonical', route('policy.shipping'))
 
 @push('schema')
@@ -21,13 +21,13 @@
         {
             "@type": "ListItem",
             "position": 2,
-            "name": "Client Care",
-            "item": "{{ route('contact') }}"
+            "name": "Rechtliches",
+            "item": "{{ route('policy.impressum') }}"
         },
         {
             "@type": "ListItem",
             "position": 3,
-            "name": "Shipping Policy",
+            "name": "Zahlung & Zollfrei in EU",
             "item": "{{ route('policy.shipping') }}"
         }
     ]
@@ -36,280 +36,297 @@
 @endpush
 
 @section('content')
-<div class="bg-[#FAF8F5] min-h-screen">
+<div class="bg-[#FBF8F3] dark:bg-[#120E0C] min-h-screen text-black dark:text-ivory">
 
-    <!-- Hero Section (Dramatic Dark Atelier Aesthetic) -->
-    <section class="relative bg-espresso-950 text-ivory py-16 lg:py-24 overflow-hidden border-b border-gold/20">
-        <!-- Ambient Luxury Radial Glow -->
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-chocolate-700/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(#C5A16B_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none"></div>
+    <!-- ========================================================
+         HERO SECTION: SIGNATURE MAISON MEHAAJ MAROON LUXURY
+         ======================================================== -->
+    <section class="relative bg-gradient-to-r from-[#220307] via-[#4A0714] to-[#220307] text-white py-12 sm:py-16 lg:py-20 border-b border-[#70101D]/80 overflow-hidden shadow-lg">
+        <!-- Ambient Atmospheric Glows -->
+        <div class="absolute -top-28 -left-20 w-96 h-96 bg-[#8B0000]/35 rounded-full blur-[90px] pointer-events-none"></div>
+        <div class="absolute -bottom-28 -right-20 w-96 h-96 bg-[#C8102E]/25 rounded-full blur-[90px] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#E8C586_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            
-            <!-- Atelier Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs uppercase tracking-widest font-semibold mb-5 shadow-xs">
-                <i data-lucide="truck" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
-                <span>Nationwide Priority Logistics</span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <!-- Protocol Hallmark Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-xs font-mono uppercase tracking-[0.2em] font-bold mb-4 shadow-sm backdrop-blur-xs">
+                        <span class="w-2 h-2 rounded-full bg-[#E31B23] animate-pulse"></span>
+                        <span>Maison MEHAAJ • DHL EXPRESS & ZOLLFREI</span>
+                    </div>
+
+                    <!-- Editorial Headline with Gold Accent -->
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                        Zahlung, Versand & <span class="italic font-serif text-gold">Zollfrei in EU</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-ivory-200/95 mt-3 font-normal leading-relaxed">
+                        Schneller, voll versicherter Versand aus unseren deutschen Logistikhubs in München und Frankfurt. 100% zollfrei innerhalb der gesamten Europäischen Union.
+                    </p>
+                </div>
+
+                <!-- Minimalist Badges -->
+                <div class="flex flex-wrap lg:flex-col items-start lg:items-end gap-2.5 text-xs font-mono">
+                    <span class="px-3.5 py-1.5 rounded-full bg-black/40 border border-gold/30 text-gold-300 shadow-sm backdrop-blur-xs flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-gold"></i>
+                        <span>100% Zollfrei im EU-Schengenraum</span>
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-black/40 border border-gold/30 text-gold-300 shadow-sm backdrop-blur-xs flex items-center gap-2">
+                        <i data-lucide="truck" class="w-4 h-4 text-gold"></i>
+                        <span>DHL Express mit Live-Tracking</span>
+                    </span>
+                </div>
             </div>
-
-            <!-- Page Title -->
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
-                Shipping & Delivery Policy
-            </h1>
-            <p class="text-xs sm:text-sm text-ivory-300/80 max-w-2xl mx-auto font-light leading-relaxed mb-8">
-                Every leather piece is hand-inspected, wrapped in protective tissue, sealed in our signature presentation box, and dispatched across 150+ Pakistani cities.
-            </p>
-
-            <!-- Policy Navigation Pill Tabs (Smooth Hub Navigation) -->
-            <div class="flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap text-xs">
-                <a 
-                    href="{{ route('policy.privacy') }}" 
-                    class="px-5 py-2.5 rounded-full bg-espresso-900/80 hover:bg-espresso-800 text-ivory-200 border border-ivory-300/20 hover:border-gold/50 flex items-center gap-2 transition-all"
-                >
-                    <i data-lucide="lock" class="w-4 h-4 flex-shrink-0 text-gold"></i>
-                    <span>Privacy Policy</span>
-                </a>
-                <a 
-                    href="{{ route('policy.shipping') }}" 
-                    class="px-5 py-2.5 rounded-full bg-gold text-espresso-950 font-bold shadow-gold-glow flex items-center gap-2 transition-all active:scale-95"
-                >
-                    <i data-lucide="truck" class="w-4 h-4 flex-shrink-0 text-espresso-950"></i>
-                    <span>Shipping & Delivery</span>
-                </a>
-                <a 
-                    href="{{ route('policy.returns') }}" 
-                    class="px-5 py-2.5 rounded-full bg-espresso-900/80 hover:bg-espresso-800 text-ivory-200 border border-ivory-300/20 hover:border-gold/50 flex items-center gap-2 transition-all"
-                >
-                    <i data-lucide="rotate-ccw" class="w-4 h-4 flex-shrink-0 text-gold"></i>
-                    <span>Returns & 7-Day Exchange</span>
-                </a>
-                <a 
-                    href="{{ route('faq') }}" 
-                    class="px-5 py-2.5 rounded-full bg-espresso-900/80 hover:bg-espresso-800 text-ivory-200 border border-ivory-300/20 hover:border-gold/50 flex items-center gap-2 transition-all"
-                >
-                    <i data-lucide="help-circle" class="w-4 h-4 flex-shrink-0 text-gold"></i>
-                    <span>Client FAQ</span>
-                </a>
-            </div>
-
         </div>
     </section>
 
-    <!-- Main Content Grid -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-18">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            <!-- Left: Elevated Policy Content Cards (8 Cols) -->
-            <div class="lg:col-span-8 space-y-6 sm:space-y-8">
-                
-                <!-- Complimentary Shipping Banner -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3.5 shadow-2xs">
-                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 mt-0.5 border border-emerald-300">
-                        <i data-lucide="truck" class="w-4 h-4 text-emerald-700"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-serif text-sm font-bold text-emerald-950">Free Priority Delivery on Orders PKR 6,000+</h4>
-                        <p class="text-xs text-emerald-800 font-light leading-relaxed mt-0.5">
-                            Complimentary nationwide air courier delivery is automatically unlocked on all commissions exceeding PKR 6,000. Flat rate of PKR 250 applies for smaller orders.
-                        </p>
-                    </div>
-                </div>
+    <!-- ========================================================
+         MAIN LEGAL BODY WITH SIDEBAR NAVIGATION
+         ======================================================== -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
-                <!-- Section 1: Processing & Dispatch -->
-                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-ivory-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-                    <div class="flex items-center gap-3 pb-4 border-b border-ivory-200 mb-5">
-                        <div class="w-9 h-9 rounded-full bg-espresso text-gold font-bold text-xs flex items-center justify-center shadow-xs border border-gold/30">
-                            01
-                        </div>
-                        <div>
-                            <h2 class="font-serif text-base sm:text-lg font-bold text-espresso-950 uppercase tracking-wider">
-                                Order Processing & Workshop Dispatch
-                            </h2>
-                            <span class="text-[11px] text-muted font-light">Rapid handling with artisan quality checks</span>
-                        </div>
-                    </div>
-
-                    <div class="text-xs sm:text-sm text-espresso-800 space-y-3 font-light leading-relaxed">
-                        <p>
-                            Prior to dispatch, our atelier masters perform a comprehensive tactile review on your leather goods: verifying stitching tension, edge burnish smoothness, and hardware functionality.
-                        </p>
-                        
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                            <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-ivory-200/80">
-                                <span class="font-serif text-xs font-bold text-espresso-950 block mb-1">Same-Day Courier Handover</span>
-                                <p class="text-[11px] text-muted leading-relaxed font-light">
-                                    Orders placed before <strong>2:00 PM (Mon – Sat)</strong> are processed and handed over to courier hubs on the same day.
-                                </p>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-ivory-200/80">
-                                <span class="font-serif text-xs font-bold text-espresso-950 block mb-1">Weekend & Gazetted Holidays</span>
-                                <p class="text-[11px] text-muted leading-relaxed font-light">
-                                    Orders placed on Sundays or official national holidays are queued for priority dispatch on the immediate next business day.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Section 2: Regional Delivery Timelines -->
-                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-ivory-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-                    <div class="flex items-center gap-3 pb-4 border-b border-ivory-200 mb-5">
-                        <div class="w-9 h-9 rounded-full bg-espresso text-gold font-bold text-xs flex items-center justify-center shadow-xs border border-gold/30">
-                            02
-                        </div>
-                        <div>
-                            <h2 class="font-serif text-base sm:text-lg font-bold text-espresso-950 uppercase tracking-wider">
-                                Estimated Delivery Windows Across Pakistan
-                            </h2>
-                            <span class="text-[11px] text-muted font-light">Dedicated express cargo with tracking codes</span>
-                        </div>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-espresso-800 font-light mb-4 leading-relaxed">
-                        We partner with certified tier-one couriers including <strong>TCS Express, Leopards Courier, and Trax</strong> to guarantee safe doorstep arrivals:
-                    </p>
-
-                    <div class="space-y-2.5">
-                        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-ivory-200 flex items-center justify-between gap-3 flex-wrap">
-                            <div>
-                                <h4 class="font-serif text-xs font-bold text-espresso-950">Major Metropolitan Hubs</h4>
-                                <p class="text-[11px] text-muted font-light">Lahore, Karachi, Islamabad, Rawalpindi</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-white border border-ivory-300 text-xs font-bold text-gold-700 shadow-2xs font-mono">
-                                2 – 3 Business Days
-                            </span>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-ivory-200 flex items-center justify-between gap-3 flex-wrap">
-                            <div>
-                                <h4 class="font-serif text-xs font-bold text-espresso-950">Industrial & Regional Cities</h4>
-                                <p class="text-[11px] text-muted font-light">Faisalabad, Multan, Peshawar, Sialkot, Gujranwala, Hyderabad, Quetta</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-white border border-ivory-300 text-xs font-bold text-gold-700 shadow-2xs font-mono">
-                                2 – 4 Business Days
-                            </span>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-ivory-200 flex items-center justify-between gap-3 flex-wrap">
-                            <div>
-                                <h4 class="font-serif text-xs font-bold text-espresso-950">Towns, Tehsils & Cantonments</h4>
-                                <p class="text-[11px] text-muted font-light">All secondary districts, rural tehsils, and remote residential zones</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-white border border-ivory-300 text-xs font-bold text-espresso-800 shadow-2xs font-mono">
-                                3 – 5 Business Days
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Section 3: Doorstep Cash on Delivery Protocols -->
-                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-ivory-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-                    <div class="flex items-center gap-3 pb-4 border-b border-ivory-200 mb-5">
-                        <div class="w-9 h-9 rounded-full bg-espresso text-gold font-bold text-xs flex items-center justify-center shadow-xs border border-gold/30">
-                            03
-                        </div>
-                        <div>
-                            <h2 class="font-serif text-base sm:text-lg font-bold text-espresso-950 uppercase tracking-wider">
-                                Doorstep Cash on Delivery (COD) Protocols
-                            </h2>
-                            <span class="text-[11px] text-muted font-light">Transparent, risk-free handover</span>
-                        </div>
-                    </div>
-
-                    <div class="text-xs sm:text-sm text-espresso-800 space-y-3.5 font-light leading-relaxed">
-                        <p>
-                            To ensure total peace of mind for our patrons across Pakistan, all orders qualify for Cash on Delivery without requiring advance credit card deposits or processing fees.
-                        </p>
-                        
-                        <ul class="space-y-2 text-xs">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-                                <span>Please have the exact cash amount ready in Pakistani Rupees (PKR) upon rider arrival.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-                                <span>Our concierge contacts every client via phone call or WhatsApp to confirm delivery coordinates before dispatch.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-                                <span>All parcels travel inside tamper-evident security bags. Do not accept any bag with damaged external seals.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- Right: Sticky Client Concierge & Trust Hub (4 Cols) -->
-            <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-                
-                <!-- Concierge Direct Card (Dark Accent) -->
-                <div class="bg-espresso-950 text-ivory rounded-3xl p-6 sm:p-7 border border-gold/30 shadow-xl relative overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-gold/10 rounded-full blur-xl pointer-events-none"></div>
-
-                    <div class="flex items-center justify-between pb-3.5 border-b border-ivory-300/20 mb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-[11px] font-mono text-gold uppercase tracking-wider">Dispatch Helpline</span>
-                        </div>
-                        <span class="text-[10px] text-ivory-300/70">Mon – Sat (10am–8pm)</span>
-                    </div>
-
-                    <h3 class="font-serif text-lg font-bold text-white mb-2">
-                        Need Urgently Tracked Dispatch?
-                    </h3>
-                    <p class="text-xs text-ivory-300/80 leading-relaxed font-light mb-6">
-                        Require express gift packaging, flight cargo, or immediate tracking updates? Speak directly with our dispatch manager.
-                    </p>
-
-                    <div class="space-y-3">
-                        <a 
-                            href="https://wa.me/923214700545?text=Assalam%20o%20Alaikum%2C%20I%20need%20assistance%20regarding%20my%20courier%20delivery%20tracking" 
-                            target="_blank" 
-                            class="w-full py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs uppercase tracking-widest font-bold rounded-xl text-center block transition-all shadow-md flex items-center justify-center gap-2"
-                        >
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.302c-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 0.663.59 1.223.773 1.396.86.173.086.274.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
-                            <span>WhatsApp Dispatch Team</span>
-                        </a>
-
-                        <a 
-                            href="tel:+923214700545" 
-                            class="w-full py-3 px-4 bg-white/10 hover:bg-white/15 text-ivory text-xs uppercase tracking-widest font-semibold rounded-xl text-center block transition-all border border-ivory-300/30 flex items-center justify-center gap-2"
-                        >
-                            <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
-                            <span>+92 321 4700545</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Courier Partners Box -->
-                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ivory-200/90 shadow-sm space-y-4">
-                    <h4 class="font-serif text-xs uppercase tracking-wider font-bold text-espresso-950 pb-2 border-b border-ivory-200">
-                        Official Logistics Partners
-                    </h4>
+            <!-- Sticky Table of Contents (Desktop Sidebar) -->
+            <aside class="lg:col-span-4">
+                <div class="sticky top-24 space-y-5">
                     
-                    <div class="space-y-3 text-xs text-espresso-900 font-light">
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F2] border border-ivory-200">
-                            <span class="font-bold text-espresso-950">TCS Express</span>
-                            <span class="text-[10px] text-emerald-700 font-semibold">Priority Air Courier</span>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#1A1412] border-2 border-crimson-800/15 dark:border-white/10 shadow-sm">
+                        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-crimson-800 dark:text-gold mb-3 font-bold pb-2 border-b border-crimson-100 dark:border-white/10">
+                            <i data-lucide="truck" class="w-4 h-4 text-crimson-700 dark:text-gold"></i>
+                            <span>Versand & Zahlung</span>
                         </div>
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F2] border border-ivory-200">
-                            <span class="font-bold text-espresso-950">Leopards Courier</span>
-                            <span class="text-[10px] text-emerald-700 font-semibold">Overnight Urban Hubs</span>
+                        <nav class="space-y-1.5 text-sm font-medium">
+                            <a href="#zollfrei" class="block px-3 py-2 rounded-xl text-black dark:text-ivory-200 hover:bg-crimson-800 hover:text-white transition-all">
+                                1. 100% Zollfrei in der EU
+                            </a>
+                            <a href="#tabelle" class="block px-3 py-2 rounded-xl text-black dark:text-ivory-200 hover:bg-crimson-800 hover:text-white transition-all">
+                                2. Lieferzeiten & Versandkosten
+                            </a>
+                            <a href="#verpackung" class="block px-3 py-2 rounded-xl text-black dark:text-ivory-200 hover:bg-crimson-800 hover:text-white transition-all">
+                                3. Präsentationsbox & Schutz
+                            </a>
+                            <a href="#zahlungsmethoden" class="block px-3 py-2 rounded-xl text-black dark:text-ivory-200 hover:bg-crimson-800 hover:text-white transition-all">
+                                4. Akzeptierte Zahlungsmethoden
+                            </a>
+                            <a href="#tracking" class="block px-3 py-2 rounded-xl text-black dark:text-ivory-200 hover:bg-crimson-800 hover:text-white transition-all">
+                                5. Sendungsverfolgung & Concierge
+                            </a>
+                        </nav>
+                    </div>
+
+                    <!-- Live Tracking Quick Link Card in Deep Maroon Gradient -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-[#240307] via-[#3A060D] to-[#160205] text-white border-2 border-gold/40 shadow-md">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 text-gold flex items-center justify-center mb-3 border border-gold/30">
+                            <i data-lucide="package" class="w-5 h-5"></i>
                         </div>
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F2] border border-ivory-200">
-                            <span class="font-bold text-espresso-950">Trax Logistics</span>
-                            <span class="text-[10px] text-emerald-700 font-semibold">Doorstep COD Network</span>
+                        <h4 class="font-serif text-base font-bold text-white mb-1.5">Haben Sie bereits bestellt?</h4>
+                        <p class="text-xs text-ivory-200/90 leading-relaxed font-normal mb-3.5">
+                            Verfolgen Sie Ihr Maison MEHAAJ Paket live in unserem öffentlichen Sendungs-Portal mit Ihrer Bestellnummer:
+                        </p>
+                        <a href="{{ route('track-order') }}" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gold hover:bg-gold-light text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider transition-colors shadow-xs">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                            <span>Sendung jetzt verfolgen</span>
+                        </a>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Legal Content Articles -->
+            <main class="lg:col-span-8 space-y-7">
+
+                <!-- 1. 100% Zollfrei in der EU (Featured Box) -->
+                <article id="zollfrei" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-100 text-emerald-950 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
+                        EU-Binnenmarkt & Steuer
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-950 dark:text-white mb-4">
+                        1. 100% Zollfrei & Keine Einfuhrabgaben in der EU
+                    </h2>
+                    
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal">
+                        <p>
+                            Alle Bestellungen von Maison MEHAAJ werden direkt aus unserem zentralen deutschen Versandzentrum in <strong class="font-bold text-black dark:text-white">Frankfurt am Main und München</strong> verschickt. 
+                        </p>
+                        
+                        <!-- Rich Maroon Highlight Card -->
+                        <div class="p-6 rounded-2xl bg-gradient-to-br from-[#2D050B] via-[#4A0714] to-[#2D050B] text-white border border-[#70101D] shadow-md space-y-2">
+                            <div class="flex items-center gap-2 font-serif font-bold text-gold text-lg">
+                                <i data-lucide="badge-check" class="w-5 h-5 text-gold"></i>
+                                <span>Garantierte Zollfreiheit für alle 27 EU-Mitgliedstaaten</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-ivory-100 leading-relaxed font-normal">
+                                Innerhalb des Europäischen Binnenmarktes und des Schengen-Raums (Deutschland, Österreich, Frankreich, Italien, Spanien, Benelux, Skandinavien etc.) fallen keinerlei Zollabgaben, Importsteuern oder Bearbeitungsgebühren an. Alle auf mehaaj.com ausgewiesenen Preise enthalten bereits die gesetzliche Mehrwertsteuer (MwSt. inkl.).
+                            </p>
                         </div>
                     </div>
-                </div>
+                </article>
 
-            </div>
+                <!-- 2. Lieferzeiten & Versandkosten Tabelle (With Colorful Badges) -->
+                <article id="tabelle" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-crimson-100 text-crimson-900 border border-crimson-300 dark:bg-crimson-950/60 dark:text-gold dark:border-crimson-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
+                        Versandkonditionen
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-950 dark:text-white mb-4">
+                        2. Versandzeiten & Tarife im Überblick
+                    </h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm font-sans">
+                            <thead>
+                                <tr class="border-b-2 border-crimson-800 text-crimson-900 dark:text-gold font-mono uppercase text-xs tracking-wider">
+                                    <th class="py-3.5 px-3.5">Zielland</th>
+                                    <th class="py-3.5 px-3.5">Logistikpartner</th>
+                                    <th class="py-3.5 px-3.5">Regellaufzeit</th>
+                                    <th class="py-3.5 px-3.5">Versandkosten</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-black/10 dark:divide-white/10 font-normal text-black dark:text-ivory-200 text-sm">
+                                <tr class="hover:bg-crimson-50/40 dark:hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-3.5 font-bold text-black dark:text-white flex items-center gap-2 text-base">
+                                        <span class="text-lg">🇩🇪</span>
+                                        <span>Deutschland</span>
+                                    </td>
+                                    <td class="py-4 px-3.5 font-mono text-xs font-bold text-crimson-800 dark:text-gold">DHL Express / GOGREEN</td>
+                                    <td class="py-4 px-3.5 font-medium">1 – 2 Werktage</td>
+                                    <td class="py-4 px-3.5 font-bold text-crimson-800 dark:text-gold text-base">
+                                        Kostenfrei ab 50 € 
+                                        <span class="text-xs font-normal text-black/60 dark:text-ivory-400 block">(sonst 4,90 €)</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-crimson-50/40 dark:hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-3.5 font-bold text-black dark:text-white flex items-center gap-2 text-base">
+                                        <span class="text-lg">🇦🇹</span>
+                                        <span>Österreich</span>
+                                    </td>
+                                    <td class="py-4 px-3.5 font-mono text-xs font-bold text-crimson-800 dark:text-gold">DHL Express Paket</td>
+                                    <td class="py-4 px-3.5 font-medium">2 – 3 Werktage</td>
+                                    <td class="py-4 px-3.5 font-bold text-crimson-800 dark:text-gold text-base">
+                                        Kostenfrei ab 75 € 
+                                        <span class="text-xs font-normal text-black/60 dark:text-ivory-400 block">(sonst 6,90 €)</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-crimson-50/40 dark:hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-3.5 font-bold text-black dark:text-white flex items-center gap-2 text-base">
+                                        <span class="text-lg">🇪🇺</span>
+                                        <span>Europäische Union (Rest)</span>
+                                    </td>
+                                    <td class="py-4 px-3.5 font-mono text-xs font-bold text-crimson-800 dark:text-gold">DHL Express / UPS</td>
+                                    <td class="py-4 px-3.5 font-medium">2 – 4 Werktage</td>
+                                    <td class="py-4 px-3.5 font-bold text-crimson-800 dark:text-gold text-base">
+                                        Kostenfrei ab 100 € 
+                                        <span class="text-xs font-normal text-black/60 dark:text-ivory-400 block">(sonst 9,90 €)</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-crimson-50/40 dark:hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-3.5 font-bold text-black dark:text-white flex items-center gap-2 text-base">
+                                        <span class="text-lg">🇨🇭</span>
+                                        <span>Schweiz & Liechtenstein</span>
+                                    </td>
+                                    <td class="py-4 px-3.5 font-mono text-xs font-bold text-crimson-800 dark:text-gold">Swiss Post / DHL Express</td>
+                                    <td class="py-4 px-3.5 font-medium">3 – 5 Werktage</td>
+                                    <td class="py-4 px-3.5 font-bold text-crimson-800 dark:text-gold text-base">
+                                        14,90 € 
+                                        <span class="text-xs font-normal text-black/60 dark:text-ivory-400 block">(vorab zoll-deklariert)</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- 3. Präsentationsbox & Verpackung (Rich Maroon Callout Box) -->
+                <article id="verpackung" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/40 dark:text-gold dark:border-amber-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
+                        Luxus-Unboxing
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-950 dark:text-white mb-4">
+                        3. Exklusive Gold-Präsentationsbox inklusive
+                    </h2>
+                    
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal">
+                        <p>
+                            Jedes Meisterstück der Maison MEHAAJ verlässt unser deutsches Atelier in unserer stabilen, schwarz-gold geprägten Keepsake-Präsentationsbox, geschützt durch ein atmungsaktives Baumwoll-Staubvlies und eine versiegelte Authentizitätskarte.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div class="p-5 rounded-xl bg-amber-50/70 dark:bg-[#1E1A14] border border-amber-300 dark:border-amber-900/40 flex items-start gap-3.5">
+                                <i data-lucide="gift" class="w-6 h-6 text-amber-700 dark:text-gold flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-bold text-black dark:text-white block text-base mb-1">Verschenkfertig geliefert</strong>
+                                    <span class="text-xs sm:text-sm text-black dark:text-ivory-300">Ideal als edles Präsent ohne zusätzliche Geschenkverpackung.</span>
+                                </div>
+                            </div>
+                            <div class="p-5 rounded-xl bg-emerald-50/70 dark:bg-[#142018] border border-emerald-300 dark:border-emerald-900/40 flex items-start gap-3.5">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-emerald-700 dark:text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="font-bold text-black dark:text-white block text-base mb-1">100% Transportsicher</strong>
+                                    <span class="text-xs sm:text-sm text-black dark:text-ivory-300">Verstärkter Karton schützt Kanten und Vollrindleder vor Druck.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Akzeptierte Zahlungsmethoden (Colorful Cards) -->
+                <article id="zahlungsmethoden" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-100 text-blue-950 border border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
+                        Payment Excellence
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-950 dark:text-white mb-4">
+                        4. Sichere Europäische Zahlungsmethoden
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm leading-relaxed">
+                        <div class="p-5 rounded-xl bg-blue-50/60 dark:bg-[#151A20] border border-blue-200 dark:border-blue-900/40">
+                            <strong class="font-serif text-base font-bold text-blue-950 dark:text-blue-300 block mb-1">💳 Kredit- & Debitkarten</strong>
+                            <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal">
+                                Visa, Mastercard, American Express und Maestro. Abgesichert über 3D-Secure 2.0 und 256-Bit SSL-Verschlüsselung.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-sky-50/60 dark:bg-[#131A20] border border-sky-200 dark:border-sky-900/40">
+                            <strong class="font-serif text-base font-bold text-sky-950 dark:text-sky-300 block mb-1">🅿️ PayPal Express</strong>
+                            <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal">
+                                Schneller 1-Klick-Checkout mit voller Absicherung durch den PayPal-Käuferschutz.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-pink-50/60 dark:bg-[#201518] border border-pink-200 dark:border-pink-900/40">
+                            <strong class="font-serif text-base font-bold text-pink-950 dark:text-pink-300 block mb-1">⚡ Klarna Rechnung & Sofort</strong>
+                            <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal">
+                                Erst die Ware prüfen, dann binnen 30 Tagen bezahlen oder direkt per Klarna Sofortüberweisung bezahlen.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-stone-100 dark:bg-white/5 border border-stone-300 dark:border-white/10">
+                            <strong class="font-serif text-base font-bold text-black dark:text-white block mb-1">🍎 Apple Pay & Google Pay</strong>
+                            <p class="text-xs sm:text-sm text-black dark:text-ivory-300 font-normal">
+                                Nahtloser mobiler Bezahlvorgang über Touch ID oder Face ID mit hinterlegter Bankkarte.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Sendungsverfolgung & Concierge -->
+                <article id="tracking" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#1A1412] border-t-4 border-t-crimson-800 border-x border-b border-black/10 dark:border-white/10 shadow-xs">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-purple-100 text-purple-950 border border-purple-300 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 text-xs font-mono uppercase tracking-wider mb-3.5 font-bold">
+                        Echtzeit-Tracking
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson-950 dark:text-white mb-3">
+                        5. DHL Live-Tracking & WhatsApp Support
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-black dark:text-ivory-200 font-normal mb-3.5">
+                        Unmittelbar nach der Übergabe an DHL Express erhalten Sie Ihre Sendungsnummer per E-Mail und SMS. Sie können den Zustelltag flexibel anpassen, einen Wunschnachbarn benennen oder die Abholung an einer Packstation veranlassen.
+                    </p>
+                    <div class="p-4 rounded-xl bg-crimson-50/60 dark:bg-[#1E1513] border border-crimson-200 dark:border-crimson-900/40 text-xs sm:text-sm text-black dark:text-ivory-200 font-normal">
+                        Fragen zum Zustellstatus? Kontaktieren Sie unseren Concierge direkt auf WhatsApp unter <a href="https://wa.me/493089652410" class="text-crimson-700 dark:text-gold font-bold font-mono underline">+49 30 8965 2410</a> unter Angabe Ihrer Bestellnummer.
+                    </div>
+                </article>
+
+            </main>
 
         </div>
-
     </div>
 
 </div>

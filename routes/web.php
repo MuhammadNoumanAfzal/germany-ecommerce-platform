@@ -62,7 +62,9 @@ Route::prefix('policies')->name('policy.')->group(function () {
     Route::get('/shipping', [StoreController::class, 'shippingPolicy'])->name('shipping');
     Route::get('/returns', [StoreController::class, 'returnsPolicy'])->name('returns');
     Route::get('/privacy', [StoreController::class, 'privacyPolicy'])->name('privacy');
+    Route::get('/impressum', [StoreController::class, 'impressumPolicy'])->name('impressum');
 });
+Route::get('/impressum', [StoreController::class, 'impressumPolicy'])->name('impressum');
 
 // Public Order Tracking
 Route::get('/track-order', [StoreController::class, 'trackOrder'])->name('track-order');

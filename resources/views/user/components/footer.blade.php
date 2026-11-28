@@ -114,7 +114,7 @@
                     Rechtliches (§ 5 DDG)
                 </h3>
                 <ul class="space-y-2 text-xs tracking-wide text-ivory-300">
-                    <li><a href="{{ route('policy.privacy') }}" class="hover:text-gold transition-colors">Impressum & Anbieter</a></li>
+                    <li><a href="{{ route('policy.impressum') }}" class="hover:text-gold transition-colors">Impressum & Anbieter</a></li>
                     <li><a href="{{ route('policy.privacy') }}" class="hover:text-gold transition-colors">Datenschutz (DSGVO)</a></li>
                     <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">Widerrufsbelehrung</a></li>
                     <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">Zahlung & Zollfrei in EU</a></li>

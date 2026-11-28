@@ -1040,11 +1040,19 @@ class StoreController extends Controller
     }
 
     /**
-     * Privacy Policy
+     * Privacy Policy (DSGVO / GDPR)
      */
     public function privacyPolicy()
     {
         return view('user.policies.privacy');
+    }
+
+    /**
+     * Impressum & Legal Disclosure (§ 5 DDG)
+     */
+    public function impressumPolicy()
+    {
+        return view('user.policies.impressum');
     }
 
     /**

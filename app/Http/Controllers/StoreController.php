@@ -572,7 +572,7 @@ class StoreController extends Controller
             'is_read' => false,
         ]);
 
-        return back()->with('success', 'Thank you for reaching out to By Zunash. Our client care team will respond within 24 business hours.');
+        return back()->with('success', 'Vielen Dank für Ihre Anfrage. Unser Atelier-Concierge in München wird Ihnen innerhalb von 24 Geschäftsstunden antworten.');
     }
 
     /**

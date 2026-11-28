@@ -302,11 +302,6 @@
                             </a>
                         </div>
                     </div>
-                                <span>Alle Meisterstücke ({{ $totalCreationsCount }})</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
-                            </a>
-                        </div>
-                    </div>
                 </div>
 
                 <a 

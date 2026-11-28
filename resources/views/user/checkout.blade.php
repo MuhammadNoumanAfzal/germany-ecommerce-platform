@@ -1,174 +1,229 @@
 @extends('user.layouts.app')
 
-@section('title', 'Sicherer Checkout | Maison MEHAAJ Feintäschnerkunst')
-@section('meta_description', 'Schließen Sie Ihre Bestellung bei Maison MEHAAJ sicher ab. Kostenloser DHL Express Versand in Deutschland & der EU. Zahlung per Klarna, PayPal, Kreditkarte oder Vorkasse.')
+@section('title', 'Sicherer Checkout & Meisterprüfung | Maison MEHAAJ Deutschland')
+@section('meta_description', 'Schließen Sie Ihre Bestellung bei Maison MEHAAJ sicher ab. Handgefertigte Feintäschnerkunst, kostenloser DHL Express Versand in Deutschland & der EU. Zahlung per Klarna, PayPal, Kreditkarte oder SEPA.')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
 <div 
     x-data="checkoutForm()" 
-    class="bg-[#FAF7F2] min-h-screen py-8 lg:py-12 text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
+    class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Breadcrumb Stepper (German Standard) -->
-        <nav aria-label="Bestellfortschritt" class="max-w-xl mx-auto mb-8 no-print" x-show="!orderPlaced">
-            <div class="flex items-center justify-between text-xs font-mono font-semibold">
-                
-                <!-- Step 1: Warenkorb -->
-                <a href="{{ route('cart') }}" class="flex items-center gap-2 text-stone-600 hover:text-stone-900 transition-colors">
-                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-bold">
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                    </span>
-                    <span class="hidden sm:inline">1. Warenkorb</span>
-                </a>
+    <!-- =========================================================================
+         SECTION 1: LUXURY ATELIER MASTHEAD & GERMAN STEPPER
+         ========================================================================= -->
+    <header class="relative bg-gradient-to-b from-[#160205] via-[#2A040B] to-[#180205] text-amber-50 py-10 lg:py-14 border-b border-[#C5A16B]/30 overflow-hidden no-print" x-show="!orderPlaced">
+        <!-- Ambient Radial Glows -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
 
-                <div class="flex-1 h-0.5 mx-3 bg-stone-200">
-                    <div class="h-full bg-[#C5A16B] transition-all duration-500" :style="orderPlaced ? 'width: 100%' : 'width: 50%'"></div>
-                </div>
-
-                <!-- Step 2: Kasse & Zahlung -->
-                <div class="flex items-center gap-2" :class="orderPlaced ? 'text-stone-600' : 'text-[#8A1A28] font-bold'">
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px]" :class="orderPlaced ? 'bg-emerald-100 text-emerald-800' : 'bg-[#38050E] text-[#E5C287] font-bold shadow-xs'">
-                        <template x-if="orderPlaced">
-                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                        </template>
-                        <template x-if="!orderPlaced">
-                            <span>2</span>
-                        </template>
-                    </span>
-                    <span class="hidden sm:inline">2. Kasse &amp; Zahlung</span>
-                </div>
-
-                <div class="flex-1 h-0.5 mx-3 bg-stone-200">
-                    <div class="h-full bg-[#C5A16B] transition-all duration-500" :style="orderPlaced ? 'width: 100%' : 'width: 0%'"></div>
-                </div>
-
-                <!-- Step 3: Bestätigung -->
-                <div class="flex items-center gap-2" :class="orderPlaced ? 'text-[#8A1A28] font-bold' : 'text-stone-400'">
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px]" :class="orderPlaced ? 'bg-[#38050E] text-[#E5C287] font-bold shadow-xs' : 'bg-stone-200 text-stone-500'">
-                        <span>3</span>
-                    </span>
-                    <span class="hidden sm:inline">3. Bestätigung</span>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Header -->
-        <div class="mb-8 text-center max-w-2xl mx-auto no-print" x-show="!orderPlaced">
-            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10.5px] uppercase font-mono tracking-widest font-bold border border-emerald-200 mb-2 shadow-2xs">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>Sichere SSL 256-Bit Verbindung • Gast-Bestellung</span>
-            </span>
-            <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight">
-                Bestellung abschließen
-            </h1>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1.5 font-light leading-relaxed">
-                Handgefertigt aus 100% zertifiziertem Vollnarbenleder. Kostenloser Expressversand mit DHL.
-            </p>
-        </div>
-
-
-        <!-- =========================================================================
-             SUCCESS: ORDER CONFIRMATION VIEW (Bestellbestätigung)
-             ========================================================================= -->
-        <div 
-            id="order-confirmation-receipt"
-            x-show="orderPlaced" 
-            x-cloak 
-            x-transition:enter="transition ease-out duration-500"
-            x-transition:enter-start="opacity-0 translate-y-6 scale-98"
-            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-            class="max-w-2xl mx-auto bg-white p-6 sm:p-10 rounded-3xl border border-[#C5A16B]/40 shadow-2xl text-center relative overflow-hidden print-invoice"
-        >
-            <div class="text-[10.5px] font-mono tracking-widest text-[#8A1A28] font-bold uppercase mb-2">
-                Maison MEHAAJ Atelier München
-            </div>
-
-            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 rounded-full bg-emerald-50 border-2 border-emerald-300 text-emerald-600 flex items-center justify-center shadow-lg ring-8 ring-emerald-50/50">
-                <i data-lucide="check" class="w-8 h-8 sm:w-10 sm:h-10 text-emerald-600"></i>
-            </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
-            <span class="text-xs uppercase font-mono tracking-widest text-[#C5A16B] font-bold">
-                Auftrag erfolgreich erteilt
-            </span>
-
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-2">
-                Vielen Dank, <span x-text="firstName" class="text-[#8A1A28]"></span>!
-            </h2>
-
-            <p class="text-xs sm:text-sm text-stone-600 mb-6 leading-relaxed max-w-lg mx-auto font-light">
-                Ihre Bestellung wurde erfolgreich erfasst mit der Auftragsnummer <strong class="text-stone-900 font-mono bg-[#FAF7F2] px-2 py-0.5 rounded border border-stone-300 select-all" x-text="orderNumber"></strong>. Wir haben eine Bestätigung an <span class="font-bold text-stone-900" x-text="email"></span> gesendet.
-            </p>
-
-            <!-- Order Details Box -->
-            <div class="bg-[#FAF8F5] p-5 sm:p-6 rounded-2xl border border-stone-200 text-left text-xs text-stone-800 space-y-3 mb-6 shadow-2xs">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
                 
-                <div class="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span class="text-stone-500">Zahlungsart:</span>
-                    <span class="font-bold text-stone-900" x-text="{
-                        'card': 'Kreditkarte (Visa / Mastercard)',
-                        'paypal': 'PayPal (Käuferschutz)',
-                        'klarna': 'Klarna Rechnungskauf',
-                        'sepa': 'SEPA-Lastschrift',
-                        'vorkasse': 'Vorkasse / Banküberweisung'
-                    }[paymentMethod] || 'Kreditkarte'"></span>
-                </div>
-
-                <div class="flex justify-between items-center border-b border-stone-200 pb-2">
-                    <span class="text-stone-500">Lieferadresse:</span>
-                    <span class="font-semibold text-right text-stone-900" x-text="address + ', ' + postalCode + ' ' + city + ' (' + country + ')'"></span>
-                </div>
-
-                <div class="flex justify-between items-center border-b border-stone-200 pb-2 font-serif text-sm font-bold text-stone-900">
-                    <span class="flex items-center gap-1.5 text-stone-900">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#8A1A28]"></i>
-                        Voraussichtliche Zustellung:
+                <!-- Gold Hallmark Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
+                        Maison MEHAAJ • Atelier Kasse &amp; Meisterabschluss
                     </span>
-                    <span class="text-emerald-700 font-bold">1–2 Werktage (DHL Express)</span>
+                    <span class="text-amber-200/40 text-[10px]">•</span>
+                    <span class="text-[10px] text-amber-200/90 font-mono flex items-center gap-1">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>256-Bit SSL Verschlüsselt</span>
+                    </span>
                 </div>
 
-                <!-- Items Breakdown -->
+                <!-- Editorial Headline -->
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF7F2] tracking-tight leading-tight">
+                    Bestellung <span class="font-serif italic font-normal text-[#E5C287]">abschließen</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-xl mx-auto">
+                    Ausschließlich zertifiziertes Vollnarbenleder höchster Güte. Klimaneutraler DHL Express Versand mit persönlicher Sendungsverfolgung.
+                </p>
+
+                <!-- German Legal & Trust Pillars -->
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] font-mono text-[#EBD9B4]">
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                        <span>DHL Express: 1–2 Werktage</span>
+                    </span>
+                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                        <span>30 Tage Rückgaberecht</span>
+                    </span>
+                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="scale" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                        <span>§ 312j BGB Konform</span>
+                    </span>
+                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                        <span>DSGVO Datenschutz</span>
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Integrated Luxury Stepper -->
+            <div class="mt-8 max-w-xl mx-auto pt-6 border-t border-[#C5A16B]/20">
+                <div class="flex items-center justify-between text-xs font-mono font-semibold">
+                    
+                    <!-- Step 1: Warenkorb -->
+                    <a href="{{ route('cart') }}" class="flex items-center gap-2 text-stone-300 hover:text-white transition-colors group">
+                        <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-[10px] font-bold group-hover:bg-emerald-500/30 transition-all">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span class="hidden sm:inline">1. Warenkorb</span>
+                    </a>
+
+                    <!-- Connector Line -->
+                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#C5A16B]" style="width: 100%"></div>
+                    </div>
+
+                    <!-- Step 2: Kasse & Zahlung (Active) -->
+                    <div class="flex items-center gap-2 text-[#E5C287]">
+                        <span class="w-7 h-7 rounded-full bg-[#C5A16B] text-[#1E0205] font-bold flex items-center justify-center text-xs shadow-md shadow-[#C5A16B]/30 ring-2 ring-[#FAF7F2]/40">
+                            <span>2</span>
+                        </span>
+                        <span class="font-serif font-bold text-white tracking-wide">2. Kasse &amp; Zahlung</span>
+                    </div>
+
+                    <!-- Connector Line -->
+                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#C5A16B]" :style="orderPlaced ? 'width: 100%' : 'width: 0%'"></div>
+                    </div>
+
+                    <!-- Step 3: Bestätigung -->
+                    <div class="flex items-center gap-2 text-stone-400">
+                        <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-stone-400 flex items-center justify-center text-xs font-mono">
+                            <span>3</span>
+                        </span>
+                        <span class="hidden sm:inline">3. Bestätigung</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =========================================================================
+         SUCCESS: ORDER CONFIRMATION VIEW (Bestellbestätigung)
+         ========================================================================= -->
+    <div 
+        id="order-confirmation-receipt"
+        x-show="orderPlaced" 
+        x-cloak 
+        x-transition:enter="transition ease-out duration-500"
+        x-transition:enter-start="opacity-0 translate-y-6 scale-98"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+    >
+        <div class="bg-white rounded-3xl border border-[#C5A16B]/30 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+            <!-- Top Luxury Bar -->
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#1E0205] via-[#C5A16B] to-[#1E0205]"></div>
+            
+            <div class="text-center max-w-xl mx-auto space-y-4 mb-8">
+                <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto shadow-sm">
+                    <i data-lucide="check" class="w-8 h-8 stroke-[2.5]"></i>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-mono uppercase tracking-widest font-semibold">
+                    <span>Vielen Dank für Ihre Bestellung</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight">
+                    Auftrag erfolgreich erfasst
+                </h2>
+                <p class="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+                    Ihre Bestellung wurde verbindlich entgegengenommen. Die Auftragsnummer lautet:
+                </p>
+                <div class="inline-block bg-[#FAF7F2] border border-[#C5A16B]/40 px-5 py-2.5 rounded-xl">
+                    <span class="text-base sm:text-lg font-mono font-bold text-[#1E0205] tracking-wider select-all" x-text="orderNumber"></span>
+                </div>
+                <p class="text-xs text-stone-500">
+                    Eine detaillierte Auftragsbestätigung und Rechnung mit ausgewiesener Mehrwertsteuer (19% MwSt.) wurde an <strong class="text-stone-900" x-text="email"></strong> versandt.
+                </p>
+            </div>
+
+            <!-- Receipt Breakdown Table -->
+            <div class="bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border border-stone-200 text-xs text-stone-800 space-y-4 mb-8 shadow-xs">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-stone-200">
+                    <div>
+                        <span class="text-stone-500 block text-[10px] font-mono uppercase tracking-wider">Zahlungsmethode:</span>
+                        <span class="font-bold text-stone-900 text-sm mt-0.5 block" x-text="{
+                            'card': 'Kreditkarte (3D-Secure zertifiziert)',
+                            'paypal': 'PayPal (Käuferschutz)',
+                            'klarna': 'Klarna (Rechnung 30 Tage)',
+                            'sepa': 'SEPA-Lastschrift',
+                            'vorkasse': 'Vorkasse / Banküberweisung'
+                        }[paymentMethod] || 'Kreditkarte'"></span>
+                    </div>
+                    <div>
+                        <span class="text-stone-500 block text-[10px] font-mono uppercase tracking-wider">Lieferadresse &amp; Empfänger:</span>
+                        <span class="font-semibold text-stone-900 text-sm mt-0.5 block" x-text="firstName + ' ' + lastName"></span>
+                        <span class="text-stone-600 text-xs block" x-text="address + ', ' + postalCode + ' ' + city + ' (' + country + ')'"></span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-2 border-b border-stone-200 font-serif text-sm">
+                    <span class="flex items-center gap-2 text-stone-800">
+                        <i data-lucide="truck" class="w-4 h-4 text-[#8A1A28]"></i>
+                        <span>Versandpartner:</span>
+                    </span>
+                    <span class="text-emerald-700 font-bold font-mono">DHL Express Deutschland (Kostenlos)</span>
+                </div>
+
+                <!-- Placed items list -->
                 <div class="pt-2 divide-y divide-stone-200" x-show="placedOrderItems && placedOrderItems.length > 0">
-                    <div class="text-[10px] font-bold font-mono uppercase tracking-wider text-stone-500 pb-2 flex justify-between">
+                    <div class="text-[10.5px] font-bold font-mono uppercase tracking-wider text-stone-500 pb-2 flex justify-between">
                         <span>Bestellte Meisterstücke</span>
                         <span x-text="placedOrderDate"></span>
                     </div>
 
                     <template x-for="item in placedOrderItems" :key="'placed-' + item.key">
-                        <div class="py-2.5 flex items-center justify-between text-xs">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <img :src="item.image" class="w-10 h-12 object-cover rounded-lg border border-stone-200 shrink-0">
+                        <div class="py-3 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <img :src="item.image" class="w-12 h-14 object-cover rounded-xl border border-stone-200 shrink-0">
                                 <div class="min-w-0">
-                                    <div class="font-bold text-stone-900 truncate" x-text="item.name"></div>
-                                    <div class="text-[10px] text-stone-500 flex items-center gap-1.5 flex-wrap">
-                                        <span x-show="item.variant" x-text="item.variant"></span>
+                                    <div class="font-bold text-stone-900 truncate text-sm" x-text="item.name"></div>
+                                    <div class="text-[11px] text-stone-500 flex items-center gap-2 flex-wrap mt-0.5">
+                                        <span x-show="item.variant" x-text="item.variant" class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-mono text-[10px]"></span>
                                         <span x-show="item.engraved_name" class="text-[#8A1A28] font-bold" x-text="'Gravur: ' + item.engraved_name"></span>
                                         <span>•</span>
                                         <span class="font-bold text-stone-700" x-text="'Menge: ' + item.quantity"></span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="font-serif font-bold text-stone-900 shrink-0" x-text="formatCurrency(item.price * item.quantity)"></div>
+                            <div class="font-serif font-bold text-stone-900 text-sm shrink-0" x-text="formatCurrency(item.price * item.quantity)"></div>
                         </div>
                     </template>
 
-                    <div class="pt-3 space-y-1.5 text-xs">
+                    <div class="pt-4 space-y-2 text-xs">
                         <div class="flex justify-between text-stone-600">
-                            <span>Zwischensumme:</span>
-                            <span class="font-bold text-stone-900" x-text="formatCurrency(placedOrderSubtotal)"></span>
+                            <span>Warenwert (Netto):</span>
+                            <span class="font-mono" x-text="formatCurrency(placedOrderTotal - (placedOrderTotal * (19 / 119)))"></span>
+                        </div>
+                        <div class="flex justify-between text-stone-600">
+                            <span>Enthaltene 19% MwSt.:</span>
+                            <span class="font-mono text-stone-900 font-semibold" x-text="formatCurrency(placedOrderTotal * (19 / 119))"></span>
                         </div>
                         <div class="flex justify-between text-emerald-700 font-semibold" x-show="placedOrderDiscount > 0">
-                            <span>Rabatt:</span>
-                            <span x-text="'- ' + formatCurrency(placedOrderDiscount)"></span>
+                            <span>Eingelöster Rabatt:</span>
+                            <span class="font-mono" x-text="'- ' + formatCurrency(placedOrderDiscount)"></span>
                         </div>
                         <div class="flex justify-between text-stone-600">
-                            <span>DHL Express Versand:</span>
-                            <span class="font-bold text-emerald-700">Kostenlos (0,00 €)</span>
+                            <span>DHL Express Zustellung:</span>
+                            <span class="font-bold text-emerald-700 font-mono">0,00 € (Inklusive)</span>
                         </div>
-                        <div class="flex justify-between pt-2 border-t border-stone-300 font-serif text-base font-bold text-stone-950">
-                            <span>Gesamtbetrag (inkl. 19% MwSt.):</span>
-                            <span class="text-[#8A1A28] font-bold" x-text="formatCurrency(placedOrderTotal)"></span>
+                        <div class="flex justify-between pt-3 border-t border-stone-300 font-serif text-lg font-bold text-stone-950">
+                            <span>Gesamtbetrag (Brutto):</span>
+                            <span class="text-[#8A1A28]" x-text="formatCurrency(placedOrderTotal)"></span>
                         </div>
                     </div>
                 </div>
@@ -176,19 +231,19 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 no-print">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 no-print">
                 <button 
                     type="button" 
                     @click="window.print()" 
-                    class="w-full sm:w-auto px-5 py-2.5 bg-stone-900 hover:bg-black text-white text-xs uppercase tracking-widest font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    class="w-full sm:w-auto px-6 py-3 bg-stone-900 hover:bg-black text-white text-xs uppercase tracking-widest font-mono font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
-                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <i data-lucide="printer" class="w-4 h-4 text-[#C5A16B]"></i>
                     <span>Bestellbeleg drucken</span>
                 </button>
 
                 <a 
                     href="{{ route('contact') }}" 
-                    class="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 text-xs uppercase tracking-widest font-semibold rounded-xl border border-stone-300 transition-colors flex items-center justify-center gap-2"
+                    class="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-50 text-stone-800 text-xs uppercase tracking-widest font-mono font-semibold rounded-xl border border-stone-300 shadow-xs transition-colors flex items-center justify-center gap-2"
                 >
                     <i data-lucide="message-square" class="w-4 h-4 text-[#8A1A28]"></i>
                     <span>Atelier-Concierge</span>
@@ -196,277 +251,421 @@
 
                 <a 
                     href="{{ route('shop') }}" 
-                    class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-[#240307] to-[#3E0610] text-white text-xs uppercase tracking-widest font-semibold rounded-xl shadow-md border border-[#C5A16B]/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-[#1E0205] to-[#3B050E] text-white text-xs uppercase tracking-widest font-mono font-semibold rounded-xl shadow-md border border-[#C5A16B]/40 hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
-                    Weiter einkaufen
+                    <span>Zum Sortiment</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#C5A16B]"></i>
                 </a>
             </div>
 
         </div>
+    </div>
 
 
-        <!-- =========================================================================
-             ACTIVE CHECKOUT INTERFACE: 2-COLUMN LUXURY GRID
-             ========================================================================= -->
-        <div x-show="!orderPlaced" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- =========================================================================
+         MAIN CHECKOUT FORM WORKSPACE (7 Cols Form + 5 Cols Sticky Summary)
+         ========================================================================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 no-print" x-show="!orderPlaced">
+        
+        <!-- Empty Cart Notice (If accessed directly with empty cart) -->
+        <div 
+            x-show="!$store.cart || $store.cart.count === 0" 
+            x-cloak
+            class="bg-white rounded-3xl border border-[#C5A16B]/30 p-10 text-center max-w-xl mx-auto shadow-sm space-y-4"
+        >
+            <div class="w-16 h-16 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center mx-auto text-stone-400">
+                <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-stone-900">Ihr Warenkorb ist derzeit leer</h2>
+            <p class="text-xs text-stone-600 font-light">
+                Bitte wählen Sie ein handgefertigtes Meisterstück aus unserer Kollektion, um fortzufahren.
+            </p>
+            <div class="pt-2">
+                <a 
+                    href="{{ route('shop') }}" 
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#1E0205] to-[#3B050E] text-white text-xs uppercase tracking-widest font-mono font-bold shadow-md hover:brightness-110 transition-all"
+                >
+                    <span>Kollektionen entdecken</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Active Checkout Grid -->
+        <div 
+            x-show="$store.cart && $store.cart.count > 0"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        >
             
-            <!-- Left Column: Checkout Steps (7 Cols) -->
-            <div class="lg:col-span-7 space-y-6">
+            <!-- Left Column: Order Form (7 Cols) -->
+            <div class="lg:col-span-7 space-y-8">
                 
-                <form @submit.prevent="submitOrder()" class="space-y-6" id="checkout-main-form">
+                <form @submit.prevent="submitOrder()" class="space-y-8">
                     
-                    <!-- STEP 1: Rechnungs- & Lieferadresse (German Standard) -->
-                    <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-7 shadow-sm space-y-5">
+                    <!-- =========================================================
+                         CARD 1: LIEFER- & RECHNUNGSADRESSE
+                         ========================================================= -->
+                    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden transition-all hover:border-[#C5A16B]/40">
                         
-                        <div class="flex items-center justify-between pb-3 border-b border-stone-200">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold">
-                                    1
+                        <!-- Card Header -->
+                        <div class="bg-gradient-to-r from-[#1E0205] to-[#2B040B] text-white px-6 py-4 flex items-center justify-between border-b border-[#C5A16B]/30">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-white/10 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
+                                    01
                                 </span>
-                                <h2 class="font-serif text-base sm:text-lg font-bold text-stone-900">
-                                    Liefer- &amp; Rechnungsadresse
-                                </h2>
+                                <div>
+                                    <h2 class="font-serif text-base font-bold text-white tracking-wide">
+                                        Liefer- &amp; Rechnungsadresse
+                                    </h2>
+                                    <p class="text-[11px] text-stone-300 font-light">
+                                        Versandkostenfrei via DHL Express Deutschland &amp; EU
+                                    </p>
+                                </div>
                             </div>
-                            <span class="text-[11px] text-stone-500 font-mono">Schritt 1 von 2</span>
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#C5A16B]"></i>
                         </div>
 
-                        <!-- Country Selection (Deutschland pre-selected) -->
-                        <div>
-                            <label for="country" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                Land / Region <span class="text-red-500">*</span>
-                            </label>
-                            <select 
-                                id="country" 
-                                x-model="country"
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs font-medium text-stone-900 bg-[#FAF8F5] transition-colors"
-                            >
-                                <option value="Deutschland" selected>Deutschland (Kostenloser DHL Express)</option>
-                                <option value="Österreich">Österreich (Kostenloser DHL Express)</option>
-                                <option value="Schweiz">Schweiz (Zollfrei versichert)</option>
-                                <option value="Niederlande">Niederlande</option>
-                                <option value="Belgien">Belgien</option>
-                                <option value="Luxemburg">Luxemburg</option>
-                                <option value="Frankreich">Frankreich</option>
-                                <option value="Italien">Italien</option>
-                                <option value="Spanien">Spanien</option>
-                            </select>
-                        </div>
-
-                        <!-- Name Fields (Vorname & Nachname) -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Card Body Fields -->
+                        <div class="p-6 sm:p-7 space-y-5">
+                            
+                            <!-- Land / Region -->
                             <div>
-                                <label for="first_name" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    Vorname <span class="text-red-500">*</span>
+                                <label for="checkout-country" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                    <span>Land / Region <span class="text-[#8A1A28]">*</span></span>
+                                    <span class="text-[10px] text-emerald-700 font-normal">Kostenloser DHL Express Versand</span>
+                                </label>
+                                <div class="relative">
+                                    <select 
+                                        id="checkout-country"
+                                        x-model="country" 
+                                        required
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium appearance-none cursor-pointer pr-10"
+                                    >
+                                        @foreach($europeanCountries ?? ['Deutschland', 'Österreich', 'Schweiz'] as $c)
+                                            <option value="{{ $c }}">{{ $c }} (Kostenloser DHL Express)</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center px-3.5 pointer-events-none text-stone-500">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Name Fields (Vorname & Nachname) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="checkout-first-name" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Vorname <span class="text-[#8A1A28]">*</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-first-name"
+                                        type="text" 
+                                        x-model="firstName" 
+                                        required 
+                                        placeholder="z.B. Maximilian" 
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="checkout-last-name" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Nachname <span class="text-[#8A1A28]">*</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-last-name"
+                                        type="text" 
+                                        x-model="lastName" 
+                                        required 
+                                        placeholder="z.B. von Weber" 
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Straße und Hausnummer -->
+                            <div>
+                                <label for="checkout-address" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                    <span>Straße und Hausnummer <span class="text-[#8A1A28]">*</span></span>
+                                    <span class="text-[10px] text-stone-400 font-normal">Packstationen möglich</span>
                                 </label>
                                 <input 
+                                    id="checkout-address"
                                     type="text" 
-                                    id="first_name" 
-                                    x-model="firstName" 
+                                    x-model="address" 
                                     required 
-                                    placeholder="z.B. Maximilian"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
+                                    placeholder="z.B. Maximilianstraße 35" 
+                                    class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                 >
                             </div>
 
+                            <!-- PLZ & Ort -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-4">
+                                    <label for="checkout-postal-code" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Postleitzahl <span class="text-[#8A1A28]">*</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-postal-code"
+                                        type="text" 
+                                        x-model="postalCode" 
+                                        required 
+                                        placeholder="80539" 
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-mono font-medium placeholder-stone-400"
+                                    >
+                                </div>
+                                <div class="sm:col-span-8">
+                                    <label for="checkout-city" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Ort / Stadt <span class="text-[#8A1A28]">*</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-city"
+                                        type="text" 
+                                        x-model="city" 
+                                        required 
+                                        placeholder="z.B. München" 
+                                        list="german-cities-list"
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
+                                    >
+                                    <datalist id="german-cities-list">
+                                        @foreach($germanCities ?? ['München', 'Berlin', 'Frankfurt', 'Hamburg'] as $gc)
+                                            <option value="{{ $gc }}">
+                                        @endforeach
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <!-- E-Mail & Telefon -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="checkout-email" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        E-Mail-Adresse <span class="text-[#8A1A28]">*</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-email"
+                                        type="email" 
+                                        x-model="email" 
+                                        required 
+                                        placeholder="fuer.dhl.tracking@beispiel.de" 
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
+                                    >
+                                    <span class="text-[10px] text-stone-500 mt-1 block">Für DHL Express Tracking &amp; Bestellbeleg</span>
+                                </div>
+                                <div>
+                                    <label for="checkout-phone" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                        <span>Telefonnummer</span>
+                                        <span class="text-[10px] text-stone-400 font-normal">Optional</span>
+                                    </label>
+                                    <input 
+                                        id="checkout-phone"
+                                        type="tel" 
+                                        x-model="phone" 
+                                        placeholder="+49 170 1234567" 
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400 font-mono"
+                                    >
+                                    <span class="text-[10px] text-stone-500 mt-1 block">Für Lieferankündigung bei DHL Express</span>
+                                </div>
+                            </div>
+
+                            <!-- Anmerkung zur Bestellung -->
                             <div>
-                                <label for="last_name" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    Nachname <span class="text-red-500">*</span>
+                                <label for="checkout-notes" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                    <span>Anmerkung zur Bestellung</span>
+                                    <span class="text-[10px] text-stone-400 font-normal">Optional</span>
                                 </label>
-                                <input 
-                                    type="text" 
-                                    id="last_name" 
-                                    x-model="lastName" 
-                                    required 
-                                    placeholder="z.B. von Weber"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
-                                >
-                            </div>
-                        </div>
-
-                        <!-- Street & House Number -->
-                        <div>
-                            <label for="address" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                Straße und Hausnummer <span class="text-red-500">*</span>
-                            </label>
-                            <input 
-                                type="text" 
-                                id="address" 
-                                x-model="address" 
-                                required 
-                                placeholder="z.B. Maximilianstraße 35"
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
-                            >
-                        </div>
-
-                        <!-- Postal Code & City (Standard German format: PLZ & Ort) -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label for="postal_code" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    Postleitzahl <span class="text-red-500">*</span>
-                                </label>
-                                <input 
-                                    type="text" 
-                                    id="postal_code" 
-                                    x-model="postalCode" 
-                                    required 
-                                    placeholder="80539"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 font-mono transition-colors"
-                                >
+                                <textarea 
+                                    id="checkout-notes"
+                                    x-model="orderNotes" 
+                                    rows="2" 
+                                    placeholder="z.B. Paket beim Nachbarn abgeben, Geschenkverpackung gewünscht oder Klingelhinweis..."
+                                    class="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs text-stone-900 transition-all placeholder-stone-400 resize-none"
+                                ></textarea>
                             </div>
 
-                            <div class="sm:col-span-2">
-                                <label for="city" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    Ort / Stadt <span class="text-red-500">*</span>
-                                </label>
-                                <input 
-                                    type="text" 
-                                    id="city" 
-                                    x-model="city" 
-                                    required 
-                                    placeholder="z.B. München"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
-                                >
-                            </div>
-                        </div>
-
-                        <!-- Contact Details: Email & Phone -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-stone-100">
-                            <div>
-                                <label for="email" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    E-Mail-Adresse <span class="text-red-500">*</span>
-                                </label>
-                                <input 
-                                    type="email" 
-                                    id="email" 
-                                    x-model="email" 
-                                    required 
-                                    placeholder="fuer.dhl.tracking@beispiel.de"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
-                                >
-                                <span class="text-[10px] text-stone-500 mt-0.5 block">Für DHL Express Tracking &amp; Bestellbeleg</span>
-                            </div>
-
-                            <div>
-                                <label for="phone" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                    Telefonnummer <span class="text-stone-400 font-normal">(Optional)</span>
-                                </label>
-                                <input 
-                                    type="tel" 
-                                    id="phone" 
-                                    x-model="phone" 
-                                    placeholder="+49 170 1234567"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 font-mono transition-colors"
-                                >
-                                <span class="text-[10px] text-stone-500 mt-0.5 block">Für Lieferavisierung bei DHL Express</span>
-                            </div>
-                        </div>
-
-                        <!-- Order Notes -->
-                        <div class="pt-2 border-t border-stone-100">
-                            <label for="order_notes" class="block text-xs font-mono uppercase tracking-wider font-bold text-stone-700 mb-1">
-                                Anmerkung zur Bestellung <span class="text-stone-400 font-normal">(Optional)</span>
-                            </label>
-                            <input 
-                                type="text" 
-                                id="order_notes" 
-                                x-model="orderNotes" 
-                                placeholder="z.B. Paket beim Nachbarn abgeben oder Klingelhinweis"
-                                class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:border-[#8A1A28] text-xs text-stone-900 bg-white placeholder-stone-400 transition-colors"
-                            >
                         </div>
 
                     </div>
 
 
-                    <!-- STEP 2: Zahlungsmethode wählen (Modern German Standard) -->
-                    <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-7 shadow-sm space-y-4">
+                    <!-- =========================================================
+                         CARD 2: ZAHLUNGSART WÄHLEN
+                         ========================================================= -->
+                    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden transition-all hover:border-[#C5A16B]/40">
                         
-                        <div class="flex items-center justify-between pb-3 border-b border-stone-200">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold">
-                                    2
+                        <!-- Card Header -->
+                        <div class="bg-gradient-to-r from-[#1E0205] to-[#2B040B] text-white px-6 py-4 flex items-center justify-between border-b border-[#C5A16B]/30">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-white/10 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
+                                    02
                                 </span>
-                                <h2 class="font-serif text-base sm:text-lg font-bold text-stone-900">
-                                    Zahlungsart wählen
-                                </h2>
+                                <div>
+                                    <h2 class="font-serif text-base font-bold text-white tracking-wide">
+                                        Zahlungsart wählen
+                                    </h2>
+                                    <p class="text-[11px] text-stone-300 font-light">
+                                        Zertifizierte deutsche &amp; europäische Zahlungsanbieter
+                                    </p>
+                                </div>
                             </div>
-                            <span class="text-[11px] text-stone-500 font-mono">Schritt 2 von 2</span>
+                            <i data-lucide="credit-card" class="w-4 h-4 text-[#C5A16B]"></i>
                         </div>
 
-                        <!-- Payment Method Radio Cards -->
-                        <div class="space-y-3">
+                        <!-- Card Body Payment Options -->
+                        <div class="p-6 sm:p-7 space-y-3.5">
                             
                             <!-- 1. Kreditkarte -->
-                            <label class="p-3.5 rounded-xl border cursor-pointer block transition-all" :class="paymentMethod === 'card' ? 'border-[#8A1A28] bg-[#FAF7F2] shadow-xs ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-white'">
+                            <label 
+                                class="p-4 rounded-xl border-2 cursor-pointer block transition-all"
+                                :class="paymentMethod === 'card' ? 'border-[#8A1A28] bg-gradient-to-r from-[#FAF7F2] to-white shadow-sm ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/60'"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <input type="radio" name="payment_method" value="card" x-model="paymentMethod" class="text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="flex items-center gap-3.5">
+                                        <input 
+                                            type="radio" 
+                                            name="payment_method" 
+                                            value="card" 
+                                            x-model="paymentMethod" 
+                                            class="w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] border-stone-300"
+                                        >
                                         <div>
                                             <span class="font-serif text-xs sm:text-sm font-bold text-stone-900 block">Kreditkarte (Visa, Mastercard, Amex)</span>
-                                            <span class="text-[11px] text-stone-600 block">Sichere 256-Bit SSL-Verschlüsselung mit 3D-Secure</span>
+                                            <span class="text-[11px] text-stone-600 block">Sichere 256-Bit SSL-Verschlüsselung mit 3D-Secure 2.0</span>
                                         </div>
                                     </div>
-                                    <div class="flex items-center gap-1.5 text-stone-500 font-mono text-[10px]">
-                                        <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold">VISA</span>
-                                        <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold">MC</span>
-                                        <span class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold">AMEX</span>
+                                    <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                                        <span class="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold text-stone-700">VISA</span>
+                                        <span class="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold text-stone-700">MC</span>
+                                        <span class="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 font-bold text-stone-700">AMEX</span>
                                     </div>
+                                </div>
+
+                                <!-- Card input fields mockup when selected -->
+                                <div x-show="paymentMethod === 'card'" x-cloak class="mt-4 pt-3.5 border-t border-stone-200 space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                        <div class="sm:col-span-8">
+                                            <input 
+                                                type="text" 
+                                                placeholder="Kartennummer (z.B. 4532 •••• •••• 8892)" 
+                                                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-stone-300 text-xs font-mono text-stone-800 placeholder-stone-400 focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B]"
+                                            >
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <input 
+                                                type="text" 
+                                                placeholder="MM/JJ" 
+                                                class="w-full px-3 py-2.5 rounded-lg bg-white border border-stone-300 text-xs font-mono text-stone-800 placeholder-stone-400 focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B] text-center"
+                                            >
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <input 
+                                                type="text" 
+                                                placeholder="CVC" 
+                                                class="w-full px-3 py-2.5 rounded-lg bg-white border border-stone-300 text-xs font-mono text-stone-800 placeholder-stone-400 focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B] text-center"
+                                            >
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-stone-500 flex items-center gap-1.5 font-light">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Ihre Kartendaten werden durch PCI-DSS Level 1 tokenisiert und zu keinem Zeitpunkt im Klartext gespeichert.
+                                    </span>
                                 </div>
                             </label>
 
                             <!-- 2. PayPal -->
-                            <label class="p-3.5 rounded-xl border cursor-pointer block transition-all" :class="paymentMethod === 'paypal' ? 'border-[#8A1A28] bg-[#FAF7F2] shadow-xs ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-white'">
+                            <label 
+                                class="p-4 rounded-xl border-2 cursor-pointer block transition-all"
+                                :class="paymentMethod === 'paypal' ? 'border-[#8A1A28] bg-gradient-to-r from-[#FAF7F2] to-white shadow-sm ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/60'"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <input type="radio" name="payment_method" value="paypal" x-model="paymentMethod" class="text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="flex items-center gap-3.5">
+                                        <input 
+                                            type="radio" 
+                                            name="payment_method" 
+                                            value="paypal" 
+                                            x-model="paymentMethod" 
+                                            class="w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] border-stone-300"
+                                        >
                                         <div>
                                             <span class="font-serif text-xs sm:text-sm font-bold text-stone-900 block">PayPal</span>
                                             <span class="text-[11px] text-stone-600 block">Bequem und sicher bezahlen mit vollständigem PayPal-Käuferschutz</span>
                                         </div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded bg-[#003087]/10 text-[#003087] font-bold text-xs font-mono">PayPal</span>
+                                    <span class="px-2.5 py-1 rounded bg-[#003087]/10 text-[#003087] font-bold text-xs font-mono border border-[#003087]/20">
+                                        PayPal
+                                    </span>
                                 </div>
                             </label>
 
                             <!-- 3. Klarna -->
-                            <label class="p-3.5 rounded-xl border cursor-pointer block transition-all" :class="paymentMethod === 'klarna' ? 'border-[#8A1A28] bg-[#FAF7F2] shadow-xs ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-white'">
+                            <label 
+                                class="p-4 rounded-xl border-2 cursor-pointer block transition-all"
+                                :class="paymentMethod === 'klarna' ? 'border-[#8A1A28] bg-gradient-to-r from-[#FAF7F2] to-white shadow-sm ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/60'"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <input type="radio" name="payment_method" value="klarna" x-model="paymentMethod" class="text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="flex items-center gap-3.5">
+                                        <input 
+                                            type="radio" 
+                                            name="payment_method" 
+                                            value="klarna" 
+                                            x-model="paymentMethod" 
+                                            class="w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] border-stone-300"
+                                        >
                                         <div>
                                             <span class="font-serif text-xs sm:text-sm font-bold text-stone-900 block">Klarna (Rechnung &amp; Sofort)</span>
-                                            <span class="text-[11px] text-stone-600 block">Erst Meisterstück begutachten, dann entspannt innerhalb von 30 Tagen zahlen</span>
+                                            <span class="text-[11px] text-stone-600 block">Erst Meisterstück begutachten, dann entspannt in 30 Tagen zahlen</span>
                                         </div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded bg-[#FFB3C7]/30 text-stone-900 font-bold text-xs font-mono">Klarna.</span>
+                                    <span class="px-2.5 py-1 rounded bg-[#FFB3C7]/30 text-stone-900 font-bold text-xs font-mono border border-[#FFB3C7]">
+                                        Klarna.
+                                    </span>
                                 </div>
                             </label>
 
                             <!-- 4. SEPA-Lastschrift -->
-                            <label class="p-3.5 rounded-xl border cursor-pointer block transition-all" :class="paymentMethod === 'sepa' ? 'border-[#8A1A28] bg-[#FAF7F2] shadow-xs ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-white'">
+                            <label 
+                                class="p-4 rounded-xl border-2 cursor-pointer block transition-all"
+                                :class="paymentMethod === 'sepa' ? 'border-[#8A1A28] bg-gradient-to-r from-[#FAF7F2] to-white shadow-sm ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/60'"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <input type="radio" name="payment_method" value="sepa" x-model="paymentMethod" class="text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="flex items-center gap-3.5">
+                                        <input 
+                                            type="radio" 
+                                            name="payment_method" 
+                                            value="sepa" 
+                                            x-model="paymentMethod" 
+                                            class="w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] border-stone-300"
+                                        >
                                         <div>
                                             <span class="font-serif text-xs sm:text-sm font-bold text-stone-900 block">SEPA-Lastschrift</span>
-                                            <span class="text-[11px] text-stone-600 block">Direkter, sicherer Bankeinzug von Ihrem europäischen Girokonto</span>
+                                            <span class="text-[11px] text-stone-600 block">Direkter, sicherer Bankeinzug von Ihrem europäischen Girokonto (IBAN)</span>
                                         </div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded bg-stone-100 border border-stone-200 text-stone-800 font-bold text-xs font-mono">SEPA</span>
+                                    <span class="px-2.5 py-1 rounded bg-stone-100 border border-stone-200 text-stone-800 font-bold text-xs font-mono">
+                                        SEPA
+                                    </span>
                                 </div>
                             </label>
 
                             <!-- 5. Vorkasse / Banküberweisung -->
-                            <label class="p-3.5 rounded-xl border cursor-pointer block transition-all" :class="paymentMethod === 'vorkasse' ? 'border-[#8A1A28] bg-[#FAF7F2] shadow-xs ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-white'">
+                            <label 
+                                class="p-4 rounded-xl border-2 cursor-pointer block transition-all"
+                                :class="paymentMethod === 'vorkasse' ? 'border-[#8A1A28] bg-gradient-to-r from-[#FAF7F2] to-white shadow-sm ring-1 ring-[#8A1A28]' : 'border-stone-200 hover:border-stone-300 bg-[#FAF8F5]/60'"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <input type="radio" name="payment_method" value="vorkasse" x-model="paymentMethod" class="text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="flex items-center gap-3.5">
+                                        <input 
+                                            type="radio" 
+                                            name="payment_method" 
+                                            value="vorkasse" 
+                                            x-model="paymentMethod" 
+                                            class="w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] border-stone-300"
+                                        >
                                         <div>
                                             <span class="font-serif text-xs sm:text-sm font-bold text-stone-900 block">Vorkasse / Banküberweisung</span>
-                                            <span class="text-[11px] text-stone-600 block">Direkte Überweisung auf unser deutsches Atelier-Geschäftskonto</span>
+                                            <span class="text-[11px] text-stone-600 block">Überweisung auf unser deutsches Atelier-Geschäftskonto (mit 3% Vorzugsskonto)</span>
                                         </div>
                                     </div>
-                                    <i data-lucide="building-2" class="w-4 h-4 text-stone-500"></i>
+                                    <span class="px-2.5 py-1 rounded bg-stone-100 border border-stone-200 text-stone-800 font-bold text-[11px] font-mono">
+                                        -3% SKONTO
+                                    </span>
                                 </div>
                             </label>
 
@@ -475,65 +674,78 @@
                     </div>
 
 
-                    <!-- STEP 3: Rechtliche Bestätigungen (§ 312j BGB / Button-Lösung) -->
-                    <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-7 shadow-sm space-y-4">
+                    <!-- =========================================================
+                         CARD 3: RECHTLICHE BESTÄTIGUNG & BUTTON-LÖSUNG (§ 312j BGB)
+                         ========================================================= -->
+                    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden p-6 sm:p-7 space-y-5">
                         
-                        <div class="space-y-3">
+                        <div class="space-y-3.5 pb-2">
+                            
                             <!-- Checkbox 1: AGB & Widerrufsbelehrung -->
-                            <label class="flex items-start gap-3 cursor-pointer">
+                            <label class="flex items-start gap-3.5 cursor-pointer group">
                                 <input 
                                     type="checkbox" 
                                     x-model="acceptedTerms" 
                                     required 
-                                    class="mt-1 text-[#8A1A28] focus:ring-[#8A1A28] rounded border-stone-300"
+                                    class="mt-1 w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] rounded border-stone-300 cursor-pointer"
                                 >
                                 <span class="text-xs text-stone-700 leading-relaxed font-light">
-                                    Ich habe die <a href="{{ route('policy.terms') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Allgemeinen Geschäftsbedingungen (AGB)</a> und die <a href="{{ route('policy.returns') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Widerrufsbelehrung</a> gelesen und erkläre mich mit deren Geltung einverstanden. <span class="text-red-500">*</span>
+                                    Ich habe die <a href="{{ route('policy.terms') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Allgemeinen Geschäftsbedingungen (AGB)</a> und die <a href="{{ route('policy.returns') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Widerrufsbelehrung</a> gelesen und erkläre mich mit deren Geltung einverstanden. <span class="text-red-500 font-bold">*</span>
                                 </span>
                             </label>
 
-                            <!-- Checkbox 2: Datenschutz (DSGVO) -->
-                            <label class="flex items-start gap-3 cursor-pointer">
+                            <!-- Checkbox 2: DSGVO Datenschutz -->
+                            <label class="flex items-start gap-3.5 cursor-pointer group">
                                 <input 
                                     type="checkbox" 
                                     x-model="acceptedPrivacy" 
                                     required 
-                                    class="mt-1 text-[#8A1A28] focus:ring-[#8A1A28] rounded border-stone-300"
+                                    class="mt-1 w-4 h-4 text-[#8A1A28] focus:ring-[#8A1A28] rounded border-stone-300 cursor-pointer"
                                 >
                                 <span class="text-xs text-stone-700 leading-relaxed font-light">
-                                    Ich willige in die Verarbeitung meiner Daten gemäß der <a href="{{ route('policy.privacy') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Datenschutzerklärung</a> ein. <span class="text-red-500">*</span>
+                                    Ich willige in die Verarbeitung meiner Daten gemäß der <a href="{{ route('policy.privacy') }}" target="_blank" class="font-semibold text-stone-900 underline hover:text-[#8A1A28]">Datenschutzerklärung</a> ein. <span class="text-red-500 font-bold">*</span>
                                 </span>
                             </label>
+
                         </div>
 
                         <!-- Error Message Alert -->
-                        <div x-show="errorMessage" x-cloak class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+                        <div x-show="errorMessage" x-cloak class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-600"></i>
                             <span x-text="errorMessage"></span>
                         </div>
 
-                        <!-- Button-Lösung (§ 312j Abs. 3 BGB): Legally Mandatory Button Label -->
-                        <button 
-                            type="submit" 
-                            :disabled="isSubmitting || !acceptedTerms || !acceptedPrivacy || ($store.cart && $store.cart.count === 0)"
-                            class="w-full py-4 px-6 bg-gradient-to-r from-[#240307] via-[#4A0714] to-[#240307] hover:from-[#35040B] hover:to-[#35040B] text-white text-sm uppercase tracking-widest font-serif font-bold rounded-xl shadow-lg border border-[#C5A16B]/50 transition-all flex items-center justify-center gap-2.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                            <template x-if="isSubmitting">
-                                <span class="flex items-center gap-2">
-                                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#E5C287]"></i>
-                                    <span>Bestellung wird übermittelt...</span>
-                                </span>
-                            </template>
-                            <template x-if="!isSubmitting">
-                                <span class="flex items-center gap-2">
-                                    <i data-lucide="lock" class="w-4 h-4 text-[#E5C287]"></i>
-                                    <span>Zahlungspflichtig bestellen</span>
-                                </span>
-                            </template>
-                        </button>
+                        <!-- BUTTON-LÖSUNG (§ 312j Abs. 3 BGB): Gesetzlich bindender Button -->
+                        <div class="pt-2">
+                            <button 
+                                type="submit" 
+                                :disabled="isSubmitting"
+                                class="w-full py-4 sm:py-5 px-6 bg-gradient-to-r from-[#180205] via-[#3E0610] to-[#180205] hover:from-[#2A040B] hover:to-[#2A040B] text-[#FAF7F2] text-sm uppercase tracking-widest font-serif font-bold rounded-xl shadow-xl shadow-[#180205]/20 border border-[#C5A16B]/60 hover:border-[#E5C287] transition-all flex items-center justify-center gap-3 active:scale-[0.98] cursor-pointer"
+                            >
+                                <template x-if="isSubmitting">
+                                    <span class="flex items-center gap-2">
+                                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-[#E5C287]"></i>
+                                        <span>Bestellung wird übermittelt...</span>
+                                    </span>
+                                </template>
+                                <template x-if="!isSubmitting">
+                                    <span class="flex items-center gap-2.5">
+                                        <i data-lucide="lock" class="w-4 h-4 text-[#E5C287]"></i>
+                                        <span>Zahlungspflichtig bestellen</span>
+                                    </span>
+                                </template>
+                            </button>
+                        </div>
 
-                        <p class="text-[10px] text-stone-500 text-center leading-snug">
-                            Mit Klick auf „Zahlungspflichtig bestellen“ schließen Sie einen rechtsverbindlichen Kaufvertrag ab. Widerrufsfrist: 30 Tage.
-                        </p>
+                        <!-- German legal reassurance -->
+                        <div class="text-center space-y-1">
+                            <p class="text-[10.5px] text-stone-500 leading-snug">
+                                Mit Klick auf <strong>„Zahlungspflichtig bestellen“</strong> schließen Sie einen rechtsverbindlichen Kaufvertrag ab.
+                            </p>
+                            <p class="text-[10px] text-stone-400 font-mono">
+                                Widerrufsfrist: 30 Tage europäische Manufaktur-Garantie • Kostenloser Rückversand via DHL
+                            </p>
+                        </div>
 
                     </div>
 
@@ -542,107 +754,167 @@
             </div>
 
 
-            <!-- Right Column: Bestellübersicht (Order Summary Sidebar - 5 Cols) -->
-            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-5 sticky top-24">
+            <!-- =========================================================
+                 RIGHT COLUMN: BESTELLÜBERSICHT (STICKY SUMMARY - 5 COLS)
+                 ========================================================= -->
+            <aside class="lg:col-span-5 sticky top-24 space-y-5">
                 
-                <h3 class="font-serif text-base font-bold text-stone-900 uppercase tracking-wider pb-3 border-b border-stone-200 flex items-center justify-between">
-                    <span>Ihre Bestellung</span>
-                    <span class="text-xs font-mono text-stone-500 font-normal">
-                        (<span x-text="$store.cart ? $store.cart.count : 0"></span> Meisterstücke)
-                    </span>
-                </h3>
+                <div class="bg-white rounded-2xl border border-stone-200/90 shadow-md p-6 sm:p-7 relative overflow-hidden">
+                    <!-- Gold Top Accent Border -->
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#1E0205] via-[#C5A16B] to-[#1E0205]"></div>
 
-                <!-- Cart Items List (Compact Scrollable) -->
-                <div class="space-y-3.5 max-h-72 overflow-y-auto divide-y divide-stone-100 pr-1 scrollbar-thin">
-                    <template x-for="item in ($store.cart ? $store.cart.items : [])" :key="'checkout-' + item.key">
-                        <div class="pt-3.5 first:pt-0 flex items-center gap-3">
-                            <div class="relative w-14 h-16 rounded-xl bg-stone-100 border border-stone-200 overflow-hidden shrink-0">
-                                <img :src="item.image" :alt="item.name" class="w-full h-full object-cover">
-                                <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#38050E] text-[#E5C287] text-[10px] font-mono font-bold flex items-center justify-center border border-white" x-text="item.quantity"></span>
-                            </div>
-                            <div class="min-w-0 flex-1 text-xs">
-                                <h4 class="font-serif font-bold text-stone-900 truncate" x-text="item.name"></h4>
-                                <div class="text-[10.5px] text-stone-500 flex items-center gap-1.5 flex-wrap mt-0.5">
-                                    <span x-show="item.variant" x-text="item.variant"></span>
-                                    <span x-show="item.engraved_name" class="text-[#8A1A28] font-bold" x-text="'Gravur: ' + item.engraved_name"></span>
+                    <!-- Summary Header -->
+                    <div class="pb-4 border-b border-stone-200 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-stone-900 tracking-tight">
+                                Ihre Bestellung
+                            </h3>
+                            <p class="text-[11px] text-stone-500 font-light">
+                                Handgefertigte Meisterstücke
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#C5A16B]/40 text-[#8A1A28] font-mono text-xs font-bold">
+                            <span x-text="$store.cart ? $store.cart.count : 0"></span> Stück
+                        </span>
+                    </div>
+
+                    <!-- Cart Items List -->
+                    <div class="py-4 space-y-3.5 max-h-72 overflow-y-auto divide-y divide-stone-100 pr-1">
+                        <template x-for="item in ($store.cart ? $store.cart.items : [])" :key="'checkout-' + item.key">
+                            <div class="pt-3.5 first:pt-0 flex items-center gap-3.5">
+                                <div class="relative w-14 h-16 rounded-xl bg-stone-100 border border-stone-200 overflow-hidden shrink-0">
+                                    <img :src="item.image" :alt="item.name" class="w-full h-full object-cover">
+                                    <span class="absolute top-0 right-0 w-4 h-4 bg-[#1E0205] text-[#E5C287] rounded-bl text-[9px] font-mono font-bold flex items-center justify-center" x-text="item.quantity"></span>
                                 </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 truncate" x-text="item.name"></h4>
+                                    <div class="text-[10.5px] text-stone-500 mt-0.5 space-y-0.5">
+                                        <div x-show="item.variant" class="font-light" x-text="item.variant"></div>
+                                        <div x-show="item.engraved_name" class="text-[#8A1A28] font-semibold flex items-center gap-1">
+                                            <span>Gravur:</span>
+                                            <span x-text="item.engraved_name"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="font-serif font-bold text-stone-900 text-xs sm:text-sm shrink-0" x-text="$store.cart.formatPrice(item.price * item.quantity)"></div>
                             </div>
-                            <div class="font-serif font-bold text-sm text-stone-900 shrink-0">
-                                <span x-text="formatCurrency(item.price * item.quantity)"></span>
+                        </template>
+                    </div>
+
+                    <!-- Voucher / Gutscheincode Input -->
+                    <div class="py-4 border-t border-b border-stone-200">
+                        <label for="checkout-coupon" class="block text-[10.5px] font-mono uppercase tracking-wider text-stone-600 font-semibold mb-1.5">
+                            Gutscheincode / Rabatt
+                        </label>
+                        <div class="flex gap-2">
+                            <input 
+                                id="checkout-coupon"
+                                type="text" 
+                                x-ref="couponCode"
+                                placeholder="Gutscheincode eingeben" 
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-300 text-xs uppercase font-mono tracking-wider focus:bg-white focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B]"
+                            >
+                            <button 
+                                type="button" 
+                                @click="applyCouponCode($refs.couponCode.value)"
+                                class="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-[#1E0205] text-[#FAF7F2] text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                            >
+                                Einlösen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Financial Price Calculation -->
+                    <div class="pt-4 space-y-2.5 text-xs text-stone-700">
+                        
+                        <div class="flex justify-between">
+                            <span class="text-stone-600">Warenwert (Zwischensumme):</span>
+                            <span class="font-mono text-stone-900 font-semibold" x-text="$store.cart ? $store.cart.formatPrice($store.cart.subtotal) : '0,00 €'"></span>
+                        </div>
+
+                        <!-- Discount Line -->
+                        <div class="flex justify-between text-emerald-700 font-semibold" x-show="$store.cart && $store.cart.discount > 0">
+                            <span>Eingelöster Rabatt:</span>
+                            <span class="font-mono" x-text="'- ' + $store.cart.formatPrice($store.cart.discount)"></span>
+                        </div>
+
+                        <!-- DHL Express Free Shipping -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-stone-600 flex items-center gap-1.5">
+                                <i data-lucide="truck" class="w-3.5 h-3.5 text-stone-500"></i>
+                                <span>DHL Express Versand:</span>
+                            </span>
+                            <span class="font-mono font-bold text-emerald-700">Kostenlos (0,00 €)</span>
+                        </div>
+
+                        <!-- Final Total -->
+                        <div class="pt-3 border-t border-stone-200">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-serif text-base font-bold text-stone-950">Gesamtbetrag:</span>
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-[#8A1A28]" x-text="$store.cart ? $store.cart.formatPrice($store.cart.total) : '0,00 €'"></span>
+                            </div>
+                            <div class="text-right text-[10.5px] text-stone-500 mt-1 font-mono">
+                                <span>Enthält 19% MwSt. (</span><span x-text="$store.cart ? $store.cart.formatPrice($store.cart.vatAmount) : '0,00 €'"></span><span>)</span>
                             </div>
                         </div>
-                    </template>
+
+                    </div>
+
+                    <!-- Delivery & Guarantee Micro Strip -->
+                    <div class="mt-5 pt-4 border-t border-stone-200 space-y-2 text-[11px] text-stone-600 font-light">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                            <span>DHL Express Lieferung in <strong>1–2 Werktagen</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B] shrink-0"></i>
+                            <span>30 Tage uneingeschränktes Rückgaberecht</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 text-[#1E0205] shrink-0"></i>
+                            <span>End-to-End SSL 256-Bit &amp; DSGVO geschützt</span>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Coupon / Gutscheincode Input -->
-                <div class="pt-3 border-t border-stone-200" x-data="{ couponInput: '' }">
-                    <div class="flex gap-2">
-                        <input 
-                            type="text" 
-                            x-model="couponInput" 
-                            placeholder="Gutscheincode"
-                            class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs text-stone-900 uppercase font-mono placeholder-stone-400 focus:border-[#8A1A28] focus:ring-1 focus:ring-[#8A1A28]"
+                <!-- Direct Atelier Help Box -->
+                <div class="bg-gradient-to-br from-[#1E0205] via-[#2A050D] to-[#120103] text-white p-5 rounded-2xl border border-[#C5A16B]/30 shadow-md">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#E5C287] font-bold">
+                            Atelier Concierge Hotline
+                        </span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <p class="text-xs text-stone-300 font-light mb-3">
+                        Haben Sie Fragen zu Gürtelmaßen, Lederpflege oder DHL Tracking?
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a 
+                            href="{{ route('contact') }}" 
+                            class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#FAF7F2] text-xs font-medium border border-white/20 transition-all flex items-center gap-1.5"
                         >
-                        <button 
-                            type="button" 
-                            @click="applyCouponCode(couponInput)" 
-                            class="px-4 py-2 bg-stone-900 hover:bg-black text-white text-xs font-mono font-bold uppercase rounded-xl transition-colors cursor-pointer"
+                            <i data-lucide="phone" class="w-3 h-3 text-[#C5A16B]"></i>
+                            <span>München Desk</span>
+                        </a>
+                        <a 
+                            href="https://wa.me/493089652410?text=Guten%20Tag%20Maison%20MEHAAJ,%20ich%20habe%20eine%20Frage%20zu%20meiner%20Bestellung." 
+                            target="_blank" 
+                            rel="noopener"
+                            class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:brightness-110 text-white text-xs font-bold transition-all flex items-center gap-1.5"
                         >
-                            Einlösen
-                        </button>
+                            <i data-lucide="message-square" class="w-3 h-3"></i>
+                            <span>WhatsApp</span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Price Breakdown (Legal German Standards) -->
-                <div class="space-y-2 pt-3 border-t border-stone-200 text-xs text-stone-700">
-                    
-                    <div class="flex justify-between">
-                        <span>Warenwert (Zwischensumme):</span>
-                        <span class="font-semibold text-stone-900" x-text="formatCurrency($store.cart ? $store.cart.subtotal : 0)"></span>
-                    </div>
-
-                    <div class="flex justify-between text-emerald-700 font-semibold" x-show="$store.cart && $store.cart.discount > 0">
-                        <span>Aktionsrabatt:</span>
-                        <span x-text="'- ' + formatCurrency($store.cart.discount)"></span>
-                    </div>
-
-                    <div class="flex justify-between">
-                        <span>DHL Express Versand (DE &amp; EU):</span>
-                        <span class="font-bold text-emerald-700">Kostenlos (0,00 €)</span>
-                    </div>
-
-                    <div class="pt-2.5 border-t border-stone-200 flex justify-between items-baseline text-base font-bold text-stone-950 font-serif">
-                        <span>Gesamtbetrag:</span>
-                        <span class="text-xl text-[#8A1A28] font-bold" x-text="formatCurrency($store.cart ? $store.cart.total : 0)"></span>
-                    </div>
-
-                    <div class="text-[10.5px] text-stone-500 text-right leading-tight">
-                        Enthält 19% MwSt. (<span x-text="formatCurrency($store.cart ? $store.cart.vatAmount : 0)"></span>)
-                    </div>
-
-                </div>
-
-                <!-- German Reassurance Protocol -->
-                <div class="pt-4 border-t border-stone-200 space-y-2 text-[11px] text-stone-600">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#8A1A28]"></i>
-                        <span>DHL Express Lieferung in 1–2 Werktagen</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-[#8A1A28]"></i>
-                        <span>30 Tage uneingeschränktes Rückgaberecht</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="lock" class="w-4 h-4 text-[#8A1A28]"></i>
-                        <span>End-to-End SSL 256-Bit &amp; DSGVO geschützt</span>
-                    </div>
-                </div>
-
-            </div>
+            </aside>
 
         </div>
 
-    </div>
+    </main>
+
 </div>
 
 @push('scripts')
@@ -680,7 +952,6 @@ function checkoutForm() {
             if (!code || !code.trim()) return;
             const clean = code.trim().toUpperCase();
             if (window.Alpine && Alpine.store('cart')) {
-                // Apply coupon logic
                 Alpine.store('cart').applyCoupon(clean, 10, 'Aktionsrabatt');
             }
         },
@@ -689,7 +960,7 @@ function checkoutForm() {
             this.errorMessage = '';
 
             if (!this.acceptedTerms || !this.acceptedPrivacy) {
-                this.errorMessage = 'Bitte stimmen Sie den AGB, der Widerrufsbelehrung und der Datenschutzerklärung zu.';
+                this.errorMessage = 'Bitte stimmen Sie den Allgemeinen Geschäftsbedingungen (AGB), der Widerrufsbelehrung und der Datenschutzerklärung zu.';
                 return;
             }
 

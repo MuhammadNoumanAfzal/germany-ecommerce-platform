@@ -49,13 +49,13 @@
   }
 
   .mehaaj-hero-slider {
-    min-height: 560px;
-    height: clamp(560px, 80vh, 720px);
+    min-height: 620px;
+    height: clamp(620px, 86vh, 840px);
   }
   @media (min-width: 1024px) {
     .mehaaj-hero-slider {
-      min-height: 640px;
-      height: clamp(640px, 82vh, 760px);
+      min-height: 720px;
+      height: clamp(720px, 90vh, 920px);
     }
   }
 

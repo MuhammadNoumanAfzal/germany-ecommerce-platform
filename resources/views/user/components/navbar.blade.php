@@ -53,7 +53,7 @@
     :class="{
         'fixed top-0 left-0 right-0': isHome,
         'sticky top-0': !isHome,
-        'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white border-b border-white/10': isHome && !isScrolled,
+        'bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white border-b border-transparent': isHome && !isScrolled,
         'bg-white/95 dark:bg-[#161210]/95 backdrop-blur-md shadow-xs border-b border-ivory-300/80 dark:border-white/10 text-espresso-900 dark:text-[#F7F4EE]': !isHome || isScrolled
     }"
 >

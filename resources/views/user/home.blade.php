@@ -96,7 +96,7 @@
     @touchstart.passive="handleTouchStart($event)"
     @touchend.passive="handleTouchEnd($event)"
     class="relative w-full overflow-hidden bg-espresso-950 text-ivory select-none mehaaj-hero-slider"
-    style="min-height: 560px; height: clamp(560px, 80vh, 740px);"
+    style="min-height: 620px; height: clamp(620px, 88vh, 900px);"
 >
     <!-- ================= SLIDE 1: BROWN SWISS DUAL-TONE LUXURY (LCP HERO ELEMENT) ================= -->
     <div 

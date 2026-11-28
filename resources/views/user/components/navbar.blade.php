@@ -1,5 +1,4 @@
 <header 
-    class="no-print print:hidden"
     x-data="{ 
         mobileMenuOpen: false, 
         searchOpen: false, 
@@ -50,7 +49,7 @@
         isHome: {{ request()->routeIs('home') ? 'true' : 'false' }}
     }" 
     @scroll.window="isScrolled = (window.pageYOffset > 25)"
-    class="transition-all duration-300 w-full z-40"
+    class="transition-all duration-300 w-full z-40 no-print print:hidden"
     :class="{
         'fixed top-0 left-0 right-0': isHome,
         'sticky top-0': !isHome,

@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  [x-cloak] {
+    display: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #121212;
+    background-color: #FAF9F6;
+  }
+
+  ::selection {
+    background-color: #C5A16B;
+    color: #0A0A0A;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Custom luxury utility classes */
+@layer utilities {
+  .bg-leather-radial {
+    background: radial-gradient(circle at 50% 30%, rgba(197, 161, 107, 0.08) 0%, rgba(18, 18, 18, 0.02) 100%);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #C5A16B 0%, #D8BC91 50%, #A58047 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .border-gold-subtle {
+    border-color: rgba(197, 161, 107, 0.3);
+  }
+
+  .mehaaj-hero-slider {
+    min-height: 560px;
+    height: clamp(560px, 80vh, 720px);
+  }
+  @media (min-width: 1024px) {
+    .mehaaj-hero-slider {
+      min-height: 640px;
+      height: clamp(640px, 82vh, 760px);
+    }
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ========================================================
+   SCROLL REVEAL ANIMATIONS
+   ======================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger Delays */
+.delay-75 { transition-delay: 75ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-225 { transition-delay: 225ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-450 { transition-delay: 450ms; }
+.delay-600 { transition-delay: 600ms; }
+
+/* Gentle floating animation */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 35s linear infinite;
+}
+
+@keyframes pulseGold {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.04); }
+}
+
+.animate-pulse-gold {
+  animation: pulseGold 4s ease-in-out infinite;
+}
+
+@keyframes heroProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-hero-progress {
+  animation: heroProgress 9s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-gentle-float, .animate-slow-spin, .animate-pulse-gold {
+    animation: none !important;
+  }
+}
+
+/* ========================================================
+   CUSTOM LUXURY SWEETALERT2 STYLES
+   ======================================================== */
+.swal2-popup.byzunash-swal-popup {
+  background: #121212 !important;
+  color: #FAF9F6 !important;
+  border: 1px solid rgba(197, 161, 107, 0.4) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 25px -5px rgba(197, 161, 107, 0.25) !important;
+  padding: 2rem 1.75rem !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}
+
+.swal2-title.byzunash-swal-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.swal2-html-container.byzunash-swal-html {
+  color: #D4CDC0 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+  font-weight: 300 !important;
+}
+
+.swal2-actions {
+  margin-top: 1.5rem !important;
+  gap: 0.75rem !important;
+}
+
+.byzunash-swal-confirm-btn {
+  background-color: #C5A16B !important;
+  color: #0A0A0A !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: 0.5rem !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(197, 161, 107, 0.3) !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.byzunash-swal-confirm-btn:hover {
+  background-color: #D8BC91 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(197, 161, 107, 0.45) !important;
+}
+
+.byzunash-swal-cancel-btn {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #FAF9F6 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.byzunash-swal-cancel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+}
+
+/* Position SweetAlert top toasts cleanly below sticky header */
+.swal2-container.swal2-top-end,
+.swal2-container.swal2-top,
+.swal2-container.swal2-top-right {
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 9999999 !important;
+}
+
+.swal2-popup.byzunash-swal-toast {
+  background: #121212 !important;
+  color: #FAF9F6 !important;
+  border: 1px solid rgba(197, 161, 107, 0.45) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.9), 0 0 25px -5px rgba(197, 161, 107, 0.25) !important;
+  padding: 0.85rem 1.25rem !important;
+}
+
+.swal2-popup.byzunash-swal-toast .swal2-title {
+  color: #FFFFFF !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: #C5A16B !important;
+  color: #C5A16B !important;
+}
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: #C5A16B !important;
+}
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(197, 161, 107, 0.3) !important;
+}
+
+/* ========================================================
+   BY ZUNASH BESPOKE WARM DARK ATELIER THEME
+   (Organic Smoked Espresso & Champagne Gold - Not Harsh Black)
+   ======================================================== */
+html.dark {
+  color-scheme: dark;
+  background-color: #161210;
+  color: #F7F4EE;
+}
+
+html.dark body {
+  background-color: #161210;
+  color: #F7F4EE;
+}
+
+/* Card & Surface Overrides */
+html.dark .bg-white {
+  background-color: #1E1815 !important;
+}
+
+html.dark .bg-ivory-50,
+html.dark .bg-ivory,
+html.dark .bg-ivory-100,
+html.dark [class*="bg-ivory-50"],
+html.dark [class*="bg-ivory-100"] {
+  background-color: #1E1714 !important;
+}
+
+html.dark .bg-ivory-200,
+html.dark [class*="bg-ivory-200"] {
+  background-color: #241C18 !important;
+}
+
+html.dark .bg-ivory-300,
+html.dark [class*="bg-ivory-300"] {
+  background-color: #2F241F !important;
+}
+
+/* Light warm sections & canvas overrides */
+html.dark [class*="bg-[#FAF7F2]"],
+html.dark [class*="bg-[#FAF8F5]"],
+html.dark [class*="bg-[#FAF9F5]"],
+html.dark [class*="bg-[#F7F5F0]"],
+html.dark [class*="bg-[#FAF7F0]"],
+html.dark .bg-warm-canvas {
+  background-color: #191411 !important;
+  color: #F7F4EE !important;
+}
+
+/* Header & Sticky Navigation in Dark Mode */
+html.dark header,
+html.dark header.sticky,
+html.dark header > div {
+  background-color: #161210 !important;
+  color: #F7F4EE !important;
+}
+
+html.dark header nav a,
+html.dark header nav button,
+html.dark header .nav-link,
+html.dark header button:not(.bg-gold):not([class*="bg-gold"]) {
+  color: #E8E0D4 !important;
+}
+
+html.dark header nav a:hover,
+html.dark header nav button:hover,
+html.dark header button:not(.bg-gold):not([class*="bg-gold"]):hover {
+  color: #C5A16B !important;
+}
+
+/* Headings & Text Color */
+html.dark .text-espresso-900,
+html.dark .text-espresso-950,
+html.dark .text-espresso {
+  color: #F7F4EE !important;
+}
+
+html.dark .text-espresso-800 {
+  color: #E8E0D4 !important;
+}
+
+html.dark .text-espresso-700 {
+  color: #D6CCC0 !important;
+}
+
+html.dark .text-muted,
+html.dark .text-muted-dark {
+  color: #A39786 !important;
+}
+
+html.dark .text-muted-light {
+  color: #8C8070 !important;
+}
+
+/* Borders & Dividers */
+html.dark .border-ivory-200,
+html.dark .border-ivory-300,
+html.dark .border-ivory-300\/80 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Form Controls & Inputs */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="search"],
+html.dark input[type="tel"],
+html.dark input[type="number"],
+html.dark textarea,
+html.dark select {
+  background-color: #241C18 !important;
+  color: #F7F4EE !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8C8070 !important;
+}
+
+/* Shadow elevation for dark theme */
+html.dark .shadow-xs,
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-xl {
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Mega-Menu in Dark Mode */
+html.dark .byzunash-mega-menu,
+html.dark header div[x-show="collectionsOpen"] {
+  background-color: #1A1411 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .byzunash-mega-menu a,
+html.dark header div[x-show="collectionsOpen"] a {
+  color: #E8E0D4 !important;
+}
+
+html.dark .byzunash-mega-menu h4,
+html.dark header div[x-show="collectionsOpen"] h4 {
+  color: #F7F4EE !important;
+}
+
+/* ========================================================
+   MASS-MARKET COMPARISON CARD (Always Crisp Dark Text on Warm Light Surface)
+   ======================================================== */
+.mass-market-card,
+html.dark .mass-market-card {
+  background-color: #EDE8E1 !important;
+  border-color: #D5CDC2 !important;
+  color: #1A120B !important;
+}
+
+.mass-market-card h3,
+html.dark .mass-market-card h3 {
+  color: #120E0C !important;
+}
+
+.mass-market-card p,
+html.dark .mass-market-card p {
+  color: #5C4F45 !important;
+}
+
+.mass-market-card ul,
+.mass-market-card li,
+.mass-market-card span,
+html.dark .mass-market-card ul,
+html.dark .mass-market-card li,
+html.dark .mass-market-card span {
+  color: #2C221C !important;
+}
+
+.mass-market-card strong,
+html.dark .mass-market-card strong {
+  color: #120E0C !important;
+}
+
+.mass-market-card .badge,
+html.dark .mass-market-card .badge {
+  background-color: #DDD4C8 !important;
+  color: #4A3E37 !important;
+}
+
+.mass-market-card .badge i,
+html.dark .mass-market-card .badge i {
+  color: #786A5E !important;
+}
+
+.mass-market-card [data-lucide="x"],
+html.dark .mass-market-card [data-lucide="x"] {
+  color: #DC2626 !important;
+}
+
+
+

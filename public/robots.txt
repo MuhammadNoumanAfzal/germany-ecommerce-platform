@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Allow: /shop
+Allow: /deals
+Allow: /deals/
+Allow: /category/
+Allow: /product/
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /reviews
+Allow: /policies/
+Allow: /images/
+
+# Disallow admin control panel, cart, checkout, customer private states, API & search
+Disallow: /admin
+Disallow: /admin/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /wishlist
+Disallow: /search
+Disallow: /api/
+
+# Host & Dynamic Sitemaps
+Host: byzunash.com
+Sitemap: https://byzunash.com/sitemap.xml

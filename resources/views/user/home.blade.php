@@ -457,21 +457,25 @@
     }"
     @mouseenter="isHovered = true"
     @mouseleave="isHovered = false"
-    class="pt-4 pb-5 sm:pt-4 sm:pb-5 lg:pt-5 lg:pb-5 bg-[#FAF8F5] dark:bg-[#140F0D] overflow-hidden border-b border-[#EAE4DC] dark:border-white/10"
+    class="pt-5 pb-6 sm:pt-6 sm:pb-7 lg:pt-7 lg:pb-8 bg-gradient-to-br from-[#240307] via-[#3A060D] to-[#160205] text-ivory border-y border-[#70101D]/70 relative overflow-hidden"
 >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Ambient Atmospheric Red Glows -->
+    <div class="absolute -top-36 -left-20 w-[450px] h-[450px] bg-[#8B0000]/25 rounded-full blur-[110px] pointer-events-none"></div>
+    <div class="absolute -bottom-36 -right-20 w-[450px] h-[450px] bg-[#660B14]/35 rounded-full blur-[110px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Header with Title, View All Link & Navigation Controls -->
         <div class="flex items-center justify-between mb-2.5 sm:mb-3.5 reveal gap-3">
             <div>
                 <div class="inline-flex items-center gap-1.5 mb-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-crimson-700 dark:text-gold-400">Curated Editions</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E31B23] animate-pulse"></span>
+                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-gold-300">Curated Editions</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 dark:text-ivory tracking-tight leading-tight">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
                     The Leather Universes
                 </h2>
-                <p class="text-xs text-espresso-700/80 dark:text-ivory-400 font-light mt-0.5 line-clamp-1 hidden sm:block">
+                <p class="text-xs text-ivory-200/90 font-light mt-0.5 line-clamp-1 hidden sm:block">
                     Explore sculpted silhouettes crafted for trans-continental journeys and pocket distinction.
                 </p>
             </div>
@@ -480,7 +484,7 @@
             <div class="flex items-center gap-2.5">
                 <a 
                     href="{{ route('shop') }}" 
-                    class="text-[11px] uppercase tracking-wider font-bold text-espresso-900 dark:text-gold-300 hover:text-crimson-600 dark:hover:text-gold transition-colors flex items-center gap-1 py-1.5 px-3 sm:px-4 rounded-full border border-espresso-950/15 dark:border-white/15 hover:border-crimson-600/30 dark:hover:border-gold/40 hover:bg-white dark:hover:bg-white/5 group shadow-xs whitespace-nowrap"
+                    class="text-[11px] uppercase tracking-wider font-bold text-gold-300 hover:text-white transition-colors flex items-center gap-1 py-1.5 px-3 sm:px-4 rounded-full border border-gold/40 hover:border-gold hover:bg-gold/15 group shadow-xs whitespace-nowrap"
                 >
                     <span>View All</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
@@ -491,7 +495,7 @@
                         type="button" 
                         @click="scrollPrev()" 
                         :disabled="!canScrollPrev" 
-                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-espresso-950/20 bg-white dark:bg-[#1A1411] text-espresso-900 dark:text-ivory flex items-center justify-center transition-all duration-200 shadow-xs focus:outline-none disabled:opacity-25 disabled:cursor-not-allowed hover:not-disabled:bg-crimson-600 hover:not-disabled:text-white hover:not-disabled:border-crimson-600 active:scale-95 cursor-pointer"
+                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-gold/30 bg-white/10 text-ivory flex items-center justify-center transition-all duration-200 shadow-xs focus:outline-none disabled:opacity-25 disabled:cursor-not-allowed hover:not-disabled:bg-gold hover:not-disabled:text-espresso-950 hover:not-disabled:border-gold active:scale-95 cursor-pointer"
                         aria-label="Previous categories"
                     >
                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -500,7 +504,7 @@
                         type="button" 
                         @click="scrollNext()" 
                         :disabled="!canScrollNext" 
-                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-espresso-950/20 bg-white dark:bg-[#1A1411] text-espresso-900 dark:text-ivory flex items-center justify-center transition-all duration-200 shadow-xs focus:outline-none disabled:opacity-25 disabled:cursor-not-allowed hover:not-disabled:bg-crimson-600 hover:not-disabled:text-white hover:not-disabled:border-crimson-600 active:scale-95 cursor-pointer"
+                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-gold/30 bg-white/10 text-ivory flex items-center justify-center transition-all duration-200 shadow-xs focus:outline-none disabled:opacity-25 disabled:cursor-not-allowed hover:not-disabled:bg-gold hover:not-disabled:text-espresso-950 hover:not-disabled:border-gold active:scale-95 cursor-pointer"
                         aria-label="Next categories"
                     >
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -1392,25 +1396,25 @@
             </div>
 
             <!-- Bottom Luxury Assurance Strip -->
-            <div class="mt-4 sm:mt-5 p-3 sm:p-3.5 rounded-xl bg-white dark:bg-[#1C1613] border border-[#EAE4DC] dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5 text-xs text-black/80 dark:text-ivory-300">
+            <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#240307] via-[#3A060D] to-[#160205] border border-[#70101D]/70 shadow-lg flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5 text-xs text-white">
                     <span class="inline-flex items-center gap-1.5 font-medium">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-gold"></i>
                         <span>100% Genuine Full-Grain Hides</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-medium">
-                        <i data-lucide="truck" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
+                        <i data-lucide="truck" class="w-4 h-4 text-gold"></i>
                         <span>Fast Tracked Dispatch across Europe</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-medium">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-crimson-600 dark:text-gold"></i>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-gold"></i>
                         <span>30-Day European Guarantee</span>
                     </span>
                 </div>
 
                 <a 
                     href="{{ route('reviews') }}" 
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-espresso-950 dark:bg-gold text-white dark:text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider hover:bg-crimson-700 dark:hover:bg-gold-light transition-colors shadow-xs flex-shrink-0"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider transition-all shadow-md flex-shrink-0 hover:scale-105"
                 >
                     <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
                     <span>Share Your Experience</span>
@@ -1632,17 +1636,17 @@
         </div>
 
         <!-- Bottom Community Strip -->
-        <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div class="mt-4 sm:mt-5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#240307] via-[#3A060D] to-[#160205] border border-[#70101D]/70 shadow-lg flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-crimson-600/10 dark:bg-crimson-900/30 text-crimson-700 dark:text-gold-300 flex items-center justify-center border border-crimson-200 dark:border-crimson-800/40 shadow-xs flex-shrink-0 p-2">
+                <div class="w-9 h-9 rounded-xl bg-white/10 text-gold flex items-center justify-center border border-gold/30 shadow-xs flex-shrink-0 p-2">
                     <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </div>
                 <div>
-                    <span class="font-serif text-xs sm:text-sm font-bold text-black dark:text-ivory block leading-tight">
+                    <span class="font-serif text-xs sm:text-sm font-bold text-white block leading-tight">
                         Join the Maison MEHAAJ Circle on Instagram
                     </span>
-                    <span class="text-[11px] text-black/65 dark:text-ivory-400 font-light">
-                        Tag <strong class="font-semibold text-crimson-700 dark:text-gold">#MehaajLuxury</strong> or <strong class="font-semibold text-crimson-700 dark:text-gold">#LuxuryInYourPocket</strong> to be featured in our European chronicle.
+                    <span class="text-[11px] text-ivory-200/90 font-light">
+                        Tag <strong class="font-semibold text-gold">#MehaajLuxury</strong> or <strong class="font-semibold text-gold">#LuxuryInYourPocket</strong> to be featured in our European chronicle.
                     </span>
                 </div>
             </div>
@@ -1651,7 +1655,7 @@
                 href="https://instagram.com" 
                 target="_blank" 
                 rel="noopener" 
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-espresso-950 dark:bg-gold text-white dark:text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider hover:bg-crimson-700 dark:hover:bg-gold-light transition-colors shadow-xs flex-shrink-0"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-espresso-950 text-xs font-serif font-bold uppercase tracking-wider transition-all shadow-md flex-shrink-0 hover:scale-105"
             >
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 <span>Explore @MehaajOfficial</span>

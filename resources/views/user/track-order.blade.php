@@ -9,7 +9,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
         <!-- Header -->
-        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+        <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10 reveal">
             <span class="text-xs uppercase tracking-[0.25em] text-tan-700 font-bold block mb-2">CONCIERGE DISPATCH DISPATCH</span>
             <h1 class="font-cinzel text-2xl sm:text-4xl font-bold text-espresso-950 mb-3">
                 Track Your Consignment
@@ -20,7 +20,7 @@
         </div>
 
         <!-- Search Bar Box -->
-        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-luxury border border-[#ECE6DE] mb-8">
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-luxury border border-[#ECE6DE] mb-8 reveal-scale">
             <form action="{{ route('track-order') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-5 h-5 text-tan-600 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -65,7 +65,7 @@
                 $isDelivered = in_array($status, ['delivered', 'completed']);
             @endphp
 
-            <div class="space-y-6">
+            <div class="space-y-6 reveal">
                 <!-- Order Status Banner -->
                 <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-luxury border border-[#ECE6DE]">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#F0EAE1]">

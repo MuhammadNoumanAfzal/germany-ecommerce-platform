@@ -79,7 +79,7 @@
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_80%,rgba(197,161,107,0.12)_0,transparent_55%)] pointer-events-none"></div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
             
             <!-- Brand Hallmark Top Pill -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-[0.24em] font-serif font-bold mb-4 shadow-xs">
@@ -127,7 +127,7 @@
     <div class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         
         <!-- Section Masthead -->
-        <div class="text-center max-w-2xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10.5px] uppercase tracking-widest font-serif font-bold mb-1.5">
                 Teil I
             </span>
@@ -143,11 +143,11 @@
         <!-- =====================================================================
              KAPITEL I: 50.000 Jahre Tradition: Vom Schild zur Krone
              ===================================================================== -->
-        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 
                 <!-- Left Editorial Text (8 Cols) -->
-                <div class="lg:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3">
+                <div class="lg:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 reveal-left">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-6 h-6 rounded-md bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold shadow-xs">
@@ -182,7 +182,7 @@
                 </div>
 
                 <!-- Right Visual Aspect (4 Cols - Compact Framed Photo) -->
-                <div class="lg:col-span-4 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center">
+                <div class="lg:col-span-4 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center reveal-right">
                     <div class="relative w-full h-48 sm:h-56 lg:h-64 max-h-[270px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#180205] group">
                         <img 
                             src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" 
@@ -205,11 +205,11 @@
         <!-- =====================================================================
              KAPITEL II: Die widerstandsfähigsten Leder der Welt: Büffel & Rind
              ===================================================================== -->
-        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 
                 <!-- Left Visual Aspect (4 Cols - Inverted Layout) -->
-                <div class="lg:col-span-4 order-2 lg:order-1 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center">
+                <div class="lg:col-span-4 order-2 lg:order-1 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center reveal-left">
                     <div class="relative w-full h-48 sm:h-56 lg:h-64 max-h-[270px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#180205] group">
                         <img 
                             src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
@@ -226,7 +226,7 @@
                 </div>
 
                 <!-- Right Editorial Text (8 Cols) -->
-                <div class="lg:col-span-8 order-1 lg:order-2 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3">
+                <div class="lg:col-span-8 order-1 lg:order-2 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 reveal-right">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-6 h-6 rounded-md bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold shadow-xs">
@@ -267,11 +267,11 @@
         <!-- =====================================================================
              KAPITEL III: Crazy Horse, Pull-Up & LWG-Zertifizierte Gerbereien
              ===================================================================== -->
-        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 
                 <!-- Left Editorial Text (8 Cols) -->
-                <div class="lg:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3">
+                <div class="lg:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 reveal-left">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-6 h-6 rounded-md bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold shadow-xs">
@@ -318,7 +318,7 @@
                 </div>
 
                 <!-- Right Visual Aspect (4 Cols - Compact Framed Photo) -->
-                <div class="lg:col-span-4 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center">
+                <div class="lg:col-span-4 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center reveal-right">
                     <div class="relative w-full h-48 sm:h-56 lg:h-64 max-h-[270px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#180205] group">
                         <img 
                             src="{{ asset('images/brand/stitch-detail-v2.webp') }}" 
@@ -341,11 +341,11 @@
         <!-- =====================================================================
              KAPITEL IV: Maison MEHAAJ: Liebe, handgefertigt & die lange Reise
              ===================================================================== -->
-        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+        <section class="bg-white rounded-3xl border border-[#4A0714]/15 shadow-sm hover:shadow-md transition-shadow overflow-hidden reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 
                 <!-- Left Visual Aspect (4 Cols - Inverted Layout) -->
-                <div class="lg:col-span-4 order-2 lg:order-1 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center">
+                <div class="lg:col-span-4 order-2 lg:order-1 p-3.5 sm:p-4 lg:p-5 flex items-center justify-center reveal-left">
                     <div class="relative w-full h-48 sm:h-56 lg:h-64 max-h-[270px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs bg-[#180205] group">
                         <img 
                             src="{{ asset('images/brand/chronicle-pocket-architecture.webp') }}" 
@@ -362,7 +362,7 @@
                 </div>
 
                 <!-- Right Editorial Text (8 Cols) -->
-                <div class="lg:col-span-8 order-1 lg:order-2 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3">
+                <div class="lg:col-span-8 order-1 lg:order-2 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 reveal-right">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-6 h-6 rounded-md bg-[#38050E] text-[#E5C287] flex items-center justify-center font-mono text-xs font-bold shadow-xs">
@@ -408,7 +408,7 @@
     <section class="py-10 sm:py-14 bg-[#F4EFE6] border-y border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10.5px] uppercase tracking-widest font-serif font-bold mb-1.5">
                     Teil II
                 </span>
@@ -424,7 +424,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
                 
                 <!-- Pillar 01: Kuhleder -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-75">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -443,7 +443,7 @@
                 </div>
 
                 <!-- Pillar 02: Pull-Up-Leder -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-150">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -462,7 +462,7 @@
                 </div>
 
                 <!-- Pillar 03: Crazy Horse -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-225">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -481,7 +481,7 @@
                 </div>
 
                 <!-- Pillar 04: Wasserbüffel -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-300">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -500,7 +500,7 @@
                 </div>
 
                 <!-- Pillar 05: Schaf & Lamm -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-375">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -519,7 +519,7 @@
                 </div>
 
                 <!-- Pillar 06: Küste & Exoten -->
-                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group">
+                <div class="relative overflow-hidden bg-gradient-to-b from-[#1E0205] via-[#35040B] to-[#1E0205] text-amber-50 p-5 rounded-2xl border border-[#C5A16B]/35 shadow-lg hover:border-[#C5A16B]/70 hover:-translate-y-1 transition-all duration-300 group reveal delay-450">
                     <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#C5A16B] to-transparent"></div>
                     <div class="flex items-center justify-between mb-2.5">
                         <span class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
@@ -548,7 +548,7 @@
          ========================================================================= -->
     <section class="relative bg-gradient-to-b from-[#180205] to-[#110103] text-amber-50 py-10 sm:py-14 overflow-hidden border-t border-[#C5A16B]/30">
         
-        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center reveal-scale">
             
             <span class="text-[#E5C287] text-[10px] uppercase tracking-widest font-serif font-bold">
                 Zeitlose Eleganz &bull; Haute Maroquinerie

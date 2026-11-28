@@ -10,7 +10,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumbs -->
-        <nav class="flex items-center space-x-2 text-xs text-stone-500 mb-8 font-mono uppercase tracking-wider">
+        <nav class="flex items-center space-x-2 text-xs text-stone-500 mb-8 font-mono uppercase tracking-wider reveal">
             <a href="{{ route('home') }}" class="hover:text-[#1E0205] transition-colors">Startseite</a>
             <span>/</span>
             <a href="{{ route('policy.impressum') }}" class="hover:text-[#1E0205] transition-colors">Rechtliches</a>
@@ -19,7 +19,7 @@
         </nav>
 
         <!-- Header Card -->
-        <div class="bg-gradient-to-br from-[#1E0205] via-[#2A050D] to-[#120103] text-white p-8 md:p-12 rounded-2xl shadow-xl relative overflow-hidden border border-[#C5A16B]/30 mb-10">
+        <div class="bg-gradient-to-br from-[#1E0205] via-[#2A050D] to-[#120103] text-white p-8 md:p-12 rounded-2xl shadow-xl relative overflow-hidden border border-[#C5A16B]/30 mb-10 reveal">
             <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#C5A16B]/10 rounded-full blur-3xl pointer-events-none"></div>
             
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7F2]/10 border border-[#C5A16B]/40 text-[#EBD9B4] text-xs font-mono uppercase tracking-widest mb-4">
@@ -41,7 +41,7 @@
         <div class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-stone-200/80 space-y-8 text-stone-700 text-sm leading-relaxed">
             
             <!-- § 1 Geltungsbereich -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 1</span> Geltungsbereich & Vertragspartner
                 </h2>
@@ -54,7 +54,7 @@
             </section>
 
             <!-- § 2 Vertragsschluss -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 2</span> Vertragsschluss & Button-Lösung (§ 312j BGB)
                 </h2>
@@ -70,7 +70,7 @@
             </section>
 
             <!-- § 3 Preise & Versandkosten -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 3</span> Preise, Steuern (MwSt.) & Versandkosten
                 </h2>
@@ -83,7 +83,7 @@
             </section>
 
             <!-- § 4 Zahlungsmethoden -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 4</span> Zahlungsbedingungen
                 </h2>
@@ -100,7 +100,7 @@
             </section>
 
             <!-- § 5 Widerrufsrecht -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 5</span> Widerrufsrecht & 30 Tage Rückgaberecht
                 </h2>
@@ -110,7 +110,7 @@
             </section>
 
             <!-- § 6 Eigentumsvorbehalt -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 6</span> Eigentumsvorbehalt
                 </h2>
@@ -120,7 +120,7 @@
             </section>
 
             <!-- § 7 Gewährleistung & Garantie -->
-            <section class="border-b border-stone-100 pb-6">
+            <section class="border-b border-stone-100 pb-6 reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 7</span> Gewährleistung & Ledergarantie
                 </h2>
@@ -133,7 +133,7 @@
             </section>
 
             <!-- § 8 Streitbeilegung -->
-            <section>
+            <section class="reveal">
                 <h2 class="font-serif text-xl font-bold text-stone-900 mb-3 flex items-center gap-2">
                     <span class="text-[#8A1A28]">§ 8</span> Online-Streitbeilegung (OS-Plattform)
                 </h2>
@@ -145,7 +145,7 @@
         </div>
 
         <!-- Back to Checkout / Shop Navigation -->
-        <div class="mt-8 flex justify-between items-center text-sm">
+        <div class="mt-8 flex justify-between items-center text-sm reveal">
             <a href="{{ route('checkout') }}" class="inline-flex items-center gap-2 text-stone-600 hover:text-stone-900 font-medium transition-colors">
                 <span>← Zurück zur Kasse</span>
             </a>

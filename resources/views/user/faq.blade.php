@@ -104,7 +104,7 @@
         <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-chocolate-700/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute inset-0 bg-[radial-gradient(#C5A16B_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
             
             <!-- Atelier Badge -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs uppercase tracking-widest font-semibold mb-5 shadow-xs">
@@ -161,7 +161,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             <!-- Left: FAQ Categories & Accordion Cards (8 Cols) -->
-            <div class="lg:col-span-8 space-y-6 sm:space-y-8">
+            <div class="lg:col-span-8 space-y-6 sm:space-y-8 reveal-left">
                 
                 <!-- Category Filter Pills -->
                 <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -363,7 +363,7 @@
             </div>
 
             <!-- Right: Sticky Client Concierge & Trust Hub (4 Cols) -->
-            <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-6 reveal-right">
                 
                 <!-- Concierge Direct Card (Dark Accent) -->
                 <div class="bg-espresso-950 text-ivory rounded-3xl p-6 sm:p-7 border border-gold/30 shadow-xl relative overflow-hidden">

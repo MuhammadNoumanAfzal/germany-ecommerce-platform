@@ -83,7 +83,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 
                 <!-- Left Editorial Column (7 Cols) -->
-                <div class="lg:col-span-7 space-y-3.5">
+                <div class="lg:col-span-7 space-y-3.5 reveal-left">
                     
                     <!-- Live Munich Status Badge -->
                     <div 
@@ -175,7 +175,7 @@
                 </div>
 
                 <!-- Right Editorial Visual Card (5 Cols) -->
-                <div class="lg:col-span-5 relative">
+                <div class="lg:col-span-5 relative reveal-right">
                     
                     <div class="relative rounded-2xl overflow-hidden border border-[#C5A16B]/40 shadow-xl group bg-[#110103]">
                         <!-- Image with reduced compact height -->
@@ -261,7 +261,7 @@
                         }
                     }
                 }"
-                class="bg-white rounded-2xl border border-[#4A0714]/15 shadow-xl overflow-hidden"
+                class="bg-white rounded-2xl border border-[#4A0714]/15 shadow-xl overflow-hidden reveal"
             >
                 
                 <!-- Section Header Banner with Maroon Top Accent (Compact) -->
@@ -632,7 +632,7 @@
     <section class="py-8 sm:py-10 bg-white border-y border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8 reveal">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10px] uppercase tracking-widest font-serif font-bold mb-1.5">
                     German Atelier Presence
                 </span>
@@ -647,7 +647,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
                 
                 <!-- Hub 1: Munich Flagship Atelier -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#4A0714]/15 shadow-sm relative overflow-hidden group hover:border-[#C5A16B]/60 transition-all">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#4A0714]/15 shadow-sm relative overflow-hidden group hover:border-[#C5A16B]/60 transition-all reveal-left">
                     <div class="flex items-start justify-between mb-3.5">
                         <div class="w-9 h-9 rounded-xl bg-[#38050E] text-[#E5C287] flex items-center justify-center shadow-xs">
                             <i data-lucide="compass" class="w-4 h-4"></i>
@@ -695,7 +695,7 @@
                 </div>
 
                 <!-- Hub 2: Frankfurt Logistics Gateway -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#4A0714]/15 shadow-sm relative overflow-hidden group hover:border-[#C5A16B]/60 transition-all">
+                <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#4A0714]/15 shadow-sm relative overflow-hidden group hover:border-[#C5A16B]/60 transition-all reveal-right">
                     <div class="flex items-start justify-between mb-3.5">
                         <div class="w-9 h-9 rounded-xl bg-[#38050E] text-[#E5C287] flex items-center justify-center shadow-xs">
                             <i data-lucide="send" class="w-4 h-4"></i>
@@ -751,13 +751,13 @@
     <!-- =========================================================================
          SECTION 4: COMPACT GERMAN PROTOCOL & INTERACTIVE FAQ MATRIX
          ========================================================================= -->
-    <section class="py-8 sm:py-12 bg-gradient-to-b from-[#180205] via-[#2E050D] to-[#180205] text-amber-50 border-b border-[#C5A16B]/30">
+    <section class="py-8 sm:py-12 bg-gradient-to-b from-[#180205] via-[#2E050D] to-[#180205] text-amber-50 border-b border-[#C5A16B]/30 reveal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                 
                 <!-- Left Column: Standards Commitment Statement (5 Cols) -->
-                <div class="lg:col-span-5 space-y-3.5">
+                <div class="lg:col-span-5 space-y-3.5 reveal-left">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-widest font-serif font-bold">
                         <span>Rechtliche Transparenz</span>
                     </div>
@@ -807,7 +807,7 @@
                 <!-- Right Column: Interactive Protocol Drawers (7 Cols) -->
                 <div 
                     x-data="{ activeProtocol: 1 }" 
-                    class="lg:col-span-7 space-y-2.5"
+                    class="lg:col-span-7 space-y-2.5 reveal-right"
                 >
                     
                     <!-- Protocol 1: Doorstep Inspection -->

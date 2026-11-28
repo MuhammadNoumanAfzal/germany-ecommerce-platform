@@ -20,7 +20,7 @@
         </nav>
 
         <!-- Header -->
-        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-200">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-200 reveal">
             <div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10px] uppercase font-mono tracking-widest font-bold mb-2">
                     Ihre Auswahl • Haute Maroquinerie
@@ -60,7 +60,7 @@
         <div x-show="$store.cart.items.length > 0" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             <!-- Items Table/Card Column (8 Cols) -->
-            <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 shadow-sm divide-y divide-stone-200 overflow-hidden">
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 shadow-sm divide-y divide-stone-200 overflow-hidden reveal-left">
                 
                 <!-- Table Header (Desktop) -->
                 <div class="p-4 bg-[#FAF8F5] hidden sm:grid sm:grid-cols-12 text-xs font-mono uppercase tracking-wider font-bold text-stone-700">
@@ -168,7 +168,7 @@
             </div>
 
             <!-- Order Summary Sidebar (4 Cols) -->
-            <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-6">
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-6 reveal-right">
                 
                 <h2 class="font-serif text-base font-bold text-stone-900 uppercase tracking-wider pb-3 border-b border-stone-200 flex items-center justify-between">
                     <span>Bestellübersicht</span>

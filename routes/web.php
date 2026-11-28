@@ -63,6 +63,7 @@ Route::prefix('policies')->name('policy.')->group(function () {
     Route::get('/returns', [StoreController::class, 'returnsPolicy'])->name('returns');
     Route::get('/privacy', [StoreController::class, 'privacyPolicy'])->name('privacy');
     Route::get('/impressum', [StoreController::class, 'impressumPolicy'])->name('impressum');
+    Route::get('/terms', [StoreController::class, 'termsPolicy'])->name('terms');
 });
 Route::get('/impressum', [StoreController::class, 'impressumPolicy'])->name('impressum');
 

@@ -378,7 +378,7 @@ Alpine.store('cart', {
         } else {
             // Standard smooth luxury ecommerce behavior: toast notification + open slide-over cart drawer
             if (window.ZunashAlert) {
-                window.ZunashAlert.toast(`"${product.name}" added to shopping bag.`, 'success');
+                window.ZunashAlert.toast(`"${product.name}" zum Warenkorb hinzugefügt.`, 'success');
             }
             this.isOpen = true;
         }
@@ -395,20 +395,20 @@ Alpine.store('cart', {
     removeItem(key) {
         this.items = this.items.filter(i => i.key !== key);
         this.save();
-        window.ZunashAlert.toast('Item removed from shopping bag.', 'info');
+        window.ZunashAlert.toast('Artikel aus dem Warenkorb entfernt.', 'info');
     },
 
     confirmClear() {
         window.ZunashAlert.confirm(
-            'Clear Shopping Bag?',
-            'Are you sure you want to remove all handcrafted pieces from your bag?',
-            'Yes, Clear Bag',
-            'Keep Items'
+            'Warenkorb leeren?',
+            'Möchten Sie wirklich alle ausgewählten Meisterstücke aus Ihrem Warenkorb entfernen?',
+            'Ja, Warenkorb leeren',
+            'Artikel behalten'
         ).then((result) => {
             if (result.isConfirmed) {
                 this.items = [];
                 this.save();
-                window.ZunashAlert.toast('Your shopping bag has been cleared.', 'info');
+                window.ZunashAlert.toast('Ihr Warenkorb wurde geleert.', 'info');
             }
         });
     },
@@ -416,6 +416,20 @@ Alpine.store('cart', {
     clear() {
         this.items = [];
         this.save();
+    },
+
+    formatPrice(amount) {
+        const val = Number(amount) || 0;
+        return val.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    },
+
+    get vatAmount() {
+        // Enthaltene 19% MwSt. in Bruttobetrag (amount * (19 / 119))
+        return Math.round((this.total * (19 / 119)) * 100) / 100;
+    },
+
+    get netSubtotal() {
+        return Math.max(0, this.total - this.vatAmount);
     },
 
     get count() {
@@ -428,17 +442,17 @@ Alpine.store('cart', {
 
     appliedCoupon: JSON.parse(localStorage.getItem('byzunash_coupon') || 'null'),
 
-    applyCoupon(code, percent, label = 'Promotional Discount') {
+    applyCoupon(code, percent, label = 'Aktionsrabatt') {
         this.appliedCoupon = { code: code.toUpperCase(), percent: Number(percent), label: label };
         localStorage.setItem('byzunash_coupon', JSON.stringify(this.appliedCoupon));
-        window.ZunashAlert.toast(`Voucher "${code.toUpperCase()}" applied (${percent}% Off)!`, 'success');
+        window.ZunashAlert.toast(`Gutschein "${code.toUpperCase()}" eingelöst (${percent}% Rabatt)!`, 'success');
         this.isOpen = true;
     },
 
     removeCoupon() {
         this.appliedCoupon = null;
         localStorage.removeItem('byzunash_coupon');
-        window.ZunashAlert.toast('Voucher removed.', 'info');
+        window.ZunashAlert.toast('Gutschein entfernt.', 'info');
     },
 
     get discount() {

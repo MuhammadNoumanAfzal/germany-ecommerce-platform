@@ -515,14 +515,26 @@ class StoreController extends Controller
      */
     public function checkout()
     {
-        $pakistaniCities = [
-            'Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad',
-            'Peshawar', 'Multan', 'Gujranwala', 'Quetta', 'Sialkot',
-            'Hyderabad', 'Bahawalpur', 'Sargodha', 'Abbottabad', 'Sukkur',
-            'Larkana', 'Sheikhupura', 'Jhelum', 'Gujrat', 'Mardan'
+        $germanCities = [
+            'München', 'Frankfurt am Main', 'Berlin', 'Hamburg', 'Köln',
+            'Düsseldorf', 'Stuttgart', 'Leipzig', 'Dortmund', 'Essen',
+            'Bremen', 'Nürnberg', 'Dresden', 'Hannover', 'Wiesbaden',
+            'Bonn', 'Augsburg', 'Freiburg', 'Heidelberg', 'Münster'
         ];
 
-        return view('user.checkout', compact('pakistaniCities'));
+        $europeanCountries = [
+            'Deutschland',
+            'Österreich',
+            'Schweiz',
+            'Niederlande',
+            'Belgien',
+            'Luxemburg',
+            'Frankreich',
+            'Italien',
+            'Spanien'
+        ];
+
+        return view('user.checkout', compact('germanCities', 'europeanCountries'));
     }
 
     /**
@@ -682,7 +694,7 @@ class StoreController extends Controller
             'total' => 'required|numeric',
         ]);
 
-        $orderNumber = 'BZ-' . date('Ym') . '-' . rand(1000, 9999);
+        $orderNumber = 'MH-' . date('Y') . '-' . rand(10000, 99999);
         $fullName = trim($validated['first_name'] . ' ' . $validated['last_name']);
 
         $discount = (float)($request->input('discount', 0));
@@ -711,12 +723,15 @@ class StoreController extends Controller
             $paymentReceipt = '/images/receipts/' . $filename;
         }
 
-        $rawMethod = strtolower($request->input('payment_method', 'cod'));
+        $rawMethod = strtolower($request->input('payment_method', 'card'));
         $paymentMethodFormatted = match($rawMethod) {
-            'bank', 'ibft' => 'BANK_TRANSFER',
-            'jazzcash' => 'JAZZCASH',
-            'easypaisa' => 'EASYPAISA',
-            default => 'COD',
+            'card', 'credit_card', 'stripe' => 'CREDIT_CARD',
+            'paypal' => 'PAYPAL',
+            'klarna', 'sofort' => 'KLARNA',
+            'sepa', 'lastschrift' => 'SEPA',
+            'bank', 'vorkasse', 'ibft' => 'VORKASSE',
+            'cod', 'nachnahme' => 'COD',
+            default => 'CREDIT_CARD',
         };
 
         $shippingFee = (float)($request->input('shipping_fee', 0));
@@ -1053,6 +1068,14 @@ class StoreController extends Controller
     public function impressumPolicy()
     {
         return view('user.policies.impressum');
+    }
+
+    /**
+     * Allgemeine Geschäftsbedingungen (AGB) Policy
+     */
+    public function termsPolicy()
+    {
+        return view('user.policies.terms');
     }
 
     /**

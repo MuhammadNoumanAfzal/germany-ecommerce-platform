@@ -1497,7 +1497,7 @@
             <!-- Frame 1: Pocket Architecture in Motion -->
             <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/brand/mehaaj-pocket-wallet.webp') }}" 
+                    src="{{ asset('images/brand/chronicle-pocket-architecture.webp') }}" 
                     alt="Maison MEHAAJ 8mm Pocket Architecture in tailored European suit" 
                     width="400" 
                     height="500" 
@@ -1533,7 +1533,7 @@
             <!-- Frame 2: Die Werkstatt / Master Artisan Bench -->
             <div class="reveal delay-150 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/brand/artisan-craft-v2.webp') }}" 
+                    src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" 
                     alt="Master leather craftsman hand-burnishing edges" 
                     width="400" 
                     height="500" 
@@ -1566,7 +1566,7 @@
             <!-- Frame 3: Hair-On Cowhide Travel Silhouettes -->
             <div class="reveal delay-225 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/brand/mehaaj-atelier-feature.webp') }}" 
+                    src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
                     alt="Holstein Friesian & Brown Swiss cowhide duffle bags on travertine" 
                     width="400" 
                     height="500" 
@@ -1599,7 +1599,7 @@
             <!-- Frame 4: Couture Statement in Munich Gallery -->
             <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1C1613] border border-[#DFD5C7] dark:border-white/10 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/hero/slide-mehaaj-1.webp') }}" 
+                    src="{{ asset('images/brand/chronicle-couture-runway.webp') }}" 
                     alt="Model in European gallery carrying Maison MEHAAJ monochrome tote" 
                     width="400" 
                     height="500" 

@@ -39,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Share store settings globally with all views
+        // Share store settings and active language globally with all views
         view()->composer('*', function ($view) {
             try {
                 $storeSettings = \Illuminate\Support\Facades\Cache::remember('store_settings_all', 60, function () {
@@ -47,7 +48,21 @@ class AppServiceProvider extends ServiceProvider
             } catch (\Throwable $e) {
                 $storeSettings = collect();
             }
+
+            // Resolve active language (default to German for Germany platform)
+            $userLang = request()->cookie('mehaaj_lang');
+            if (!$userLang) {
+                $googtrans = request()->cookie('googtrans');
+                if ($googtrans && preg_match('#/([^/]+)$#', $googtrans, $m)) {
+                    $userLang = strtolower($m[1]);
+                }
+            }
+            if (!in_array($userLang, ['de', 'nl', 'en'])) {
+                $userLang = 'de';
+            }
+
             $view->with('storeSettings', $storeSettings);
+            $view->with('currentLang', $userLang);
         });
     }
 }

@@ -133,19 +133,19 @@
                     <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>Maison MEHAAJ • Germany & EU</span>
+                            <span>{{ __m('hero.badge', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
 
                     <!-- Clean Headline with Signature Tagline -->
                     <h1 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        Luxury in your pocket.
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">The Brown Swiss Edit.</span>
+                        {{ __m('hero.title_1', $currentLang ?? 'de') }}
+                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_1', $currentLang ?? 'de') }}</span>
                     </h1>
 
                     <!-- Clear Description -->
                     <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
-                        Handcrafted hair-on cowhide weekender bags and bespoke leather accessories sculpted for discerning European travelers. Engineered with enduring artistry to accompany your finest journeys.
+                        {{ __m('hero.desc_1', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
@@ -154,7 +154,7 @@
                             href="{{ route('shop') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
                         >
-                            <span>Explore Collection</span>
+                            <span>{{ __m('hero.explore', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                         
@@ -162,7 +162,7 @@
                             href="{{ route('category', 'handbags') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
-                            The Weekenders
+                            {{ __m('hero.weekenders', $currentLang ?? 'de') }}
                         </a>
                     </div>
 
@@ -170,12 +170,12 @@
                     <div class="hidden sm:inline-flex flex-wrap items-center gap-3.5 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-ivory-200 shadow-md">
                         <span class="flex items-center gap-2">
                             <i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i>
-                            <span>100% Genuine Hair-on Hide</span>
+                            <span>{{ __m('hero.pill_1', $currentLang ?? 'de') }}</span>
                         </span>
                         <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
                         <span class="flex items-center gap-2">
                             <i data-lucide="truck" class="w-3.5 h-3.5 text-gold"></i>
-                            <span>Fast Delivery Across Germany & EU</span>
+                            <span>{{ __m('hero.pill_2', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
 

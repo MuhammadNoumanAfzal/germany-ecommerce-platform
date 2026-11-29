@@ -525,17 +525,28 @@
 
     <!-- ================= GOOGLE TRANSLATE ENGINE ================= -->
     <div id="google_translate_element" style="display:none !important;" aria-hidden="true"></div>
+    <div id="google_translate_element" style="position:absolute !important; top:-9999px !important; left:-9999px !important; width:1px !important; height:1px !important; overflow:hidden !important; opacity:0 !important; pointer-events:none !important;" aria-hidden="true"></div>
     <script type="text/javascript">
         window.getMehaajLanguage = function() {
             var stored = localStorage.getItem('mehaaj_lang');
             if (stored) return stored;
+            if (stored && ['de', 'nl', 'en'].indexOf(stored) !== -1) return stored;
             var match = document.cookie.match(/googtrans=\/[^/]+\/([a-z]{2})/i);
             if (match && match[1]) return match[1].toLowerCase();
+            if (match && match[1] && ['de', 'nl', 'en'].indexOf(match[1].toLowerCase()) !== -1) {
+                return match[1].toLowerCase();
+            }
+            var lmatch = document.cookie.match(/mehaaj_lang=([a-z]{2})/i);
+            if (lmatch && lmatch[1] && ['de', 'nl', 'en'].indexOf(lmatch[1].toLowerCase()) !== -1) {
+                return lmatch[1].toLowerCase();
+            }
             return 'de';
         };
 
         window.setMehaajLanguage = function(langCode) {
+            if (!langCode || ['de', 'nl', 'en'].indexOf(langCode) === -1) langCode = 'de';
             localStorage.setItem('mehaaj_lang', langCode);
+            
             var host = window.location.hostname;
             var parts = host.split('.');
             var baseDomain = parts.length > 1 ? '.' + parts.slice(-2).join('.') : host;
@@ -552,9 +563,33 @@
                 document.cookie = 'googtrans=' + val + '; path=/; domain=' + host;
                 document.cookie = 'googtrans=' + val + '; path=/; domain=' + baseDomain;
                 document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host;
+
+            // Set Laravel & App language cookie (1 year expiry)
+            document.cookie = 'mehaaj_lang=' + langCode + '; path=/; max-age=31536000; SameSite=Lax';
+            if (parts.length > 1) {
+                document.cookie = 'mehaaj_lang=' + langCode + '; path=/; domain=' + baseDomain + '; max-age=31536000; SameSite=Lax';
             }
 
             // Try triggering existing combo element if rendered
+            // Set Google Translate cookie (/en/{langCode})
+            var gVal = (langCode === 'en') ? '/en/en' : ('/en/' + langCode);
+            var gAuto = (langCode === 'en') ? '/auto/en' : ('/auto/' + langCode);
+
+            // Clear any stale google translate cookies first
+            var exp = '; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            document.cookie = 'googtrans=' + exp;
+            document.cookie = 'googtrans=' + exp + ' domain=' + host;
+            document.cookie = 'googtrans=' + exp + ' domain=' + baseDomain;
+            document.cookie = 'googtrans=' + exp + ' domain=.' + host;
+
+            // Write active translation cookies
+            document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000;';
+            document.cookie = 'googtrans=' + gVal + '; path=/; domain=' + host + '; max-age=31536000;';
+            if (parts.length > 1) {
+                document.cookie = 'googtrans=' + gVal + '; path=/; domain=' + baseDomain + '; max-age=31536000;';
+            }
+
+            // Immediate fallback trigger for existing Google combo
             var combo = document.querySelector('.goog-te-combo');
             if (combo) {
                 combo.value = langCode;
@@ -562,15 +597,44 @@
             }
 
             // Reload page to guarantee clean full-DOM translation across hardcoded content
+            // Reload page to guarantee clean full-DOM translation across hardcoded & dynamic content
             window.location.reload();
         };
 
+        // Auto-prime translation cookies on initial visit so German is fully translated
+        (function() {
+            var current = window.getMehaajLanguage();
+            if (!document.cookie.includes('mehaaj_lang=')) {
+                document.cookie = 'mehaaj_lang=' + current + '; path=/; max-age=31536000; SameSite=Lax';
+            }
+            if (current !== 'en' && !document.cookie.includes('googtrans=')) {
+                var gVal = '/en/' + current;
+                document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000;';
+            }
+        })();
+
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
-                pageLanguage: 'de',
+                pageLanguage: 'en',
                 includedLanguages: 'de,nl,en',
                 autoDisplay: false
             }, 'google_translate_element');
+
+            // Ensure combo actively switches to selected language
+            var active = window.getMehaajLanguage();
+            var attempts = 0;
+            var poll = setInterval(function() {
+                attempts++;
+                var combo = document.querySelector('.goog-te-combo');
+                if (combo) {
+                    if (combo.value !== active) {
+                        combo.value = active;
+                        combo.dispatchEvent(new Event('change'));
+                    }
+                    clearInterval(poll);
+                }
+                if (attempts > 30) clearInterval(poll);
+            }, 100);
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>

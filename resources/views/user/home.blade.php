@@ -218,19 +218,19 @@
                     <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>Couture Runway • Autumn / Winter</span>
+                            <span>{{ __m('hero.badge_2', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
 
                     <!-- Clean Headline -->
                     <h2 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        Monochrome Elegance. 
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">Holstein Friesian Totes.</span>
+                        {{ __m('hero.title_2', $currentLang ?? 'de') }}
+                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_2', $currentLang ?? 'de') }}</span>
                     </h2>
 
                     <!-- Clear Description -->
                     <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
-                        Bold black-and-white natural cowhide silhouettes sculpted with structured white leather handles and palladium fittings. A statement piece of modern European high couture.
+                        {{ __m('hero.desc_2', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
@@ -239,7 +239,7 @@
                             href="{{ route('category', 'handbags') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
                         >
-                            <span>Discover Totes</span>
+                            <span>{{ __m('hero.discover_totes', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                         
@@ -247,7 +247,7 @@
                             href="{{ route('shop') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
-                            View Lookbook
+                            {{ __m('hero.view_lookbook', $currentLang ?? 'de') }}
                         </a>
                     </div>
 
@@ -255,12 +255,12 @@
                     <div class="hidden sm:inline-flex flex-wrap items-center gap-3.5 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-ivory-200 shadow-md">
                         <span class="flex items-center gap-2">
                             <i data-lucide="feather" class="w-3.5 h-3.5 text-gold"></i>
-                            <span>Pure Hair-On Hide Texture</span>
+                            <span>{{ __m('hero.pill_texture', $currentLang ?? 'de') }}</span>
                         </span>
                         <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
                         <span class="flex items-center gap-2">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
-                            <span>Artisanal Mastercraft</span>
+                            <span>{{ __m('hero.pill_mastercraft', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
 
@@ -303,19 +303,19 @@
                     <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>The Signature • Luxury In Your Pocket</span>
+                            <span>{{ __m('hero.badge_3', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
 
                     <!-- Clean Headline -->
                     <h2 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        Slim in Pocket. 
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">Heirloom in Hand.</span>
+                        {{ __m('hero.title_3', $currentLang ?? 'de') }}
+                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_3', $currentLang ?? 'de') }}</span>
                     </h2>
 
                     <!-- Clear Description -->
                     <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
-                        Hand-burnished bifold wallets and slim cardholders sculpted from full-grain vegetable-tanned hides. Certified RFID protection tailored for effortless everyday carry without bulk.
+                        {{ __m('hero.desc_3', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
@@ -324,7 +324,7 @@
                             href="{{ route('category', 'wallets') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
                         >
-                            <span>Shop Wallets & Sets</span>
+                            <span>{{ __m('hero.shop_wallets', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                         
@@ -332,7 +332,7 @@
                             href="{{ route('deals') }}" 
                             class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
-                            Curated Sets
+                            {{ __m('hero.curated_sets', $currentLang ?? 'de') }}
                         </a>
                     </div>
 

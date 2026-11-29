@@ -50,9 +50,9 @@ class AppServiceProvider extends ServiceProvider
             }
 
             // Resolve active language (default to German for Germany platform)
-            $userLang = request()->cookie('mehaaj_lang');
+            $userLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
             if (!$userLang) {
-                $googtrans = request()->cookie('googtrans');
+                $googtrans = request()->cookie('googtrans') ?: ($_COOKIE['googtrans'] ?? null);
                 if ($googtrans && preg_match('#/([^/]+)$#', $googtrans, $m)) {
                     $userLang = strtolower($m[1]);
                 }

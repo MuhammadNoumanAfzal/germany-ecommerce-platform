@@ -524,84 +524,70 @@
     </a>
 
     <!-- ================= GOOGLE TRANSLATE ENGINE ================= -->
-    <div id="google_translate_element" style="display:none !important;" aria-hidden="true"></div>
     <div id="google_translate_element" style="position:absolute !important; top:-9999px !important; left:-9999px !important; width:1px !important; height:1px !important; overflow:hidden !important; opacity:0 !important; pointer-events:none !important;" aria-hidden="true"></div>
     <script type="text/javascript">
         window.getMehaajLanguage = function() {
-            var stored = localStorage.getItem('mehaaj_lang');
-            if (stored) return stored;
-            if (stored && ['de', 'nl', 'en'].indexOf(stored) !== -1) return stored;
-            var match = document.cookie.match(/googtrans=\/[^/]+\/([a-z]{2})/i);
-            if (match && match[1]) return match[1].toLowerCase();
-            if (match && match[1] && ['de', 'nl', 'en'].indexOf(match[1].toLowerCase()) !== -1) {
-                return match[1].toLowerCase();
-            }
-            var lmatch = document.cookie.match(/mehaaj_lang=([a-z]{2})/i);
+            var lmatch = document.cookie.match(/(?:^|;\s*)mehaaj_lang=([a-z]{2})/i);
             if (lmatch && lmatch[1] && ['de', 'nl', 'en'].indexOf(lmatch[1].toLowerCase()) !== -1) {
                 return lmatch[1].toLowerCase();
+            }
+            try {
+                var stored = localStorage.getItem('mehaaj_lang');
+                if (stored && ['de', 'nl', 'en'].indexOf(stored.toLowerCase()) !== -1) return stored.toLowerCase();
+            } catch(e) {}
+            var match = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([a-z]{2})/i);
+            if (match && match[1] && ['de', 'nl', 'en'].indexOf(match[1].toLowerCase()) !== -1) {
+                return match[1].toLowerCase();
             }
             return 'de';
         };
 
         window.setMehaajLanguage = function(langCode) {
             if (!langCode || ['de', 'nl', 'en'].indexOf(langCode) === -1) langCode = 'de';
-            localStorage.setItem('mehaaj_lang', langCode);
-            
+            try {
+                localStorage.setItem('mehaaj_lang', langCode);
+            } catch(e) {}
+
             var host = window.location.hostname;
             var parts = host.split('.');
             var baseDomain = parts.length > 1 ? '.' + parts.slice(-2).join('.') : host;
-            
-            if (langCode === 'de') {
-                // Return to original base German language
-                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + host;
-                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + baseDomain;
-                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host;
-            } else {
-                var val = '/auto/' + langCode;
-                document.cookie = 'googtrans=' + val + '; path=/;';
-                document.cookie = 'googtrans=' + val + '; path=/; domain=' + host;
-                document.cookie = 'googtrans=' + val + '; path=/; domain=' + baseDomain;
-                document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host;
 
-            // Set Laravel & App language cookie (1 year expiry)
+            // 1. Set mehaaj_lang cookie for Laravel server-side rendering
             document.cookie = 'mehaaj_lang=' + langCode + '; path=/; max-age=31536000; SameSite=Lax';
-            if (parts.length > 1) {
+            if (host !== 'localhost' && parts.length > 1) {
                 document.cookie = 'mehaaj_lang=' + langCode + '; path=/; domain=' + baseDomain + '; max-age=31536000; SameSite=Lax';
             }
 
-            // Try triggering existing combo element if rendered
-            // Set Google Translate cookie (/en/{langCode})
-            var gVal = (langCode === 'en') ? '/en/en' : ('/en/' + langCode);
-            var gAuto = (langCode === 'en') ? '/auto/en' : ('/auto/' + langCode);
-
-            // Clear any stale google translate cookies first
+            // 2. Clear old googtrans cookies first
             var exp = '; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
             document.cookie = 'googtrans=' + exp;
             document.cookie = 'googtrans=' + exp + ' domain=' + host;
             document.cookie = 'googtrans=' + exp + ' domain=' + baseDomain;
             document.cookie = 'googtrans=' + exp + ' domain=.' + host;
 
-            // Write active translation cookies
-            document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000;';
-            document.cookie = 'googtrans=' + gVal + '; path=/; domain=' + host + '; max-age=31536000;';
-            if (parts.length > 1) {
-                document.cookie = 'googtrans=' + gVal + '; path=/; domain=' + baseDomain + '; max-age=31536000;';
+            // 3. Set active googtrans cookie for Google Translate engine (/en/{langCode})
+            var gVal = (langCode === 'en') ? '/en/en' : ('/en/' + langCode);
+            document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000; SameSite=Lax';
+            if (host !== 'localhost' && parts.length > 1) {
+                document.cookie = 'googtrans=' + gVal + '; path=/; domain=' + baseDomain + '; max-age=31536000; SameSite=Lax';
             }
 
-            // Immediate fallback trigger for existing Google combo
-            var combo = document.querySelector('.goog-te-combo');
-            if (combo) {
-                combo.value = langCode;
-                combo.dispatchEvent(new Event('change'));
-            }
+            // 4. Trigger active translate combo if available in DOM
+            try {
+                var combo = document.querySelector('.goog-te-combo');
+                if (combo) {
+                    combo.value = langCode;
+                    combo.dispatchEvent(new Event('change'));
+                }
+            } catch(e) {}
 
-            // Reload page to guarantee clean full-DOM translation across hardcoded content
-            // Reload page to guarantee clean full-DOM translation across hardcoded & dynamic content
-            window.location.reload();
+            // 5. Reload page cleanly so Laravel and Google Translate render selected language
+            setTimeout(function() {
+                window.location.reload();
+            }, 80);
         };
 
-        // Auto-prime translation cookies on initial visit so German is fully translated
+        // Auto-prime translation cookies on initial visit so German is fully default
         (function() {
             var current = window.getMehaajLanguage();
             if (!document.cookie.includes('mehaaj_lang=')) {
@@ -609,32 +595,33 @@
             }
             if (current !== 'en' && !document.cookie.includes('googtrans=')) {
                 var gVal = '/en/' + current;
-                document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000;';
+                document.cookie = 'googtrans=' + gVal + '; path=/; max-age=31536000; SameSite=Lax';
             }
         })();
 
         function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'de,nl,en',
-                autoDisplay: false
-            }, 'google_translate_element');
+            try {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'de,nl,en',
+                    autoDisplay: false
+                }, 'google_translate_element');
 
-            // Ensure combo actively switches to selected language
-            var active = window.getMehaajLanguage();
-            var attempts = 0;
-            var poll = setInterval(function() {
-                attempts++;
-                var combo = document.querySelector('.goog-te-combo');
-                if (combo) {
-                    if (combo.value !== active) {
-                        combo.value = active;
-                        combo.dispatchEvent(new Event('change'));
+                var active = window.getMehaajLanguage();
+                var attempts = 0;
+                var poll = setInterval(function() {
+                    attempts++;
+                    var combo = document.querySelector('.goog-te-combo');
+                    if (combo) {
+                        if (combo.value !== active) {
+                            combo.value = active;
+                            combo.dispatchEvent(new Event('change'));
+                        }
+                        clearInterval(poll);
                     }
-                    clearInterval(poll);
-                }
-                if (attempts > 30) clearInterval(poll);
-            }, 100);
+                    if (attempts > 30) clearInterval(poll);
+                }, 100);
+            } catch(e) {}
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>

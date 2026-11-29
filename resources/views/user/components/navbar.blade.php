@@ -122,10 +122,10 @@
             <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
                 <a 
                     href="{{ route('home') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('home') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('home') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
+                        ? '{{ request()->routeIs('home') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('home') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.home', $currentLang ?? 'de') }}
                 </a>
@@ -138,16 +138,20 @@
                     <button 
                         type="button" 
                         @click="toggleCollections()"
-                        class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 flex items-center gap-1.5 py-6 focus:outline-none relative cursor-pointer"
-                        :class="collectionsOpen || {{ request()->is('category*') ? 'true' : 'false' }} 
-                            ? ((isHome && !isScrolled) ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full') 
-                            : ((isHome && !isScrolled) ? 'text-white/90 hover:text-gold-300 drop-shadow-sm' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold')"
+                        class="flex items-center py-6 focus:outline-none cursor-pointer"
                         aria-label="Toggle collections menu"
                         aria-expanded="false"
                         :aria-expanded="collectionsOpen ? 'true' : 'false'"
                     >
-                        <span>{{ __m('nav.collections', $currentLang ?? 'de') }}</span>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" :class="collectionsOpen ? 'rotate-180 text-gold-400' : ''"></i>
+                        <span 
+                            class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
+                            :class="collectionsOpen || {{ request()->is('category*') ? 'true' : 'false' }} 
+                                ? ((isHome && !isScrolled) ? 'active drop-shadow-sm' : 'active') 
+                                : ((isHome && !isScrolled) ? 'text-white/90 drop-shadow-sm' : 'text-espresso-800 dark:text-ivory-200')"
+                        >
+                            <span>{{ __m('nav.collections', $currentLang ?? 'de') }}</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" :class="collectionsOpen ? 'rotate-180 text-[#F0C048]' : ''"></i>
+                        </span>
                     </button>
 
                     <!-- Full-Width Luxury Mega-Menu Dropdown (Maison MEHAAJ Velvet Maroon & Gold Theme) -->
@@ -307,40 +311,40 @@
 
                 <a 
                     href="{{ route('shop') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('shop') && !request()->has('sort') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('shop') && !request()->has('sort') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
+                        ? '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.shop_all', $currentLang ?? 'de') }}
                 </a>
 
                 <a 
                     href="{{ route('deals') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('deals*') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('deals*') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
+                        ? '{{ request()->routeIs('deals*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('deals*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.deals', $currentLang ?? 'de') }}
                 </a>
 
                 <a 
                     href="{{ route('about') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('about') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('about') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
+                        ? '{{ request()->routeIs('about') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('about') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.about', $currentLang ?? 'de') }}
                 </a>
 
                 <a 
                     href="{{ route('contact') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('contact') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('contact') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
+                        ? '{{ request()->routeIs('contact') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('contact') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.contact', $currentLang ?? 'de') }}
                 </a>

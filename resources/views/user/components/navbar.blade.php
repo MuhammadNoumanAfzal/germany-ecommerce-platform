@@ -317,14 +317,12 @@
 
                 <a 
                     href="{{ route('deals') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 flex items-center gap-1.5 relative py-2"
+                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 relative py-2"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('deals*') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('deals*') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
                 >
-                    <span>{{ __m('nav.deals', $currentLang ?? 'de') }}</span>
-                    <span class="px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase rounded-full"
-                          :class="(isHome && !isScrolled) ? 'bg-gold/25 text-gold-200 border border-gold/40' : 'bg-gold/15 text-gold-700 dark:text-gold-300 border border-gold/20'">Sale</span>
+                    {{ __m('nav.deals', $currentLang ?? 'de') }}
                 </a>
 
                 <a 
@@ -334,7 +332,7 @@
                         ? '{{ request()->routeIs('about') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('about') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
                 >
-                    {{ __m('nav.our_story', $currentLang ?? 'de') }}
+                    {{ __m('nav.about', $currentLang ?? 'de') }}
                 </a>
 
                 <a 
@@ -345,17 +343,6 @@
                         : '{{ request()->routeIs('contact') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
                 >
                     {{ __m('nav.contact', $currentLang ?? 'de') }}
-                </a>
-
-                <a 
-                    href="{{ route('track-order') }}" 
-                    class="text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 flex items-center gap-1.5 relative py-2"
-                    :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('track-order') ? 'text-gold-300 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-400 after:rounded-full drop-shadow-sm' : 'text-white/90 hover:text-gold-300 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('track-order') ? 'text-gold-700 dark:text-gold-400 font-bold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gold-500 after:rounded-full' : 'text-espresso-800 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold' }}'"
-                >
-                    <i data-lucide="compass" class="w-3.5 h-3.5 text-gold-400"></i>
-                    <span>{{ __m('nav.track_order', $currentLang ?? 'de') }}</span>
                 </a>
             </nav>
 
@@ -461,8 +448,8 @@
                         aria-label="Select Language"
                         title="Language: German, Dutch, English"
                     >
-                        <span class="text-xs" x-text="languages.find(l => l.code === currentLang)?.flag || '🇩🇪'"></span>
-                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider" x-text="languages.find(l => l.code === currentLang)?.short || 'DE'"></span>
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider" x-text="languages.find(l => l.code === currentLang)?.short || 'DE'">{{ strtoupper($currentLang ?? 'DE') }}</span>
                         <i data-lucide="chevron-down" class="w-3 h-3 text-[#C5A16B] transition-transform duration-200" :class="langOpen ? 'rotate-180' : ''"></i>
                     </button>
 
@@ -787,10 +774,9 @@
                     <a 
                         href="{{ route('deals') }}" 
                         @click="mobileMenuOpen = false"
-                        class="flex items-center justify-between text-xs font-semibold tracking-[0.14em] uppercase py-1.5 transition-colors {{ request()->routeIs('deals*') ? 'text-gold-600 font-bold' : 'text-espresso-900 hover:text-gold-600' }}"
+                        class="block text-xs font-semibold tracking-[0.14em] uppercase py-1.5 transition-colors {{ request()->routeIs('deals*') ? 'text-gold-600 font-bold' : 'text-espresso-900 hover:text-gold-600' }}"
                     >
-                        <span>{{ __m('nav.deals', $currentLang ?? 'de') }}</span>
-                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gold/20 text-gold-700">Sale</span>
+                        {{ __m('nav.deals', $currentLang ?? 'de') }}
                     </a>
                     
                     <a 
@@ -798,7 +784,7 @@
                         @click="mobileMenuOpen = false"
                         class="block text-xs font-semibold tracking-[0.14em] uppercase py-1.5 text-espresso-900 dark:text-ivory-100 hover:text-gold-600 transition-colors"
                     >
-                        {{ __m('nav.our_story', $currentLang ?? 'de') }}
+                        {{ __m('nav.about', $currentLang ?? 'de') }}
                     </a>
                     
                     <a 
@@ -807,15 +793,6 @@
                         class="block text-xs font-semibold tracking-[0.14em] uppercase py-1.5 text-espresso-900 dark:text-ivory-100 hover:text-gold-600 transition-colors"
                     >
                         {{ __m('nav.contact', $currentLang ?? 'de') }}
-                    </a>
-                    
-                    <a 
-                        href="{{ route('track-order') }}" 
-                        @click="mobileMenuOpen = false"
-                        class="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase py-1.5 transition-colors {{ request()->routeIs('track-order') ? 'text-gold-600 font-bold' : 'text-espresso-900 dark:text-ivory-100 hover:text-gold-600' }}"
-                    >
-                        <i data-lucide="compass" class="w-4 h-4 text-gold-600"></i>
-                        <span>{{ __m('nav.track_order', $currentLang ?? 'de') }}</span>
                     </a>
                 </nav>
             </div>

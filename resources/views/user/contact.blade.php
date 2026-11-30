@@ -1,7 +1,19 @@
 @extends('user.layouts.app')
 
-@section('title', 'Atelier Concierge & Private Contact | Maison MEHAAJ Germany')
-@section('meta_description', 'Contact the Maison MEHAAJ client concierge desk in Munich & Frankfurt for bespoke belt sizing, calfskin care, DHL Express European dispatch tracking, or private consultations.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+    $contactPhone = !empty($storeSettings['contact_phone']) ? $storeSettings['contact_phone'] : '+49 30 8965 2410';
+    $waNumber = preg_replace('/[^0-9]/', '', $contactPhone);
+    if (empty($waNumber)) {
+        $waNumber = '493089652410';
+    }
+    $contactEmail = !empty($storeSettings['contact_email']) ? $storeSettings['contact_email'] : 'concierge@mehaaj.com';
+    $timing = !empty($storeSettings['store_timing']) ? $storeSettings['store_timing'] : 'Mo – Sa: 09:00 – 19:00 Uhr (CET)';
+@endphp
+
+@section('title', $isGerman ? 'Atelier-Concierge & Privater Kontakt | Maison MEHAAJ Deutschland' : 'Atelier Concierge & Private Contact | Maison MEHAAJ Germany')
+@section('meta_description', $isGerman ? 'Kontaktieren Sie das Maison MEHAAJ Concierge-Team in München & Frankfurt für Maßanfertigungen, Gürtelgrößen-Kalibrierung, Kalbslederpflege und DHL Express Sendungsverfolgung.' : 'Contact the Maison MEHAAJ client concierge desk in Munich & Frankfurt for bespoke belt sizing, calfskin care, DHL Express European dispatch tracking, or private consultations.')
 @section('meta_keywords', 'contact maison mehaaj, luxury leather germany, bespoke belt sizing, calfskin customer concierge munich, dhl express leather europe, mehaaj contact')
 @section('canonical', route('contact'))
 @section('og_type', 'website')
@@ -15,8 +27,8 @@
         {
             "@type": "ContactPage",
             "@id": "{{ route('contact') }}/#contact",
-            "name": "Maison MEHAAJ Atelier Concierge",
-            "description": "Direct contact with Maison MEHAAJ client concierge desk in Munich & Frankfurt for bespoke sizing, European tracking, and corporate gifting.",
+            "name": "{{ $isGerman ? 'Maison MEHAAJ Atelier-Concierge' : 'Maison MEHAAJ Atelier Concierge' }}",
+            "description": "{{ $isGerman ? 'Direkter Kontakt zum Maison MEHAAJ Concierge-Desk in München & Frankfurt für Maßanfertigungen, europäische Sendungsverfolgung und Firmenpräsente.' : 'Direct contact with Maison MEHAAJ client concierge desk in Munich & Frankfurt for bespoke sizing, European tracking, and corporate gifting.' }}",
             "url": "{{ route('contact') }}",
             "mainEntity": {
                 "@type": "Organization",
@@ -40,13 +52,13 @@
                 {
                     "@type": "ListItem",
                     "position": 1,
-                    "name": "Home",
+                    "name": "{{ $isGerman ? 'Startseite' : 'Home' }}",
                     "item": "{{ route('home') }}"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Atelier Concierge & Contact",
+                    "name": "{{ $isGerman ? 'Atelier-Concierge & Kontakt' : 'Atelier Concierge & Contact' }}",
                     "item": "{{ route('contact') }}"
                 }
             ]
@@ -59,18 +71,8 @@
 @section('content')
 <div class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]">
 
-    @php
-        $contactPhone = !empty($storeSettings['contact_phone']) ? $storeSettings['contact_phone'] : '+49 30 8965 2410';
-        $waNumber = preg_replace('/[^0-9]/', '', $contactPhone);
-        if (empty($waNumber)) {
-            $waNumber = '493089652410';
-        }
-        $contactEmail = !empty($storeSettings['contact_email']) ? $storeSettings['contact_email'] : 'concierge@mehaaj.com';
-        $timing = !empty($storeSettings['store_timing']) ? $storeSettings['store_timing'] : 'Mo – Sa: 09:00 – 19:00 Uhr (CET)';
-    @endphp
-
     <!-- =========================================================================
-         SECTION 1: COMPACT EDITORIAL ATELIER MASTHEAD
+         SECTION 1: COMPACT EDITORIAL ATELIER MASTHEAD (DYNAMIC EN / DE)
          ========================================================================= -->
     <section class="relative bg-gradient-to-b from-[#180205] via-[#2A040B] to-[#180205] text-amber-50 py-8 sm:py-10 lg:py-12 overflow-hidden border-b border-[#C5A16B]/30">
         
@@ -100,12 +102,12 @@
                     >
                         <span class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#E5C287] font-serif font-bold">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span>München Atelier Concierge</span>
+                            <span>{{ $isGerman ? 'München Atelier-Concierge' : 'Munich Atelier Concierge' }}</span>
                         </span>
                         <span class="text-amber-200/40 text-[10px]">•</span>
                         <span class="text-[11px] text-amber-200/90 font-mono flex items-center gap-1">
                             <i data-lucide="clock" class="w-3 h-3 text-[#C5A16B]"></i>
-                            <span x-text="cetTime || '09:00:00'"></span> CET (Live)
+                            <span x-text="cetTime || '09:00:00'"></span> {{ $isGerman ? 'Uhr MEZ (Live)' : 'CET (Live)' }}
                         </span>
                         <span class="text-amber-200/40 text-[10px] hidden sm:inline">•</span>
                         <span class="text-[11px] text-emerald-400 font-medium hidden sm:inline">Online</span>
@@ -113,13 +115,20 @@
 
                     <!-- Compact Headline -->
                     <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
-                        Direct Dialogue With Our <br class="hidden sm:inline">
-                        <span class="font-serif italic font-normal text-[#E5C287]">Munich &amp; Frankfurt</span> Atelier.
+                        @if($isGerman)
+                            Direkter Dialog mit unserem <br class="hidden sm:inline">
+                            <span class="font-serif italic font-normal text-[#E5C287]">Münchner &amp; Frankfurter</span> Atelier.
+                        @else
+                            Direct Dialogue With Our <br class="hidden sm:inline">
+                            <span class="font-serif italic font-normal text-[#E5C287]">Munich &amp; Frankfurt</span> Atelier.
+                        @endif
                     </h1>
 
                     <!-- Paragraph description -->
                     <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-xl">
-                        From bespoke reversible calfskin sizing calibrated to tailored suit trousers, to Pan-European DHL Express dispatch tracking — our master saddlers and logistics desk in Germany are at your service.
+                        {{ $isGerman 
+                            ? 'Von der individuellen Gürtelgrößen-Kalibrierung für Maßanzüge bis zur europaweiten DHL Express Sendungsverfolgung – unsere Feintäschner und Logistik-Experten in Deutschland stehen Ihnen zur Seite.' 
+                            : 'From bespoke reversible calfskin sizing calibrated to tailored suit trousers, to Pan-European DHL Express dispatch tracking — our master saddlers and logistics desk in Germany are at your service.' }}
                     </p>
 
                     <!-- Direct Connect Pills Strip -->
@@ -127,13 +136,13 @@
                         
                         <!-- WhatsApp VIP -->
                         <a 
-                            href="https://wa.me/{{ $waNumber }}?text=Guten%20Tag%20Maison%20MEHAAJ%20Concierge,%20ich%20habe%20eine%20Anfrage%20zu%20einer%20Bestellung%20oder%20Gr%C3%B6%C3%9Fenberatung." 
+                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag%20Maison%20MEHAAJ%20Concierge,%20ich%20habe%20eine%20Anfrage%20zu%20einer%20Bestellung%20oder%20Gr%C3%B6%C3%9Fenberatung.' : 'Hello%20Maison%20MEHAAJ%20Concierge,%20I%20have%20an%20inquiry%20regarding%20an%20order%20or%20sizing%20consultation.' }}" 
                             target="_blank" 
                             rel="noopener noreferrer"
                             class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1ea952] hover:brightness-110 text-white text-xs font-bold tracking-wide shadow-md transition-all flex items-center gap-2 active:scale-95 group"
                         >
                             <i data-lucide="message-square" class="w-3.5 h-3.5 group-hover:scale-110 transition-transform"></i>
-                            <span>WhatsApp Consultation</span>
+                            <span>{{ $isGerman ? 'WhatsApp-Beratung' : 'WhatsApp Consultation' }}</span>
                         </a>
 
                         <!-- Munich Telephone -->
@@ -160,15 +169,15 @@
                     <div class="pt-2 flex flex-wrap items-center gap-4 text-[11px] text-amber-200/80 font-medium">
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>Antwortgarantie <strong class="text-white">&lt; 24h</strong></span>
+                            <span>{{ $isGerman ? 'Antwortgarantie' : 'Guaranteed Response' }} <strong class="text-white">&lt; 24h</strong></span>
                         </span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>DHL Express Deutschland <strong class="text-white">1–2 Tage</strong></span>
+                            <span>{{ $isGerman ? 'DHL Express Deutschland' : 'DHL Express Germany' }} <strong class="text-white">1–2 {{ $isGerman ? 'Tage' : 'Days' }}</strong></span>
                         </span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>DSGVO Konform nach <strong class="text-white">Art. 13 &amp; 14</strong></span>
+                            <span>{{ $isGerman ? 'DSGVO-konform nach' : 'GDPR Compliant via' }} <strong class="text-white">Art. 13 &amp; 14</strong></span>
                         </span>
                     </div>
 
@@ -193,7 +202,7 @@
                                 DIN EN ISO 14931
                             </span>
                             <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[9px] uppercase font-mono tracking-wider text-amber-100/90">
-                                MÜNCHEN ATELIER
+                                {{ $isGerman ? 'MÜNCHNER ATELIER' : 'MUNICH ATELIER' }}
                             </span>
                         </div>
 
@@ -201,7 +210,7 @@
                         <div class="absolute bottom-3 inset-x-3 p-3.5 rounded-xl bg-black/75 backdrop-blur-xl border border-white/15 text-white shadow-md">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-[10px] uppercase tracking-wider text-[#E5C287] font-serif font-bold">
-                                    Ancestral Saddlery Standard
+                                    {{ $isGerman ? 'Traditionelle Sattlerkunst' : 'Ancestral Saddlery Standard' }}
                                 </span>
                                 <div class="flex items-center gap-0.5 text-[#E5C287]">
                                     <i data-lucide="star" class="w-3 h-3 fill-current"></i>
@@ -212,11 +221,13 @@
                                 </div>
                             </div>
                             <p class="text-[11px] text-amber-100/90 italic font-serif leading-snug">
-                                „Jede Naht ein Bekenntnis zu unkompromittierter deutscher Feintäschnerkunst — ohne Kunststoffe, handpoliert mit Bio-Bienenwachs.“
+                                {{ $isGerman 
+                                    ? '„Jede Naht ein Bekenntnis zu unkompromittierter deutscher Feintäschnerkunst — ohne Kunststoffe, handpoliert mit Bio-Bienenwachs.“' 
+                                    : '“Every stitch a commitment to uncompromised German fine leathercraft — free of synthetics, hand-burnished with organic beeswax.”' }}
                             </p>
                             <div class="mt-1.5 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px] text-amber-200/70 font-mono">
-                                <span>Meisterwerkstatt Maximilianstraße</span>
-                                <span>80539 München</span>
+                                <span>{{ $isGerman ? 'Meisterwerkstatt Maximilianstraße' : 'Master Atelier Maximilianstraße' }}</span>
+                                <span>80539 {{ $isGerman ? 'München' : 'Munich' }}</span>
                             </div>
                         </div>
 
@@ -233,7 +244,7 @@
 
 
     <!-- =========================================================================
-         SECTION 2: COMPACT INTERACTIVE CONCIERGE DOSSIER SUITE
+         SECTION 2: COMPACT INTERACTIVE CONCIERGE DOSSIER SUITE (DYNAMIC EN / DE)
          ========================================================================= -->
     <section class="py-8 sm:py-10 bg-[#FAF7F2] relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -246,18 +257,18 @@
                     selectedOrderRef: '',
                     selectedCountry: 'Deutschland',
                     corporateUnits: '10–25 Units',
-                    messagePlaceholder: 'Please describe your tailored trouser waist spec and desired buckle hardware (solid brass or palladium finish)...',
+                    messagePlaceholder: '{{ $isGerman ? 'Bitte beschreiben Sie Ihre Hosenbundweite und die gewünschte Schließen-Optik (Massivmessing oder Palladium-Finish)...' : 'Please describe your tailored trouser waist spec and desired buckle hardware (solid brass or palladium finish)...' }}',
                     
                     setService(key) {
                         this.selectedService = key;
                         if (key === 'sizing') {
-                            this.messagePlaceholder = 'Please describe your tailored trouser waist spec and desired buckle hardware (solid brass or palladium finish)...';
+                            this.messagePlaceholder = '{{ $isGerman ? 'Bitte beschreiben Sie Ihre Hosenbundweite und die gewünschte Schließen-Optik (Massivmessing oder Palladium-Finish)...' : 'Please describe your tailored trouser waist spec and desired buckle hardware (solid brass or palladium finish)...' }}';
                         } else if (key === 'dispatch') {
-                            this.messagePlaceholder = 'Please mention your order reference (e.g. MH-DE-1084) and your shipping destination city in Germany or Europe...';
+                            this.messagePlaceholder = '{{ $isGerman ? 'Bitte geben Sie Ihre Bestellnummer (z. B. MH-DE-1084) und Ihre Lieferadresse in Deutschland oder Europa an...' : 'Please mention your order reference (e.g. MH-DE-1084) and your shipping destination city in Germany or Europe...' }}';
                         } else if (key === 'corporate') {
-                            this.messagePlaceholder = 'Please specify custom 24k gold foil initials, delivery target date, and bespoke gift box ribbon preferences...';
+                            this.messagePlaceholder = '{{ $isGerman ? 'Bitte spezifizieren Sie Ihre Wunschinitialen für die 24k Goldprägung, Liefertermin und Geschenkbox-Optionen...' : 'Please specify custom 24k gold foil initials, delivery target date, and bespoke gift box ribbon preferences...' }}';
                         } else {
-                            this.messagePlaceholder = 'How may our Munich atelier master artisan assist your custom request today?';
+                            this.messagePlaceholder = '{{ $isGerman ? 'Wie kann unser Meisteratelier in München Sie bei Ihrer individuellen Anfrage unterstützen?' : 'How may our Munich atelier master artisan assist your custom request today?' }}';
                         }
                     }
                 }"
@@ -270,13 +281,15 @@
                     
                     <div class="max-w-3xl">
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-widest font-serif font-bold mb-2">
-                            <span>Atelier Consultation Dossier</span>
+                            <span>{{ $isGerman ? 'Atelier-Konsultationsdossier' : 'Atelier Consultation Dossier' }}</span>
                         </div>
                         <h2 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white mb-1">
-                            Select Your Concierge Consultation Portal
+                            {{ $isGerman ? 'Wählen Sie Ihr Concierge-Portal' : 'Select Your Concierge Consultation Portal' }}
                         </h2>
                         <p class="text-xs text-amber-100/85 font-light leading-relaxed">
-                            Each inquiry is routed directly to the specialized desk in Munich or Frankfurt with personal consultation rights.
+                            {{ $isGerman 
+                                ? 'Jede Anfrage wird direkt an den spezialisierten Tisch in München oder Frankfurt mit persönlicher Beratung weitergeleitet.' 
+                                : 'Each inquiry is routed directly to the specialized desk in Munich or Frankfurt with personal consultation rights.' }}
                         </p>
                     </div>
 
@@ -298,9 +311,11 @@
                                 </div>
                                 <span class="text-[9px] font-mono uppercase tracking-wider font-bold" :class="selectedService === 'sizing' ? 'text-[#8A1A28]' : 'text-amber-200/80'">01</span>
                             </div>
-                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">Bespoke Belt Sizing</div>
+                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">
+                                {{ $isGerman ? 'Maßgeschneiderte Gürtelgrößen' : 'Bespoke Belt Sizing' }}
+                            </div>
                             <p class="text-[10px] leading-relaxed line-clamp-1" :class="selectedService === 'sizing' ? 'text-stone-600' : 'text-amber-200/70'">
-                                Calibrated fit for tailored trousers with zero bulk.
+                                {{ $isGerman ? 'Präzise Passform für Anzughosen ohne Aufwölbung.' : 'Calibrated fit for tailored trousers with zero bulk.' }}
                             </p>
                         </button>
 
@@ -319,9 +334,11 @@
                                 </div>
                                 <span class="text-[9px] font-mono uppercase tracking-wider font-bold" :class="selectedService === 'dispatch' ? 'text-[#8A1A28]' : 'text-amber-200/80'">02</span>
                             </div>
-                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">European DHL Dispatch</div>
+                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">
+                                {{ $isGerman ? 'Europaweiter DHL-Expressversand' : 'European DHL Dispatch' }}
+                            </div>
                             <p class="text-[10px] leading-relaxed line-clamp-1" :class="selectedService === 'dispatch' ? 'text-stone-600' : 'text-amber-200/70'">
-                                1–2 days Germany, insured Frankfurt air tracking.
+                                {{ $isGerman ? '1–2 Tage Deutschland, versicherte Sendungsverfolgung.' : '1–2 days Germany, insured Frankfurt air tracking.' }}
                             </p>
                         </button>
 
@@ -340,9 +357,11 @@
                                 </div>
                                 <span class="text-[9px] font-mono uppercase tracking-wider font-bold" :class="selectedService === 'corporate' ? 'text-[#8A1A28]' : 'text-amber-200/80'">03</span>
                             </div>
-                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">Executive Monogramming</div>
+                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">
+                                {{ $isGerman ? 'Exklusive Monogrammierung' : 'Executive Monogramming' }}
+                            </div>
                             <p class="text-[10px] leading-relaxed line-clamp-1" :class="selectedService === 'corporate' ? 'text-stone-600' : 'text-amber-200/70'">
-                                24k gold foil initials &amp; luxury boxes (ab 10 Stk).
+                                {{ $isGerman ? '24k Blattgold-Prägung & Luxusboxen (ab 10 Stk).' : '24k gold leaf initials & luxury boxes (from 10 pcs).' }}
                             </p>
                         </button>
 
@@ -361,9 +380,11 @@
                                 </div>
                                 <span class="text-[9px] font-mono uppercase tracking-wider font-bold" :class="selectedService === 'guarantee' ? 'text-[#8A1A28]' : 'text-amber-200/80'">04</span>
                             </div>
-                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">30-Tage EU-Garantie</div>
+                            <div class="font-serif font-bold text-xs sm:text-sm mb-0.5 leading-snug">
+                                {{ $isGerman ? '30-Tage EU-Garantie' : '30-Day EU Guarantee' }}
+                            </div>
                             <p class="text-[10px] leading-relaxed line-clamp-1" :class="selectedService === 'guarantee' ? 'text-stone-600' : 'text-amber-200/70'">
-                                Doorstep inspection &amp; organic beeswax care.
+                                {{ $isGerman ? 'Vor-Ort-Inspektion & Pflege mit Bio-Bienenwachs.' : 'Doorstep inspection & organic beeswax care.' }}
                             </p>
                         </button>
 
@@ -381,7 +402,7 @@
                                 <i data-lucide="check" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <h4 class="font-serif font-bold text-sm text-emerald-900">Anfrage Erfolgreich Übermittelt</h4>
+                                <h4 class="font-serif font-bold text-sm text-emerald-900">{{ $isGerman ? 'Anfrage Erfolgreich Übermittelt' : 'Inquiry Successfully Submitted' }}</h4>
                                 <p class="text-xs text-emerald-800 mt-0.5 leading-relaxed">{{ session('success') }}</p>
                             </div>
                         </div>
@@ -397,12 +418,12 @@
                             <div x-show="selectedService === 'sizing'" x-transition>
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="text-[11px] uppercase font-bold tracking-wider text-stone-900">
-                                        Select Your Trouser Waist Specification:
+                                        {{ $isGerman ? 'Wählen Sie Ihre Hosenbundweite:' : 'Select Your Trouser Waist Specification:' }}
                                     </span>
-                                    <span class="text-[10px] text-stone-500 font-mono">Calibrated to center 3rd hole</span>
+                                    <span class="text-[10px] text-stone-500 font-mono">{{ $isGerman ? 'Kalibriert auf das mittlere 3. Loch' : 'Calibrated to center 3rd hole' }}</span>
                                 </div>
                                 <div class="flex flex-wrap gap-1.5">
-                                    <template x-for="sz in ['75 cm (30&quot;)', '80 cm (32&quot;)', '85 cm (34&quot;)', '90 cm (36&quot;)', '95 cm (38&quot;)', '100 cm (40&quot;)', '105 cm (42&quot;)', 'Custom Maßanfertigung']" :key="sz">
+                                    <template x-for="sz in ['75 cm (30&quot;)', '80 cm (32&quot;)', '85 cm (34&quot;)', '90 cm (36&quot;)', '95 cm (38&quot;)', '100 cm (40&quot;)', '105 cm (42&quot;)', '{{ $isGerman ? 'Individuelle Maßanfertigung' : 'Custom Bespoke Fit' }}']" :key="sz">
                                         <button 
                                             type="button" 
                                             @click="selectedSize = sz"
@@ -420,7 +441,7 @@
                             <div x-show="selectedService === 'dispatch'" x-transition class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-[11px] uppercase font-bold tracking-wider text-stone-900 mb-1">
-                                        Order Reference (Bestellnummer):
+                                        {{ $isGerman ? 'Bestellnummer (Order Reference):' : 'Order Reference (Bestellnummer):' }}
                                     </label>
                                     <input 
                                         type="text" 
@@ -431,17 +452,17 @@
                                 </div>
                                 <div>
                                     <label class="block text-[11px] uppercase font-bold tracking-wider text-stone-900 mb-1">
-                                        Destination Country:
+                                        {{ $isGerman ? 'Zielland:' : 'Destination Country:' }}
                                     </label>
                                     <select 
                                         x-model="selectedCountry"
                                         class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#C5A16B]"
                                     >
-                                        <option value="Deutschland">Deutschland (1–2 Tage DHL Express)</option>
-                                        <option value="Österreich">Österreich (2 Tage)</option>
-                                        <option value="Schweiz">Schweiz (2–3 Tage zollfrei)</option>
-                                        <option value="Frankreich">Frankreich (2–3 Tage)</option>
-                                        <option value="Andere EU">Weitere EU-Länder</option>
+                                        <option value="Deutschland">{{ $isGerman ? 'Deutschland (1–2 Tage DHL Express)' : 'Germany (1–2 Days DHL Express)' }}</option>
+                                        <option value="Österreich">{{ $isGerman ? 'Österreich (2 Tage)' : 'Austria (2 Days)' }}</option>
+                                        <option value="Schweiz">{{ $isGerman ? 'Schweiz (2–3 Tage zollfrei)' : 'Switzerland (2–3 Days Duty-Free)' }}</option>
+                                        <option value="Frankreich">{{ $isGerman ? 'Frankreich (2–3 Tage)' : 'France (2–3 Days)' }}</option>
+                                        <option value="Andere EU">{{ $isGerman ? 'Weitere EU-Länder' : 'Other European Countries' }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -450,24 +471,24 @@
                             <div x-show="selectedService === 'corporate'" x-transition class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-[11px] uppercase font-bold tracking-wider text-stone-900 mb-1">
-                                        Estimated Units (Ab 10 Stück):
+                                        {{ $isGerman ? 'Geschätzte Stückzahl (ab 10 Stück):' : 'Estimated Units (From 10 Pieces):' }}
                                     </label>
                                     <select 
                                         x-model="corporateUnits"
                                         class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-medium text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#C5A16B]"
                                     >
-                                        <option value="10–25 Units">10 – 25 Executive Gift Sets</option>
-                                        <option value="25–50 Units">25 – 50 Corporate Pieces</option>
-                                        <option value="50+ Units">50+ Milestone Celebration Sets</option>
+                                        <option value="10–25 Units">{{ $isGerman ? '10 – 25 Exklusive Geschenksets' : '10 – 25 Executive Gift Sets' }}</option>
+                                        <option value="25–50 Units">{{ $isGerman ? '25 – 50 Firmenstücke' : '25 – 50 Corporate Pieces' }}</option>
+                                        <option value="50+ Units">{{ $isGerman ? '50+ Jubiläums-Editionen' : '50+ Milestone Celebration Sets' }}</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] uppercase font-bold tracking-wider text-stone-900 mb-1">
-                                        Custom Initials / Monogram:
+                                        {{ $isGerman ? 'Individuelle Initialen / Monogramm:' : 'Custom Initials / Monogram:' }}
                                     </label>
                                     <input 
                                         type="text" 
-                                        placeholder="e.g. 24k Gold Foil: M.v.W." 
+                                        placeholder="{{ $isGerman ? 'z. B. 24k Goldprägung: M.v.W.' : 'e.g. 24k Gold Foil: M.v.W.' }}" 
                                         class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-xs font-mono font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#C5A16B]"
                                     >
                                 </div>
@@ -477,7 +498,10 @@
                             <div x-show="selectedService === 'guarantee'" x-transition class="flex items-center gap-2.5 text-xs text-stone-700">
                                 <i data-lucide="shield" class="w-4 h-4 text-[#8A1A28] flex-shrink-0"></i>
                                 <span>
-                                    <strong>EU-Widerrufsrecht:</strong> Gemäß BGB § 312g steht Ihnen ein uneingeschränktes 30-Tage-Rückgaberecht mit Vor-Ort-Inspektion zu.
+                                    <strong>{{ $isGerman ? 'EU-Widerrufsrecht:' : 'EU Right of Withdrawal:' }}</strong> 
+                                    {{ $isGerman 
+                                        ? 'Gemäß BGB § 312g steht Ihnen ein uneingeschränktes 30-Tage-Rückgaberecht mit Vor-Ort-Inspektion zu.' 
+                                        : 'Under EU Directive & German Civil Law (BGB § 312g), you enjoy an unconditional 30-day return right with complete doorstep inspection.' }}
                                 </span>
                             </div>
 
@@ -496,7 +520,7 @@
                             <!-- Full Name -->
                             <div>
                                 <label class="block text-[11px] uppercase tracking-wider font-bold text-stone-900 mb-1">
-                                    Your Full Name <span class="text-[#8A1A28]">*</span>
+                                    {{ $isGerman ? 'Vollständiger Name' : 'Your Full Name' }} <span class="text-[#8A1A28]">*</span>
                                 </label>
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
@@ -506,7 +530,7 @@
                                         type="text" 
                                         name="name" 
                                         value="{{ old('name') }}"
-                                        placeholder="e.g. Maximilian von Weber" 
+                                        placeholder="{{ $isGerman ? 'z. B. Maximilian von Weber' : 'e.g. Maximilian von Weber' }}" 
                                         class="w-full pl-9 pr-3 py-2 bg-white border @error('name') border-red-500 @else border-stone-300 @enderror rounded-xl text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#C5A16B] focus:border-[#C5A16B] transition-all"
                                         required
                                     >
@@ -519,7 +543,7 @@
                             <!-- Email Address -->
                             <div>
                                 <label class="block text-[11px] uppercase tracking-wider font-bold text-stone-900 mb-1">
-                                    Email Address <span class="text-[#8A1A28]">*</span>
+                                    {{ $isGerman ? 'E-Mail-Adresse' : 'Email Address' }} <span class="text-[#8A1A28]">*</span>
                                 </label>
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
@@ -542,7 +566,7 @@
                             <!-- Telephone / WhatsApp -->
                             <div>
                                 <label class="block text-[11px] uppercase tracking-wider font-bold text-stone-900 mb-1">
-                                    Telephone / WhatsApp <span class="text-stone-500 font-normal">(EU Format)</span>
+                                    {{ $isGerman ? 'Telefon / WhatsApp' : 'Telephone / WhatsApp' }} <span class="text-stone-500 font-normal">({{ $isGerman ? 'EU-Format' : 'EU Format' }})</span>
                                 </label>
                                 <div class="relative">
                                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
@@ -564,9 +588,9 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-[11px] uppercase tracking-wider font-bold text-stone-900">
-                                    Detailed Inquiry Specification <span class="text-[#8A1A28]">*</span>
+                                    {{ $isGerman ? 'Detaillierte Anfrage-Spezifikation' : 'Detailed Inquiry Specification' }} <span class="text-[#8A1A28]">*</span>
                                 </label>
-                                <span class="text-[10px] text-stone-500">Min. 10 Zeichen</span>
+                                <span class="text-[10px] text-stone-500">Min. 10 {{ $isGerman ? 'Zeichen' : 'Characters' }}</span>
                             </div>
                             <textarea 
                                 name="message" 
@@ -589,9 +613,15 @@
                                     class="mt-0.5 w-3.5 h-3.5 rounded border-stone-300 text-[#38050E] focus:ring-[#C5A16B] transition-colors"
                                 >
                                 <span class="text-[11px] text-stone-700 leading-snug select-none">
-                                    Ich erkläre mich mit der Verarbeitung meiner Daten gemäß der 
-                                    <a href="{{ route('policy.privacy') }}" target="_blank" class="text-[#38050E] font-bold underline hover:text-[#C5A16B]">Datenschutzerklärung (DSGVO)</a> 
-                                    einverstanden. Die Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.
+                                    @if($isGerman)
+                                        Ich erkläre mich mit der Verarbeitung meiner Daten gemäß der 
+                                        <a href="{{ route('policy.privacy') }}" target="_blank" class="text-[#38050E] font-bold underline hover:text-[#C5A16B]">Datenschutzerklärung (DSGVO)</a> 
+                                        einverstanden. Die Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.
+                                    @else
+                                        I agree to the processing of my data in accordance with the 
+                                        <a href="{{ route('policy.privacy') }}" target="_blank" class="text-[#38050E] font-bold underline hover:text-[#C5A16B]">Privacy Policy (GDPR)</a>. 
+                                        Your data is handled with strict confidentiality and never shared with third parties.
+                                    @endif
                                 </span>
                             </label>
                         </div>
@@ -604,14 +634,14 @@
                                     <span>256-Bit SSL</span>
                                 </span>
                                 <span>•</span>
-                                <span>München Desk</span>
+                                <span>{{ $isGerman ? 'München Concierge-Desk' : 'Munich Desk' }}</span>
                             </div>
 
                             <button 
                                 type="submit" 
                                 class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#240307] via-[#4A0714] to-[#240307] hover:from-[#35040B] hover:to-[#35040B] text-white text-xs uppercase tracking-wider font-serif font-bold rounded-xl shadow-md transition-all border border-[#C5A16B]/40 flex items-center justify-center gap-2 active:scale-95 group cursor-pointer order-1 sm:order-2"
                             >
-                                <span>Submit Dossier to Atelier</span>
+                                <span>{{ $isGerman ? 'Dossier an das Atelier Übermitteln' : 'Submit Dossier to Atelier' }}</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#E5C287] group-hover:translate-x-1 transition-transform"></i>
                             </button>
                         </div>
@@ -627,20 +657,22 @@
 
 
     <!-- =========================================================================
-         SECTION 3: ARCHITECTURAL ATELIER HUBS (Compact & Proportioned)
+         SECTION 3: ARCHITECTURAL ATELIER HUBS (DYNAMIC EN / DE)
          ========================================================================= -->
     <section class="py-8 sm:py-10 bg-white border-y border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8 reveal">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10px] uppercase tracking-widest font-serif font-bold mb-1.5">
-                    German Atelier Presence
+                    {{ $isGerman ? 'Deutsche Atelier-Präsenz' : 'German Atelier Presence' }}
                 </span>
                 <h2 class="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-stone-900 tracking-tight">
-                    Dual German Operations
+                    {{ $isGerman ? 'Zwei Deutsche Standorte' : 'Dual German Operations' }}
                 </h2>
                 <p class="text-xs text-stone-600 font-light mt-1 leading-relaxed">
-                    Client consultation suite in Munich and automated air-freight logistics hub in Frankfurt am Main.
+                    {{ $isGerman 
+                        ? 'Persönlicher Beratungssalon in München und automatisiertes Luftfracht-Logistikzentrum in Frankfurt am Main.' 
+                        : 'Client consultation suite in Munich and automated air-freight logistics hub in Frankfurt am Main.' }}
                 </p>
             </div>
 
@@ -658,13 +690,15 @@
                     </div>
 
                     <span class="text-[10px] uppercase tracking-wider text-[#8A1A28] font-serif font-bold block mb-0.5">
-                        Private Fitting &amp; Sizing Desk
+                        {{ $isGerman ? 'Privater Anprobe- & Maßtisch' : 'Private Fitting & Sizing Desk' }}
                     </span>
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 mb-1.5">
                         Maison MEHAAJ Atelier München
                     </h3>
                     <p class="text-xs text-stone-700 leading-relaxed font-light mb-3">
-                        Located along Munich's premier luxury boulevard. Houses our leather swatch archive, master saddler measuring suite, and individual belt sizing calibration bench.
+                        {{ $isGerman 
+                            ? 'Im Herzen der Münchner Luxusmeile gelegen. Beherbergt unser Ledermuster-Archiv, den Beratungsraum unserer Feintäschner und die Kalibrierbank für individuelle Gürtelgrößen.' 
+                            : 'Located along Munich\'s premier luxury boulevard. Houses our leather swatch archive, master saddler measuring suite, and individual belt sizing calibration bench.' }}
                     </p>
 
                     <div class="space-y-1.5 pt-3 border-t border-stone-300/80 text-xs text-stone-800">
@@ -684,11 +718,11 @@
 
                     <div class="mt-4 pt-2.5 flex items-center gap-2">
                         <a 
-                            href="https://wa.me/{{ $waNumber }}?text=Guten%20Tag,%20ich%20m%C3%B6chte%20einen%20pers%C3%B6nlichen%20Termin%20im%20M%C3%BCnchner%20Atelier%20anfragen." 
+                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag,%20ich%20m%C3%B6chte%20einen%20pers%C3%B6nlichen%20Termin%20im%20M%C3%BCnchner%20Atelier%20anfragen.' : 'Hello,%20I%20would%20like%20to%20request%20a%20private%20consultation%20appointment%20at%20the%20Munich%20atelier.' }}" 
                             target="_blank"
                             class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-bold text-[#38050E] hover:text-[#C5A16B] transition-colors"
                         >
-                            <span>Book Consultation Appointment</span>
+                            <span>{{ $isGerman ? 'Beratungstermin Vereinbaren' : 'Book Consultation Appointment' }}</span>
                             <i data-lucide="arrow-right" class="w-3 h-3"></i>
                         </a>
                     </div>
@@ -706,13 +740,15 @@
                     </div>
 
                     <span class="text-[10px] uppercase tracking-wider text-[#8A1A28] font-serif font-bold block mb-0.5">
-                        Pan-European Express Dispatch
+                        {{ $isGerman ? 'Europaweiter Expressversand' : 'Pan-European Express Dispatch' }}
                     </span>
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 mb-1.5">
                         Logistik-Gateway Frankfurt am Main
                     </h3>
                     <p class="text-xs text-stone-700 leading-relaxed font-light mb-3">
-                        Directly synchronized with DHL Express air cargo. Temperature-controlled full-grain leather storage vault guaranteeing same-day dispatch for orders received before 14:00 CET.
+                        {{ $isGerman 
+                            ? 'Direkt synchronisiert mit der DHL Express Luftfracht. Klimatisiertes Vollnarbenleder-Zentrallager mit garantierter tagesgleicher Versendung bei Bestelleingang vor 14:00 Uhr MEZ.' 
+                            : 'Directly synchronized with DHL Express air cargo. Temperature-controlled full-grain leather storage vault guaranteeing same-day dispatch for orders received before 14:00 CET.' }}
                     </p>
 
                     <div class="space-y-1.5 pt-3 border-t border-stone-300/80 text-xs text-stone-800">
@@ -722,7 +758,7 @@
                         </div>
                         <div class="flex items-center gap-2.5">
                             <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B] flex-shrink-0"></i>
-                            <span>Deutschland: 24–48h | Österreich &amp; EU: 2–4 Tage</span>
+                            <span>{{ $isGerman ? 'Deutschland: 24–48h | Österreich & EU: 2–4 Tage' : 'Germany: 24–48h | Austria & EU: 2–4 Days' }}</span>
                         </div>
                         <div class="flex items-center gap-2.5">
                             <i data-lucide="mail" class="w-3.5 h-3.5 text-[#C5A16B] flex-shrink-0"></i>
@@ -732,11 +768,11 @@
 
                     <div class="mt-4 pt-2.5 flex items-center gap-2">
                         <a 
-                            href="https://wa.me/{{ $waNumber }}?text=Guten%20Tag,%20ich%20bitte%20um%20Sendungsverfolgung%20meines%20DHL%20Express%20Pakets." 
+                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag,%20ich%20bitte%20um%20Sendungsverfolgung%20meines%20DHL%20Express%20Pakets.' : 'Hello,%20I%20am%20requesting%20tracking%20assistance%20for%20my%20DHL%20Express%20parcel.' }}" 
                             target="_blank"
                             class="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-bold text-[#38050E] hover:text-[#C5A16B] transition-colors"
                         >
-                            <span>Track Express Parcel with Concierge</span>
+                            <span>{{ $isGerman ? 'Express-Sendung mit Concierge Verfolgen' : 'Track Express Parcel with Concierge' }}</span>
                             <i data-lucide="arrow-right" class="w-3 h-3"></i>
                         </a>
                     </div>
@@ -749,7 +785,7 @@
 
 
     <!-- =========================================================================
-         SECTION 4: COMPACT GERMAN PROTOCOL & INTERACTIVE FAQ MATRIX
+         SECTION 4: COMPACT GERMAN PROTOCOL & INTERACTIVE FAQ MATRIX (DYNAMIC EN / DE)
          ========================================================================= -->
     <section class="py-8 sm:py-12 bg-gradient-to-b from-[#180205] via-[#2E050D] to-[#180205] text-amber-50 border-b border-[#C5A16B]/30 reveal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -759,31 +795,33 @@
                 <!-- Left Column: Standards Commitment Statement (5 Cols) -->
                 <div class="lg:col-span-5 space-y-3.5 reveal-left">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-widest font-serif font-bold">
-                        <span>Rechtliche Transparenz</span>
+                        <span>{{ $isGerman ? 'Rechtliche Transparenz' : 'Legal Transparency' }}</span>
                     </div>
 
                     <h2 class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">
-                        German Craftsmanship &amp; <br>
-                        <span class="font-serif italic text-[#E5C287] font-normal">Consumer Protection.</span>
+                        {{ $isGerman ? 'Deutsche Handwerkskunst &' : 'German Craftsmanship &' }} <br>
+                        <span class="font-serif italic text-[#E5C287] font-normal">{{ $isGerman ? 'Verbraucherschutz.' : 'Consumer Protection.' }}</span>
                     </h2>
 
                     <p class="text-xs text-amber-100/85 font-light leading-relaxed">
-                        Every transaction, measurement inquiry, and bespoke commission is conducted under strict German civil law (BGB) and European consumer transparency guidelines.
+                        {{ $isGerman 
+                            ? 'Jede Transaktion, Maßanfrage und Sonderanfertigung erfolgt nach den strengen Vorgaben des Bürgerlichen Gesetzbuches (BGB) und den europäischen Verbraucherschutzrichtlinien.' 
+                            : 'Every transaction, measurement inquiry, and bespoke commission is conducted under strict German civil law (BGB) and European consumer transparency guidelines.' }}
                     </p>
 
                     <!-- 4 Metric Indicators (Compact) -->
                     <div class="grid grid-cols-2 gap-2.5 pt-1">
                         <div class="p-2.5 rounded-xl bg-white/[0.05] border border-white/10">
                             <span class="font-mono text-lg font-bold text-[#E5C287] block">0%</span>
-                            <span class="text-[11px] text-amber-200/80 font-medium">PU Kunststoffe (ISO 14931)</span>
+                            <span class="text-[11px] text-amber-200/80 font-medium">{{ $isGerman ? 'PU-Kunststoffe (ISO 14931)' : 'PU Synthetics (ISO 14931)' }}</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-white/[0.05] border border-white/10">
-                            <span class="font-mono text-lg font-bold text-[#E5C287] block">1–2 Tage</span>
-                            <span class="text-[11px] text-amber-200/80 font-medium">DHL Express Deutschland</span>
+                            <span class="font-mono text-lg font-bold text-[#E5C287] block">1–2 {{ $isGerman ? 'Tage' : 'Days' }}</span>
+                            <span class="text-[11px] text-amber-200/80 font-medium">{{ $isGerman ? 'DHL Express Deutschland' : 'DHL Express Germany' }}</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-white/[0.05] border border-white/10">
-                            <span class="font-mono text-lg font-bold text-[#E5C287] block">30 Tage</span>
-                            <span class="text-[11px] text-amber-200/80 font-medium">Kostenlose Rückgabe</span>
+                            <span class="font-mono text-lg font-bold text-[#E5C287] block">30 {{ $isGerman ? 'Tage' : 'Days' }}</span>
+                            <span class="text-[11px] text-amber-200/80 font-medium">{{ $isGerman ? 'Kostenlose Rückgabe' : 'Complimentary Returns' }}</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-white/[0.05] border border-white/10">
                             <span class="font-mono text-lg font-bold text-[#E5C287] block">DSGVO</span>
@@ -794,12 +832,12 @@
                     <!-- Direct Artisan Button -->
                     <div class="pt-2">
                         <a 
-                            href="https://wa.me/{{ $waNumber }}?text=Guten%20Tag%20Maison%20MEHAAJ,%20ich%20habe%20eine%20spezielle%20Frage%20zu%20Qualit%C3%A4t%20und%20Materialien."
+                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag%20Maison%20MEHAAJ,%20ich%20habe%20eine%20spezielle%20Frage%20zu%20Qualit%C3%A4t%20und%20Materialien.' : 'Hello%20Maison%20MEHAAJ,%20I%20have%20a%20specific%20question%20regarding%20leather%20quality%20and%20materials.' }}"
                             target="_blank"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-[#C5A16B]/40 text-[#E5C287] hover:text-white text-xs font-serif font-bold uppercase tracking-wider transition-all"
                         >
                             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                            <span>Ask Master Artisan on WhatsApp</span>
+                            <span>{{ $isGerman ? 'Feintäschner via WhatsApp Fragen' : 'Ask Master Artisan on WhatsApp' }}</span>
                         </a>
                     </div>
                 </div>
@@ -822,7 +860,7 @@
                                     01
                                 </span>
                                 <span class="font-serif text-xs sm:text-sm font-bold text-white">
-                                    Can I inspect my leather pieces before deciding to keep them?
+                                    {{ $isGerman ? 'Kann ich meine Lederstücke begutachten, bevor ich mich entscheide?' : 'Can I inspect my leather pieces before deciding to keep them?' }}
                                 </span>
                             </div>
                             <i 
@@ -836,7 +874,11 @@
                             x-collapse
                             class="px-4 pb-3.5 pt-1 text-xs text-amber-100/90 font-light leading-relaxed border-t border-white/10"
                         >
-                            Yes, unconditionally. Every Maison MEHAAJ shipment across Germany and the European Union comes with a <strong>30-Day European Guarantee</strong>. You may inspect the natural hair-on hide texture, vegetable-tanned fragrance, and palladium buckle hardware in the comfort of your home. Should you require another size or edition, our complimentary exchange concierge arranges a seamless doorstep exchange.
+                            @if($isGerman)
+                                Ja, uneingeschränkt. Jede Sendung des Hauses MEHAAJ in Deutschland und der Europäischen Union ist mit einer <strong>30-tägigen Garantie</strong> ausgestattet. Sie können die natürliche Felltextur, den Duft der pflanzlichen Gerbung und die massive Palladium-Schließe in Ruhe zu Hause prüfen. Sollten Sie eine andere Größe oder Ausführung wünschen, veranlasst unser Concierge einen reibungslosen Austausch direkt an Ihrer Haustür.
+                            @else
+                                Yes, unconditionally. Every Maison MEHAAJ shipment across Germany and the European Union comes with a <strong>30-Day European Guarantee</strong>. You may inspect the natural hair-on hide texture, vegetable-tanned fragrance, and palladium buckle hardware in the comfort of your home. Should you require another size or edition, our complimentary exchange concierge arranges a seamless doorstep exchange.
+                            @endif
                         </div>
                     </div>
 
@@ -852,7 +894,7 @@
                                     02
                                 </span>
                                 <span class="font-serif text-xs sm:text-sm font-bold text-white">
-                                    How is bespoke belt sizing calibrated for tailored European trousers?
+                                    {{ $isGerman ? 'Wie wird die Gürtelgröße für europäische Maßanzüge kalibriert?' : 'How is bespoke belt sizing calibrated for tailored European trousers?' }}
                                 </span>
                             </div>
                             <i 
@@ -866,7 +908,11 @@
                             x-collapse
                             class="px-4 pb-3.5 pt-1 text-xs text-amber-100/90 font-light leading-relaxed border-t border-white/10"
                         >
-                            Our belt sizing is calibrated from the inner pivot of the buckle prong to the center third hole. This allows two adjustment holes in both directions. We recommend ordering two inches (approx. 5 cm) above your casual trouser waist size (e.g., if you wear size 34 pants, select a size 36 belt). You may also message our WhatsApp concierge at <strong class="text-white font-mono">+49 30 8965 2410</strong> with your trouser waist measurement for instant bespoke calibration.
+                            @if($isGerman)
+                                Unsere Gürtelmaße werden vom inneren Anschlag des Dorns bis zum mittleren (dritten) Loch gemessen. Dadurch stehen Ihnen zwei Anpassungslöcher in beide Richtungen zur Verfügung. Wir empfehlen, zwei Zoll (ca. 5 cm) größer als Ihre reguläre Hosenbundweite zu bestellen (z. B. Hosenweite 34 = Gürtelgröße 36). Gerne berät Sie unser WhatsApp-Concierge unter <strong class="text-white font-mono">+49 30 8965 2410</strong> mit Ihren genauen Maßen für eine perfekte Abstimmung.
+                            @else
+                                Our belt sizing is calibrated from the inner pivot of the buckle prong to the center third hole. This allows two adjustment holes in both directions. We recommend ordering two inches (approx. 5 cm) above your casual trouser waist size (e.g., if you wear size 34 pants, select a size 36 belt). You may also message our WhatsApp concierge at <strong class="text-white font-mono">+49 30 8965 2410</strong> with your trouser waist measurement for instant bespoke calibration.
+                            @endif
                         </div>
                     </div>
 
@@ -882,7 +928,7 @@
                                     03
                                 </span>
                                 <span class="font-serif text-xs sm:text-sm font-bold text-white">
-                                    What are the dispatch and delivery times across Germany and the EU?
+                                    {{ $isGerman ? 'Wie lange dauern Versand und Zustellung in Deutschland und der EU?' : 'What are the dispatch and delivery times across Germany and the EU?' }}
                                 </span>
                             </div>
                             <i 
@@ -896,7 +942,11 @@
                             x-collapse
                             class="px-4 pb-3.5 pt-1 text-xs text-amber-100/90 font-light leading-relaxed border-t border-white/10"
                         >
-                            Orders placed before 14:00 CET are dispatched the same business day from our Frankfurt logistics gateway. Domestic delivery within Germany arrives in <strong>1–2 business days via DHL Express</strong>. Deliveries to Austria, Switzerland, France, and neighboring European countries arrive within <strong>2–4 business days</strong>, fully tracked with direct SMS &amp; email delivery alerts.
+                            @if($isGerman)
+                                Bestellungen vor 14:00 Uhr MEZ werden noch am selben Werktag aus unserem Frankfurter Logistikzentrum versandt. Die Inlandslieferung innerhalb Deutschlands erfolgt in <strong>1–2 Werktagen per DHL Express</strong>. Lieferungen nach Österreich, in die Schweiz, nach Frankreich und in andere EU-Staaten dauern <strong>2–4 Werktage</strong> – inklusive lückenloser Sendungsverfolgung per SMS &amp; E-Mail.
+                            @else
+                                Orders placed before 14:00 CET are dispatched the same business day from our Frankfurt logistics gateway. Domestic delivery within Germany arrives in <strong>1–2 business days via DHL Express</strong>. Deliveries to Austria, Switzerland, France, and neighboring European countries arrive within <strong>2–4 business days</strong>, fully tracked with direct SMS &amp; email delivery alerts.
+                            @endif
                         </div>
                     </div>
 
@@ -912,7 +962,7 @@
                                     04
                                 </span>
                                 <span class="font-serif text-xs sm:text-sm font-bold text-white">
-                                    Are all pieces made from 100% full-grain leather &amp; hair-on cowhide?
+                                    {{ $isGerman ? 'Bestehen alle Stücke aus 100% Vollnarbenleder & Hair-on Kuhfell?' : 'Are all pieces made from 100% full-grain leather & hair-on cowhide?' }}
                                 </span>
                             </div>
                             <i 
@@ -926,7 +976,11 @@
                             x-collapse
                             class="px-4 pb-3.5 pt-1 text-xs text-amber-100/90 font-light leading-relaxed border-t border-white/10"
                         >
-                            Yes, unconditionally. We strictly adhere to <strong>DIN EN ISO 14931</strong> German leather quality benchmarks. We reject synthetic PU vinyls, split bonded leather scrap composites, and plastic fillers. Every weekender duffle features 100% authentic unclipped hair-on hide with unique organic patterns, and our wallets are cut exclusively from top-layer vegetable-tanned bovine leather that breathes and matures into a rich personal patina.
+                            @if($isGerman)
+                                Ja, kompromisslos. Wir halten uns streng an die deutsche Qualitätsnorm <strong>DIN EN ISO 14931</strong>. Synthetisches PU-Kunstleder, minderwertiges Spaltleder und chemische Füllstoffe lehnen wir kategorisch ab. Jede Reisetasche verfügt über naturbelassenes, ungeschorenes Kuhfell mit einzigartiger Zeichnung, und unsere Geldbörsen werden ausschließlich aus der obersten Schicht pflanzlich gegerbten Rindleders gefertigt, das atmet und mit der Zeit eine edle Patina entwickelt.
+                            @else
+                                Yes, unconditionally. We strictly adhere to <strong>DIN EN ISO 14931</strong> German leather quality benchmarks. We reject synthetic PU vinyls, split bonded leather scrap composites, and plastic fillers. Every weekender duffle features 100% authentic unclipped hair-on hide with unique organic patterns, and our wallets are cut exclusively from top-layer vegetable-tanned bovine leather that breathes and matures into a rich personal patina.
+                            @endif
                         </div>
                     </div>
 

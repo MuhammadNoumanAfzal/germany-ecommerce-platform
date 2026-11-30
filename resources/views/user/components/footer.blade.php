@@ -1,3 +1,8 @@
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
 <!-- =========================================================================
      TOP TRUST PROTOCOL STRIP (CLEAN WHITE GERMAN & EU TRUST STANDARDS)
      ========================================================================= -->
@@ -11,7 +16,9 @@
                 </div>
                 <div>
                     <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">DHL Express Dispatch</h4>
-                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Tracked to Germany, Austria &amp; EU</p>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">
+                        {{ $isGerman ? 'Sendungsverfolgung nach DE, AT & EU' : 'Tracked to Germany, Austria & EU' }}
+                    </p>
                 </div>
             </div>
 
@@ -20,8 +27,12 @@
                     <i data-lucide="shield-check" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">30-Tage EU-Garantie</h4>
-                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Doorstep inspection peace of mind</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">
+                        {{ $isGerman ? '30-Tage EU-Garantie' : '30-Day EU Guarantee' }}
+                    </h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">
+                        {{ $isGerman ? 'Sorgenfreie Vor-Ort-Inspektion' : 'Doorstep inspection peace of mind' }}
+                    </p>
                 </div>
             </div>
 
@@ -30,8 +41,12 @@
                     <i data-lucide="award" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">100% Vollnarbenleder</h4>
-                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">DIN-certified genuine hides, 0% PU</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">
+                        {{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}
+                    </h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">
+                        {{ $isGerman ? 'Zertifiziertes Echtleder, 0% PU' : 'DIN-certified genuine hides, 0% PU' }}
+                    </p>
                 </div>
             </div>
 
@@ -40,8 +55,12 @@
                     <i data-lucide="lock" class="w-4.5 h-4.5 text-[#38050E] dark:text-[#E5C287]"></i>
                 </div>
                 <div>
-                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">DSGVO &amp; SSL Shield</h4>
-                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">Strict European data privacy</p>
+                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 dark:text-[#FAF7F2] leading-tight">
+                        {{ $isGerman ? 'DSGVO & SSL-Schutz' : 'GDPR & SSL Shield' }}
+                    </h4>
+                    <p class="text-[11px] text-stone-600 dark:text-[#DECFBE] font-normal mt-0.5">
+                        {{ $isGerman ? 'Strikter europäischer Datenschutz' : 'Strict European data privacy' }}
+                    </p>
                 </div>
             </div>
 
@@ -63,16 +82,18 @@
             <div class="lg:col-span-4">
                 <x-user.components.logo variant="white" height="h-9 sm:h-10" />
                 <span class="text-[11px] uppercase tracking-[0.25em] font-serif font-bold text-gold-300 block mt-2">
-                    Luxury in your pocket
+                    {{ $isGerman ? 'Luxus in Ihrer Tasche' : 'Luxury in your pocket' }}
                 </span>
                 
                 <p class="mt-2.5 text-xs text-ivory-300 leading-relaxed font-light max-w-sm">
-                    Maison MEHAAJ unites ancestral saddlery mastery with uncompromising German standards of precision. Sculpted for trans-continental journeys and pocket distinction across Germany and the European Union.
+                    {{ $isGerman 
+                        ? 'Maison MEHAAJ vereint traditionsreiche Sattlerkunst mit kompromissloser deutscher Präzision. Gefertigt für transkontinentale Reisen und feine Tascheneleganz in Deutschland und der EU.' 
+                        : 'Maison MEHAAJ unites ancestral saddlery mastery with uncompromising German standards of precision. Sculpted for trans-continental journeys and pocket distinction across Germany and the European Union.' }}
                 </p>
 
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase font-mono text-gold-300 shadow-2xs mt-4">
                     <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                    <span>Deutsche Qualitätsnorm • Germany Launch</span>
+                    <span>{{ $isGerman ? 'Deutsche Qualitätsnorm • Deutschland-Premiere' : 'German Quality Standard • European Launch' }}</span>
                 </div>
 
                 <div class="mt-4 flex items-center space-x-3 text-gold-200">
@@ -89,56 +110,56 @@
             <!-- Col 2: Kollektionen (lg:col-span-2) -->
             <div class="lg:col-span-2">
                 <h3 class="font-serif text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3.5">
-                    Kollektionen
+                    {{ $isGerman ? 'Kollektionen' : 'Collections' }}
                 </h3>
                 <ul class="space-y-2 text-xs tracking-wide text-ivory-300">
                     <li><a href="{{ route('category', 'travel-duffles') }}" class="hover:text-gold transition-colors">Cowhide Travel Duffels</a></li>
-                    <li><a href="{{ route('category', 'handbags') }}" class="hover:text-gold transition-colors">Luxury Handbags & Totes</a></li>
+                    <li><a href="{{ route('category', 'handbags') }}" class="hover:text-gold transition-colors">Luxury Handbags &amp; Totes</a></li>
                     <li><a href="{{ route('category', 'leather-belts') }}" class="hover:text-gold transition-colors">Reversible Calfskin Belts</a></li>
                     <li><a href="{{ route('category', 'wallets') }}" class="hover:text-gold transition-colors">8mm Pocket Wallets</a></li>
-                    <li><a href="{{ route('category', 'accessories') }}" class="hover:text-gold transition-colors">Key Fobs & Accessories</a></li>
-                    <li><a href="{{ route('shop') }}" class="hover:text-gold transition-colors text-gold-300 font-medium">Alle Kollektionen →</a></li>
+                    <li><a href="{{ route('category', 'accessories') }}" class="hover:text-gold transition-colors">Key Fobs &amp; Accessories</a></li>
+                    <li><a href="{{ route('shop') }}" class="hover:text-gold transition-colors text-gold-300 font-medium">{{ $isGerman ? 'Alle Kollektionen →' : 'All Collections →' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 3: Kundenservice (lg:col-span-2) -->
             <div class="lg:col-span-2">
                 <h3 class="font-serif text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3.5">
-                    Kundenservice
+                    {{ $isGerman ? 'Kundenservice' : 'Customer Service' }}
                 </h3>
                 <ul class="space-y-2 text-xs tracking-wide text-ivory-300">
-                    <li><a href="{{ route('track-order') }}" class="text-gold hover:underline font-bold transition-colors flex items-center gap-1.5"><i data-lucide="compass" class="w-3 h-3"></i><span>Sendungsverfolgung</span></a></li>
-                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">Versand & DHL Lieferung</a></li>
-                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">30-Tage Umtausch & Rückgabe</a></li>
-                    <li><a href="{{ route('faq') }}" class="hover:text-gold transition-colors">Häufige Fragen (FAQ)</a></li>
+                    <li><a href="{{ route('track-order') }}" class="text-gold hover:underline font-bold transition-colors flex items-center gap-1.5"><i data-lucide="compass" class="w-3 h-3"></i><span>{{ $isGerman ? 'Sendungsverfolgung' : 'Shipment Tracking' }}</span></a></li>
+                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Versand & DHL-Lieferung' : 'Shipping & DHL Delivery' }}</a></li>
+                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">{{ $isGerman ? '30-Tage Umtausch & Rückgabe' : '30-Day Exchange & Returns' }}</a></li>
+                    <li><a href="{{ route('faq') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Häufige Fragen (FAQ)' : 'Frequently Asked Questions (FAQ)' }}</a></li>
                     <li><a href="{{ route('reviews') }}" class="hover:text-gold transition-colors">Patron Acclaim (5.0★)</a></li>
-                    <li><a href="{{ route('about') }}" class="hover:text-gold transition-colors">Das Atelier MEHAAJ</a></li>
+                    <li><a href="{{ route('about') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Das Atelier MEHAAJ' : 'The MEHAAJ Atelier' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 4: Rechtliches & Impressum (lg:col-span-2) -->
             <div class="lg:col-span-2">
                 <h3 class="font-serif text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3.5">
-                    Rechtliches (§ 5 DDG)
+                    {{ $isGerman ? 'Rechtliches (§ 5 DDG)' : 'Legal Information (§ 5 DDG)' }}
                 </h3>
                 <ul class="space-y-2 text-xs tracking-wide text-ivory-300">
-                    <li><a href="{{ route('policy.impressum') }}" class="hover:text-gold transition-colors">Impressum & Anbieter</a></li>
-                    <li><a href="{{ route('policy.privacy') }}" class="hover:text-gold transition-colors">Datenschutz (DSGVO)</a></li>
-                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">Widerrufsbelehrung</a></li>
-                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">Zahlung & Zollfrei in EU</a></li>
-                    <li><a href="{{ route('contact') }}" class="hover:text-gold transition-colors">Kontakt & Feedback</a></li>
+                    <li><a href="{{ route('policy.impressum') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Impressum & Anbieter' : 'Legal Notice & Imprint' }}</a></li>
+                    <li><a href="{{ route('policy.privacy') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Datenschutz (DSGVO)' : 'Data Privacy (GDPR)' }}</a></li>
+                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Widerrufsbelehrung' : 'Cancellation Policy' }}</a></li>
+                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Zahlung & Zollfrei in EU' : 'Payment & Duty-Free in EU' }}</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Kontakt & Feedback' : 'Contact & Concierge' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 5: Kontakt & Zentrale Europa (lg:col-span-2) -->
             <div class="lg:col-span-2">
                 <h3 class="font-serif text-xs uppercase tracking-[0.2em] text-gold font-bold mb-3.5">
-                    Kontakt & Atelier
+                    {{ $isGerman ? 'Kontakt & Atelier' : 'Contact & Atelier' }}
                 </h3>
                 <ul class="space-y-2.5 text-xs text-ivory-300">
                     <li class="flex items-start gap-2">
                         <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5"></i>
-                        <span>Munich & Frankfurt Hub, Germany</span>
+                        <span>Munich &amp; Frankfurt Hub, Germany</span>
                     </li>
                     <li class="flex items-center gap-2">
                         <i data-lucide="mail" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
@@ -150,7 +171,7 @@
                     </li>
                     <li class="flex items-start gap-2">
                         <i data-lucide="clock" class="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5"></i>
-                        <span>Mo – Fr: 09:00 – 18:00 MEZ / CET</span>
+                        <span>{{ $isGerman ? 'Mo – Fr: 09:00 – 18:00 MEZ / CET' : 'Mon – Fri: 09:00 – 18:00 CET' }}</span>
                     </li>
                 </ul>
             </div>
@@ -160,13 +181,19 @@
         <!-- Bottom Bar: German Transparency, Copyright & European Payments -->
         <div class="pt-6 sm:pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ivory-400 text-center md:text-left">
             <div>
-                <p class="font-light">&copy; {{ date('Y') }} Maison MEHAAJ. All Rights Reserved. Luxury in your pocket.</p>
-                <p class="text-[11px] text-ivory-400/70 font-light mt-0.5">Alle Preise inkl. MwSt. • Schneller, zollfreier Versand innerhalb Deutschlands und der EU.</p>
+                <p class="font-light">&copy; {{ date('Y') }} Maison MEHAAJ. All Rights Reserved. {{ $isGerman ? 'Luxus in Ihrer Tasche.' : 'Luxury in your pocket.' }}</p>
+                <p class="text-[11px] text-ivory-400/70 font-light mt-0.5">
+                    {{ $isGerman 
+                        ? 'Alle Preise inkl. MwSt. • Schneller, zollfreier Versand innerhalb Deutschlands und der EU.' 
+                        : 'All prices include VAT • Fast, duty-free dispatch within Germany and the European Union.' }}
+                </p>
             </div>
 
             <!-- Supported European Payment Badges -->
             <div class="flex flex-wrap items-center justify-center md:justify-end gap-1.5 sm:gap-2">
-                <span class="text-[10px] uppercase tracking-wider text-gold-300 font-mono mr-1">Zahlungsarten:</span>
+                <span class="text-[10px] uppercase tracking-wider text-gold-300 font-mono mr-1">
+                    {{ $isGerman ? 'Zahlungsarten:' : 'Payment Methods:' }}
+                </span>
                 <span class="px-2 py-0.5 bg-white/5 border border-white/10 rounded text-[9.5px] text-ivory font-mono">
                     SEPA
                 </span>

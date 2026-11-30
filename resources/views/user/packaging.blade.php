@@ -25,18 +25,18 @@
         .delay-300 { transition-delay: 240ms; }
         .delay-400 { transition-delay: 320ms; }
 
-        /* Hero Guaranteed Dark Background & Overlay */
+        /* Hero Balanced Background & Overlay (Lightened up to show background photo clearly) */
         .packaging-hero-wrapper {
-            background-color: #120104 !important;
+            background-color: #1A0408 !important;
             color: #FFFFFF !important;
             position: relative;
         }
         .packaging-hero-overlay {
-            background: linear-gradient(180deg, rgba(14, 1, 3, 0.88) 0%, rgba(24, 2, 5, 0.82) 45%, rgba(14, 1, 3, 0.96) 100%),
-                        radial-gradient(ellipse at center, transparent 15%, rgba(14, 1, 3, 0.92) 80%) !important;
+            background: linear-gradient(180deg, rgba(20, 2, 5, 0.52) 0%, rgba(26, 3, 7, 0.42) 45%, rgba(18, 2, 5, 0.72) 100%),
+                        radial-gradient(ellipse at center, transparent 35%, rgba(18, 2, 5, 0.60) 90%) !important;
         }
         .hero-text-shadow {
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
         }
 
         /* Live Studio Guaranteed Deep Maroon Section */
@@ -78,66 +78,69 @@
         }
     </style>
 
-    <!-- ======================= 1. HERO SECTION WITH RICH CONTRAST OVERLAY ======================= -->
-    <section class="packaging-hero-wrapper relative pt-28 pb-20 sm:pt-36 sm:pb-32 overflow-hidden">
+    <!-- ======================= 1. HERO SECTION (REFINED HEIGHT & BALANCED LIGHTER BG) ======================= -->
+    <section class="packaging-hero-wrapper relative pt-12 pb-10 sm:pt-16 sm:pb-14 overflow-hidden">
         
-        <!-- Atmospheric Background Photography -->
+        <!-- Atmospheric Background Photography (Lightened & Vivid) -->
         <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
-             style="background-image: url('{{ asset('images/packaging/hero-packaging.jpg') }}'); opacity: 0.38;">
+             style="background-image: url('{{ asset('images/packaging/hero-packaging.jpg') }}'); opacity: 0.72;">
         </div>
 
-        <!-- Strong Dark Velvet Maroon Vignette Overlay (Guarantees High Contrast) -->
+        <!-- Balanced Velvet Maroon Vignette Overlay (Lightened up to show atmosphere) -->
         <div class="packaging-hero-overlay absolute inset-0 pointer-events-none"></div>
         <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
             
-            <!-- Prestige Pill (Crown Icon - Crisp & High Contrast) -->
-            <div class="reveal-init inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#180205]/90 backdrop-blur-md border border-[#C5A16B]/60 mb-6 shadow-lg">
+            <!-- Prestige Pill (Matching Website Font & Size) -->
+            <div class="reveal-init inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#180205]/85 backdrop-blur-md border border-[#C5A16B]/50 mb-3.5 sm:mb-4 shadow-md">
                 <i data-lucide="crown" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                <span class="text-[11px] font-mono tracking-[0.2em] uppercase text-[#F3E5AB] font-bold">L'Art d'Offrir • Die Kunst des Schenkens</span>
+                <span class="text-[10px] sm:text-[10.5px] font-serif tracking-[0.2em] uppercase text-[#F3E5AB]">L'Art d'Offrir • Die Kunst des Schenkens</span>
             </div>
 
-            <!-- Punchy Headline with High-Contrast Text Shadow -->
-            <h1 class="reveal-init delay-100 font-cinzel text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto hero-text-shadow">
+            <!-- Headline (Following Website Layout Font Size: 2xl sm:text-3xl md:text-4xl lg:text-[42px]) -->
+            <h1 class="reveal-init delay-100 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-normal tracking-tight text-white leading-[1.2] max-w-3xl mx-auto hero-text-shadow">
                 Unvergessliche Präsentation <br class="hidden sm:inline">
-                <span class="italic font-serif font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FBE587] via-[#DDB05B] to-[#FDF0A6]">für höchste Ansprüche.</span>
+                <span class="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#FBE587] via-[#DDB05B] to-[#FDF0A6]">für höchste Ansprüche.</span>
             </h1>
 
             <!-- Streamlined, Punchy Subtitle -->
-            <p class="reveal-init delay-200 mt-5 text-sm sm:text-base text-[#E5DDD0] max-w-xl mx-auto leading-relaxed font-light hero-text-shadow">
+            <p class="reveal-init delay-200 mt-3 text-xs sm:text-sm text-stone-200/95 max-w-lg mx-auto leading-relaxed font-light hero-text-shadow">
                 Handgefertigte Lederkreationen verdienen eine Präsentation von bleibendem Wert: Samtschatullen, echtes Siegelwachs und 24k Heißfolienprägung.
             </p>
 
-            <!-- 4 Trust Pillars (Dark Solid Cards with Gold Borders - 100% Readable) -->
-            <div class="reveal-init delay-300 mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto text-left">
-                <div class="p-3 rounded-xl bg-[#1A0206]/95 border border-[#C5A16B]/40 shadow-md flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="box" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+            <!-- 4 Trust Pillars (Compact, Clean & 100% Readable) -->
+            <div class="reveal-init delay-300 mt-7 grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-2xl mx-auto text-left">
+                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="box" class="w-3 h-3 text-[#E5C287]"></i>
                     </div>
-                    <span class="text-xs font-semibold text-white">FSC-Festeinband</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-white">FSC-Festeinband</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-[#1A0206]/95 border border-[#C5A16B]/40 shadow-md flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-3 h-3 text-[#E5C287]"></i>
                     </div>
-                    <span class="text-xs font-semibold text-white">Siegelwachs-Wappen</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-white">Siegel-Wappen</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-[#1A0206]/95 border border-[#C5A16B]/40 shadow-md flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="feather" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="feather" class="w-3 h-3 text-[#E5C287]"></i>
                     </div>
-                    <span class="text-xs font-semibold text-white">Bütten-Kalligrafie</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-white">Bütten-Kalligrafie</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-[#1A0206]/95 border border-[#C5A16B]/40 shadow-md flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="truck" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-3 h-3 text-[#E5C287]"></i>
                     </div>
-                    <span class="text-xs font-semibold text-white">DHL Express</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-white">DHL Express</span>
                 </div>
+            </div>
+        </div>
+    </section>
             </div>
         </div>
     </section>

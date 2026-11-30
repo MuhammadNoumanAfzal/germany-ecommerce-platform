@@ -154,13 +154,13 @@
                     <li>
                         <a href="{{ route('home') }}" class="hover:text-stone-900 transition-colors flex items-center gap-1">
                             <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                            <span>Startseite</span>
+                            <span>{{ $isGerman ? 'Startseite' : 'Home' }}</span>
                         </a>
                     </li>
                     <li><span class="text-stone-300">/</span></li>
                     <li>
                         <a href="{{ route('shop') }}" class="hover:text-stone-900 transition-colors {{ $activeCategory === 'all' ? 'text-stone-900 font-bold' : '' }}">
-                            Gesamtkatalog
+                            {{ $isGerman ? 'Gesamtkatalog' : 'All Collections' }}
                         </a>
                     </li>
                     @if($activeCategory !== 'all' && isset($categories[$activeCategory]))
@@ -173,7 +173,7 @@
             <!-- Results Meta & Mobile Filter Trigger -->
             <div class="flex items-center justify-between sm:justify-end gap-4">
                 <span class="text-xs font-mono text-stone-600">
-                    Zeige <strong class="text-stone-900">{{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }}</strong> von <strong class="text-stone-900">{{ $products->total() }}</strong> Unikaten
+                    {{ $isGerman ? 'Zeige' : 'Showing' }} <strong class="text-stone-900">{{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }}</strong> {{ $isGerman ? 'von' : 'of' }} <strong class="text-stone-900">{{ $products->total() }}</strong> {{ $isGerman ? 'Unikaten' : 'Creations' }}
                 </span>
 
                 <!-- Mobile Filter Toggle Button -->
@@ -183,7 +183,7 @@
                     class="lg:hidden inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-300 rounded-xl text-xs font-mono font-bold text-stone-800 shadow-xs hover:border-[#C5A16B] transition-colors"
                 >
                     <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#8A1A28]"></i>
-                    <span>Filter</span>
+                    <span>{{ $isGerman ? 'Filter' : 'Filters' }}</span>
                 </button>
             </div>
         </div>
@@ -207,14 +207,14 @@
                         <div class="flex items-center gap-2">
                             <i data-lucide="filter" class="w-4 h-4 text-[#8A1A28]"></i>
                             <h2 class="font-serif text-base font-bold text-stone-900">
-                                Filter &amp; Auswahl
+                                {{ $isGerman ? 'Filter & Auswahl' : 'Filters & Selection' }}
                             </h2>
                         </div>
                         @if($activeCategory !== 'all' || request('min_price') || request('max_price') || request('sort') || request('availability'))
                             <a 
                                 href="{{ route('shop') }}" 
                                 class="text-[11px] font-mono text-red-700 hover:underline flex items-center gap-1"
-                                title="Alle Filter zurücksetzen"
+                                title="{{ $isGerman ? 'Alle Filter zurücksetzen' : 'Reset all filters' }}"
                             >
                                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                                 <span>Reset</span>
@@ -225,7 +225,7 @@
                     <!-- Category Filter Tree -->
                     <div class="space-y-3">
                         <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                            Kategorien
+                            {{ $isGerman ? 'Kategorien' : 'Categories' }}
                         </span>
                         
                         <div class="space-y-1 text-xs">
@@ -236,7 +236,7 @@
                             >
                                 <span class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $activeCategory === 'all' ? 'bg-[#C5A16B]' : 'bg-stone-300' }}"></span>
-                                    <span>Alle Kollektionen</span>
+                                    <span>{{ $isGerman ? 'Alle Kollektionen' : 'All Collections' }}</span>
                                 </span>
                                 <span class="text-[10px] font-mono {{ $activeCategory === 'all' ? 'text-[#E5C287]' : 'text-stone-400' }}">
                                     ({{ $totalAllCount ?? $products->total() }})
@@ -288,7 +288,7 @@
                     <!-- Price Filter Presets (In Euro) -->
                     <div class="pt-4 border-t border-stone-200/80 space-y-3">
                         <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                            Preisspanne (€)
+                            {{ $isGerman ? 'Preisspanne (€)' : 'Price Range (€)' }}
                         </span>
 
                         <div class="grid grid-cols-1 gap-1.5 text-xs font-mono">
@@ -301,21 +301,21 @@
                                 href="{{ route('shop', array_filter(array_merge(request()->query(), ['min_price' => null, 'max_price' => ($isUnder1k ? null : 1000), 'page' => 1]))) }}"
                                 class="px-3 py-2 rounded-xl text-[11px] border transition-all flex items-center justify-between {{ $isUnder1k ? 'bg-[#1E0205] text-[#E5C287] border-[#1E0205] font-bold' : 'border-stone-200 bg-[#FAF8F5] hover:border-[#C5A16B] text-stone-700' }}"
                             >
-                                <span>Unter 1.000 €</span>
-                                <span class="text-[10px] opacity-60">Accessoires</span>
+                                <span>{{ $isGerman ? 'Unter 1.000 €' : 'Under 1,000 €' }}</span>
+                                <span class="text-[10px] opacity-60">{{ $isGerman ? 'Accessoires' : 'Accessories' }}</span>
                             </a>
                             <a 
                                 href="{{ route('shop', array_filter(array_merge(request()->query(), ['min_price' => ($is1kTo3k ? null : 1000), 'max_price' => ($is1kTo3k ? null : 3000), 'page' => 1]))) }}"
                                 class="px-3 py-2 rounded-xl text-[11px] border transition-all flex items-center justify-between {{ $is1kTo3k ? 'bg-[#1E0205] text-[#E5C287] border-[#1E0205] font-bold' : 'border-stone-200 bg-[#FAF8F5] hover:border-[#C5A16B] text-stone-700' }}"
                             >
                                 <span>1.000 € – 3.000 €</span>
-                                <span class="text-[10px] opacity-60">Gürtel &amp; Wallets</span>
+                                <span class="text-[10px] opacity-60">{{ $isGerman ? 'Gürtel & Wallets' : 'Belts & Wallets' }}</span>
                             </a>
                             <a 
                                 href="{{ route('shop', array_filter(array_merge(request()->query(), ['min_price' => ($isAbove3k ? null : 3000), 'max_price' => null, 'page' => 1]))) }}"
                                 class="px-3 py-2 rounded-xl text-[11px] border transition-all flex items-center justify-between {{ $isAbove3k ? 'bg-[#1E0205] text-[#E5C287] border-[#1E0205] font-bold' : 'border-stone-200 bg-[#FAF8F5] hover:border-[#C5A16B] text-stone-700' }}"
                             >
-                                <span>Über 3.000 €</span>
+                                <span>{{ $isGerman ? 'Über 3.000 €' : 'Over 3,000 €' }}</span>
                                 <span class="text-[10px] opacity-60">Weekender &amp; Totes</span>
                             </a>
                         </div>
@@ -359,7 +359,7 @@
                                 type="submit" 
                                 class="w-full py-2 bg-[#1E0205] hover:bg-[#35040B] text-white text-xs font-serif font-bold rounded-xl transition-all shadow-xs cursor-pointer"
                             >
-                                Preis anwenden
+                                {{ $isGerman ? 'Preis anwenden' : 'Apply Price' }}
                             </button>
                         </form>
                     </div>
@@ -367,7 +367,7 @@
                     <!-- Sort Selection -->
                     <div class="pt-4 border-t border-stone-200/80 space-y-2">
                         <label for="catalogSort" class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                            Sortierung
+                            {{ $isGerman ? 'Sortierung' : 'Sort By' }}
                         </label>
                         <select 
                             id="catalogSort" 
@@ -376,16 +376,16 @@
                             class="w-full px-3 py-2 text-xs font-mono rounded-xl bg-[#FAF8F5] border border-stone-300 text-stone-900 focus:outline-none focus:border-[#C5A16B]"
                         >
                             <option value="{{ route('shop', array_filter(array_merge(request()->query(), ['sort' => 'featured', 'page' => 1]))) }}" {{ request('sort', 'featured') === 'featured' ? 'selected' : '' }}>
-                                Empfohlene Meisterstücke
+                                {{ $isGerman ? 'Empfohlene Meisterstücke' : 'Featured Masterpieces' }}
                             </option>
                             <option value="{{ route('shop', array_filter(array_merge(request()->query(), ['sort' => 'price_low', 'page' => 1]))) }}" {{ request('sort') === 'price_low' ? 'selected' : '' }}>
-                                Preis: Niedrig bis Hoch
+                                {{ $isGerman ? 'Preis: Niedrig bis Hoch' : 'Price: Low to High' }}
                             </option>
                             <option value="{{ route('shop', array_filter(array_merge(request()->query(), ['sort' => 'price_high', 'page' => 1]))) }}" {{ request('sort') === 'price_high' ? 'selected' : '' }}>
-                                Preis: Hoch bis Niedrig
+                                {{ $isGerman ? 'Preis: Hoch bis Niedrig' : 'Price: High to Low' }}
                             </option>
                             <option value="{{ route('shop', array_filter(array_merge(request()->query(), ['sort' => 'latest', 'page' => 1]))) }}" {{ request('sort') === 'latest' ? 'selected' : '' }}>
-                                Neueste Editionen
+                                {{ $isGerman ? 'Neueste Editionen' : 'Latest Additions' }}
                             </option>
                         </select>
                     </div>
@@ -394,10 +394,10 @@
                     <div class="p-4 bg-gradient-to-br from-[#FAF7F2] to-[#F5ECE0] rounded-2xl border border-[#C5A16B]/30 space-y-2 text-xs">
                         <div class="flex items-center gap-1.5 font-bold text-[#1E0205]">
                             <i data-lucide="shield-check" class="w-4 h-4 text-[#8A1A28]"></i>
-                            <span>MEHAAJ Atelier-Versprechen</span>
+                            <span>{{ $isGerman ? 'MEHAAJ Atelier-Versprechen' : 'MEHAAJ Atelier Promise' }}</span>
                         </div>
                         <p class="text-[11px] text-stone-600 leading-relaxed font-light">
-                            Ausschließlich 100% europäisches Vollnarbenleder. Keine Spaltleder oder Kunststoffe. Mit lebenslanger Naht-Garantie.
+                            {{ $isGerman ? 'Ausschließlich 100% europäisches Vollnarbenleder. Keine Spaltleder oder Kunststoffe. Mit lebenslanger Naht-Garantie.' : 'Exclusively 100% European full-grain leather. No split leather or synthetics. Backed by a lifetime stitching warranty.' }}
                         </p>
                     </div>
 
@@ -425,16 +425,16 @@
                         <div class="mt-12 pt-8 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
                             <!-- Showing Info -->
                             <p class="text-xs text-stone-600 font-mono">
-                                Zeige <strong class="text-stone-900">{{ $products->firstItem() }}</strong> bis <strong class="text-stone-900">{{ $products->lastItem() }}</strong> von <strong class="text-stone-900">{{ $products->total() }}</strong> Meisterstücken
+                                {{ $isGerman ? 'Zeige' : 'Showing' }} <strong class="text-stone-900">{{ $products->firstItem() }}</strong> {{ $isGerman ? 'bis' : 'to' }} <strong class="text-stone-900">{{ $products->lastItem() }}</strong> {{ $isGerman ? 'von' : 'of' }} <strong class="text-stone-900">{{ $products->total() }}</strong> {{ $isGerman ? 'Meisterstücken' : 'Creations' }}
                             </p>
 
                             <!-- Page Navigation Controls -->
-                            <nav class="flex items-center gap-1.5 font-mono" aria-label="Katalog Pagination">
+                            <nav class="flex items-center gap-1.5 font-mono" aria-label="Catalog Pagination">
                                 {{-- Previous Page Link --}}
                                 @if ($products->onFirstPage())
                                     <span class="px-3.5 py-2 rounded-xl border border-stone-200 text-xs text-stone-400 cursor-not-allowed bg-[#FAF8F5] flex items-center gap-1 select-none">
                                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                                        <span class="hidden sm:inline font-medium">Zurück</span>
+                                        <span class="hidden sm:inline font-medium">{{ $isGerman ? 'Zurück' : 'Previous' }}</span>
                                     </span>
                                 @else
                                     <a 
@@ -442,7 +442,7 @@
                                         class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-800 hover:bg-[#1E0205] hover:text-[#E5C287] hover:border-[#1E0205] transition-all flex items-center gap-1 shadow-2xs"
                                     >
                                         <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                                        <span class="hidden sm:inline font-medium">Zurück</span>
+                                        <span class="hidden sm:inline font-medium">{{ $isGerman ? 'Zurück' : 'Previous' }}</span>
                                     </a>
                                 @endif
 
@@ -468,12 +468,12 @@
                                         href="{{ $products->nextPageUrl() }}" 
                                         class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-800 hover:bg-[#1E0205] hover:text-[#E5C287] hover:border-[#1E0205] transition-all flex items-center gap-1 shadow-2xs"
                                     >
-                                        <span class="hidden sm:inline font-medium">Weiter</span>
+                                        <span class="hidden sm:inline font-medium">{{ $isGerman ? 'Weiter' : 'Next' }}</span>
                                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                                     </a>
                                 @else
                                     <span class="px-3.5 py-2 rounded-xl border border-stone-200 text-xs text-stone-400 cursor-not-allowed bg-[#FAF8F5] flex items-center gap-1 select-none">
-                                        <span class="hidden sm:inline font-medium">Weiter</span>
+                                        <span class="hidden sm:inline font-medium">{{ $isGerman ? 'Weiter' : 'Next' }}</span>
                                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                                     </span>
                                 @endif
@@ -487,15 +487,17 @@
                         <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-[#FAF7F2] border border-[#C5A16B]/30 flex items-center justify-center text-[#8A1A28]">
                             <i data-lucide="search-x" class="w-9 h-9"></i>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Keine Meisterstücke gefunden</h3>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">
+                            {{ $isGerman ? 'Keine Meisterstücke gefunden' : 'No Creations Found' }}
+                        </h3>
                         <p class="text-xs text-stone-600 mb-6 font-light leading-relaxed">
-                            Für die gewählten Filterkriterien sind derzeit keine Kreationen verfügbar. Bitte passen Sie Ihre Filter an.
+                            {{ $isGerman ? 'Für die gewählten Filterkriterien sind derzeit keine Kreationen verfügbar. Bitte passen Sie Ihre Filter an.' : 'No creations currently match your selected filters. Please adjust your criteria.' }}
                         </p>
                         <a 
                             href="{{ route('shop') }}" 
                             class="inline-flex items-center gap-2 px-6 py-3 bg-[#1E0205] hover:bg-[#35040B] text-white text-xs uppercase tracking-wider font-serif font-bold rounded-xl shadow-md transition-all"
                         >
-                            <span>Alle Filter zurücksetzen</span>
+                            <span>{{ $isGerman ? 'Alle Filter zurücksetzen' : 'Reset All Filters' }}</span>
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                         </a>
                     </div>
@@ -543,7 +545,7 @@
             <div class="space-y-6">
                 <!-- Header -->
                 <div class="flex items-center justify-between pb-4 border-b border-stone-200">
-                    <h2 class="font-serif text-lg font-bold text-stone-900">Filter</h2>
+                    <h2 class="font-serif text-lg font-bold text-stone-900">{{ $isGerman ? 'Filter' : 'Filters' }}</h2>
                     <button 
                         type="button" 
                         @click="mobileFiltersOpen = false"
@@ -556,14 +558,14 @@
                 <!-- Mobile Categories -->
                 <div class="space-y-2">
                     <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                        Kategorien
+                        {{ $isGerman ? 'Kategorien' : 'Categories' }}
                     </span>
                     <div class="space-y-1 text-xs">
                         <a 
                             href="{{ route('shop', ['category' => 'all']) }}" 
                             class="block px-3 py-2 rounded-xl {{ $activeCategory === 'all' ? 'bg-[#1E0205] text-[#E5C287] font-bold' : 'text-stone-700 bg-stone-50' }}"
                         >
-                            Alle Kollektionen
+                            {{ $isGerman ? 'Alle Kollektionen' : 'All Collections' }}
                         </a>
                         @foreach($categories as $slug => $cat)
                             <a 
@@ -579,15 +581,15 @@
                 <!-- Mobile Sort -->
                 <div class="space-y-2 pt-4 border-t border-stone-200">
                     <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                        Sortierung
+                        {{ $isGerman ? 'Sortierung' : 'Sort By' }}
                     </span>
                     <select 
                         onchange="window.location.href = this.value"
                         class="w-full px-3 py-2 text-xs font-mono rounded-xl bg-stone-50 border border-stone-300"
                     >
-                        <option value="{{ route('shop', ['sort' => 'featured']) }}">Empfohlene</option>
-                        <option value="{{ route('shop', ['sort' => 'price_low']) }}">Preis: Günstigste</option>
-                        <option value="{{ route('shop', ['sort' => 'price_high']) }}">Preis: Exklusivste</option>
+                        <option value="{{ route('shop', ['sort' => 'featured']) }}">{{ $isGerman ? 'Empfohlene' : 'Featured' }}</option>
+                        <option value="{{ route('shop', ['sort' => 'price_low']) }}">{{ $isGerman ? 'Preis: Günstigste' : 'Price: Low to High' }}</option>
+                        <option value="{{ route('shop', ['sort' => 'price_high']) }}">{{ $isGerman ? 'Preis: Exklusivste' : 'Price: High to Low' }}</option>
                     </select>
                 </div>
             </div>
@@ -598,7 +600,7 @@
                     @click="mobileFiltersOpen = false"
                     class="w-full py-3 bg-[#1E0205] text-white text-xs font-serif font-bold rounded-xl shadow-md"
                 >
-                    Ergebnisse anzeigen
+                    {{ $isGerman ? 'Ergebnisse anzeigen' : 'Show Results' }}
                 </button>
             </div>
         </div>

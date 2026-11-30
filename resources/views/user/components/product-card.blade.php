@@ -1,6 +1,9 @@
 @props(['product'])
 
 @php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+
     $isOutOfStock = ($product['availability'] ?? '') === 'out_of_stock' || (isset($product['in_stock']) && !$product['in_stock']);
     $isOnDemand = ($product['availability'] ?? '') === 'on_demand';
 
@@ -64,12 +67,12 @@
             @if($isOutOfStock)
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#1E0205]/90 text-stone-200 border-stone-600/60">
                     <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                    Ausverkauft
+                    {{ $isGerman ? 'Ausverkauft' : 'Sold Out' }}
                 </span>
             @elseif($isOnDemand)
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#38050E]/90 text-[#E5C287] border-[#C5A16B]/50">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    Maßanfertigung
+                    {{ $isGerman ? 'Maßanfertigung' : 'Bespoke Order' }}
                 </span>
             @elseif(!empty($product['badge']))
                 <x-user.components.product-badge :badge="$product['badge']" />
@@ -148,7 +151,7 @@
                     class="w-full py-2 px-3 bg-[#180205]/95 backdrop-blur-sm text-stone-200 text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:bg-[#35040B] transition-all flex items-center justify-center gap-1.5 border border-stone-700"
                 >
                     <i data-lucide="bell" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>Benachrichtigen</span>
+                    <span>{{ $isGerman ? 'Benachrichtigen' : 'Notify Me' }}</span>
                 </a>
             @elseif($isOnDemand)
                 <a 
@@ -156,17 +159,17 @@
                     class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-[#E5C287] text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
                 >
                     <i data-lucide="hammer" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>Maßanfertigung</span>
+                    <span>{{ $isGerman ? 'Maßanfertigung' : 'Bespoke Order' }}</span>
                 </a>
             @else
                 <button 
                     type="button" 
                     @click.stop="$store.cart.addItem(product)"
-                    aria-label="In den Warenkorb"
+                    aria-label="{{ $isGerman ? 'In den Warenkorb' : 'Add to Bag' }}"
                     class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-white text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] active:scale-95 transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
                 >
                     <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>In den Warenkorb</span>
+                    <span>{{ $isGerman ? 'In den Warenkorb' : 'Add to Bag' }}</span>
                 </button>
             @endif
         </div>
@@ -185,7 +188,7 @@
                 </span>
                 @if($isOutOfStock)
                     <span class="text-[9.5px] font-bold font-mono text-rose-700 uppercase tracking-wider">
-                        Vergriffen
+                        {{ $isGerman ? 'Vergriffen' : 'Sold Out' }}
                     </span>
                 @elseif($isOnDemand)
                     <span class="text-[9.5px] font-bold font-mono text-amber-800 uppercase tracking-wider">
@@ -211,7 +214,7 @@
                             title="{{ $c['name'] }}"
                         ></span>
                     @endforeach
-                    <span class="text-[10px] text-stone-400 font-mono">({{ count($product['colors']) }} Varianten)</span>
+                    <span class="text-[10px] text-stone-400 font-mono">({{ count($product['colors']) }} {{ $isGerman ? 'Varianten' : 'Variants' }})</span>
                 </div>
             @endif
         </div>
@@ -220,7 +223,9 @@
         <div class="pt-2.5 border-t border-stone-100 flex flex-col gap-2 mt-auto">
             <div class="flex items-baseline justify-between gap-1">
                 <div class="flex flex-col">
-                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-mono leading-none mb-0.5">Preis inkl. MwSt.</span>
+                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-mono leading-none mb-0.5">
+                        {{ $isGerman ? 'Preis inkl. MwSt.' : 'Price incl. VAT' }}
+                    </span>
                     <div class="flex items-baseline gap-1.5 flex-wrap">
                         <span class="font-serif text-[16px] sm:text-[17px] font-bold text-[#1E0205] tracking-tight">
                             {{ number_format($product['price'], 2, ',', '.') }} €
@@ -239,7 +244,7 @@
                 href="{{ route('product.details', $product['slug']) }}" 
                 class="w-full py-2 px-2.5 rounded-xl bg-[#FAF8F5] hover:bg-[#1E0205] text-stone-800 hover:text-white border border-stone-200/90 hover:border-[#1E0205] text-[10px] sm:text-[11px] font-serif font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 group/btn shadow-2xs active:scale-[0.98]"
             >
-                <span>Meisterstück ansehen</span>
+                <span>{{ $isGerman ? 'Meisterstück ansehen' : 'View Creation' }}</span>
                 <i data-lucide="arrow-right" class="w-3 h-3 text-[#8A1A28] group-hover/btn:text-[#E5C287] transition-transform group-hover/btn:translate-x-0.5"></i>
             </a>
         </div>

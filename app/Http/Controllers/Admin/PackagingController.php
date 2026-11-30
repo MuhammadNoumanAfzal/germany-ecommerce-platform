@@ -17,21 +17,21 @@ class PackagingController extends Controller
         // Calculate real metrics from orders
         $totalOrders = Order::count();
         $giftOrdersCount = Order::where(function ($query) {
-            $query->whereNotNull('gift_box_type')
-                  ->orWhere('gift_wrap', true);
+            $query->where('has_gift_packaging', true)
+                  ->orWhereNotNull('gift_packaging_type');
         })->count();
 
-        $monogramOrdersCount = Order::where(function ($query) {
-            $query->whereNotNull('monogram_initials')
-                  ->orWhere('is_monogrammed', true);
-        })->count();
+        $monogramOrdersCount = Order::where('has_monogram', true)->count();
 
         // Count products with custom packaging or monogramming enabled
         $monogrammableProductsCount = Product::where('is_monogrammable', true)->count();
         $customBoxProductsCount = Product::whereNotNull('eligible_boxes')->count();
 
         // Estimated extra revenue from packaging & monogram upgrades
-        $packagingRevenue = Order::whereNotNull('gift_box_type')->count() * 12.50; // average box surcharge
+        $packagingRevenue = (float) Order::where('has_gift_packaging', true)->sum('gift_packaging_fee');
+        if ($packagingRevenue <= 0 && $giftOrdersCount > 0) {
+            $packagingRevenue = $giftOrdersCount * 9.90;
+        }
         $monogramRevenue = $monogramOrdersCount * 15.00;
 
         $boxes = [

@@ -1,7 +1,12 @@
 @extends('user.layouts.app')
 
-@section('title', 'Gesamtkatalog europäischer Meisterstücke | Maison MEHAAJ Feintäschnerkunst')
-@section('meta_description', 'Entdecken Sie die gesamte Kollektion von Maison MEHAAJ: Handgefertigte Reisetaschen, Weekender, Wendegürtel und Brieftaschen aus 100% zertifiziertem Vollnarbenleder. Kostenloser DHL Expressversand.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
+@section('title', $isGerman ? 'Gesamtkatalog europäischer Meisterstücke | Maison MEHAAJ Feintäschnerkunst' : 'All Creations — Handcrafted Leather Masterpieces | Maison MEHAAJ')
+@section('meta_description', $isGerman ? 'Entdecken Sie die gesamte Kollektion von Maison MEHAAJ: Handgefertigte Reisetaschen, Weekender, Wendegürtel und Brieftaschen aus 100% zertifiziertem Vollnarbenleder. Kostenloser DHL Expressversand.' : 'Explore the full Maison MEHAAJ signature collection: handcrafted hair-on cowhide weekender duffles, luxury reversible belts, and slim wallets sculpted from certified full-grain European hides.')
 @section('meta_keywords', 'Maison MEHAAJ, Luxusleder Deutschland, Weekender Reisetasche, Wendegürtel Vollnarbenleder, Bifold Geldbörse, Haute Maroquinerie, handgefertigte Ledertaschen')
 @section('canonical', route('shop'))
 
@@ -59,74 +64,76 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: ATELIER EDITORIAL MASTHEAD (VELVET MAROON & WARM GOLD)
+         SECTION 1: ATELIER EDITORIAL MASTHEAD (AUTHENTIC LEATHER ATELIER BG)
          ========================================================================= -->
-    <header class="relative bg-gradient-to-b from-[#160205] via-[#2A040B] to-[#180205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
-        <!-- Ambient Radial Glows -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
+    <header class="relative bg-[#160205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
+        
+        <!-- Atmospheric Atelier Background Photography -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
+             style="background-image: url('{{ asset('images/brand/mehaaj-atelier-feature.jpg') }}'); opacity: 0.52;">
+        </div>
+
+        <!-- Balanced Velvet Maroon Vignette Overlay -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(20, 2, 5, 0.78) 0%, rgba(26, 3, 7, 0.60) 45%, rgba(18, 2, 5, 0.88) 100%), radial-gradient(ellipse at center, transparent 35%, rgba(18, 2, 5, 0.65) 90%);"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 
-                <div class="max-w-3xl space-y-4">
-                    <!-- Hallmark Badge -->
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
+                <div class="max-w-2xl space-y-3">
+                    <!-- Clean Hallmark Badge -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E5C287] animate-pulse"></span>
                         <span class="text-[10px] sm:text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                            Maison MEHAAJ • Feintäschnerkunst • Gesamtkatalog
+                            Maison MEHAAJ
                         </span>
                         <span class="text-amber-200/40 text-[10px]">•</span>
                         <span class="text-[10px] text-amber-200/90 font-mono">
-                            {{ $products->total() }} Meisterstücke
+                            {{ $products->total() }} {{ $isGerman ? 'Meisterstücke' : 'Creations' }}
                         </span>
                     </div>
 
-                    <!-- Editorial Headline -->
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF7F2] tracking-tight leading-tight">
+                    <!-- Clean Headline -->
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight drop-shadow-sm">
                         @if($activeCategory !== 'all' && isset($categories[$activeCategory]))
-                            Kollektion <span class="font-serif italic font-normal text-[#E5C287]">{{ $categories[$activeCategory]['name'] }}</span>
+                            {{ $categories[$activeCategory]['name'] }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Kollektion' : 'Collection' }}</span>
                         @else
-                            Gesamte Kollektion <span class="font-serif italic font-normal text-[#E5C287]">europäischer Meisterstücke</span>
+                            {{ $isGerman ? 'Europäische' : 'Handcrafted' }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Meisterstücke' : 'Masterpieces' }}</span>
                         @endif
                     </h1>
 
-                    <!-- Subtitle -->
-                    <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-2xl">
-                        @if($activeCategory !== 'all' && isset($categories[$activeCategory]))
-                            {{ $categories[$activeCategory]['tagline'] ?? 'Handgefertigte Feintäschnerkunst aus 100% zertifiziertem Vollnarbenleder höchster Güte.' }}
-                        @else
-                            Ausnahmslose Handarbeit aus zertifiziertem Vollnarbenleder. Vom Zuschnitt bis zur Sattlernaht nach jahrhundertealter europäischer Handwerkstradition gefertigt.
-                        @endif
+                    <!-- Clean, Concise One-Line Subtitle -->
+                    <p class="text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-xl">
+                        {{ $isGerman ? 'Handgefertigt aus zertifiziertem europäischem Vollnarbenleder.' : 'Handcrafted from certified European full-grain leather.' }}
                     </p>
 
-                    <!-- German Trust Badges -->
-                    <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-6 text-[11px] font-mono text-[#EBD9B4]">
+                    <!-- Minimal Trust Badges -->
+                    <div class="pt-1 flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] font-mono text-[#EBD9B4]">
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>DHL Express: 1–2 Werktage</span>
+                            <span>DHL Express</span>
                         </span>
-                        <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                        <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>30 Tage EU-Rückgaberecht</span>
+                            <span>{{ $isGerman ? '30 Tage Rückgaberecht' : '30-Day Returns' }}</span>
                         </span>
-                        <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                        <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
                         <span class="flex items-center gap-1.5">
                             <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>100% Vollnarbenleder (DIN EN ISO 14931)</span>
+                            <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
                         </span>
                     </div>
                 </div>
 
                 <!-- Right Hallmark Seal -->
-                <div class="hidden lg:flex flex-col items-end text-right space-y-2">
-                    <div class="px-5 py-3 rounded-2xl bg-white/[0.05] border border-[#C5A16B]/30 backdrop-blur-md">
+                <div class="hidden lg:flex flex-col items-end text-right space-y-1.5 shrink-0">
+                    <div class="px-4 py-2.5 rounded-2xl bg-black/45 border border-[#C5A16B]/35 backdrop-blur-md">
                         <span class="text-[10px] font-mono uppercase tracking-widest text-[#E5C287] font-bold block">
-                            Atelier München &amp; Frankfurt
+                            München &amp; Frankfurt
                         </span>
-                        <span class="font-serif text-sm text-[#FAF7F2] font-medium">
-                            Kostenloser Versand ab 0,00 €
+                        <span class="font-serif text-xs text-[#FAF7F2] font-normal">
+                            {{ $isGerman ? 'Kostenloser Versand in Deutschland & EU' : 'Free Express Delivery in Germany & EU' }}
                         </span>
                     </div>
                 </div>

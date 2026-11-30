@@ -47,8 +47,10 @@ Route::post('/api/coupon/validate', [StoreController::class, 'validateCoupon'])-
 // Wishlist
 Route::get('/wishlist', [StoreController::class, 'wishlist'])->name('wishlist');
 
-// Brand Story & Information
+// Brand Story, Packaging & Information
 Route::get('/about', [StoreController::class, 'about'])->name('about');
+Route::get('/packaging', [StoreController::class, 'packaging'])->name('packaging');
+Route::get('/art-of-gifting', [StoreController::class, 'packaging'])->name('art-of-gifting');
 Route::get('/reviews', [StoreController::class, 'reviews'])->name('reviews');
 Route::post('/reviews', [StoreController::class, 'submitReview'])->name('reviews.submit');
 Route::get('/contact', [StoreController::class, 'contact'])->name('contact');

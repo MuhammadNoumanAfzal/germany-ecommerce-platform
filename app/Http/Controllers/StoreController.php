@@ -554,6 +554,14 @@ class StoreController extends Controller
     }
 
     /**
+     * The Art of Gifting & Luxury Packaging Experience page
+     */
+    public function packaging()
+    {
+        return view('user.packaging');
+    }
+
+    /**
      * Contact page
      */
     public function contact()
@@ -756,6 +764,22 @@ class StoreController extends Controller
             }
         }
 
+        // Check for Monogramming in Ordered Items
+        $hasMonogram = $request->boolean('has_monogram', false);
+        foreach ($itemsArray as $it) {
+            if (!empty($it['monogram_text']) || !empty($it['monogram'])) {
+                $hasMonogram = true;
+                break;
+            }
+        }
+
+        // Check for Luxury Gift Packaging & Handwritten Calligraphy Card
+        $hasGiftPackaging = $request->boolean('has_gift_packaging', false);
+        $giftPackagingType = $hasGiftPackaging ? ($request->input('gift_packaging_type') ?: 'Signature Velvet Maroon Box') : null;
+        $giftPackagingFee = $hasGiftPackaging ? (float)($request->input('gift_packaging_fee', 9.90)) : 0.00;
+        $giftRecipientName = $hasGiftPackaging ? $request->input('gift_recipient_name') : null;
+        $giftMessage = $hasGiftPackaging ? $request->input('gift_message') : null;
+
         $order = \App\Models\Order::create([
             'order_number' => $orderNumber,
             'customer_name' => $fullName,
@@ -775,6 +799,12 @@ class StoreController extends Controller
             'discount' => $discount,
             'total' => $validated['total'],
             'items' => $itemsArray,
+            'has_monogram' => $hasMonogram,
+            'has_gift_packaging' => $hasGiftPackaging,
+            'gift_packaging_type' => $giftPackagingType,
+            'gift_packaging_fee' => $giftPackagingFee,
+            'gift_recipient_name' => $giftRecipientName,
+            'gift_message' => $giftMessage,
         ]);
 
         // Customer auto sync

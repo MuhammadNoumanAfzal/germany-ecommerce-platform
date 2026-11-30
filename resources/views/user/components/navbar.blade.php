@@ -340,6 +340,16 @@
                 </a>
 
                 <a 
+                    href="{{ route('packaging') }}" 
+                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    :class="(isHome && !isScrolled) 
+                        ? '{{ request()->routeIs('packaging*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('packaging*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
+                >
+                    Gifting
+                </a>
+
+                <a 
                     href="{{ route('contact') }}" 
                     class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
@@ -789,6 +799,14 @@
                         class="block text-xs font-semibold tracking-[0.14em] uppercase py-1.5 text-espresso-900 dark:text-ivory-100 hover:text-gold-600 transition-colors"
                     >
                         {{ __m('nav.about', $currentLang ?? 'de') }}
+                    </a>
+
+                    <a 
+                        href="{{ route('packaging') }}" 
+                        @click="mobileMenuOpen = false"
+                        class="block text-xs font-semibold tracking-[0.14em] uppercase py-1.5 text-espresso-900 dark:text-ivory-100 hover:text-gold-600 transition-colors"
+                    >
+                        Art of Gifting &amp; Packaging
                     </a>
                     
                     <a 

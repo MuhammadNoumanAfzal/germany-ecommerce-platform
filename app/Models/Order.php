@@ -39,6 +39,12 @@ class Order extends Model
         'discount',
         'total',
         'items',
+        'has_monogram',
+        'has_gift_packaging',
+        'gift_packaging_type',
+        'gift_packaging_fee',
+        'gift_recipient_name',
+        'gift_message',
     ];
 
     protected $casts = [
@@ -47,6 +53,9 @@ class Order extends Model
         'discount' => 'float',
         'total' => 'float',
         'items' => 'array',
+        'has_monogram' => 'boolean',
+        'has_gift_packaging' => 'boolean',
+        'gift_packaging_fee' => 'float',
         'is_read' => 'boolean',
         'confirmed_at' => 'datetime',
         'dispatched_at' => 'datetime',
@@ -133,6 +142,22 @@ class Order extends Model
 
         // For pending/dispatched orders, estimated prospective profit
         return round($this->total - $this->total_cost, 2);
+    }
+
+    /**
+     * Get all monogrammed items from this order.
+     */
+    public function getMonogrammedItemsAttribute(): array
+    {
+        $res = [];
+        if (is_array($this->items)) {
+            foreach ($this->items as $it) {
+                if (!empty($it['monogram_text']) || !empty($it['monogram'])) {
+                    $res[] = $it;
+                }
+            }
+        }
+        return $res;
     }
 
     /**

@@ -59,6 +59,8 @@ class Product extends Model
         'gift_set_original_price',
         'gift_set_image',
         'whatsapp_reviews',
+        'is_monogrammable',
+        'monogram_price',
     ];
 
     protected $casts = [
@@ -68,6 +70,8 @@ class Product extends Model
         'is_bestseller' => 'boolean',
         'is_new' => 'boolean',
         'in_stock' => 'boolean',
+        'is_monogrammable' => 'boolean',
+        'monogram_price' => 'float',
         'is_free_shipping' => 'boolean',
         'custom_shipping_charge' => 'float',
         'weight_kg' => 'float',

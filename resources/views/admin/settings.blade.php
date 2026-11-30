@@ -341,6 +341,45 @@
 
         </div>
 
+        <!-- Section: Art of Gifting & Bespoke Monogramming Suite -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#1A1513] border border-[#ECE6DE] dark:border-[#2C2420] shadow-card space-y-6">
+            <div class="flex items-center justify-between pb-3 border-b border-[#F0EAE1] dark:border-[#2C2420]">
+                <div>
+                    <h2 class="font-cinzel text-lg font-bold text-tan-600 dark:text-gold-400">
+                        Art of Gifting &amp; Monogramming Suite
+                    </h2>
+                    <p class="text-xs text-[#8F8379] dark:text-[#A09387]">
+                        Manage bespoke hot-stamping foils, luxury presentation boxes, and handwritten calligraphy fees.
+                    </p>
+                </div>
+                <a href="{{ route('packaging') }}" target="_blank" class="px-3 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 text-gold-700 dark:text-gold-300 border border-gold/40 text-xs font-mono font-bold flex items-center gap-1.5 transition-all">
+                    <span>View Public Page</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Maison Velvet Maroon Box Fee (€ / PKR)</label>
+                    <input type="text" name="gift_box_velvet_price" value="{{ $settings['gift_box_velvet_price'] ?? '9.90' }}" placeholder="9.90" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Heirloom Wooden Box Fee (€ / PKR)</label>
+                    <input type="text" name="gift_box_wood_price" value="{{ $settings['gift_box_wood_price'] ?? '19.90' }}" placeholder="19.90" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Available Hot-Stamping Foils</label>
+                    <div class="flex items-center gap-3 text-xs flex-wrap">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold">✨ 24k Blattgold (Gold Foil)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/30 font-bold">🥈 Platin-Silber (Silver Foil)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-500/10 text-stone-700 dark:text-stone-300 border border-stone-500/30 font-bold">🔥 Blindprägung (Blind Deboss)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="pt-4 border-t border-[#F0EAE1] dark:border-[#2C2420] flex justify-end">
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-espresso-900 hover:bg-tan-600 text-white font-semibold text-xs shadow-md transition-colors border border-gold-400/20">
                 Save Maison Mehaaj Settings

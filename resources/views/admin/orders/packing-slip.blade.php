@@ -155,6 +155,11 @@
                                 </td>
                                 <td>
                                     <strong style="color: #120E0C;">{{ $item['name'] ?? 'Mehaaj Leather Article' }}</strong>
+                                    @if(!empty($item['monogram_text']) || !empty($item['monogram']) || !empty($item['engraved_name']))
+                                        <div style="font-size: 10px; color: #8A1A28; font-weight: bold; margin-top: 2px;">
+                                            ✨ HOT-STAMP MONOGRAM: "{{ strtoupper($item['monogram_text'] ?? ($item['monogram'] ?? $item['engraved_name'])) }}" ({{ $item['monogram_foil'] ?? '24k Blattgold' }})
+                                        </div>
+                                    @endif
                                     <div style="font-size: 10px; color: #7F7368;">Includes dust bag & authenticity care card</div>
                                 </td>
                                 <td style="font-family: monospace; font-size: 11px; color: #6E6359;">
@@ -182,6 +187,23 @@
         </div>
 
         <!-- Verification Sign-off -->
+        @if($order->has_gift_packaging)
+            <div style="margin-bottom: 20px; padding: 12px 16px; background: #FAF0E6; border: 1.5px solid #C5A16B; border-radius: 8px;">
+                <div style="font-size: 11px; font-weight: 800; color: #8A1A28; text-transform: uppercase;">
+                    🎁 ART OF GIFTING PACKAGING REQUIRED:
+                </div>
+                <div style="font-size: 11px; margin-top: 4px; color: #1E0308;">
+                    Box Type: <strong>{{ $order->gift_packaging_type ?: 'Signature Velvet Maroon Box' }}</strong>
+                    @if($order->gift_recipient_name) • Recipient: <strong>{{ $order->gift_recipient_name }}</strong> @endif
+                </div>
+                @if($order->gift_message)
+                    <div style="font-size: 11px; font-style: italic; margin-top: 6px; padding: 8px 12px; background: #FFFFFF; border-left: 3px solid #8A1A28; border-radius: 4px; color: #333;">
+                        Calligraphy Card: "{{ $order->gift_message }}"
+                    </div>
+                @endif
+            </div>
+        @endif
+
         <div class="sign-grid">
             <div>
                 <div class="sign-line">Quality Control Inspector</div>

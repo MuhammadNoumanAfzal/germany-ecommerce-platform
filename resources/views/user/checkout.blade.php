@@ -647,6 +647,97 @@
 
 
                     <!-- =========================================================
+                         CARD 1.5: ART OF GIFTING — LUXUS-GESCHENKVERPACKUNG & KALLIGRAFIE
+                         ========================================================= -->
+                    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden transition-all hover:border-[#C5A16B]/60">
+                        <!-- Card Header -->
+                        <div class="bg-gradient-to-r from-[#240308] via-[#35070E] to-[#1E0205] text-white px-6 py-4 flex items-center justify-between border-b border-[#C5A16B]/30">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-white/10 border border-[#C5A16B]/40 flex items-center justify-center font-mono text-xs font-bold text-[#E5C287]">
+                                    <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-300"></i>
+                                </span>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="font-serif text-base font-bold text-white tracking-wide">
+                                            Art of Gifting — Luxusverpackung &amp; Kalligrafie
+                                        </h2>
+                                        <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold border border-amber-500/30">
+                                            Optional
+                                        </span>
+                                    </div>
+                                    <p class="text-[11px] text-stone-300 font-light">
+                                        Verschenken Sie unvergessliche Feintäschnerkunst in unserer handgefertigten Samtschatulle.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Switch Toggle -->
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" x-model="hasGiftPackaging" class="sr-only peer">
+                                <div class="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#2A050D]"></div>
+                            </label>
+                        </div>
+
+                        <!-- Card Body Options -->
+                        <div x-show="hasGiftPackaging" x-collapse x-cloak class="p-6 sm:p-7 space-y-4 bg-[#FAF8F5]/50">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold font-mono uppercase tracking-wider text-stone-700">Verpackungsschatulle wählen:</span>
+                                <a href="{{ route('packaging') }}" target="_blank" class="text-[11px] font-mono text-[#8A1A28] hover:underline font-bold flex items-center gap-1">
+                                    <span>Packaging Guide ansehen</span>
+                                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <label class="p-4 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-3 bg-white"
+                                    :class="giftPackagingType === 'Signature Velvet Maroon Box' ? 'border-[#8A1A28] ring-1 ring-[#8A1A28] shadow-sm' : 'border-stone-200 hover:border-stone-300'">
+                                    <input type="radio" name="gift_box_select" value="Signature Velvet Maroon Box" x-model="giftPackagingType" @change="giftPackagingFee = 9.90" class="mt-1 text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="text-xs">
+                                        <div class="font-bold font-serif text-sm text-stone-900">Maison Velvet Maroon Box</div>
+                                        <div class="text-[11px] text-stone-500 mt-1 leading-relaxed">Feste Samtschatulle mit handgegossenem goldenem Siegelwachs, Seidenband &amp; Samtstaubbeutel.</div>
+                                        <div class="font-bold text-[#8A1A28] mt-2 font-mono text-xs">+9,90 €</div>
+                                    </div>
+                                </label>
+
+                                <label class="p-4 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-3 bg-white"
+                                    :class="giftPackagingType === 'Heirloom Wooden Atelier Box' ? 'border-[#8A1A28] ring-1 ring-[#8A1A28] shadow-sm' : 'border-stone-200 hover:border-stone-300'">
+                                    <input type="radio" name="gift_box_select" value="Heirloom Wooden Atelier Box" x-model="giftPackagingType" @change="giftPackagingFee = 19.90" class="mt-1 text-[#8A1A28] focus:ring-[#8A1A28]">
+                                    <div class="text-xs">
+                                        <div class="font-bold font-serif text-sm text-stone-900">Heirloom Wooden Atelier Box</div>
+                                        <div class="text-[11px] text-stone-500 mt-1 leading-relaxed">Massive Nussbaum-Holzschatulle mit Messingscharnieren, Samtbett &amp; Atelier-Zertifikat.</div>
+                                        <div class="font-bold text-[#8A1A28] mt-2 font-mono text-xs">+19,90 €</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div>
+                                    <label class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Name des Beschenkten (Empfänger):
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        x-model="giftRecipientName" 
+                                        placeholder="z.B. Clara von Hohenberg" 
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B] text-xs font-medium text-stone-800"
+                                    >
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        Persönliche Grußbotschaft (Kalligrafie-Karte):
+                                    </label>
+                                    <textarea 
+                                        x-model="giftMessage" 
+                                        rows="2" 
+                                        placeholder="Wird von Hand mit Tinte auf italienischem Büttenpapier geschrieben..." 
+                                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 focus:border-[#C5A16B] focus:ring-1 focus:ring-[#C5A16B] text-xs text-stone-800 resize-none font-serif italic"
+                                    ></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- =========================================================
                          CARD 2: ZAHLUNGSART WÄHLEN
                          ========================================================= -->
                     <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden transition-all hover:border-[#C5A16B]/40">
@@ -951,9 +1042,9 @@
                                     <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 truncate" x-text="item.name"></h4>
                                     <div class="text-[10.5px] text-stone-500 mt-0.5 space-y-0.5">
                                         <div x-show="item.variant" class="font-light" x-text="item.variant"></div>
-                                        <div x-show="item.engraved_name" class="text-[#8A1A28] font-semibold flex items-center gap-1">
-                                            <span>Gravur:</span>
-                                            <span x-text="item.engraved_name"></span>
+                                        <div x-show="item.monogram_text || item.engraved_name" class="text-[#8A1A28] font-bold flex items-center gap-1 text-[11px]">
+                                            <i data-lucide="sparkles" class="w-3 h-3 text-[#C5A16B]"></i>
+                                            <span>Monogramm: <strong class="uppercase tracking-widest text-[#8A1A28] font-cinzel" x-text="item.monogram_text || item.engraved_name"></strong> (<span x-text="item.monogram_foil || 'Blattgold'"></span>)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1008,11 +1099,20 @@
                             <span class="font-mono font-bold text-emerald-700">Kostenlos (0,00 €)</span>
                         </div>
 
+                        <!-- Gift Packaging Line Item -->
+                        <div class="flex justify-between items-center text-[#8A1A28] font-semibold py-1.5 border-t border-stone-200" x-show="hasGiftPackaging" x-cloak>
+                            <span class="flex items-center gap-1.5 text-xs">
+                                <i data-lucide="gift" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                                <span>Geschenkverpackung (<span x-text="giftPackagingType === 'Heirloom Wooden Atelier Box' ? 'Holz-Schatulle' : 'Samt-Schatulle'"></span>):</span>
+                            </span>
+                            <span class="font-mono font-bold" x-text="'+ ' + formatCurrency(giftPackagingFee)"></span>
+                        </div>
+
                         <!-- Final Total -->
                         <div class="pt-3 border-t border-stone-200">
                             <div class="flex justify-between items-baseline">
                                 <span class="font-serif text-base font-bold text-stone-950">Gesamtbetrag:</span>
-                                <span class="font-serif text-xl sm:text-2xl font-bold text-[#8A1A28]" x-text="$store.cart ? $store.cart.formatPrice($store.cart.total) : '0,00 €'"></span>
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-[#8A1A28]" x-text="formatCurrency(orderTotalWithGift)"></span>
                             </div>
                             <div class="text-right text-[10.5px] text-stone-500 mt-1 font-mono">
                                 <span>Enthält 19% MwSt. (</span><span x-text="$store.cart ? $store.cart.formatPrice($store.cart.vatAmount) : '0,00 €'"></span><span>)</span>
@@ -1092,6 +1192,11 @@ function checkoutForm() {
         city: '',
         orderNotes: '',
         paymentMethod: 'card',
+        hasGiftPackaging: false,
+        giftPackagingType: 'Signature Velvet Maroon Box',
+        giftPackagingFee: 9.90,
+        giftRecipientName: '',
+        giftMessage: '',
         acceptedTerms: false,
         acceptedPrivacy: false,
         isSubmitting: false,
@@ -1103,6 +1208,12 @@ function checkoutForm() {
         placedOrderSubtotal: 0,
         placedOrderDiscount: 0,
         placedOrderTotal: 0,
+
+        get orderTotalWithGift() {
+            const cart = window.Alpine ? Alpine.store('cart') : null;
+            const base = cart ? Number(cart.total) : 0;
+            return base + (this.hasGiftPackaging ? Number(this.giftPackagingFee) : 0);
+        },
 
         formatCurrency(amount) {
             const val = Number(amount) || 0;
@@ -1147,8 +1258,14 @@ function checkoutForm() {
                 subtotal: cart.subtotal,
                 discount: cart.discount || 0,
                 shipping_fee: 0,
-                total: cart.total,
-                items: cart.items
+                total: this.orderTotalWithGift,
+                items: cart.items,
+                has_monogram: cart.items.some(i => i.monogram_text || i.engraved_name),
+                has_gift_packaging: this.hasGiftPackaging,
+                gift_packaging_type: this.hasGiftPackaging ? this.giftPackagingType : null,
+                gift_packaging_fee: this.hasGiftPackaging ? Number(this.giftPackagingFee) : 0,
+                gift_recipient_name: this.hasGiftPackaging ? this.giftRecipientName : null,
+                gift_message: this.hasGiftPackaging ? this.giftMessage : null
             };
 
             try {

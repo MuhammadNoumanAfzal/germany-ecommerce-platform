@@ -285,6 +285,12 @@
                                 @if(!$order->is_read)
                                     <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">NEW</span>
                                 @endif
+                                @if($order->has_gift_packaging)
+                                    <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#3B0711] text-[#E5C287] border border-[#C5A16B]/40" title="Gift Packaging: {{ $order->gift_packaging_type }}">🎁 GIFT</span>
+                                @endif
+                                @if($order->has_monogram)
+                                    <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30" title="Bespoke Monogramming">✨ MONO</span>
+                                @endif
                             </div>
                             @if(in_array($order->order_status, ['completed', 'delivered']))
                                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 shrink-0">
@@ -448,6 +454,12 @@
                                     </a>
                                     @if(!$order->is_read)
                                         <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">NEW</span>
+                                    @endif
+                                    @if($order->has_gift_packaging)
+                                        <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#3B0711] text-[#E5C287] border border-[#C5A16B]/40" title="Gift Packaging: {{ $order->gift_packaging_type }}">🎁 GIFT</span>
+                                    @endif
+                                    @if($order->has_monogram)
+                                        <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30" title="Bespoke Monogramming">✨ MONO</span>
                                     @endif
                                 </div>
                             </td>

@@ -185,12 +185,13 @@
         touchEndX: 0,
         showStickyBar: false,
 
-        // Customization & Monogram Engraving (Atelier Heißfolienprägung)
+        // Customization & Monogram Engraving (Atelier Heißfolienprägung & Personalisierung)
         customizationType: 'normal',
         engravedName: '',
-        hasEngraving: {{ !empty($product['has_engraving']) ? 'true' : 'false' }},
+        selectedFoil: 'gold',
+        hasEngraving: {{ (!isset($product['is_monogrammable']) || $product['is_monogrammable'] || !empty($product['has_engraving'])) ? 'true' : 'false' }},
         engravingPrice: {{ (float)($product['engraving_price'] ?? 0) }},
-        engravingNote: '{{ addslashes($product['engraving_note'] ?? 'Personalisierte Meisterstücke werden nach § 312g Abs. 2 Nr. 1 BGB individuell angefertigt und sind vom gesetzlichen Widerruf ausgeschlossen.') }}',
+        engravingNote: '{{ addslashes($product['engraving_note'] ?? 'Personalisierte Meisterstücke werden nach § 312g Abs. 2 Nr. 1 BGB individuell im Atelier gefertigt und sind vom gesetzlichen Widerruf ausgeschlossen.') }}',
 
         // Cross-sell Addons
         addons: {{ json_encode($addonsData) }},
@@ -252,6 +253,7 @@
         },
         addToCart() {
             const isEngraved = this.isEngravingActive;
+            const foilLabel = this.selectedFoil === 'silver' ? 'Platin-Silber' : (this.selectedFoil === 'blind' ? 'Blindprägung' : 'Blattgold');
             $store.cart.addItem(
                 this.product, 
                 this.getVariantLabel(), 
@@ -260,12 +262,15 @@
                 {
                     price: this.currentProductPrice,
                     engraved_name: isEngraved ? this.engravedName.trim().toUpperCase() : null,
+                    monogram_text: isEngraved ? this.engravedName.trim().toUpperCase() : null,
+                    monogram_foil: isEngraved ? foilLabel : null,
                     allowed_payment_methods: isEngraved ? 'prepaid_only' : (this.product.allowed_payment_methods || 'all')
                 }
             );
         },
         buyNow() {
             const isEngraved = this.isEngravingActive;
+            const foilLabel = this.selectedFoil === 'silver' ? 'Platin-Silber' : (this.selectedFoil === 'blind' ? 'Blindprägung' : 'Blattgold');
             $store.cart.addItem(
                 this.product, 
                 this.getVariantLabel(), 
@@ -274,6 +279,8 @@
                 {
                     price: this.currentProductPrice,
                     engraved_name: isEngraved ? this.engravedName.trim().toUpperCase() : null,
+                    monogram_text: isEngraved ? this.engravedName.trim().toUpperCase() : null,
+                    monogram_foil: isEngraved ? foilLabel : null,
                     allowed_payment_methods: isEngraved ? 'prepaid_only' : (this.product.allowed_payment_methods || 'all')
                 }
             );
@@ -652,12 +659,19 @@
                     </div>
                 @endif
 
-                <!-- VARIATION 3: Atelier Customization (Heißfolienprägung mit Monogramm) -->
-                @if(!empty($product['has_engraving']))
+                <!-- VARIATION 3: Atelier Customization (Bespoke Monogramming & Hot-Stamping) -->
+                @if(!isset($product['is_monogrammable']) || $product['is_monogrammable'] || !empty($product['has_engraving']))
                     <div class="pt-3 border-t border-stone-200 dark:border-white/10">
-                        <label class="block text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white mb-2 font-mono">
-                            Atelier-Personalisierung (Monogramm &amp; Namensprägung)
-                        </label>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white font-mono flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+                                <span>Atelier-Personalisierung (Bespoke Monogram)</span>
+                            </label>
+                            <a href="{{ route('packaging') }}" target="_blank" class="text-[10px] text-tan-600 dark:text-gold hover:underline font-mono font-bold flex items-center gap-1">
+                                <span>Art of Gifting</span>
+                                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                            </a>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <button 
                                 type="button" 
@@ -677,50 +691,101 @@
                                     ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm ring-1 ring-[#C5A16B]/40' 
                                     : 'bg-white dark:bg-[#1E0308] text-stone-900 dark:text-white border-stone-200 dark:border-white/10 hover:border-[#C5A16B]'"
                             >
-                                Heißfolien-Goldprägung (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                                    <span>Initialen-Prägung (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)</span>
+                                </span>
                             </button>
                         </div>
 
                         <!-- Live Engraving Input & Leather Plate Deboss Preview -->
-                        <div x-show="customizationType === 'engraving'" x-cloak x-transition class="mt-3 p-4 rounded-2xl bg-[#1C1410] text-white border border-[#C5A16B]/40 shadow-inner space-y-3">
+                        <div x-show="customizationType === 'engraving'" x-cloak x-transition class="mt-3 p-4 rounded-2xl bg-gradient-to-b from-[#1C0308] to-[#120104] text-white border border-[#C5A16B]/50 shadow-xl space-y-3.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-[#C5A16B] flex items-center gap-1.5 font-mono">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                                    <span>Echte Blattgold- / Blindprägung</span>
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                                    <span>Echte Heißfolien- / Blindprägung</span>
                                 </span>
                                 <span class="text-xs font-serif font-bold text-white">
                                     <template x-if="engravingPrice > 0">
                                         <span>+ <span x-text="$store.cart ? $store.cart.formatPrice(engravingPrice) : '{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €'"></span></span>
                                     </template>
                                     <template x-if="engravingPrice == 0">
-                                        <span class="text-emerald-400 font-mono font-bold uppercase text-[10px] tracking-wider">Kostenfrei inklusive</span>
+                                        <span class="text-emerald-400 font-mono font-bold uppercase text-[10px] tracking-wider">Atelier-Komplimentär</span>
                                     </template>
                                 </span>
                             </div>
 
+                            <!-- Foil Type Selection (Gold, Silver, Blind Deboss) -->
                             <div>
-                                <label class="block text-[11px] text-stone-300 mb-1 font-mono">Initialen oder Name eingeben (max. 15 Zeichen):</label>
+                                <label class="block text-[10px] font-mono uppercase tracking-wider text-stone-300 mb-1.5 font-bold">Veredelung wählen (Foil Finish):</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button 
+                                        type="button" 
+                                        @click="selectedFoil = 'gold'"
+                                        class="py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all flex items-center justify-center gap-1"
+                                        :class="selectedFoil === 'gold' 
+                                            ? 'bg-amber-950/80 border-[#E5C287] text-[#F3E5AB] ring-1 ring-[#E5C287]' 
+                                            : 'bg-black/40 border-white/10 text-stone-400 hover:text-white'"
+                                    >
+                                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-200"></span>
+                                        <span>24k Blattgold</span>
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        @click="selectedFoil = 'silver'"
+                                        class="py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all flex items-center justify-center gap-1"
+                                        :class="selectedFoil === 'silver' 
+                                            ? 'bg-stone-900 border-stone-300 text-white ring-1 ring-stone-300' 
+                                            : 'bg-black/40 border-white/10 text-stone-400 hover:text-white'"
+                                    >
+                                        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-slate-200 to-gray-400"></span>
+                                        <span>Platin-Silber</span>
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        @click="selectedFoil = 'blind'"
+                                        class="py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-all flex items-center justify-center gap-1"
+                                        :class="selectedFoil === 'blind' 
+                                            ? 'bg-[#2A050D] border-amber-800 text-stone-200 ring-1 ring-amber-800' 
+                                            : 'bg-black/40 border-white/10 text-stone-400 hover:text-white'"
+                                    >
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#3B0711] border border-stone-600"></span>
+                                        <span>Blindprägung</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] text-stone-300 mb-1 font-mono">Initialen oder Monogramm eingeben (max. 4 Zeichen):</label>
                                 <input 
                                     type="text" 
-                                    maxlength="15" 
+                                    maxlength="4" 
                                     x-model="engravedName" 
-                                    placeholder="z.B. M. VON BERNBURG / J.W."
-                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#C5A16B]/40 text-white placeholder-stone-500 text-sm tracking-widest font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#C5A16B]"
+                                    placeholder="z.B. M.A oder J.K"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-[#C5A16B]/50 text-white placeholder-stone-500 text-sm tracking-[0.25em] font-cinzel font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[#C5A16B]"
                                 >
                             </div>
 
                             <!-- Live Debossed Leather Plate Preview -->
-                            <div class="p-3.5 rounded-xl bg-[#120104] border border-[#C5A16B]/30 flex flex-col items-center justify-center shadow-inner">
-                                <span class="text-[9px] uppercase tracking-widest text-[#C5A16B]/70 mb-1 font-mono">Vorschau der Prägung auf Leder</span>
-                                <div class="font-serif text-lg tracking-[0.25em] font-bold text-[#E5C158] uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] select-none">
-                                    <span x-text="engravedName.trim() ? engravedName.trim().toUpperCase() : 'IHRE INITIALEN'"></span>
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-[#240309] to-[#0D0103] border border-[#C5A16B]/40 flex flex-col items-center justify-center shadow-inner relative overflow-hidden">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,161,107,0.12)_0,transparent_70%)] pointer-events-none"></div>
+                                <span class="text-[9px] uppercase tracking-widest text-[#C5A16B]/80 mb-1 font-mono">Atelier-Prägungsvorschau auf Vollnarbenleder</span>
+                                
+                                <div class="font-cinzel text-2xl tracking-[0.3em] font-bold uppercase py-2 select-none transition-all duration-300"
+                                    :class="{
+                                        'text-transparent bg-clip-text bg-gradient-to-r from-[#FBE587] via-[#DDB05B] to-[#FDF0A6] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]': selectedFoil === 'gold',
+                                        'text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#CBD5E1] to-[#E2E8F0] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]': selectedFoil === 'silver',
+                                        'text-[#4A0E17] drop-shadow-[0_-1px_1px_rgba(0,0,0,0.9)] shadow-inner': selectedFoil === 'blind'
+                                    }">
+                                    <span x-text="engravedName.trim() ? engravedName.trim().toUpperCase() : 'M • A'"></span>
                                 </div>
+                                <span class="text-[10px] text-stone-400 font-mono mt-0.5" x-text="selectedFoil === 'silver' ? 'Veredelt in Platin-Silberfolie' : (selectedFoil === 'blind' ? 'Tiefenprägung im Heißdruck ohne Folie' : 'Veredelt in 24k Heißfolien-Blattgold')"></span>
                             </div>
 
                             <!-- German Legal Notice (§ 312g Abs. 2 Nr. 1 BGB) -->
-                            <p class="text-[11px] text-amber-200/90 leading-relaxed font-sans bg-black/30 p-2.5 rounded-lg border border-amber-500/20">
+                            <p class="text-[10.5px] text-amber-200/90 leading-relaxed font-sans bg-black/40 p-2.5 rounded-lg border border-amber-500/20">
                                 <i data-lucide="info" class="w-3.5 h-3.5 inline mr-1 text-[#C5A16B]"></i>
-                                <span><strong>Rechtlicher Hinweis:</strong> Da dieses Meisterstück nach Ihren individuellen Wünschen im Atelier geprägt wird, ist das Widerrufsrecht gemäß <strong>§ 312g Abs. 2 Nr. 1 BGB</strong> ausgeschlossen.</span>
+                                <span><strong>Rechtlicher Hinweis:</strong> Da dieses Meisterstück nach Ihren individuellen Wünschen im Atelier von Hand geprägt wird, ist das Widerrufsrecht gemäß <strong>§ 312g Abs. 2 Nr. 1 BGB</strong> ausgeschlossen.</span>
                             </p>
                         </div>
                     </div>

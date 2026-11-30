@@ -346,6 +346,59 @@
         
         <!-- Left Column: Ordered Line Items & Pricing (8 Cols) -->
         <div class="lg:col-span-8 space-y-6">
+
+            <!-- ART OF GIFTING & CALLIGRAPHY DOSSIER (If requested by patron) -->
+            @if($order->has_gift_packaging)
+                <div class="rounded-3xl bg-gradient-to-r from-[#2A050D] via-[#3D0A15] to-[#1E0308] border-2 border-gold/50 p-6 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-gold/20 text-gold flex items-center justify-center shrink-0 border border-gold/50 shadow-md">
+                                <i data-lucide="gift" class="w-5 h-5 text-amber-300"></i>
+                            </div>
+                            <div>
+                                <span class="text-[9px] uppercase tracking-widest text-[#E5C287] font-mono font-bold block">Art of Gifting • Atelier Verpackungsauftrag</span>
+                                <h3 class="font-cinzel text-lg font-bold text-white">{{ $order->gift_packaging_type ?: 'Signature Velvet Maroon Box' }}</h3>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-bold">
+                            Gebucht (+€{{ number_format($order->gift_packaging_fee ?: 9.90, 2) }})
+                        </span>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-white/10 space-y-3 relative z-10">
+                        @if($order->gift_recipient_name)
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="text-stone-400 font-mono uppercase text-[10px] font-bold">Empfänger (Beschenkter):</span>
+                                <span class="font-cinzel font-bold text-amber-200 text-sm">{{ $order->gift_recipient_name }}</span>
+                            </div>
+                        @endif
+
+                        @if($order->gift_message)
+                            <div class="p-4 rounded-2xl bg-black/50 border border-gold/30 relative">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[10px] uppercase font-mono font-bold text-[#E5C287] flex items-center gap-1.5">
+                                        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-amber-300"></i>
+                                        <span>Auf Büttenpapier von Hand zu kalligrafieren:</span>
+                                    </span>
+                                    <button 
+                                        type="button" 
+                                        @click="copyText('{{ addslashes($order->gift_message) }}', 'Grußtext')"
+                                        class="text-[10px] text-amber-300 hover:underline flex items-center gap-1 font-mono"
+                                    >
+                                        <i data-lucide="copy" class="w-3 h-3"></i>
+                                        <span>Text kopieren</span>
+                                    </button>
+                                </div>
+                                <p class="font-serif italic text-stone-100 text-sm sm:text-base leading-relaxed whitespace-pre-line pl-2 border-l-2 border-[#C5A16B]">
+                                    "{{ $order->gift_message }}"
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
             <div class="rounded-3xl bg-white dark:bg-[#1A1513] border border-[#ECE6DE] dark:border-[#2C2420] shadow-card p-5 sm:p-7">
                 <div class="flex items-center justify-between pb-4 border-b border-[#F0EAE1] dark:border-[#2C2420] mb-5">
                     <div>
@@ -411,6 +464,24 @@
                                                 <span class="text-[10px] font-mono text-gray-400">SKU: {{ $item['sku'] }}</span>
                                             @endif
                                         </div>
+
+                                        <!-- Monogram Hot-Stamping Badge -->
+                                        @if(!empty($item['monogram_text']) || !empty($item['monogram']) || !empty($item['engraved_name']))
+                                            <div class="mt-2.5 p-2.5 rounded-xl bg-gradient-to-r from-[#240308] to-[#120104] text-white border border-[#C5A16B]/60 flex items-center justify-between gap-3 shadow-sm">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 text-[#E5C287] flex items-center justify-center text-xs">✨</span>
+                                                    <div>
+                                                        <span class="text-[9px] uppercase font-mono tracking-wider text-[#C5A16B] font-bold block">Heißfolienprägung (Hot-Stamp)</span>
+                                                        <span class="font-cinzel text-base tracking-[0.25em] font-bold text-[#FDF0A6]">
+                                                            {{ strtoupper($item['monogram_text'] ?? ($item['monogram'] ?? $item['engraved_name'])) }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] font-mono font-bold">
+                                                    {{ $item['monogram_foil'] ?? '24k Blattgold' }}
+                                                </span>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
 
@@ -459,6 +530,16 @@
                                 <span>Voucher / Promotional Discount:</span>
                             </span>
                             <span class="font-bold font-mono">- Rs. {{ number_format($order->discount) }}</span>
+                        </div>
+                    @endif
+
+                    @if($order->has_gift_packaging)
+                        <div class="flex justify-between items-center text-[#8A1A28] dark:text-[#E5C287] font-semibold">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="gift" class="w-3.5 h-3.5 text-gold"></i>
+                                <span>Art of Gifting Box ({{ $order->gift_packaging_type ?: 'Velvet Maroon Box' }}):</span>
+                            </span>
+                            <span class="font-bold font-mono">+ €{{ number_format($order->gift_packaging_fee ?: 9.90, 2) }}</span>
                         </div>
                     @endif
 

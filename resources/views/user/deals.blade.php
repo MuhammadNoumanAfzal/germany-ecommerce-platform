@@ -1,7 +1,12 @@
 @extends('user.layouts.app')
 
-@section('title', 'Kuratierte Leder-Sets & Deals | Maison MEHAAJ Feintäschnerkunst Deutschland')
-@section('meta_description', 'Entdecken Sie kuratierte Luxusleder-Sets von Maison MEHAAJ. Vollnarbenleder-Gürtel, Brieftaschen und Reisetaschen im harmonischen Set mit exklusivem Preisvorteil und Geschenkbox.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
+@section('title', $isGerman ? 'Kuratierte Leder-Sets & Deals | Maison MEHAAJ Feintäschnerkunst Deutschland' : 'Curated Leather Sets & Deals | Maison MEHAAJ Luxury Atelier')
+@section('meta_description', $isGerman ? 'Entdecken Sie kuratierte Luxusleder-Sets von Maison MEHAAJ. Vollnarbenleder-Gürtel, Brieftaschen und Reisetaschen im harmonischen Set mit exklusivem Preisvorteil und Geschenkbox.' : 'Discover curated luxury leather gift sets by Maison MEHAAJ. Handcrafted full-grain belts, wallets, and duffle bags in harmonized bundles with exclusive savings and keepsake packaging.')
 @section('meta_keywords', 'Maison MEHAAJ, Leder Sets Deutschland, Ledergürtel und Geldbörse Set, Luxus Leder Bundles, Haute Maroquinerie Geschenkset')
 @section('canonical', route('deals'))
 @section('og_type', 'website')
@@ -61,58 +66,64 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: ATELIER EDITORIAL MASTHEAD (VELVET MAROON & WARM GOLD)
+         SECTION 1: ATELIER EDITORIAL MASTHEAD (AUTHENTIC LEATHER ATELIER BG)
          ========================================================================= -->
-    <header class="relative bg-gradient-to-b from-[#160205] via-[#2A040B] to-[#180205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
-        <!-- Ambient Radial Glows -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
+    <header class="relative bg-[#160205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
+        
+        <!-- Atmospheric Background Photography -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
+             style="background-image: url('{{ asset('images/brand/chronicle-artisan-bench.jpg') }}'); opacity: 0.52;">
+        </div>
+
+        <!-- Balanced Velvet Maroon Vignette Overlay -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(20, 2, 5, 0.78) 0%, rgba(26, 3, 7, 0.60) 45%, rgba(18, 2, 5, 0.88) 100%), radial-gradient(ellipse at center, transparent 35%, rgba(18, 2, 5, 0.65) 90%);"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="text-center max-w-2xl mx-auto space-y-3.5">
                 
                 <!-- Hallmark Gold Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#E5C287] animate-pulse"></span>
                     <span class="text-[10px] sm:text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                        Maison MEHAAJ • Feintäschnerkunst • Atelier Sets
+                        Maison MEHAAJ
                     </span>
                     <span class="text-amber-200/40 text-[10px]">•</span>
                     <span class="text-[10px] text-amber-200/90 font-mono">
-                        {{ $deals->count() }} Kuratierte Sets
+                        {{ $deals->count() }} {{ $isGerman ? 'Kuratierte Sets' : 'Curated Sets' }}
                     </span>
                 </div>
 
                 <!-- Editorial Headline -->
-                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF7F2] tracking-tight leading-tight">
-                    Kuratierte Leder-Sets &amp; <span class="font-serif italic font-normal text-[#E5C287]">Atelier Deals</span>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight drop-shadow-sm">
+                    {{ $isGerman ? 'Kuratierte Leder-Sets &' : 'Curated Leather Sets &' }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Atelier Deals' : 'Atelier Deals' }}</span>
                 </h1>
 
-                <!-- Subtitle -->
-                <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-2xl mx-auto">
-                    Harmonisch aufeinander abgestimmte Meisterstücke aus identischen Vollnarbenhäuten. Im kuratierten Set mit dauerhaftem Preisvorteil und geprägter Luxus-Geschenkbox.
+                <!-- Subtitle (Short & Clean) -->
+                <p class="text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-xl mx-auto">
+                    {{ $isGerman ? 'Harmonisch aufeinander abgestimmte Meisterstücke im Vorteils-Set mit Luxus-Geschenkbox.' : 'Harmoniously paired leather masterpieces in bundled sets with luxury keepsake box.' }}
                 </p>
 
-                <!-- German Legal & Trust Pillars -->
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] font-mono text-[#EBD9B4]">
+                <!-- Trust Pillars -->
+                <div class="pt-1 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] font-mono text-[#EBD9B4]">
                     <span class="flex items-center gap-1.5">
                         <i data-lucide="gift" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>Inkl. Luxus-Geschenkbox</span>
+                        <span>{{ $isGerman ? 'Inkl. Geschenkbox' : 'Includes Keepsake Box' }}</span>
                     </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
                     <span class="flex items-center gap-1.5">
                         <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DHL Express: 1–2 Werktage</span>
+                        <span>DHL Express</span>
                     </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
                     <span class="flex items-center gap-1.5">
                         <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>100% DIN-Vollnarbenleder</span>
+                        <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
                     </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
+                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
                     <span class="flex items-center gap-1.5">
                         <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>30 Tage EU-Rückgaberecht</span>
+                        <span>{{ $isGerman ? '30 Tage Rückgaberecht' : '30-Day Returns' }}</span>
                     </span>
                 </div>
 
@@ -132,18 +143,18 @@
                     <li>
                         <a href="{{ route('home') }}" class="hover:text-stone-900 transition-colors flex items-center gap-1">
                             <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                            <span>Startseite</span>
+                            <span>{{ $isGerman ? 'Startseite' : 'Home' }}</span>
                         </a>
                     </li>
                     <li><span class="text-stone-300">/</span></li>
-                    <li class="text-stone-900 font-bold" aria-current="page">Kuratierte Sets &amp; Deals</li>
+                    <li class="text-stone-900 font-bold" aria-current="page">{{ $isGerman ? 'Kuratierte Sets & Deals' : 'Curated Sets & Deals' }}</li>
                 </ol>
             </nav>
 
             <!-- Results Meta & Mobile Filter Trigger -->
             <div class="flex items-center justify-between sm:justify-end gap-4">
                 <span class="text-xs font-mono text-stone-600">
-                    <strong class="text-stone-900">{{ $deals->count() }}</strong> Sets verfügbar
+                    <strong class="text-stone-900">{{ $deals->count() }}</strong> {{ $isGerman ? 'Sets verfügbar' : 'Sets Available' }}
                 </span>
 
                 <!-- Mobile Filter Toggle Button -->
@@ -153,7 +164,7 @@
                     class="lg:hidden inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-300 rounded-xl text-xs font-mono font-bold text-stone-800 shadow-xs hover:border-[#C5A16B] transition-colors"
                 >
                     <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#8A1A28]"></i>
-                    <span>Filter ({{ $activeCategory !== 'all' || $activePriceRange !== 'all' ? 'Aktiv' : 'Alle' }})</span>
+                    <span>{{ $isGerman ? 'Filter' : 'Filters' }} ({{ $activeCategory !== 'all' || $activePriceRange !== 'all' ? ($isGerman ? 'Aktiv' : 'Active') : ($isGerman ? 'Alle' : 'All') }})</span>
                 </button>
             </div>
         </div>
@@ -180,14 +191,14 @@
                         <div class="flex items-center gap-2">
                             <i data-lucide="filter" class="w-4 h-4 text-[#8A1A28]"></i>
                             <h2 class="font-serif text-base font-bold text-stone-900">
-                                Sets filtern
+                                {{ $isGerman ? 'Sets filtern' : 'Filter Sets' }}
                             </h2>
                         </div>
                         @if($activeCategory !== 'all' || $activePriceRange !== 'all' || $activeSort !== 'featured')
                             <a 
                                 href="{{ route('deals') }}" 
                                 class="text-[11px] font-mono text-red-700 hover:underline flex items-center gap-1"
-                                title="Alle Filter zurücksetzen"
+                                title="{{ $isGerman ? 'Alle Filter zurücksetzen' : 'Reset all filters' }}"
                             >
                                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                                 <span>Reset</span>
@@ -200,16 +211,16 @@
                         <!-- Category Filter -->
                         <div class="space-y-3">
                             <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                                Set-Kategorie
+                                {{ $isGerman ? 'Set-Kategorie' : 'Set Category' }}
                             </span>
                             <div class="space-y-1.5 text-xs font-mono">
                                 @php
                                     $categoriesList = [
-                                        'all' => ['name' => 'Alle kuratierten Sets', 'count' => $categoryCounts['all'] ?? $deals->count()],
-                                        'belts' => ['name' => 'Gürtel-Kombinationen', 'count' => $categoryCounts['belts'] ?? 0],
-                                        'wallets' => ['name' => 'Geldbörsen & Etuis', 'count' => $categoryCounts['wallets'] ?? 0],
-                                        'handbags' => ['name' => 'Taschen & Weekender Sets', 'count' => $categoryCounts['handbags'] ?? 0],
-                                        'accessories' => ['name' => 'Accessoires Sets', 'count' => $categoryCounts['accessories'] ?? 0],
+                                        'all' => ['name' => $isGerman ? 'Alle kuratierten Sets' : 'All Curated Sets', 'count' => $categoryCounts['all'] ?? $deals->count()],
+                                        'belts' => ['name' => $isGerman ? 'Gürtel-Kombinationen' : 'Belt Combinations', 'count' => $categoryCounts['belts'] ?? 0],
+                                        'wallets' => ['name' => $isGerman ? 'Geldbörsen & Etuis' : 'Wallets & Cardholders', 'count' => $categoryCounts['wallets'] ?? 0],
+                                        'handbags' => ['name' => $isGerman ? 'Taschen & Weekender Sets' : 'Bags & Weekender Sets', 'count' => $categoryCounts['handbags'] ?? 0],
+                                        'accessories' => ['name' => $isGerman ? 'Accessoires Sets' : 'Accessories Sets', 'count' => $categoryCounts['accessories'] ?? 0],
                                     ];
                                 @endphp
 
@@ -237,15 +248,15 @@
                         <!-- Price Range Filter (In Euro) -->
                         <div class="pt-4 border-t border-stone-200/80 space-y-3">
                             <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                                Preisspanne
+                                {{ $isGerman ? 'Preisspanne' : 'Price Range' }}
                             </span>
                             <div class="space-y-1.5 text-xs font-mono">
                                 @php
                                     $priceTiers = [
-                                        'all' => 'Alle Preiskategorien',
-                                        'under-8k' => 'Unter 1.500 €',
+                                        'all' => $isGerman ? 'Alle Preiskategorien' : 'All Price Ranges',
+                                        'under-8k' => $isGerman ? 'Unter 1.500 €' : 'Under 1,500 €',
                                         '8k-15k' => '1.500 € – 3.000 €',
-                                        'above-15k' => 'Über 3.000 € (Haute Maroquinerie)',
+                                        'above-15k' => $isGerman ? 'Über 3.000 € (Haute Maroquinerie)' : 'Over 3,000 € (Haute Maroquinerie)',
                                     ];
                                 @endphp
                                 @foreach($priceTiers as $pKey => $pLabel)
@@ -267,7 +278,7 @@
                         <!-- Sort Selection -->
                         <div class="pt-4 border-t border-stone-200/80 space-y-2">
                             <label class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block" for="dealSortSelect">
-                                Sortierung
+                                {{ $isGerman ? 'Sortierung' : 'Sort By' }}
                             </label>
                             <select 
                                 id="dealSortSelect" 
@@ -275,10 +286,10 @@
                                 onchange="document.getElementById('dealsFilterForm').submit()"
                                 class="w-full px-3 py-2 text-xs font-mono rounded-xl bg-[#FAF8F5] border border-stone-300 text-stone-900 focus:outline-none focus:border-[#C5A16B]"
                             >
-                                <option value="featured" {{ $activeSort === 'featured' ? 'selected' : '' }}>Empfohlene Sets</option>
-                                <option value="discount" {{ $activeSort === 'discount' ? 'selected' : '' }}>Größter Preisvorteil (%)</option>
-                                <option value="price_asc" {{ $activeSort === 'price_asc' ? 'selected' : '' }}>Preis: Aufsteigend</option>
-                                <option value="price_desc" {{ $activeSort === 'price_desc' ? 'selected' : '' }}>Preis: Absteigend</option>
+                                <option value="featured" {{ $activeSort === 'featured' ? 'selected' : '' }}>{{ $isGerman ? 'Empfohlene Sets' : 'Featured Sets' }}</option>
+                                <option value="discount" {{ $activeSort === 'discount' ? 'selected' : '' }}>{{ $isGerman ? 'Größter Preisvorteil (%)' : 'Highest Savings (%)' }}</option>
+                                <option value="price_asc" {{ $activeSort === 'price_asc' ? 'selected' : '' }}>{{ $isGerman ? 'Preis: Aufsteigend' : 'Price: Low to High' }}</option>
+                                <option value="price_desc" {{ $activeSort === 'price_desc' ? 'selected' : '' }}>{{ $isGerman ? 'Preis: Absteigend' : 'Price: High to Low' }}</option>
                             </select>
                         </div>
 
@@ -288,10 +299,10 @@
                     <div class="p-4 bg-gradient-to-br from-[#FAF7F2] to-[#F5ECE0] rounded-2xl border border-[#C5A16B]/30 space-y-2 text-xs">
                         <div class="flex items-center gap-1.5 font-bold text-[#1E0205]">
                             <i data-lucide="shield-check" class="w-4 h-4 text-[#8A1A28]"></i>
-                            <span>Atelier-Versprechen</span>
+                            <span>{{ $isGerman ? 'Atelier-Versprechen' : 'Atelier Promise' }}</span>
                         </div>
                         <p class="text-[11px] text-stone-600 leading-relaxed font-light">
-                            Jedes Set wird in einer mit Samt ausgekleideten, geprägten MEHAAJ-Geschenkbox geliefert. Vollständig zollfrei und versichert innerhalb der EU.
+                            {{ $isGerman ? 'Jedes Set wird in einer mit Samt ausgekleideten, geprägten MEHAAJ-Geschenkbox geliefert. Vollständig zollfrei und versichert innerhalb der EU.' : 'Every curated set is delivered in a velvet-lined, foil-embossed MEHAAJ keepsake box. Fully duty-free and insured across the EU.' }}
                         </p>
                     </div>
 
@@ -325,7 +336,7 @@
                                     <!-- Top-Left Badge -->
                                     <div class="absolute top-3 left-3 z-10">
                                         <span class="px-2.5 py-1 rounded-full bg-[#180205]/90 text-[#E5C287] text-[9.5px] font-mono font-bold uppercase tracking-wider backdrop-blur-xs border border-[#C5A16B]/40 shadow-xs">
-                                            {{ $deal->badge ?: 'Kuratiertes Set' }}
+                                            {{ $deal->badge ?: ($isGerman ? 'Kuratiertes Set' : 'Curated Set') }}
                                         </span>
                                     </div>
 
@@ -333,7 +344,7 @@
                                     @if($deal->savings_amount > 0)
                                         <div class="absolute top-3 right-3 z-10">
                                             <span class="px-2.5 py-1 rounded-full bg-emerald-700/95 text-white text-[9.5px] font-mono font-bold backdrop-blur-xs shadow-xs">
-                                                SPAREN SIE {{ $deal->savings_percentage }}%
+                                                {{ $isGerman ? 'SPAREN SIE' : 'SAVE' }} {{ $deal->savings_percentage }}%
                                             </span>
                                         </div>
                                     @endif
@@ -342,7 +353,7 @@
                                     <div class="absolute bottom-2.5 left-3 z-10 pointer-events-none">
                                         <span class="px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-xs text-[#FAF7F2] text-[10px] font-mono flex items-center gap-1.5 border border-white/10">
                                             <i data-lucide="gift" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                            <span>Inkl. Luxus-Geschenkbox</span>
+                                            <span>{{ $isGerman ? 'Inkl. Luxus-Geschenkbox' : 'Includes Keepsake Box' }}</span>
                                         </span>
                                     </div>
                                 </div>
@@ -367,8 +378,8 @@
                                         <!-- Included Pieces Mini-List -->
                                         <div class="p-3 rounded-2xl bg-[#FAF8F5] border border-stone-200/80 my-3">
                                             <div class="text-[9.5px] font-mono uppercase tracking-wider text-stone-500 mb-2 flex items-center justify-between">
-                                                <span>Enthaltene Meisterstücke:</span>
-                                                <span class="text-[#8A1A28] font-bold">{{ $deal->products->count() }} Kreationen</span>
+                                                <span>{{ $isGerman ? 'Enthaltene Meisterstücke:' : 'Included Pieces:' }}</span>
+                                                <span class="text-[#8A1A28] font-bold">{{ $deal->products->count() }} {{ $isGerman ? 'Kreationen' : 'Creations' }}</span>
                                             </div>
 
                                             <div class="space-y-2">
@@ -394,7 +405,7 @@
                                         <div class="flex items-center justify-between pt-1 mb-4">
                                             <div>
                                                 <span class="text-[9px] uppercase tracking-wider text-stone-400 font-mono block leading-none mb-0.5">
-                                                    Set-Vorteilspreis
+                                                    {{ $isGerman ? 'Set-Vorteilspreis' : 'Bundle Price' }}
                                                 </span>
                                                 <div class="flex items-baseline gap-2">
                                                     <span class="font-serif text-xl font-bold text-[#1E0205]">
@@ -410,7 +421,7 @@
 
                                             @if($deal->savings_amount > 0)
                                                 <div class="text-right">
-                                                    <span class="text-[9px] text-stone-400 font-mono block">Ihr Ersparnis</span>
+                                                    <span class="text-[9px] text-stone-400 font-mono block">{{ $isGerman ? 'Ihr Ersparnis' : 'Your Savings' }}</span>
                                                     <span class="text-xs font-mono font-bold text-emerald-700">
                                                         -{{ number_format($deal->savings_amount, 2, ',', '.') }} €
                                                     </span>
@@ -437,7 +448,7 @@
                                             class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] hover:from-[#2A040B] hover:to-[#2A040B] text-white text-[11px] font-serif font-bold uppercase tracking-wider transition-all shadow-xs flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer border border-[#C5A16B]/40"
                                         >
                                             <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                            <span>Set wählen</span>
+                                            <span>{{ $isGerman ? 'Set wählen' : 'Select Set' }}</span>
                                         </button>
                                     </div>
 
@@ -452,17 +463,17 @@
                             <i data-lucide="package-search" class="w-8 h-8"></i>
                         </div>
                         <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">
-                            Keine passenden Sets gefunden
+                            {{ $isGerman ? 'Keine passenden Sets gefunden' : 'No Matching Sets Found' }}
                         </h3>
                         <p class="text-xs text-stone-600 font-light mb-6 leading-relaxed">
-                            Für die ausgewählte Preiskategorie sind aktuell keine kuratierten Kombinationen verfügbar.
+                            {{ $isGerman ? 'Für die ausgewählte Preiskategorie sind aktuell keine kuratierten Kombinationen verfügbar.' : 'No curated combinations currently match your selected filters.' }}
                         </p>
                         <a 
                             href="{{ route('deals') }}" 
                             class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#1E0205] text-white rounded-xl text-xs uppercase tracking-wider font-serif font-bold hover:bg-[#35040B] transition-colors shadow-xs"
                         >
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                            <span>Alle aktiven Sets ansehen</span>
+                            <span>{{ $isGerman ? 'Alle aktiven Sets ansehen' : 'View All Active Sets' }}</span>
                         </a>
                     </div>
                 @endif
@@ -490,12 +501,12 @@ function addDealToCart(deal) {
     const dealItem = {
         key: dealKey,
         id: `deal-${deal.id}`,
-        name: deal.title + ' (Kuratiertes Set)',
+        name: deal.title + ' ({{ $isGerman ? 'Kuratiertes Set' : 'Curated Set' }})',
         price: Number(deal.deal_price),
         originalPrice: Number(deal.original_price || deal.deal_price),
         image: deal.image || (deal.products && deal.products[0] ? deal.products[0].image : '/images/brand/artisan-craft.jpg'),
         category: 'Atelier Set',
-        variant: `${deal.products ? deal.products.length : 2} Kreationen im Set`,
+        variant: `${deal.products ? deal.products.length : 2} {{ $isGerman ? 'Kreationen im Set' : 'Creations in Set' }}`,
         quantity: 1
     };
 
@@ -513,7 +524,7 @@ function addDealToCart(deal) {
     }
 
     if (window.ZunashAlert) {
-        window.ZunashAlert.toast(`Set "${deal.title}" zum Warenkorb hinzugefügt.`, 'success');
+        window.ZunashAlert.toast(`Set "${deal.title}" {{ $isGerman ? 'zum Warenkorb hinzugefügt.' : 'added to your bag.' }}`, 'success');
     }
     cart.isOpen = true;
 }

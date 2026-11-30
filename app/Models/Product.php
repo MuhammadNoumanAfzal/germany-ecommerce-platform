@@ -61,6 +61,9 @@ class Product extends Model
         'whatsapp_reviews',
         'is_monogrammable',
         'monogram_price',
+        'eligible_boxes',
+        'default_box',
+        'packaging_inclusions',
     ];
 
     protected $casts = [
@@ -72,6 +75,8 @@ class Product extends Model
         'in_stock' => 'boolean',
         'is_monogrammable' => 'boolean',
         'monogram_price' => 'float',
+        'eligible_boxes' => 'array',
+        'packaging_inclusions' => 'array',
         'is_free_shipping' => 'boolean',
         'custom_shipping_charge' => 'float',
         'weight_kg' => 'float',

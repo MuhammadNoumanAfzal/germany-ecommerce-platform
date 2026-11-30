@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\AbandonedCartController as AdminAbandonedCartCont
 use App\Http\Controllers\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Admin\AnalyticsController as AdminAnalyticsController;
 use App\Http\Controllers\Admin\SearchController as AdminSearchController;
+use App\Http\Controllers\Admin\PackagingController as AdminPackagingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,6 +108,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
         Route::put('/products/{product}', [AdminProductController::class, 'update'])->name('products.update');
         Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])->name('products.destroy');
+
+        // Packaging & Art of Gifting Atelier
+        Route::get('/packaging', [AdminPackagingController::class, 'index'])->name('packaging.index');
+        Route::post('/packaging', [AdminPackagingController::class, 'update'])->name('packaging.update');
 
         // Deals & Bundles Module
         Route::get('/deals', [AdminDealController::class, 'index'])->name('deals.index');

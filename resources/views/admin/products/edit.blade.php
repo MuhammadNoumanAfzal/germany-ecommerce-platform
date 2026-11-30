@@ -52,19 +52,25 @@
         $initialStep = 3;
     } elseif ($errors->hasAny(['image', 'image_file', 'gallery_files'])) {
         $initialStep = 4;
-    } elseif ($errors->hasAny(['short_description', 'description', 'spec_material'])) {
+    } elseif ($errors->hasAny(['is_monogrammable', 'monogram_price', 'eligible_boxes', 'default_box'])) {
         $initialStep = 5;
+    } elseif ($errors->hasAny(['short_description', 'description', 'spec_material'])) {
+        $initialStep = 6;
     }
 @endphp
 
 <div class="max-w-4xl mx-auto space-y-6" x-data="{
     step: {{ $initialStep }},
-    totalSteps: 5,
+    totalSteps: 6,
     availability: '{{ old('availability', $product->availability ?? 'in_stock') }}',
     leadTime: '{{ old('lead_time', $product->lead_time ?? '') }}',
     paymentMethodRule: '{{ old('allowed_payment_methods', $product->allowed_payment_methods ?? 'all') }}',
     isFreeShipping: {{ old('is_free_shipping', $product->is_free_shipping) ? 'true' : 'false' }},
-    hasEngraving: {{ old('has_engraving', $product->has_engraving) ? 'true' : 'false' }},
+    hasEngraving: {{ old('is_monogrammable', $product->is_monogrammable ?? ($product->has_engraving ?? 1)) ? 'true' : 'false' }},
+    isMonogrammable: {{ old('is_monogrammable', $product->is_monogrammable ?? ($product->has_engraving ?? 1)) ? 'true' : 'false' }},
+    testMonogramText: 'M.K',
+    testMonogramFoil: 'gold',
+    defaultBox: '{{ old('default_box', $product->default_box ?? 'velvet_maroon') }}',
     hasAddons: {{ old('has_addons', $product->has_addons) ? 'true' : 'false' }},
     hasGiftSet: {{ old('has_gift_set', $product->has_gift_set) ? 'true' : 'false' }},
     primaryPreview: null,
@@ -167,13 +173,13 @@
 
     <!-- Stepper Navigation Bar (Tabs) -->
     <div class="bg-white dark:bg-[#1A1513] rounded-2xl border border-[#ECE6DE] dark:border-[#2C2420] p-3 sm:p-4 shadow-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
             
             <!-- Step 1 Tab -->
             <button 
                 type="button" 
                 @click="goToStep(1)"
-                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 cursor-pointer"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
                 :class="step === 1 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : (step > 1 ? 'text-emerald-700 dark:text-emerald-400 hover:bg-gray-50 dark:hover:bg-[#241D1A]' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]')"
             >
                 <span 
@@ -188,8 +194,8 @@
                     </template>
                 </span>
                 <div class="min-w-0">
-                    <div class="truncate text-[11px] uppercase tracking-wider font-semibold opacity-75">Step 1</div>
-                    <div class="truncate text-xs font-bold">Identity & Category</div>
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 1</div>
+                    <div class="truncate text-xs font-bold">Identity</div>
                 </div>
             </button>
 
@@ -197,7 +203,7 @@
             <button 
                 type="button" 
                 @click="goToStep(2)"
-                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 cursor-pointer"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
                 :class="step === 2 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : (step > 2 ? 'text-emerald-700 dark:text-emerald-400 hover:bg-gray-50 dark:hover:bg-[#241D1A]' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]')"
             >
                 <span 
@@ -212,8 +218,8 @@
                     </template>
                 </span>
                 <div class="min-w-0">
-                    <div class="truncate text-[11px] uppercase tracking-wider font-semibold opacity-75">Step 2</div>
-                    <div class="truncate text-xs font-bold">Price & Inventory</div>
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 2</div>
+                    <div class="truncate text-xs font-bold">Pricing</div>
                 </div>
             </button>
 
@@ -221,7 +227,7 @@
             <button 
                 type="button" 
                 @click="goToStep(3)"
-                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 cursor-pointer"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
                 :class="step === 3 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : (step > 3 ? 'text-emerald-700 dark:text-emerald-400 hover:bg-gray-50 dark:hover:bg-[#241D1A]' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]')"
             >
                 <span 
@@ -236,8 +242,8 @@
                     </template>
                 </span>
                 <div class="min-w-0">
-                    <div class="truncate text-[11px] uppercase tracking-wider font-semibold opacity-75">Step 3</div>
-                    <div class="truncate text-xs font-bold">Shipping & Rules</div>
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 3</div>
+                    <div class="truncate text-xs font-bold">Shipping</div>
                 </div>
             </button>
 
@@ -245,7 +251,7 @@
             <button 
                 type="button" 
                 @click="goToStep(4)"
-                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 cursor-pointer"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
                 :class="step === 4 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : (step > 4 ? 'text-emerald-700 dark:text-emerald-400 hover:bg-gray-50 dark:hover:bg-[#241D1A]' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]')"
             >
                 <span 
@@ -260,26 +266,50 @@
                     </template>
                 </span>
                 <div class="min-w-0">
-                    <div class="truncate text-[11px] uppercase tracking-wider font-semibold opacity-75">Step 4</div>
-                    <div class="truncate text-xs font-bold">Visuals & Swatches</div>
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 4</div>
+                    <div class="truncate text-xs font-bold">Visuals</div>
                 </div>
             </button>
 
-            <!-- Step 5 Tab -->
+            <!-- Step 5 Tab (Packaging & Monogramming) -->
             <button 
                 type="button" 
                 @click="goToStep(5)"
-                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 cursor-pointer col-span-2 sm:col-span-1"
-                :class="step === 5 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]'"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
+                :class="step === 5 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : (step > 5 ? 'text-emerald-700 dark:text-emerald-400 hover:bg-gray-50 dark:hover:bg-[#241D1A]' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]')"
             >
                 <span 
                     class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 transition-colors"
-                    :class="step === 5 ? 'bg-tan-600 text-white' : 'bg-gray-200 dark:bg-[#2E2520] text-gray-600 dark:text-gray-400'"
+                    :class="step === 5 ? 'bg-tan-600 text-white' : (step > 5 ? 'bg-emerald-600 text-white' : 'bg-gray-200 dark:bg-[#2E2520] text-gray-600 dark:text-gray-400')"
                 >
-                    5
+                    <template x-if="step > 5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </template>
+                    <template x-if="step <= 5">
+                        <span>5</span>
+                    </template>
                 </span>
                 <div class="min-w-0">
-                    <div class="truncate text-[11px] uppercase tracking-wider font-semibold opacity-75">Step 5</div>
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 5</div>
+                    <div class="truncate text-xs font-bold">Packaging</div>
+                </div>
+            </button>
+
+            <!-- Step 6 Tab (Story & SEO) -->
+            <button 
+                type="button" 
+                @click="goToStep(6)"
+                class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2 cursor-pointer"
+                :class="step === 6 ? 'bg-tan-500/10 dark:bg-tan-600/20 text-tan-700 dark:text-gold-300 font-bold border border-tan-500/30' : 'text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-[#241D1A]'"
+            >
+                <span 
+                    class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 transition-colors"
+                    :class="step === 6 ? 'bg-tan-600 text-white' : 'bg-gray-200 dark:bg-[#2E2520] text-gray-600 dark:text-gray-400'"
+                >
+                    6
+                </span>
+                <div class="min-w-0">
+                    <div class="truncate text-[10px] uppercase tracking-wider font-semibold opacity-75">Step 6</div>
                     <div class="truncate text-xs font-bold">Story & SEO</div>
                 </div>
             </button>
@@ -768,49 +798,15 @@
                     </label>
                 </div>
 
-                <!-- 4. Personalization & Name Engraving (Advance Payment Only) -->
-                <div class="sm:col-span-2 p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#201A18] border border-[#E0D7CB] dark:border-[#3A2F29] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-espresso-950 dark:text-white flex items-center gap-1.5">
-                                <i data-lucide="sparkles" class="w-4 h-4 text-tan-600 dark:text-gold"></i>
-                                <span>Custom Name Engraving & Debossing (Advance Payment Only)</span>
-                            </div>
-                            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                                Allows patrons to enter their name or initials debossed on the leather. Enforces Advance Payment.
-                            </p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" name="has_engraving" value="1" x-model="hasEngraving" class="sr-only peer">
-                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tan-600"></div>
-                        </label>
+                <!-- Notice: Monogramming & Packaging Moved to Step 5 -->
+                <div class="sm:col-span-2 p-3.5 rounded-xl bg-[#801B2B]/5 dark:bg-[#341219]/30 border border-[#801B2B]/20 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="gift" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                        <span class="text-xs text-[#6C635B] dark:text-[#C5B7AB]">Packaging boxes & monogram engraving options have a dedicated atelier space in <strong>Step 5</strong>.</span>
                     </div>
-
-                    <div x-show="hasEngraving" x-cloak class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#E0D7CB] dark:border-[#3A2F29]">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-1">
-                                Engraving Surcharge (PKR) — 0 for Complimentary
-                            </label>
-                            <input 
-                                type="number" 
-                                name="engraving_price" 
-                                value="{{ old('engraving_price', $product->engraving_price ?? 0) }}" 
-                                placeholder="e.g. 0 (Free) or 499" 
-                                class="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono"
-                            >
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-1">
-                                Notice Note Shown to Customer
-                            </label>
-                            <input 
-                                type="text" 
-                                name="engraving_note" 
-                                value="{{ old('engraving_note', $product->engraving_note ?: 'Advance payment only. Personalised, so not returnable for change of mind.') }}" 
-                                class="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white"
-                            >
-                        </div>
-                    </div>
+                    <button type="button" @click="goToStep(5)" class="text-xs font-bold text-[#801B2B] dark:text-[#E5C287] hover:underline cursor-pointer">
+                        Jump to Step 5 &rarr;
+                    </button>
                 </div>
 
                 <!-- 5. Cross-Sell Add-ons ("ADD THESE & GET EXTRA 15% OFF") -->
@@ -1194,6 +1190,282 @@
                     @click="nextStep()" 
                     class="px-5 py-2.5 rounded-xl bg-tan-600 hover:bg-tan-700 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
+                    <span>Next: Packaging & Gifting</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- STEP 5: PACKAGING & MONOGRAMMING ATELIER                 -->
+        <!-- ======================================================== -->
+        <div x-show="step === 5" x-cloak class="bg-white dark:bg-[#1A1513] rounded-3xl border border-[#ECE6DE] dark:border-[#2C2420] p-6 sm:p-8 shadow-card space-y-6">
+            <div class="flex items-center justify-between pb-3 border-b border-[#F0EAE1] dark:border-[#2C2420]">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-full bg-tan-100 dark:bg-[#2A1E18] text-tan-700 dark:text-gold-400 font-bold text-xs flex items-center justify-center">5</span>
+                    <div>
+                        <h2 class="font-cinzel text-lg font-bold text-espresso-950 dark:text-white">Packaging & Monogramming Atelier</h2>
+                        <p class="text-xs text-[#8F8379]">Select eligible gift boxes, unboxing inclusions, and hot foil debossing options for this creation</p>
+                    </div>
+                </div>
+                <span class="text-xs font-mono text-tan-600 dark:text-gold-400 font-bold">Step 5 of 6</span>
+            </div>
+
+            <!-- 1. Monogramming / Initial Engraving Toggle & Studio -->
+            <div class="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#200409] border border-[#E0D7CB] dark:border-[#38070F] space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-espresso-950 dark:text-white flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-tan-600 dark:text-gold"></i>
+                            <span>Bespoke Initial Monogramming & Debossing</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+                            Allow patrons to enter custom initials (e.g. "M.K") stamped on this leather creation.
+                        </p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="is_monogrammable" value="1" x-model="isMonogrammable" class="sr-only peer">
+                        <input type="hidden" name="has_engraving" :value="isMonogrammable ? '1' : '0'">
+                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tan-600"></div>
+                    </label>
+                </div>
+
+                <!-- Monogram Details (Shown when enabled) -->
+                <div x-show="isMonogrammable" x-cloak class="pt-4 border-t border-[#E0D7CB] dark:border-[#38070F] space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-1">
+                                Monogramming Surcharge (€ / PKR) — 0 for Complimentary
+                            </label>
+                            <input 
+                                type="number" 
+                                name="monogram_price" 
+                                value="{{ old('monogram_price', $product->monogram_price ?? ($product->engraving_price ?? 0)) }}" 
+                                placeholder="0 for Complimentary" 
+                                step="0.01"
+                                class="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-espresso-900 dark:text-white font-mono"
+                            >
+                            <p class="text-[10px] text-gray-400 mt-1">Leave at 0 to offer free personalization as a luxury perk.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-1">
+                                Monogram Policy Notice to Patron
+                            </label>
+                            <input 
+                                type="text" 
+                                name="engraving_note" 
+                                value="{{ old('engraving_note', $product->engraving_note ?: 'Bespoke hand-crafted piece. Personalised creations cannot be returned for change of mind.') }}" 
+                                class="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-espresso-900 dark:text-white"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Allowed Foil Finishes -->
+                    <div>
+                        <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-2">
+                            Allowed Stamping Foil Finishes
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-colors">
+                                <input type="checkbox" name="allowed_foils[]" value="gold" checked class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                                <span class="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shrink-0"></span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-espresso-900 dark:text-white">24k Champagne Gold</div>
+                                    <div class="text-[10px] text-gray-400">Signature Metallic Foil</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-colors">
+                                <input type="checkbox" name="allowed_foils[]" value="silver" checked class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                                <span class="w-3 h-3 rounded-full bg-slate-300 border border-slate-400 shrink-0"></span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-espresso-900 dark:text-white">Sterling Silver</div>
+                                    <div class="text-[10px] text-gray-400">Palladium Foil Stamped</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-colors">
+                                <input type="checkbox" name="allowed_foils[]" value="blind" checked class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                                <span class="w-3 h-3 rounded-full bg-[#180205] border border-[#55101B] shrink-0"></span>
+                                <div class="text-xs">
+                                    <div class="font-bold text-espresso-900 dark:text-white">Blind Heat Deboss</div>
+                                    <div class="text-[10px] text-gray-400">Deep Heated Press (No Foil)</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Live Atelier Plaque Simulation -->
+                    <div class="p-4 rounded-xl bg-[#FAF6F0] dark:bg-[#180205] border border-[#E5DDD0] dark:border-[#38070F] flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="w-full sm:w-1/2 space-y-2">
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-[#C5A16B]">Live Plaque Deboss Simulator</span>
+                            <div class="flex items-center gap-2">
+                                <input 
+                                    type="text" 
+                                    x-model="testMonogramText" 
+                                    maxlength="4" 
+                                    placeholder="e.g. M.K" 
+                                    class="w-24 px-3 py-1.5 text-xs text-center rounded-lg border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#200409] font-cinzel text-base tracking-widest uppercase text-espresso-950 dark:text-white"
+                                >
+                                <div class="flex items-center gap-1">
+                                    <button type="button" @click="testMonogramFoil = 'gold'" :class="testMonogramFoil === 'gold' ? 'ring-2 ring-gold-500' : ''" class="w-6 h-6 rounded-full bg-amber-400 border border-amber-600" title="Gold"></button>
+                                    <button type="button" @click="testMonogramFoil = 'silver'" :class="testMonogramFoil === 'silver' ? 'ring-2 ring-gold-500' : ''" class="w-6 h-6 rounded-full bg-slate-300 border border-slate-400" title="Silver"></button>
+                                    <button type="button" @click="testMonogramFoil = 'blind'" :class="testMonogramFoil === 'blind' ? 'ring-2 ring-gold-500' : ''" class="w-6 h-6 rounded-full bg-[#1A0307] border border-[#55101B]" title="Blind"></button>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-gray-400">Type initials above to preview deboss contrast on leather.</p>
+                        </div>
+
+                        <!-- Debossed Leather Swatch -->
+                        <div class="relative px-6 py-3 rounded-lg border border-[#52131F] shadow-lg bg-gradient-to-b from-[#35070F] to-[#220409] min-w-[160px] text-center">
+                            <div class="absolute inset-1 border border-dashed border-[#5A1E28]/60 rounded pointer-events-none"></div>
+                            <span 
+                                class="font-cinzel text-2xl font-bold tracking-widest transition-all"
+                                :class="{
+                                    'text-[#F2D093] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]': testMonogramFoil === 'gold',
+                                    'text-[#E5E7EB] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]': testMonogramFoil === 'silver',
+                                    'text-[#120104] drop-shadow-[0_1px_0_rgba(255,255,255,0.15)]': testMonogramFoil === 'blind'
+                                }"
+                                x-text="testMonogramText || 'M.K'"
+                            ></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Eligible Luxury Packaging Boxes -->
+            @php
+                $currentEligibleBoxes = $product->eligible_boxes ?? ['velvet_maroon', 'heirloom_wood', 'standard_box'];
+                $currentDefaultBox = $product->default_box ?? 'velvet_maroon';
+                $currentInclusions = $product->packaging_inclusions ?? ['wax_seal', 'cotton_pouch', 'care_card'];
+            @endphp
+            <div class="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#200409] border border-[#E0D7CB] dark:border-[#38070F] space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-espresso-950 dark:text-white flex items-center gap-1.5">
+                            <i data-lucide="package" class="w-4 h-4 text-tan-600 dark:text-gold"></i>
+                            <span>Eligible Luxury Gift Packaging Boxes</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+                            Check which presentation boxes can be selected by patrons during checkout for this product.
+                        </p>
+                    </div>
+                    <span class="text-[11px] text-[#C5A16B] font-semibold">Select 1 or more</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Velvet Maroon Box -->
+                    <label class="p-3.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#801B2B] text-white">Flagship</span>
+                                <input type="checkbox" name="eligible_boxes[]" value="velvet_maroon" {{ in_array('velvet_maroon', $currentEligibleBoxes) ? 'checked' : '' }} class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                            </div>
+                            <div class="font-cinzel text-xs font-bold text-espresso-950 dark:text-white">
+                                Maison Velvet Maroon Box
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
+                                1200 GSM velvet debossed box with grosgrain ribbon & wax seal (+€9.90).
+                            </p>
+                        </div>
+                    </label>
+
+                    <!-- Heirloom Wood Box -->
+                    <label class="p-3.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-tan-600 text-white">Masterpiece</span>
+                                <input type="checkbox" name="eligible_boxes[]" value="heirloom_wood" {{ in_array('heirloom_wood', $currentEligibleBoxes) ? 'checked' : '' }} class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                            </div>
+                            <div class="font-cinzel text-xs font-bold text-espresso-950 dark:text-white">
+                                Heirloom Wooden Atelier Box
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
+                                Handcrafted solid walnut chest with brass clasp & suede lining (+€19.90).
+                            </p>
+                        </div>
+                    </label>
+
+                    <!-- Standard Matte Box -->
+                    <label class="p-3.5 rounded-xl border border-[#DCD3C7] dark:border-[#4A0E17] bg-white dark:bg-[#160205] cursor-pointer hover:border-gold-500 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-700 text-white">Complimentary</span>
+                                <input type="checkbox" name="eligible_boxes[]" value="standard_box" {{ in_array('standard_box', $currentEligibleBoxes) ? 'checked' : '' }} class="w-4 h-4 rounded text-tan-600 focus:ring-tan-500 border-gray-300">
+                            </div>
+                            <div class="font-cinzel text-xs font-bold text-espresso-950 dark:text-white">
+                                Signature Matte Box
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
+                                Architectural matte charcoal presentation box with gold crest (€0.00).
+                            </p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Default Box Selector -->
+                <div class="pt-2">
+                    <label class="block text-[11px] font-semibold text-espresso-900 dark:text-white mb-1">
+                        Default Pre-Selected Presentation Box
+                    </label>
+                    <select 
+                        name="default_box" 
+                        x-model="defaultBox"
+                        class="w-full sm:w-80 px-3 py-2 text-xs rounded-xl bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-espresso-900 dark:text-white"
+                    >
+                        <option value="velvet_maroon" {{ $currentDefaultBox === 'velvet_maroon' ? 'selected' : '' }}>Maison Velvet Maroon Keepsake Box (Recommended)</option>
+                        <option value="heirloom_wood" {{ $currentDefaultBox === 'heirloom_wood' ? 'selected' : '' }}>Heirloom Wooden Atelier Box</option>
+                        <option value="standard_box" {{ $currentDefaultBox === 'standard_box' ? 'selected' : '' }}>Signature Matte Presentation Box (Complimentary)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 3. Unboxing Experience Inclusions -->
+            <div class="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#200409] border border-[#E0D7CB] dark:border-[#38070F] space-y-3">
+                <div class="text-xs font-bold text-espresso-950 dark:text-white flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-4 h-4 text-tan-600 dark:text-gold"></i>
+                    <span>Atelier Unboxing Inclusions Provided With Order</span>
+                </div>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                    Included automatically with every box shipped for this creation.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-xs cursor-pointer">
+                        <input type="checkbox" name="packaging_inclusions[]" value="wax_seal" {{ in_array('wax_seal', $currentInclusions) ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-tan-600 focus:ring-tan-500">
+                        <span class="text-espresso-900 dark:text-white">Wax Seal Crest</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-xs cursor-pointer">
+                        <input type="checkbox" name="packaging_inclusions[]" value="cotton_pouch" {{ in_array('cotton_pouch', $currentInclusions) ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-tan-600 focus:ring-tan-500">
+                        <span class="text-espresso-900 dark:text-white">Cotton Dust Bag</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-xs cursor-pointer">
+                        <input type="checkbox" name="packaging_inclusions[]" value="care_card" {{ in_array('care_card', $currentInclusions) ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-tan-600 focus:ring-tan-500">
+                        <span class="text-espresso-900 dark:text-white">Leather Care Card</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-[#160205] border border-[#DCD3C7] dark:border-[#4A0E17] text-xs cursor-pointer">
+                        <input type="checkbox" name="packaging_inclusions[]" value="brass_warranty" {{ in_array('brass_warranty', $currentInclusions) ? 'checked' : '' }} class="w-3.5 h-3.5 rounded text-tan-600 focus:ring-tan-500">
+                        <span class="text-espresso-900 dark:text-white">Brass Warranty Plate</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Wizard Step 5 Footer -->
+            <div class="pt-5 border-t border-[#F0EAE1] dark:border-[#2C2420] flex items-center justify-between">
+                <button 
+                    type="button" 
+                    @click="prevStep()" 
+                    class="px-5 py-2.5 rounded-xl border border-[#DFD6CB] dark:border-[#3A2F29] text-gray-700 dark:text-gray-300 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-[#241D1A] transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    <span>Back: Visuals & Swatches</span>
+                </button>
+                <button 
+                    type="button" 
+                    @click="nextStep()" 
+                    class="px-5 py-2.5 rounded-xl bg-tan-600 hover:bg-tan-700 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
                     <span>Next: Story, Specs & SEO</span>
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
@@ -1201,18 +1473,18 @@
         </div>
 
         <!-- ======================================================== -->
-        <!-- STEP 5: STORY, SPECIFICATIONS & SEO METADATA            -->
+        <!-- STEP 6: STORY, SPECIFICATIONS & SEO METADATA            -->
         <!-- ======================================================== -->
-        <div x-show="step === 5" x-cloak class="bg-white dark:bg-[#1A1513] rounded-3xl border border-[#ECE6DE] dark:border-[#2C2420] p-6 sm:p-8 shadow-card space-y-6">
+        <div x-show="step === 6" x-cloak class="bg-white dark:bg-[#1A1513] rounded-3xl border border-[#ECE6DE] dark:border-[#2C2420] p-6 sm:p-8 shadow-card space-y-6">
             <div class="flex items-center justify-between pb-3 border-b border-[#F0EAE1] dark:border-[#2C2420]">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-7 h-7 rounded-full bg-tan-100 dark:bg-[#2A1E18] text-tan-700 dark:text-gold-400 font-bold text-xs flex items-center justify-center">5</span>
+                    <span class="w-7 h-7 rounded-full bg-tan-100 dark:bg-[#2A1E18] text-tan-700 dark:text-gold-400 font-bold text-xs flex items-center justify-center">6</span>
                     <div>
                         <h2 class="font-cinzel text-lg font-bold text-espresso-950 dark:text-white">Story, Specifications & SEO</h2>
                         <p class="text-xs text-[#8F8379]">Editorial craft description, technical dimensions, and Google search optimization</p>
                     </div>
                 </div>
-                <span class="text-xs font-mono text-tan-600 dark:text-gold-400 font-bold">Step 5 of 5</span>
+                <span class="text-xs font-mono text-tan-600 dark:text-gold-400 font-bold">Step 6 of 6</span>
             </div>
 
             <!-- Short Summary -->
@@ -1346,7 +1618,7 @@
                 </div>
             </div>
 
-            <!-- Wizard Step 5 Footer (Final Submit) -->
+            <!-- Wizard Step 6 Footer (Final Submit) -->
             <div class="pt-5 border-t border-[#F0EAE1] dark:border-[#2C2420] flex items-center justify-between">
                 <button 
                     type="button" 
@@ -1354,7 +1626,7 @@
                     class="px-5 py-2.5 rounded-xl border border-[#DFD6CB] dark:border-[#3A2F29] text-gray-700 dark:text-gray-300 text-xs font-semibold hover:bg-gray-50 dark:hover:bg-[#241D1A] transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    <span>Back: Visuals</span>
+                    <span>Back: Packaging & Monogramming</span>
                 </button>
                 <button 
                     type="submit" 

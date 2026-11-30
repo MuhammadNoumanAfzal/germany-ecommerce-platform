@@ -1074,8 +1074,27 @@
                         <a href="{{ route('admin.products.create') }}" class="block py-1.5 text-xs {{ request()->routeIs('admin.products.create') ? 'text-tan-700 font-bold' : 'text-[#7F746A] dark:text-[#9E9084] hover:text-tan-600' }}">
                             • Add Product
                         </a>
+                        <a href="{{ route('admin.packaging.index') }}" class="block py-1.5 text-xs {{ request()->routeIs('admin.packaging*') ? 'text-tan-700 font-bold' : 'text-[#7F746A] dark:text-[#9E9084] hover:text-tan-600' }}">
+                            • Packaging & Gifting
+                        </a>
                     </div>
                 </div>
+                @endif
+
+                @if(auth('admin')->user()->hasPermission('packaging'))
+                <!-- Packaging & Art of Gifting Standalone Link -->
+                <a 
+                    href="{{ route('admin.packaging.index') }}" 
+                    class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors {{ request()->routeIs('admin.packaging*') ? 'bg-[#FAF4ED] dark:bg-[#251A14] text-tan-700 dark:text-gold font-bold border-l-4 border-tan-600' : 'text-[#6C635B] dark:text-[#B3A69C] hover:bg-[#FAF9F6] dark:hover:bg-[#1C1613]' }}"
+                >
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="gift" class="w-4 h-4 {{ request()->routeIs('admin.packaging*') ? 'text-tan-600 dark:text-gold' : 'text-[#9C8F85]' }}"></i>
+                        <span>Packaging & Gifting</span>
+                    </div>
+                    <span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF2E6] dark:bg-[#341219] text-[#781D28] dark:text-[#E5C287] border border-[#ECD9C5] dark:border-[#5A1E28]">
+                        Atelier
+                    </span>
+                </a>
                 @endif
 
                 @if(auth('admin')->user()->hasPermission('deals'))

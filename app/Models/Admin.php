@@ -64,10 +64,10 @@ class Admin extends Authenticatable
         $perms = $this->permissions;
         if (is_null($perms)) {
             if ($this->role === 'manager') {
-                return in_array($module, ['dashboard', 'categories', 'subcategories', 'products', 'deals', 'inventory', 'orders', 'abandoned_carts', 'coupons', 'analytics', 'customers', 'messages', 'reviews']);
+                return in_array($module, ['dashboard', 'categories', 'subcategories', 'products', 'packaging', 'deals', 'inventory', 'orders', 'abandoned_carts', 'coupons', 'analytics', 'customers', 'messages', 'reviews']);
             }
             if ($this->role === 'editor') {
-                return in_array($module, ['categories', 'subcategories', 'products', 'deals', 'reviews']);
+                return in_array($module, ['categories', 'subcategories', 'products', 'packaging', 'deals', 'reviews']);
             }
             return false;
         }

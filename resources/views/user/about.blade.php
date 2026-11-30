@@ -1,7 +1,12 @@
 @extends('user.layouts.app')
 
-@section('title', 'Maison MEHAAJ Dossier | Haute Maroquinerie, 50.000 Jahre Tradition')
-@section('meta_description', 'Offizielles Maison Dossier von MEHAAJ: Haute Maroquinerie, 50.000 Jahre Ledergeschichte, die sechs Säulen der Maison-Lederkunst und europäische Meisterateliers.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
+@section('title', $isGerman ? 'Maison MEHAAJ Dossier | Haute Maroquinerie, 50.000 Jahre Tradition' : 'Maison MEHAAJ Dossier | Haute Maroquinerie, 50,000 Years of Tradition')
+@section('meta_description', $isGerman ? 'Offizielles Maison Dossier von MEHAAJ: Haute Maroquinerie, 50.000 Jahre Ledergeschichte, die sechs Säulen der Maison-Lederkunst und europäische Meisterateliers.' : 'Official Maison MEHAAJ Dossier: Haute Maroquinerie, 50,000 years of leather history, the six pillars of artisanal leathercraft, and European master ateliers.')
 @section('meta_keywords', 'maison mehaaj about, mehaaj dossier, haute maroquinerie, leder tradition, vollnarbenleder deutschland, munich leather atelier')
 @section('canonical', route('about'))
 @section('og_type', 'article')
@@ -84,34 +89,34 @@
             <!-- Brand Hallmark Top Pill -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-[0.24em] font-serif font-bold mb-4 shadow-xs">
                 <span>◈</span>
-                <span>Über das Haus MEHAAJ • Feintäschnerkunst</span>
+                <span>{{ $isGerman ? 'Über das Haus MEHAAJ • Feintäschnerkunst' : 'Maison MEHAAJ • Haute Maroquinerie' }}</span>
                 <span>◈</span>
             </div>
 
             <!-- Grand Brand Title -->
             <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight tracking-tight">
-                Die Seele echter Lederkunst
+                {{ $isGerman ? 'Die Seele echter Lederkunst' : 'The Soul of True Leather Artistry' }}
             </h1>
 
             <p class="font-serif text-sm sm:text-base lg:text-lg text-amber-100/90 font-light max-w-2xl mx-auto mb-6 leading-relaxed">
-                Europäische Handwerkskunst, erlesenes Vollnarbenleder und zeitlose Eleganz – gefertigt für Generationen.
+                {{ $isGerman ? 'Europäische Handwerkskunst, erlesenes Vollnarbenleder und zeitlose Eleganz – gefertigt für Generationen.' : 'European craftsmanship, select full-grain leather, and timeless elegance — sculpted for generations.' }}
             </p>
 
-            <!-- Sleek Minimalist Value Chips (Single Row, No Heavy Paragraphs) -->
+            <!-- Sleek Minimalist Value Chips -->
             <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-2 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-serif">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-white">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                    <span>100% Vollnarbenleder</span>
+                    <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
                 </span>
                 <span class="hidden sm:inline text-[#C5A16B]">•</span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-white">
                     <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                    <span>Meisterliche Handarbeit</span>
+                    <span>{{ $isGerman ? 'Meisterliche Handarbeit' : 'Artisanal Mastercraft' }}</span>
                 </span>
                 <span class="hidden sm:inline text-[#C5A16B]">•</span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-[#E5C287] font-semibold">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>Luxus in Ihrer Tasche</span>
+                    <span>{{ $isGerman ? 'Luxus in Ihrer Tasche' : 'Luxury in Your Pocket' }}</span>
                 </span>
             </div>
 
@@ -122,20 +127,20 @@
 
 
     <!-- =========================================================================
-         TEIL I: DIE 4 HISTORISCHEN LEDERKAPITEL (REIN DEUTSCHE FASSUNG)
+         TEIL I: DIE 4 HISTORISCHEN LEDERKAPITEL (DYNAMIC EN/DE)
          ========================================================================= -->
     <div class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         
         <!-- Section Masthead -->
         <div class="text-center max-w-2xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10.5px] uppercase tracking-widest font-serif font-bold mb-1.5">
-                Teil I
+                {{ $isGerman ? 'Teil I' : 'Part I' }}
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
-                Die 4 historischen Lederkapitel
+                {{ $isGerman ? 'Die 4 historischen Lederkapitel' : 'The 4 Historical Leather Chapters' }}
             </h2>
             <p class="text-xs text-stone-600 font-mono uppercase tracking-wider mt-1">
-                Geschichte • Herkunft • Handwerk
+                {{ $isGerman ? 'Geschichte • Herkunft • Handwerk' : 'Heritage • Provenance • Mastercraft' }}
             </p>
         </div>
 
@@ -154,28 +159,36 @@
                                 I
                             </span>
                             <span class="text-[11px] uppercase tracking-widest font-mono text-[#8A1A28] font-bold">
-                                Ursprung &amp; Königliche Insignien
+                                {{ $isGerman ? 'Ursprung & Königliche Insignien' : 'Origins & Royal Insignia' }}
                             </span>
                         </div>
 
                         <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-stone-900 mb-2.5 leading-tight">
-                            50.000 Jahre Tradition: Vom Schild zur Krone
+                            {{ $isGerman ? '50.000 Jahre Tradition: Vom Schild zur Krone' : '50,000 Years of Tradition: From Shield to Crown' }}
                         </h3>
 
-                        <!-- German Body Text -->
+                        <!-- Body Text -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 mb-3">
                             <p class="text-xs sm:text-sm text-stone-800 leading-relaxed font-light">
-                                Die Geschichte des Leders reicht fast 50.000 Jahre zurück. Zunächst nutzten die frühen Menschen rohe Tierfelle zum Schutz vor der Natur. Mit der Entdeckung der Gerbkunst wurde Leder zu einem geschmeidigen, resistenten Material, das die Menschheit durch eisige Winter und glühende Hitze brachte und ihr Überleben sicherte.
+                                @if($isGerman)
+                                    Die Geschichte des Leders reicht fast 50.000 Jahre zurück. Zunächst nutzten die frühen Menschen rohe Tierfelle zum Schutz vor der Natur. Mit der Entdeckung der Gerbkunst wurde Leder zu einem geschmeidigen, resistenten Material, das die Menschheit durch eisige Winter und glühende Hitze brachte und ihr Überleben sicherte.
+                                @else
+                                    The history of leather spans nearly 50,000 years. Early humans first relied on raw animal hides for protection against the elements. With the discovery of tanning, leather transformed into a supple, resilient material that carried humanity through freezing winters and scorching heat, safeguarding our survival.
+                                @endif
                             </p>
                         </div>
 
-                        <!-- Königlicher & Adliger Zusammenhang Callout -->
+                        <!-- Royal Callout -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-[#240307] to-[#3E0610] text-amber-50 border border-[#C5A16B]/30 shadow-sm">
                             <span class="text-[9.5px] uppercase font-mono tracking-widest text-[#E5C287] font-bold block mb-1">
-                                Königlicher &amp; adliger Zusammenhang
+                                {{ $isGerman ? 'Königlicher & adliger Zusammenhang' : 'Royal Heritage & Aristocratic Nobility' }}
                             </span>
                             <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                                Leder wuchs rasch über das bloße Überleben hinaus und wurde zum ultimativen Symbol des Adels. Königliche Gewänder, goldverzierte Schuhe und prunkvolle Reisetruhen wurden meisterhaft daraus gefertigt. Bis heute ist es das höchste internationale Symbol für Luxus – es prägt die Haute Maroquinerie (feine Lederwaren), edle Uhrenarmbänder und maßgeschneiderte Jacketts.
+                                @if($isGerman)
+                                    Leder wuchs rasch über das bloße Überleben hinaus und wurde zum ultimativen Symbol des Adels. Königliche Gewänder, goldverzierte Schuhe und prunkvolle Reisetruhen wurden meisterhaft daraus gefertigt. Bis heute ist es das höchste internationale Symbol für Luxus – es prägt die Haute Maroquinerie (feine Lederwaren), edle Uhrenarmbänder und maßgeschneiderte Jacketts.
+                                @else
+                                    Leather quickly surpassed mere survival to become the ultimate symbol of nobility. Royal garments, gold-embossed footwear, and opulent travel trunks were masterfully sculpted from it. Today, it remains the pinnacle of international luxury — defining Haute Maroquinerie, fine watch bands, and tailored apparel.
+                                @endif
                             </p>
                         </div>
                     </div>
@@ -192,8 +205,8 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 text-white">
-                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">Kapitel I</span>
-                            <span class="font-serif text-xs font-bold leading-tight block">50.000 Jahre Tradition: Vom Schild zur Krone</span>
+                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">{{ $isGerman ? 'Kapitel I' : 'Chapter I' }}</span>
+                            <span class="font-serif text-xs font-bold leading-tight block">{{ $isGerman ? '50.000 Jahre Tradition: Vom Schild zur Krone' : '50,000 Years of Tradition: From Shield to Crown' }}</span>
                         </div>
                     </div>
                 </div>
@@ -219,8 +232,8 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 text-white">
-                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">Kapitel II</span>
-                            <span class="font-serif text-xs font-bold leading-tight block">Dichte Faserstruktur für Generationen</span>
+                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">{{ $isGerman ? 'Kapitel II' : 'Chapter II' }}</span>
+                            <span class="font-serif text-xs font-bold leading-tight block">{{ $isGerman ? 'Dichte Faserstruktur für Generationen' : 'Dense Fiber Structure for Generations' }}</span>
                         </div>
                     </div>
                 </div>
@@ -233,28 +246,36 @@
                                 II
                             </span>
                             <span class="text-[11px] uppercase tracking-widest font-mono text-[#8A1A28] font-bold">
-                                Anatomie der Stärke
+                                {{ $isGerman ? 'Anatomie der Stärke' : 'Anatomy of Strength' }}
                             </span>
                         </div>
 
                         <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-stone-900 mb-2.5 leading-tight">
-                            Die widerstandsfähigsten Leder der Welt: Büffel &amp; Rind
+                            {{ $isGerman ? 'Die widerstandsfähigsten Leder der Welt: Büffel & Rind' : 'The Most Resilient Hides in the World: Buffalo & Steer' }}
                         </h3>
 
-                        <!-- German Body Text -->
+                        <!-- Body Text -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 mb-3">
                             <p class="text-xs sm:text-sm text-stone-800 leading-relaxed font-light">
-                                Unter Kennern gelten Wasserbüffel- und Rindleder als die stärksten Lederfasern der Welt. Ihre dichte Faserstruktur macht sie unersetzlich für zeitlose Reisetaschen und edle Aktentaschen, die Generationen überdauern ohne ihrer Funktion nicht gerecht zu werden.
+                                @if($isGerman)
+                                    Unter Kennern gelten Wasserbüffel- und Rindleder als die stärksten Lederfasern der Welt. Ihre dichte Faserstruktur macht sie unersetzlich für zeitlose Reisetaschen und edle Aktentaschen, die Generationen überdauern ohne ihrer Funktion nicht gerecht zu werden.
+                                @else
+                                    Among connoisseurs, water buffalo and steer hides are recognized as having the strongest organic leather fibers in the world. Their dense interlocked grain makes them irreplaceable for heirloom travel bags and briefcases that endure for generations.
+                                @endif
                             </p>
                         </div>
 
                         <!-- Spezialleder Callout -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-stone-100 border border-stone-300">
                             <span class="text-[9.5px] uppercase font-mono tracking-widest text-[#8A1A28] font-bold block mb-1">
-                                Spezialleder &amp; Haptik
+                                {{ $isGerman ? 'Spezialleder & Haptik' : 'Specialty Leathers & Tactile Touch' }}
                             </span>
                             <p class="text-xs text-stone-700 leading-relaxed font-light">
-                                Schaf- &amp; Ziegen-Nappa bietet eine seidige, federleichte Haptik für Futter und feine Kartenetuis, während seltene Küstenexoten exklusive Narbenstrukturen für limitierte Maßanfertigungen bieten.
+                                @if($isGerman)
+                                    Schaf- & Ziegen-Nappa bietet eine seidige, federleichte Haptik für Futter und feine Kartenetuis, während seltene Küstenexoten exklusive Narbenstrukturen für limitierte Maßanfertigungen bieten.
+                                @else
+                                    Lambskin and goat nappa deliver a silken, featherlight touch for linings and slim cardholders, while rare coastal hides offer distinctive grain textures for limited atelier editions.
+                                @endif
                             </p>
                         </div>
                     </div>
@@ -278,18 +299,22 @@
                                 III
                             </span>
                             <span class="text-[11px] uppercase tracking-widest font-mono text-[#8A1A28] font-bold">
-                                Veredelung &amp; Umweltzertifikate
+                                {{ $isGerman ? 'Veredelung & Umweltzertifikate' : 'Finishing & Environmental Standards' }}
                             </span>
                         </div>
 
                         <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-stone-900 mb-2.5 leading-tight">
-                            Crazy Horse, Pull-Up &amp; LWG-Zertifizierte Gerbereien
+                            {{ $isGerman ? 'Crazy Horse, Pull-Up & LWG-Zertifizierte Gerbereien' : 'Crazy Horse, Pull-Up & LWG-Certified Tanneries' }}
                         </h3>
 
-                        <!-- German Body Text -->
+                        <!-- Body Text -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 mb-3">
                             <p class="text-xs sm:text-sm text-stone-800 leading-relaxed font-light">
-                                Jahrhundertealte Gerbtraditionen in Sialkot und Karachi genießen Weltruf und rangieren direkt nach Italien in Lederqualität. Ausgestattet mit LWG-Zertifizierungen (Leather Working Group) erfüllen diese Meistergerbereien höchste europäische Umwelt- und Qualitätsstandards.
+                                @if($isGerman)
+                                    Jahrhundertealte Gerbtraditionen in Sialkot und Karachi genießen Weltruf und rangieren direkt nach Italien in Lederqualität. Ausgestattet mit LWG-Zertifizierungen (Leather Working Group) erfüllen diese Meistergerbereien höchste europäische Umwelt- und Qualitätsstandards.
+                                @else
+                                    Centuries-old tanning traditions in Sialkot and Karachi enjoy worldwide acclaim, standing directly alongside Italy in leather mastery. Certified by the Leather Working Group (LWG), these master tanneries adhere to the highest European environmental and safety protocols.
+                                @endif
                             </p>
                         </div>
 
@@ -297,19 +322,19 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div class="p-3 rounded-xl bg-stone-100 border border-stone-200">
                                 <span class="text-xs font-serif font-bold text-stone-900 block mb-1">
-                                    • Crazy Horse Vollnarbenleder:
+                                    • {{ $isGerman ? 'Crazy Horse Vollnarbenleder:' : 'Crazy Horse Full-Grain Leather:' }}
                                 </span>
                                 <p class="text-[11px] text-stone-700 leading-relaxed">
-                                    Mit natürlichem Carnaubawachs und organischen Ölen durchtränkt. Kratzer verschwinden durch die Wärme der Hand und entwickeln eine lebendige Vintage-Patina.
+                                    {{ $isGerman ? 'Mit natürlichem Carnaubawachs und organischen Ölen durchtränkt. Kratzer verschwinden durch die Wärme der Hand und entwickeln eine lebendige Vintage-Patina.' : 'Infused with natural carnauba wax and organic oils. Scratches soften and buff away with hand warmth, cultivating a rich vintage patina.' }}
                                 </p>
                             </div>
 
                             <div class="p-3 rounded-xl bg-stone-100 border border-stone-200">
                                 <span class="text-xs font-serif font-bold text-stone-900 block mb-1">
-                                    • Pull-Up-Anilinleder:
+                                    • {{ $isGerman ? 'Pull-Up-Anilinleder:' : 'Pull-Up Aniline Leather:' }}
                                 </span>
                                 <p class="text-[11px] text-stone-700 leading-relaxed">
-                                    Zeigt beim Biegen einen dramatischen zweifarbigen Wechsel und legt hellere Untertöne darunter frei.
+                                    {{ $isGerman ? 'Zeigt beim Biegen einen dramatischen zweifarbigen Wechsel und legt hellere Untertöne darunter frei.' : 'Displays a dramatic two-tone burst when flexed, revealing lighter organic undertones beneath.' }}
                                 </p>
                             </div>
                         </div>
@@ -328,8 +353,8 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 text-white">
-                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">Kapitel III</span>
-                            <span class="font-serif text-xs font-bold leading-tight block">LWG-Zertifiziert &amp; Biologisches Carnaubawachs</span>
+                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">{{ $isGerman ? 'Kapitel III' : 'Chapter III' }}</span>
+                            <span class="font-serif text-xs font-bold leading-tight block">{{ $isGerman ? 'LWG-Zertifiziert & Biologisches Carnaubawachs' : 'LWG-Certified & Organic Carnauba Wax' }}</span>
                         </div>
                     </div>
                 </div>
@@ -355,8 +380,8 @@
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 text-white">
-                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">Kapitel IV</span>
-                            <span class="font-serif text-xs font-bold leading-tight block">Die Hingabe des Ateliers • Luxus in Ihrer Tasche</span>
+                            <span class="text-[9.5px] uppercase font-mono text-[#E5C287] tracking-wider block">{{ $isGerman ? 'Kapitel IV' : 'Chapter IV' }}</span>
+                            <span class="font-serif text-xs font-bold leading-tight block">{{ $isGerman ? 'Die Hingabe des Ateliers • Luxus in Ihrer Tasche' : 'Atelier Dedication • Luxury in Your Pocket' }}</span>
                         </div>
                     </div>
                 </div>
@@ -369,28 +394,36 @@
                                 IV
                             </span>
                             <span class="text-[11px] uppercase tracking-widest font-mono text-[#8A1A28] font-bold">
-                                Gründungsvision
+                                {{ $isGerman ? 'Gründungsvision' : 'Founding Vision' }}
                             </span>
                         </div>
 
                         <h3 class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-stone-900 mb-2.5 leading-tight">
-                            Maison MEHAAJ: Liebe, handgefertigt &amp; die lange Reise
+                            {{ $isGerman ? 'Maison MEHAAJ: Liebe, handgefertigt & die lange Reise' : 'Maison MEHAAJ: Passion, Handcrafted & The Long Journey' }}
                         </h3>
 
-                        <!-- German Body Text -->
+                        <!-- Body Text -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 mb-3">
                             <p class="text-xs sm:text-sm text-stone-800 leading-relaxed font-light">
-                                Obwohl MEHAAJ im Jahr 2026 offiziell gegründet wurde, reicht die Vision dahinter seit Jahrzehnten: 50.000 Jahre Ledergeschichte mit moderner europäischer Raffinesse zu verbinden. Jedes einzigartige Stück entsteht im Einklang mit menschlichen Emotionen und zeitlosem Wert.
+                                @if($isGerman)
+                                    Obwohl MEHAAJ im Jahr 2026 offiziell gegründet wurde, reicht die Vision dahinter seit Jahrzehnten: 50.000 Jahre Ledergeschichte mit moderner europäischer Raffinesse zu verbinden. Jedes einzigartige Stück entsteht im Einklang mit menschlichen Emotionen und zeitlosem Wert.
+                                @else
+                                    Though formally founded in 2026, the underlying vision spans decades: connecting 50,000 years of leather history with modern European refinement. Each individual piece is sculpted in harmony with human emotion and enduring value.
+                                @endif
                             </p>
                         </div>
 
-                        <!-- Die Hingabe des Ateliers Callout -->
+                        <!-- Atelier Callout -->
                         <div class="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-[#240307] to-[#3E0610] text-amber-50 border border-[#C5A16B]/30 shadow-sm">
                             <span class="text-[9.5px] uppercase font-mono tracking-widest text-[#E5C287] font-bold block mb-1">
-                                Die Hingabe des Ateliers
+                                {{ $isGerman ? 'Die Hingabe des Ateliers' : 'The Atelier Dedication' }}
                             </span>
                             <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                                Hinter unserem digitalen Schaufenster schlägt das wahre Herz von Mehaaj: ausgebildete Handwerker, die Tage und Wochen sorgfältiger Handarbeit aufwenden – Zuschneiden, Sattlernaht, Polieren und Formen jedes Stücks kann nur mit echter Hingabe vollbracht werden. Danach tritt jedes Stück eine lange Reise zu Ihnen an, gefertigt, um von Ihnen und Ihren Liebsten ein Leben lang geschätzt zu werden.
+                                @if($isGerman)
+                                    Hinter unserem digitalen Schaufenster schlägt das wahre Herz von Mehaaj: ausgebildete Handwerker, die Tage und Wochen sorgfältiger Handarbeit aufwenden – Zuschneiden, Sattlernaht, Polieren und Formen jedes Stücks kann nur mit echter Hingabe vollbracht werden. Danach tritt jedes Stück eine lange Reise zu Ihnen an, gefertigt, um von Ihnen und Ihren Liebsten ein Leben lang geschätzt zu werden.
+                                @else
+                                    Behind our digital showcase beats the true heart of Mehaaj: skilled artisans who dedicate days and weeks to painstaking manual craft — precision cutting, saddle-stitching, hand-burnishing, and sculpting each creation with genuine dedication. From our workbench, each creation embarks on its journey to you, built to be cherished for a lifetime.
+                                @endif
                             </p>
                         </div>
                     </div>
@@ -403,20 +436,20 @@
 
 
     <!-- =========================================================================
-         TEIL II: DIE SECHS SÄULEN DER MAISON-LEDERKUNST (SYSTEMATIK & MATERIALKUNDE)
+         TEIL II: DIE SECHS SÄULEN DER MAISON-LEDERKUNST (DYNAMIC EN/DE)
          ========================================================================= -->
     <section class="py-10 sm:py-14 bg-[#F4EFE6] border-y border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38050E]/10 border border-[#38050E]/20 text-[#38050E] text-[10.5px] uppercase tracking-widest font-serif font-bold mb-1.5">
-                    Teil II
+                    {{ $isGerman ? 'Teil II' : 'Part II' }}
                 </span>
                 <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight">
-                    Die sechs Säulen der Maison-Lederkunst
+                    {{ $isGerman ? 'Die sechs Säulen der Maison-Lederkunst' : 'The Six Pillars of Maison Leathercraft' }}
                 </h2>
                 <p class="text-xs text-stone-600 font-mono uppercase tracking-wider mt-1">
-                    Systematik &amp; Materialkunde
+                    {{ $isGerman ? 'Systematik & Materialkunde' : 'Systematics & Material Science' }}
                 </p>
             </div>
 
@@ -431,14 +464,14 @@
                             01
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 01
+                            {{ $isGerman ? 'Säule 01' : 'Pillar 01' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Kuhleder · Vollnarbiges Rindleder
+                        {{ $isGerman ? 'Kuhleder · Vollnarbiges Rindleder' : 'Cowhide · Full-Grain Steer Leather' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Leicht, geschmeidig und extrem reißfest. Mit Bienenwachs und Ölen veredelt, reift es zu einem angenehmen bernsteinfarbenen Glanz heran.
+                        {{ $isGerman ? 'Leicht, geschmeidig und extrem reißfest. Mit Bienenwachs und Ölen veredelt, reift es zu einem angenehmen bernsteinfarbenen Glanz heran.' : 'Lightweight, supple, and extraordinarily tear-resistant. Finished with organic beeswax and oils, developing an amber glow over time.' }}
                     </p>
                 </div>
 
@@ -450,14 +483,14 @@
                             02
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 02
+                            {{ $isGerman ? 'Säule 02' : 'Pillar 02' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Pull-Up-Leder · Anilin, zweifarbig
+                        {{ $isGerman ? 'Pull-Up-Leder · Anilin, zweifarbig' : 'Pull-Up Leather · Aniline Two-Tone' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Gesättigt mit Ölen und Anilinfarben. Beim Biegen wandern die Öle und erzeugen einen faszinierenden zweifarbigen Farbkontrast.
+                        {{ $isGerman ? 'Gesättigt mit Ölen und Anilinfarben. Beim Biegen wandern die Öle und erzeugen einen faszinierenden zweifarbigen Farbkontrast.' : 'Infused with natural oils and aniline dyes. As the leather flexes, oils shift to reveal dramatic dual-tone lighter organic undertones.' }}
                     </p>
                 </div>
 
@@ -469,14 +502,14 @@
                             03
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 03
+                            {{ $isGerman ? 'Säule 03' : 'Pillar 03' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Crazy Horse · Wachsgetränkte Patina
+                        {{ $isGerman ? 'Crazy Horse · Wachsgetränkte Patina' : 'Crazy Horse · Wax-Treated Living Patina' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Hochwertiges Vollleder, mit Carnaubawachs heiß versiegelt. Kratzer heilen durch Handwärme und entwickeln eine unverwechselbare Patina.
+                        {{ $isGerman ? 'Hochwertiges Vollleder, mit Carnaubawachs heiß versiegelt. Kratzer heilen durch Handwärme und entwickeln eine unverwechselbare Patina.' : 'Premium full-grain leather heat-treated with natural carnauba wax. Scratches soften with body warmth to form a vintage patina.' }}
                     </p>
                 </div>
 
@@ -488,14 +521,14 @@
                             04
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 04
+                            {{ $isGerman ? 'Säule 04' : 'Pillar 04' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Wasserbüffel · Unzerstörbare Dichte
+                        {{ $isGerman ? 'Wasserbüffel · Unzerstörbare Dichte' : 'Water Buffalo · Indestructible Fiber Density' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Gilt weltweit als das widerstandsfähigste Leder. Die dichte Faserstruktur schützt vor Abrieb und garantiert generationenlange Haltbarkeit.
+                        {{ $isGerman ? 'Gilt weltweit als das widerstandsfähigste Leder. Die dichte Faserstruktur schützt vor Abrieb und garantiert generationenlange Haltbarkeit.' : 'World-renowned as the toughest hide in master saddlery. Dense interlocked fibers resist wear and guarantee generational endurance.' }}
                     </p>
                 </div>
 
@@ -507,14 +540,14 @@
                             05
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 05
+                            {{ $isGerman ? 'Säule 05' : 'Pillar 05' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Schaf &amp; Lamm · Seidenweiches Nappa
+                        {{ $isGerman ? 'Schaf & Lamm · Seidenweiches Nappa' : 'Sheep & Lamb · Silken Cashmere Nappa' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Samtig, anschmiegsam und kaschmirweich. Perfekt für edle Futterstoffe, zarte Kartenetuis und handschmeichelnde Accessoires.
+                        {{ $isGerman ? 'Samtig, anschmiegsam und kaschmirweich. Perfekt für edle Futterstoffe, zarte Kartenetuis und handschmeichelnde Accessoires.' : 'Velvety, supple, and cashmere-soft. Ideal for interior linings, sleek cardholders, and tactile everyday carry accessories.' }}
                     </p>
                 </div>
 
@@ -526,14 +559,14 @@
                             06
                         </span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-[#E5C287] font-bold">
-                            Säule 06
+                            {{ $isGerman ? 'Säule 06' : 'Pillar 06' }}
                         </span>
                     </div>
                     <h3 class="font-serif text-base font-bold text-white mb-2">
-                        Küste &amp; Exoten · Maßgeschneiderte Zuteilung
+                        {{ $isGerman ? 'Küste & Exoten · Maßgeschneiderte Zuteilung' : 'Coastal & Exotic · Bespoke Allocations' }}
                     </h3>
                     <p class="text-xs text-amber-100/90 leading-relaxed font-light">
-                        Streng limitierte Zuteilungen aus maritimen Handwerkszentren. Gefertigt für exklusive Uhrenarmbänder und maßgeschneiderte Unikate.
+                        {{ $isGerman ? 'Streng limitierte Zuteilungen aus maritimen Handwerkszentren. Gefertigt für exklusive Uhrenarmbänder und maßgeschneiderte Unikate.' : 'Strictly limited allocations from maritime artisanal centers. Sculpted for bespoke watch accessories and custom commissions.' }}
                     </p>
                 </div>
 
@@ -551,15 +584,15 @@
         <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center reveal-scale">
             
             <span class="text-[#E5C287] text-[10px] uppercase tracking-widest font-serif font-bold">
-                Zeitlose Eleganz &bull; Haute Maroquinerie
+                {{ $isGerman ? 'Zeitlose Eleganz • Haute Maroquinerie' : 'Timeless Elegance • Haute Maroquinerie' }}
             </span>
             
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1.5 mb-2 leading-tight">
-                Erleben Sie Maison MEHAAJ
+                {{ $isGerman ? 'Erleben Sie Maison MEHAAJ' : 'Experience Maison MEHAAJ' }}
             </h2>
             
             <p class="text-xs sm:text-sm text-amber-100/85 font-light max-w-xl mx-auto leading-relaxed mb-6">
-                Entdecken Sie unsere Kollektion handgefertigter Ledergürtel, Bifold-Brieftaschen und Reisetaschen – maßgeschneidert für den anspruchsvollen europäischen Geschmack.
+                {{ $isGerman ? 'Entdecken Sie unsere Kollektion handgefertigter Ledergürtel, Bifold-Brieftaschen und Reisetaschen – maßgeschneidert für den anspruchsvollen europäischen Geschmack.' : 'Discover our collection of handcrafted leather belts, bifold wallets, and weekender duffles — sculpted for discerning European tastes.' }}
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -567,7 +600,7 @@
                     href="{{ route('shop') }}" 
                     class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#240307] via-[#4A0714] to-[#240307] hover:from-[#35040B] hover:to-[#35040B] text-white text-xs uppercase tracking-wider font-serif font-bold rounded-xl shadow-md border border-[#C5A16B]/40 transition-all active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                    <span>Kollektion Entdecken</span>
+                    <span>{{ $isGerman ? 'Kollektion Entdecken' : 'Explore Collection' }}</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                 </a>
 
@@ -576,7 +609,7 @@
                     class="w-full sm:w-auto px-6 py-2.5 bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs uppercase tracking-wider font-semibold rounded-xl border border-white/20 hover:border-[#C5A16B]/60 transition-all inline-flex items-center justify-center gap-2 active:scale-95"
                 >
                     <i data-lucide="message-square" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>Atelier-Concierge Kontaktieren</span>
+                    <span>{{ $isGerman ? 'Atelier-Concierge Kontaktieren' : 'Contact Atelier Concierge' }}</span>
                 </a>
             </div>
 

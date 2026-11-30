@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Product Catalogue Management | By Zunash Atelier Admin')
+@section('title', 'Product Catalogue Management | Maison Mehaaj Atelier Admin')
 
 @section('content')
 
@@ -13,7 +13,7 @@
                 Product Catalogue
             </h1>
             <p class="text-xs text-[#8F8379] dark:text-[#A09387] mt-0.5">
-                Manage, filter, curate, and price handcrafted luxury creations across all By Zunash collections.
+                Manage, filter, curate, and price handcrafted luxury creations across all Maison Mehaaj collections.
             </p>
         </div>
 

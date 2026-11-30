@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Order #' . $order->order_number . ' | By Zunash Atelier Control Center')
+@section('title', 'Order #' . $order->order_number . ' | Maison Mehaaj Control Center')
 
 @section('content')
 
@@ -271,10 +271,10 @@
                     @csrf
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#8F8379] mb-1.5">Courier Service</label>
-                            <select name="courier_name" class="w-full px-3 py-2.5 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#DFD6CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-semibold focus:outline-hidden focus:border-gold">
-                                @foreach(['TCS Express', 'Trax Logistics', 'Leopards Courier', 'PostEx', 'Call Courier', 'M&P Express', 'Rider PK'] as $c)
-                                    <option value="{{ $c }}" {{ ($order->courier_name ?: 'TCS Express') === $c ? 'selected' : '' }}>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#8F8379] mb-1.5">Courier Partner (German / EU)</label>
+                            <select name="courier_name" class="w-full px-3 py-2.5 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-[#DFD6CB] dark:border-[#5C131D] text-espresso-900 dark:text-white font-semibold focus:outline-hidden focus:border-gold">
+                                @foreach(['DHL Paket', 'DHL Express', 'Hermes Deutschland', 'DPD Deutschland', 'UPS Europe', 'GLS Germany'] as $c)
+                                    <option value="{{ $c }}" {{ ($order->courier_name ?: 'DHL Paket') === $c ? 'selected' : '' }}>
                                         {{ $c }}
                                     </option>
                                 @endforeach
@@ -282,14 +282,14 @@
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#8F8379] mb-1.5">Tracking ID / CN #</label>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#8F8379] mb-1.5">DHL Tracking ID / Sendungsnummer</label>
                             <div class="relative">
                                 <input 
                                     type="text" 
                                     name="tracking_number" 
                                     value="{{ old('tracking_number', $order->tracking_number) }}" 
-                                    placeholder="e.g. 129384920"
-                                    class="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#DFD6CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono focus:outline-hidden focus:border-gold"
+                                    placeholder="z.B. 003404342921345678"
+                                    class="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-[#DFD6CB] dark:border-[#5C131D] text-espresso-900 dark:text-white font-mono focus:outline-hidden focus:border-gold"
                                 >
                                 @if($order->tracking_number)
                                     <button 
@@ -306,17 +306,32 @@
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
-                        <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-700 dark:text-gray-300">
-                            <input type="checkbox" name="mark_dispatched" value="1" {{ $order->order_status === 'completed' ? '' : 'checked' }} class="rounded border-[#DFD6CB] text-emerald-600 focus:ring-emerald-500 w-4 h-4">
-                            <span>Mark as Dispatched</span>
-                        </label>
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" name="mark_dispatched" value="1" {{ $order->order_status === 'completed' ? '' : 'checked' }} class="rounded border-[#DFD6CB] text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+                                <span>Mark as Dispatched</span>
+                            </label>
+
+                            <!-- Language toggle for WhatsApp dispatch alert -->
+                            <div class="inline-flex items-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-[#140105] px-2.5 py-1 rounded-lg border border-gray-200 dark:border-[#4A0E17]">
+                                <span class="text-[10px] uppercase font-bold text-gray-400">WA Nachricht:</span>
+                                <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] font-semibold">
+                                    <input type="radio" name="wa_lang" value="de" checked class="text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
+                                    <span>🇩🇪 DE</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] font-semibold">
+                                    <input type="radio" name="wa_lang" value="en" class="text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
+                                    <span>🇬🇧 EN</span>
+                                </label>
+                            </div>
+                        </div>
 
                         <div class="flex items-center gap-2">
                             <button type="submit" name="open_whatsapp" value="1" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md transition-colors flex items-center justify-center gap-1.5 flex-1 sm:flex-initial" title="Save details and immediately launch WhatsApp Web">
                                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                                 <span>Save & WhatsApp</span>
                             </button>
-                            <button type="submit" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6CB] dark:border-[#382D27] hover:bg-gray-100 dark:hover:bg-[#241D1A] text-xs font-semibold text-espresso-900 dark:text-white transition-colors">
+                            <button type="submit" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6CB] dark:border-[#5C131D] hover:bg-gray-100 dark:hover:bg-[#1E0308] text-xs font-semibold text-espresso-900 dark:text-white transition-colors">
                                 Save Only
                             </button>
                         </div>
@@ -355,7 +370,7 @@
                                     <div class="relative shrink-0">
                                         <img 
                                             src="{{ $item['image'] ?? '/images/products/prod-reversible-belt.jpg' }}" 
-                                            alt="{{ $item['name'] ?? 'By Zunash Article' }}"
+                                            alt="{{ $item['name'] ?? 'Mehaaj Article' }}"
                                             class="w-16 h-16 rounded-2xl object-cover border border-[#ECE6DE] dark:border-[#2C2420] bg-[#FAF8F5] dark:bg-[#201A18] shadow-2xs"
                                         >
                                         <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-espresso-900 text-gold text-[10px] font-bold flex items-center justify-center font-mono border border-gold/40">
@@ -365,7 +380,7 @@
 
                                     <div class="min-w-0">
                                         <div class="font-bold text-sm text-espresso-950 dark:text-white truncate">
-                                            {{ $item['name'] ?? 'By Zunash Leather Article' }}
+                                            {{ $item['name'] ?? 'Mehaaj Leather Article' }}
                                         </div>
 
                                         <!-- Item Variant Badges (Color / Size / Tone) -->
@@ -561,39 +576,65 @@
                             {{ $order->customer_phone ?: 'No phone provided' }}
                         </div>
 
-                        <!-- 1-Click VIP Communication Buttons -->
-                        <div class="flex items-center gap-2 pt-2">
+                        <!-- 1-Click VIP Communication Buttons (German & English Pre-written Templates) -->
+                        <div class="space-y-2 pt-2">
                             @if($order->whatsapp_phone)
-                                <a 
-                                    href="{{ route('admin.orders.whatsapp-confirm', $order) }}" 
-                                    target="_blank" 
-                                    class="flex-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
-                                    title="1-Click WhatsApp Order Confirmation (Anti-RTO verification)"
-                                >
-                                    <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
-                                    <span>Confirm on WA</span>
-                                </a>
-                            @endif
+                                <div class="grid grid-cols-2 gap-2">
+                                    <!-- German Confirm -->
+                                    <a 
+                                        href="{{ route('admin.orders.whatsapp-confirm', ['order' => $order, 'lang' => 'de']) }}" 
+                                        target="_blank" 
+                                        class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                                        title="WhatsApp Bestellbestätigung auf Deutsch senden"
+                                    >
+                                        <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                                        <span>🇩🇪 Bestätigen (DE)</span>
+                                    </a>
 
-                            @if($order->whatsapp_phone)
-                                <a 
-                                    href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message) }}" 
-                                    target="_blank" 
-                                    class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
-                                    title="Send Personalized Dispatch Message on WhatsApp"
-                                >
-                                    <i data-lucide="truck" class="w-3.5 h-3.5"></i>
-                                    <span>Dispatch WA</span>
-                                </a>
+                                    <!-- English Confirm -->
+                                    <a 
+                                        href="{{ route('admin.orders.whatsapp-confirm', ['order' => $order, 'lang' => 'en']) }}" 
+                                        target="_blank" 
+                                        class="px-2.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                                        title="Send WhatsApp Order Confirmation in English"
+                                    >
+                                        <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                                        <span>🇬🇧 Confirm (EN)</span>
+                                    </a>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <!-- German Dispatch (DHL) -->
+                                    <a 
+                                        href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message_de) }}" 
+                                        target="_blank" 
+                                        class="px-2.5 py-2 rounded-xl bg-[#2A050D] hover:bg-[#3D0A15] border border-amber-600/50 text-[#F5E6D3] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                                        title="DHL Versandbenachrichtigung auf Deutsch senden"
+                                    >
+                                        <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-400"></i>
+                                        <span>🇩🇪 DHL Versand (DE)</span>
+                                    </a>
+
+                                    <!-- English Dispatch (DHL) -->
+                                    <a 
+                                        href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message_en) }}" 
+                                        target="_blank" 
+                                        class="px-2.5 py-2 rounded-xl bg-[#2A050D] hover:bg-[#3D0A15] border border-amber-600/50 text-[#F5E6D3] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                                        title="Send DHL Dispatch Notification in English"
+                                    >
+                                        <i data-lucide="truck" class="w-3.5 h-3.5 text-amber-400"></i>
+                                        <span>🇬🇧 DHL Dispatch (EN)</span>
+                                    </a>
+                                </div>
                             @endif
 
                             @if($order->customer_email)
                                 <a 
-                                    href="mailto:{{ $order->customer_email }}?subject={{ urlencode('Regarding your By Zunash Order #' . $order->order_number) }}" 
-                                    class="flex-1 px-3 py-2 rounded-xl border border-[#DFD6CB] dark:border-[#382D27] text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-[#201A18] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                                    href="mailto:{{ $order->customer_email }}?subject={{ urlencode('Regarding your Maison Mehaaj Order #' . $order->order_number) }}" 
+                                    class="w-full px-3 py-2 rounded-xl border border-[#DFD6CB] dark:border-[#5C131D] text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-[#1E0308] text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                                 >
                                     <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-                                    <span>Email Client</span>
+                                    <span>E-Mail an Kunden senden</span>
                                 </a>
                             @endif
                         </div>

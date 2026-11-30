@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Customers & Client Profiles | By Zunash Atelier')
+@section('title', 'Customers & Client Profiles | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -97,7 +97,7 @@
                     <div class="pt-2 border-t border-[#F0EAE1] dark:border-[#28201C] flex items-center justify-end gap-2 flex-wrap">
                         @if($cleanPhone)
                             <a 
-                                href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $client->name . ', from By Zunash Luxury Leather Atelier.') }}" 
+                                href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $client->name . ', from Maison Mehaaj Luxury Leather Atelier.') }}" 
                                 target="_blank"
                                 class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center gap-1"
                             >
@@ -174,7 +174,7 @@
                                     @endphp
                                     @if($cleanPhone)
                                         <a 
-                                            href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $client->name . ', from By Zunash Luxury Leather Atelier.') }}" 
+                                            href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $client->name . ', from Maison Mehaaj Luxury Leather Atelier.') }}" 
                                             target="_blank"
                                             class="p-1.5 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-lg transition-colors"
                                             title="Chat with Patron on WhatsApp"

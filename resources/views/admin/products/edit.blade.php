@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Edit ' . $product->name . ' | By Zunash Atelier')
+@section('title', 'Edit ' . $product->name . ' | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -1314,7 +1314,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1">Packaging & Presentation</label>
-                        <input type="text" name="spec_packaging" value="{{ old('spec_packaging', $specPackaging) }}" placeholder="e.g. By Zunash Magnetic Hard Box" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
+                        <input type="text" name="spec_packaging" value="{{ old('spec_packaging', $specPackaging) }}" placeholder="e.g. Maison Mehaaj Magnetic Hard Box" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
                     </div>
                 </div>
             </div>
@@ -1331,7 +1331,7 @@
                         type="text" 
                         name="meta_title" 
                         value="{{ old('meta_title', $product->meta_title) }}" 
-                        placeholder="Leave blank to use default (Product Name | By Zunash)"
+                        placeholder="Leave blank to use default (Product Name | Maison Mehaaj)"
                         class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"
                     >
                 </div>

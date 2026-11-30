@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Categories Management | By Zunash Atelier')
+@section('title', 'Categories Management | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -51,7 +51,7 @@
                 Collection Categories
             </h1>
             <p class="text-xs text-[#8F8379] dark:text-[#A09387] mt-0.5">
-                Organize handcrafted leather articles into signature By Zunash collections.
+                Organize handcrafted leather articles into signature Maison Mehaaj collections.
             </p>
         </div>
 

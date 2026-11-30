@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Invoice {{ $order->order_number }} | By Zunash Atelier</title>
+    <title>Invoice {{ $order->order_number }} | Maison Mehaaj Atelier</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; color: #120E0C; margin: 0; padding: 40px; background: #fff; }
@@ -38,7 +38,7 @@
     <div class="invoice-box">
         <div class="header">
             <div>
-                <h1 class="title">BY ZUNASH</h1>
+                <h1 class="title">MAISON MEHAAJ</h1>
                 <div class="sub">Artisanal Leathercraft • Handcrafted in Pakistan</div>
             </div>
             <div style="text-align: right;">
@@ -82,7 +82,7 @@
                     @foreach($order->items as $item)
                         <tr>
                             <td>
-                                <strong>{{ $item['name'] ?? 'By Zunash Leather Item' }}</strong>
+                                <strong>{{ $item['name'] ?? 'Maison Mehaaj Leather Item' }}</strong>
                                 @if(isset($item['sku']))<br><span style="font-size: 10px; color: #8F8379;">SKU: {{ $item['sku'] }}</span>@endif
                                 @if(isset($item['color']))<span style="font-size: 10px; color: #8F8379;"> • Color: {{ $item['color'] }}</span>@endif
                             </td>
@@ -108,9 +108,9 @@
         </table>
 
         <div class="footer">
-            Thank you for commissioning your fine leathercraft with <strong>By Zunash</strong>.<br>
+            Thank you for commissioning your fine leathercraft with <strong>Maison Mehaaj</strong>.<br>
             Each piece is masterfully handcrafted using genuine full-grain leather hides in Pakistan.<br>
-            For assistance, contact our concierge at <strong>concierge@byzunash.com</strong> or WhatsApp <strong>+92 321 4700545</strong>.
+            For assistance, contact our concierge at <strong>concierge@mehaaj.com</strong> or WhatsApp <strong>+92 321 4700545</strong>.
         </div>
     </div>
 

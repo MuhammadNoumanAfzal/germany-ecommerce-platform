@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Executive Leathercraft Control Center | By Zunash Atelier')
+@section('title', 'Executive Leathercraft Control Center | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -30,34 +30,34 @@
 }">
 
     <!-- ======================= 1. COMPACT EXECUTIVE RIBBON ======================= -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#1E283A] via-[#26344B] to-[#1E283A] text-white py-2.5 px-3.5 sm:px-5 shadow-xs border border-[#3A4B68] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full min-w-0">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#2A040B] via-[#3B0711] to-[#1E0308] text-white py-2.5 px-3.5 sm:px-5 shadow-xs border border-[#5C131D] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full min-w-0">
         <!-- Subtle luxury ambient gold ornament -->
         <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
 
         <!-- Left: Brand Title & Live Status -->
         <div class="flex items-center gap-2.5 sm:gap-3 relative z-10 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-[#26344B] text-gold font-cinzel font-bold text-xs flex items-center justify-center shrink-0 border border-gold/40 shadow-xs">
-                BZ
+            <div class="w-8 h-8 rounded-xl bg-[#3B0711] text-gold font-cinzel font-bold text-xs flex items-center justify-center shrink-0 border border-gold/40 shadow-xs">
+                MM
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 class="font-cinzel text-sm sm:text-base font-bold text-white tracking-wide leading-none truncate">
-                        BY ZUNASH ATELIER
+                        MAISON MEHAAJ ATELIER
                     </h1>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold border border-emerald-500/40 shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         LIVE
                     </span>
                 </div>
-                <p class="text-[10px] text-slate-300 mt-0.5 line-clamp-1 sm:line-clamp-none">
-                    Executive Leathercraft Control Center • Real-time sales velocity & orders across Pakistan
+                <p class="text-[10px] text-[#DFD5C4] mt-0.5 line-clamp-1 sm:line-clamp-none">
+                    Executive Leathercraft Control Center • Real-time sales velocity & orders across Europe & Germany
                 </p>
             </div>
         </div>
 
         <!-- Right: Compact Revenue & Action Button -->
         <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto shrink-0 relative z-10 pt-1.5 sm:pt-0 border-t border-white/10 sm:border-0">
-            <div class="px-2.5 sm:px-3 py-1 rounded-xl bg-[#182130]/80 border border-[#3A4B68] text-left sm:text-right min-w-0">
+            <div class="px-2.5 sm:px-3 py-1 rounded-xl bg-[#140105]/90 border border-[#5C131D] text-left sm:text-right min-w-0">
                 <span class="text-[8px] font-bold tracking-wider uppercase text-gold-300 block truncate">TOTAL REVENUE (PKR)</span>
                 <div class="font-cinzel text-xs sm:text-base font-bold text-white leading-none mt-0.5 truncate">
                     Rs. {{ number_format($totalRevenue, 0) }}
@@ -78,417 +78,263 @@
     <!-- ======================= 1.1 EXECUTIVE SALES, FULFILLMENT & PROFIT AUDIT ======================= -->
     <div 
         x-data="{ 
-            openAudit: localStorage.getItem('zunash_audit_collapsed') !== 'true',
-            activeTab: localStorage.getItem('zunash_audit_tab') || 'all',
+            openAudit: localStorage.getItem('mehaaj_audit_collapsed') !== 'true',
             showCustom: {{ $timeframe === 'custom' ? 'true' : 'false' }},
-            openViewDropdown: false,
-            saveAuditState() {
-                localStorage.setItem('zunash_audit_collapsed', !this.openAudit ? 'true' : 'false');
-                localStorage.setItem('zunash_audit_tab', this.activeTab);
-            },
+            openReports: false,
             toggleAudit() {
                 this.openAudit = !this.openAudit;
-                this.saveAuditState();
-            },
-            selectView(tab) {
-                this.openAudit = true;
-                this.activeTab = tab;
-                this.saveAuditState();
-                this.openViewDropdown = false;
-            },
-            collapseAudit() {
-                this.openAudit = false;
-                this.saveAuditState();
-                this.openViewDropdown = false;
+                localStorage.setItem('mehaaj_audit_collapsed', !this.openAudit ? 'true' : 'false');
             }
         }"
-        class="rounded-2xl bg-white dark:bg-slate-800 border border-[#ECE6DE] dark:border-slate-700 p-3.5 sm:p-5 shadow-xs w-full min-w-0 space-y-4"
+        class="rounded-2xl bg-white dark:bg-[#1E0308] border border-[#ECE6DE] dark:border-[#4A0E17] p-3.5 sm:p-4 shadow-xs w-full min-w-0 space-y-3"
     >
         
-        <!-- Header Controls: Timeframe Pills, Custom Date Range & CSV Download -->
-        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 pb-3.5 border-b border-[#F0EAE1] dark:border-slate-700">
-            <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
-                    <h2 class="font-cinzel text-sm sm:text-base font-bold text-espresso-950 dark:text-white">
-                        Executive Sales, COD Delivery & Real Profit Audit
+        <!-- Single Clean Header Row: Title, Totals, Timeframe Filter & Export Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-2.5 border-b border-[#F0EAE1] dark:border-[#4A0E17]">
+            
+            <!-- Left: Clean Title, Period & Total Summary (Single Line) -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <h2 class="font-cinzel text-xs sm:text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">
+                        Sales & Profit Audit
                     </h2>
-
-                    <!-- Quick Accordion Toggle Pill -->
-                    <button 
-                        type="button" 
-                        @click="toggleAudit()" 
-                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition-all cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-700 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-                        :title="openAudit ? 'Click to collapse metrics' : 'Click to expand metrics'"
-                    >
-                        <span x-text="openAudit ? 'Hide Cards' : 'Open Cards (8)'"></span>
-                        <svg 
-                            class="w-3 h-3 transition-transform duration-200" 
-                            :class="openAudit ? 'rotate-180' : ''" 
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                        >
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
                 </div>
-                <p class="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
-                    Auditing Period: <strong class="text-tan-700 dark:text-gold-400 font-mono">{{ $dateLabel }}</strong>
-                </p>
+                <span class="text-gray-300 dark:text-[#4A0E17]">•</span>
+                <span class="text-xs text-gray-500 dark:text-[#A89C91]">
+                    <strong class="text-tan-700 dark:text-gold font-mono">{{ $dateLabel }}</strong>
+                </span>
+                <span class="hidden sm:inline text-gray-300 dark:text-[#4A0E17]">•</span>
+                <div class="hidden sm:flex items-center gap-1.5 text-xs text-gray-600 dark:text-[#DFD5C4]">
+                    <span>Total:</span>
+                    <strong class="text-espresso-950 dark:text-white font-mono font-bold">{{ $filterOrdersCount }} Orders</strong>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">(Rs. {{ number_format($filterDeliveredRevenue) }})</span>
+                </div>
             </div>
 
-            <!-- Controls (Filter Buttons & Download) -->
-            <div class="flex flex-wrap items-center gap-2">
-                
-                <!-- Timeframe Quick Filter Buttons -->
-                <div class="inline-flex rounded-xl bg-[#FAF8F5] dark:bg-slate-900/80 p-1 border border-[#E0D7CB] dark:border-slate-700 text-xs font-semibold">
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'today']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'today' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
-                        Daily (Today)
+            <!-- Right: Single-Line Filters & Compact Actions -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Timeframe Quick Filter Buttons (Single Row) -->
+                <div class="inline-flex rounded-xl bg-[#FAF8F5] dark:bg-[#140105] p-1 border border-[#E0D7CB] dark:border-[#4A0E17] text-xs font-semibold">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'today']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'today' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                        Daily
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'yesterday']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'yesterday' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'yesterday']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'yesterday' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Yesterday
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_week']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_week' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_week']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_week' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         7 Days
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_month']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_month' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_month']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_month' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Monthly
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_year']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_year' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_year']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_year' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Yearly
                     </a>
-                    <button type="button" @click="showCustom = !showCustom" class="px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 {{ $timeframe === 'custom' ? 'bg-espresso-900 text-white dark:bg-amber-500 dark:text-slate-950 font-bold shadow-xs' : 'text-gray-600 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white' }}">
+                    <button type="button" @click="showCustom = !showCustom" class="px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 {{ $timeframe === 'custom' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         <i data-lucide="calendar" class="w-3 h-3"></i>
-                        <span>Custom Date</span>
+                        <span>Custom</span>
                     </button>
                 </div>
 
-                <!-- Custom Date Range Form (collapsible) -->
-                <div x-show="showCustom" x-cloak class="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-slate-900/80 p-1 rounded-xl border border-[#E0D7CB] dark:border-slate-700">
+                <!-- Custom Date Popup / Form -->
+                <div x-show="showCustom" x-cloak class="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#140105] p-1 rounded-xl border border-[#E0D7CB] dark:border-[#4A0E17]">
                     <form method="GET" action="{{ route('admin.dashboard') }}" class="flex items-center gap-1.5">
                         <input type="hidden" name="timeframe" value="custom">
-                        <input type="date" name="start_date" value="{{ $customStart ?: date('Y-m-01') }}" class="px-2 py-1 text-xs rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-espresso-900 dark:text-white">
+                        <input type="date" name="start_date" value="{{ $customStart ?: date('Y-m-01') }}" class="px-2 py-0.5 text-xs rounded-lg border border-gray-300 dark:border-[#4A0E17] bg-white dark:bg-[#1E0308] text-espresso-900 dark:text-white">
                         <span class="text-xs text-gray-400">to</span>
-                        <input type="date" name="end_date" value="{{ $customEnd ?: date('Y-m-d') }}" class="px-2 py-1 text-xs rounded-lg border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-espresso-900 dark:text-white">
-                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-tan-600 hover:bg-tan-700 text-white text-xs font-semibold">
-                            Apply
+                        <input type="date" name="end_date" value="{{ $customEnd ?: date('Y-m-d') }}" class="px-2 py-0.5 text-xs rounded-lg border border-gray-300 dark:border-[#4A0E17] bg-white dark:bg-[#1E0308] text-espresso-900 dark:text-white">
+                        <button type="submit" class="px-2.5 py-0.5 rounded-lg bg-[#7B1123] text-white text-xs font-semibold">
+                            Go
                         </button>
                     </form>
                 </div>
 
-                <!-- Cards Display Dropdown Menu (Open & Close Dropdown) -->
-                <div class="relative">
+                <!-- Compact Reports Dropdown (Daily Closing, Sales Report, CSV) -->
+                <div class="relative" @click.outside="openReports = false">
                     <button 
                         type="button" 
-                        @click="openViewDropdown = !openViewDropdown" 
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-[#FAF8F5] dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-700 text-xs font-semibold text-espresso-950 dark:text-white shadow-2xs active:scale-95 transition-all cursor-pointer"
-                        title="Display view or open/close cards"
+                        @click="openReports = !openReports"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E0D7CB] dark:border-[#4A0E17] bg-[#FAF8F5] dark:bg-[#140105] text-xs font-semibold text-espresso-950 dark:text-[#FAF7F2] hover:border-gold transition-colors cursor-pointer"
+                        title="Export and Reports Menu"
                     >
-                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-tan-600 dark:text-gold-400"></i>
-                        <span x-text="!openAudit ? 'Cards: Collapsed' : (activeTab === 'all' ? 'Cards: All (8)' : (activeTab === 'profit' ? 'Cards: Profit (4)' : 'Cards: Delivery (4)'))"></span>
-                        <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="openViewDropdown ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
+                        <i data-lucide="printer" class="w-3.5 h-3.5 text-gold"></i>
+                        <span>Reports</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3 text-gray-400 transition-transform" :class="openReports ? 'rotate-180' : ''"></i>
                     </button>
 
-                    <!-- Dropdown Options -->
                     <div 
-                        x-show="openViewDropdown" 
-                        @click.away="openViewDropdown = false" 
+                        x-show="openReports" 
                         x-cloak 
                         x-transition.opacity.duration.150ms
-                        class="absolute right-0 mt-1.5 w-60 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-xl py-1.5 z-40 text-xs"
+                        class="absolute right-0 mt-1.5 w-52 rounded-xl bg-white dark:bg-[#1E0308] border border-gray-200 dark:border-[#4A0E17] shadow-xl py-1.5 z-40 text-xs"
                     >
-                        <div class="px-3 py-1 text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">
-                            Card Display Options
-                        </div>
-                        
-                        <button 
-                            type="button" 
-                            @click="selectView('all')" 
-                            class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                            :class="openAudit && activeTab === 'all' ? 'text-amber-600 dark:text-gold-400 font-bold bg-amber-500/5' : 'text-gray-700 dark:text-slate-200'"
+                        <a 
+                            href="{{ route('admin.analytics.daily-closing') }}" 
+                            target="_blank"
+                            class="flex items-center gap-2 px-3 py-2 text-gray-700 dark:text-[#DFD5C4] hover:bg-rose-50 dark:hover:bg-[#2C050E] hover:text-gold transition-colors"
                         >
-                            <span class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-gold"></span>
-                                <span>Show All 8 Metrics</span>
-                            </span>
-                            <span x-show="openAudit && activeTab === 'all'" class="text-amber-500 font-bold">✓</span>
-                        </button>
-
-                        <button 
-                            type="button" 
-                            @click="selectView('profit')" 
-                            class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                            :class="openAudit && activeTab === 'profit' ? 'text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/5' : 'text-gray-700 dark:text-slate-200'"
+                            <i data-lucide="receipt" class="w-3.5 h-3.5 text-tan-600"></i>
+                            <span>Daily Closing (PDF)</span>
+                        </a>
+                        <a 
+                            href="{{ route('admin.analytics.sales-report.pdf', ['timeframe' => $timeframe, 'start_date' => $customStart, 'end_date' => $customEnd]) }}" 
+                            target="_blank"
+                            class="flex items-center gap-2 px-3 py-2 text-gray-700 dark:text-[#DFD5C4] hover:bg-rose-50 dark:hover:bg-[#2C050E] hover:text-gold transition-colors"
                         >
-                            <span class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                <span>Profit & Revenue Only (4)</span>
-                            </span>
-                            <span x-show="openAudit && activeTab === 'profit'" class="text-emerald-500 font-bold">✓</span>
-                        </button>
-
-                        <button 
-                            type="button" 
-                            @click="selectView('logistics')" 
-                            class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                            :class="openAudit && activeTab === 'logistics' ? 'text-sky-600 dark:text-sky-400 font-bold bg-sky-500/5' : 'text-gray-700 dark:text-slate-200'"
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-tan-600"></i>
+                            <span>Sales Report (PDF)</span>
+                        </a>
+                        <a 
+                            href="{{ route('admin.analytics.export.orders', ['timeframe' => $timeframe, 'start_date' => $customStart, 'end_date' => $customEnd]) }}" 
+                            class="flex items-center gap-2 px-3 py-2 text-gray-700 dark:text-[#DFD5C4] hover:bg-rose-50 dark:hover:bg-[#2C050E] hover:text-gold transition-colors"
                         >
-                            <span class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                                <span>Orders & Delivery Only (4)</span>
-                            </span>
-                            <span x-show="openAudit && activeTab === 'logistics'" class="text-sky-500 font-bold">✓</span>
-                        </button>
-
-                        <div class="my-1 border-t border-gray-100 dark:border-slate-700"></div>
-
-                        <button 
-                            type="button" 
-                            @click="collapseAudit()" 
-                            class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                            :class="!openAudit ? 'text-amber-600 dark:text-amber-400 font-bold bg-amber-500/5' : 'text-gray-700 dark:text-slate-200'"
-                        >
-                            <span class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                                <span>Collapse / Hide Cards</span>
-                            </span>
-                            <span x-show="!openAudit" class="text-amber-500 font-bold">✓</span>
-                        </button>
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-500"></i>
+                            <span>Export Orders CSV</span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Daily Closing & PDF Reports Buttons -->
-                <a 
-                    href="{{ route('admin.analytics.daily-closing') }}" 
-                    target="_blank"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tan-600 hover:bg-tan-700 text-white text-xs font-bold shadow-xs active:scale-95 transition-all"
-                    title="Open Day-End Sales & Cashier Closing Summary (Z-Report PDF/Print)"
+                <!-- Collapse Toggle Icon Button -->
+                <button 
+                    type="button" 
+                    @click="toggleAudit()" 
+                    class="p-1.5 rounded-xl border border-[#E0D7CB] dark:border-[#4A0E17] bg-[#FAF8F5] dark:bg-[#140105] text-gray-500 hover:text-gold transition-colors cursor-pointer"
+                    :title="openAudit ? 'Collapse metric cards' : 'Expand metric cards'"
                 >
-                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                    <span>Daily Closing (PDF)</span>
-                </a>
-
-                <a 
-                    href="{{ route('admin.analytics.sales-report.pdf', ['timeframe' => $timeframe, 'start_date' => $customStart, 'end_date' => $customEnd]) }}" 
-                    target="_blank"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-[#201814] text-espresso-950 dark:text-white text-xs font-semibold shadow-2xs active:scale-95 transition-all"
-                    title="Print / Save period executive sales PDF"
-                >
-                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-tan-600"></i>
-                    <span>Sales Report (PDF)</span>
-                </a>
-
-                <!-- One-Click Export CSV Button -->
-                <a 
-                    href="{{ route('admin.analytics.export.orders', ['timeframe' => $timeframe, 'start_date' => $customStart, 'end_date' => $customEnd]) }}" 
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs active:scale-95 transition-all"
-                    title="Export full breakdown with Profit, COGS and COD Returns"
-                >
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    <span>Export CSV</span>
-                </a>
+                    <i data-lucide="chevron-up" class="w-4 h-4 transition-transform duration-200" :class="openAudit ? '' : 'rotate-180'"></i>
+                </button>
             </div>
+
         </div>
 
-        <!-- Collapsed Quick Summary Bar (Clicking anywhere expands it) -->
+        <!-- Collapsed Quick Snapshot Bar -->
         <div 
             x-show="!openAudit" 
             x-cloak 
             @click="toggleAudit()" 
-            class="cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/80 hover:border-amber-500/60 transition-all shadow-xs"
+            class="cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border border-[#E0D7CB] dark:border-[#4A0E17] hover:border-gold transition-all shadow-xs"
         >
             <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
-                <span class="text-slate-500 dark:text-slate-400 font-medium">Quick Snapshot:</span>
-                <span class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                <span class="text-gray-500 dark:text-[#A89C91] font-medium">Quick Snapshot:</span>
+                <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-[#DFD5C4]">
                     <span class="w-2 h-2 rounded-full bg-slate-400"></span>
                     Orders: <strong class="text-espresso-950 dark:text-white font-cinzel">{{ $filterOrdersCount }}</strong>
                 </span>
                 <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     Delivered: <strong class="font-cinzel">{{ $filterDeliveredCount }}</strong>
-                    <span class="text-[10px] px-1 rounded bg-emerald-500/10 dark:bg-emerald-500/20 font-bold">({{ $filterDeliveryRate }}%)</span>
+                    <span class="text-[10px] px-1 rounded bg-emerald-500/10 font-bold">({{ $filterDeliveryRate }}%)</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-[#DFD5C4]">
                     <span class="w-2 h-2 rounded-full bg-tan-500"></span>
                     Gross: <strong class="text-espresso-950 dark:text-white font-cinzel">Rs. {{ number_format($filterDeliveredRevenue) }}</strong>
                 </span>
                 <span class="inline-flex items-center gap-1.5 text-amber-700 dark:text-gold-300">
                     <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                     Net Profit: <strong class="font-cinzel">Rs. {{ number_format($filterNetProfit) }}</strong>
-                    <span class="text-[10px] px-1 rounded bg-amber-500/10 dark:bg-amber-500/20 font-bold">({{ $filterProfitMargin }}% margin)</span>
+                    <span class="text-[10px] px-1 rounded bg-amber-500/10 font-bold">({{ $filterProfitMargin }}% margin)</span>
                 </span>
             </div>
 
-            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-tan-700 dark:text-gold-400 group-hover:translate-x-0.5 transition-transform shrink-0">
-                <span>Click to open full cards</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-tan-700 dark:text-gold group-hover:translate-x-0.5 transition-transform shrink-0">
+                <span>Expand cards</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
             </div>
         </div>
 
-        <!-- Expanded Cards Section with View Tabs -->
-        <div x-show="openAudit" x-transition.opacity.duration.150ms class="space-y-3">
-            
-            <!-- Category Tabs: All / Profit & Cash / COD & Delivery -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="inline-flex rounded-lg bg-[#FAF8F5] dark:bg-slate-900/90 p-0.5 border border-[#E0D7CB] dark:border-slate-700 text-xs">
-                    <button 
-                        type="button" 
-                        @click="selectView('all')" 
-                        :class="activeTab === 'all' ? 'bg-white dark:bg-slate-800 text-espresso-950 dark:text-white font-bold shadow-2xs' : 'text-gray-500 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white'"
-                        class="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
-                    >
-                        All Metrics (8)
-                    </button>
-                    <button 
-                        type="button" 
-                        @click="selectView('profit')" 
-                        :class="activeTab === 'profit' ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 font-bold shadow-2xs' : 'text-gray-500 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white'"
-                        class="px-2.5 py-1 rounded-md transition-colors flex items-center gap-1 cursor-pointer"
-                    >
-                        <span>💰 Profit & Cash (4)</span>
-                    </button>
-                    <button 
-                        type="button" 
-                        @click="selectView('logistics')" 
-                        :class="activeTab === 'logistics' ? 'bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-bold shadow-2xs' : 'text-gray-500 dark:text-slate-400 hover:text-espresso-900 dark:hover:text-white'"
-                        class="px-2.5 py-1 rounded-md transition-colors flex items-center gap-1 cursor-pointer"
-                    >
-                        <span>📦 COD & Delivery (4)</span>
-                    </button>
-                </div>
-
-                <button 
-                    type="button" 
-                    @click="collapseAudit()" 
-                    class="text-[11px] text-gray-500 hover:text-espresso-950 dark:text-slate-400 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                    <span>Collapse section</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- 8 Executive Operational & Profit Metrics Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+        <!-- Expanded 8 Clean Metrics Grid -->
+        <div x-show="openAudit" x-transition.opacity.duration.150ms>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5">
                 
                 <!-- Metric 1: Total Orders Placed -->
-                <div x-show="activeTab === 'all' || activeTab === 'logistics'" class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-slate-900/60 border border-[#EBE3D8] dark:border-slate-700">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center justify-between">
-                        <span>Total Orders Placed</span>
+                <div class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border border-[#EBE3D8] dark:border-[#4A0E17]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-[#A89C91] flex items-center justify-between">
+                        <span>Total Orders</span>
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-tan-600"></i>
                     </div>
                     <div class="font-cinzel text-xl sm:text-2xl font-bold text-espresso-950 dark:text-white mt-1">
                         {{ $filterOrdersCount }}
                     </div>
-                    <div class="text-[10px] text-gray-500 mt-0.5">
-                        In selected timeframe
-                    </div>
                 </div>
 
-                <!-- Metric 2: Successfully Delivered (COD Collected) -->
-                <div x-show="activeTab === 'all' || activeTab === 'logistics'" class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/40">
+                <!-- Metric 2: Successfully Delivered -->
+                <div class="p-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/30">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
                         <span>Delivered Orders</span>
-                        <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold">
+                        <span class="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold">
                             {{ $filterDeliveryRate }}% Success
                         </span>
                     </div>
                     <div class="font-cinzel text-xl sm:text-2xl font-bold text-emerald-800 dark:text-emerald-200 mt-1">
                         {{ $filterDeliveredCount }}
                     </div>
-                    <div class="text-[10px] text-emerald-700/80 dark:text-emerald-400 mt-0.5">
-                        Cash collected & fulfilled
-                    </div>
                 </div>
 
                 <!-- Metric 3: In Transit / Dispatched -->
-                <div x-show="activeTab === 'all' || activeTab === 'logistics'" class="p-3 rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-800/40">
+                <div class="p-3 rounded-xl bg-sky-50/40 dark:bg-sky-950/20 border border-sky-200/60 dark:border-sky-800/30">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300 flex items-center justify-between">
-                        <span>In Transit / Dispatched</span>
+                        <span>In Transit</span>
                         <i data-lucide="truck" class="w-3.5 h-3.5 text-sky-600"></i>
                     </div>
                     <div class="font-cinzel text-xl sm:text-2xl font-bold text-sky-800 dark:text-sky-200 mt-1">
                         {{ $filterDispatchedCount }}
                     </div>
-                    <div class="text-[10px] text-sky-700/80 dark:text-sky-400 mt-0.5">
-                        With Courier (TCS / Trax / PostEx)
-                    </div>
                 </div>
 
-                <!-- Metric 4: COD Returns & Failed Deliveries -->
-                <div x-show="activeTab === 'all' || activeTab === 'logistics'" class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+                <!-- Metric 4: Returns / Failed -->
+                <div class="p-3 rounded-xl bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-800/30">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 flex items-center justify-between">
-                        <span>COD Returns & Failed</span>
-                        <span class="px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[9px] font-bold">
-                            {{ $filterReturnRate }}% Return Rate
+                        <span>Returns / Failed</span>
+                        <span class="px-1.5 py-0.2 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[9px] font-bold">
+                            {{ $filterReturnRate }}% Rate
                         </span>
                     </div>
                     <div class="font-cinzel text-xl sm:text-2xl font-bold text-rose-700 dark:text-rose-300 mt-1">
                         {{ $filterReturnedCount }}
                     </div>
-                    <div class="text-[10px] text-rose-600/80 dark:text-rose-400 mt-0.5">
-                        Loss: Rs. {{ number_format($filterReturnLosses) }}
-                    </div>
                 </div>
 
                 <!-- Metric 5: Delivered Revenue (Gross) -->
-                <div x-show="activeTab === 'all' || activeTab === 'profit'" class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-slate-900/60 border border-[#EBE3D8] dark:border-slate-700">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                        Delivered Gross Revenue
+                <div class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border border-[#EBE3D8] dark:border-[#4A0E17]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-[#A89C91]">
+                        Gross Revenue
                     </div>
                     <div class="font-cinzel text-lg sm:text-xl font-bold text-espresso-950 dark:text-white mt-1">
                         Rs. {{ number_format($filterDeliveredRevenue) }}
                     </div>
-                    <div class="text-[10px] text-gray-500 mt-0.5">
-                        From {{ $filterDeliveredCount }} completed orders
-                    </div>
                 </div>
 
-                <!-- Metric 6: Real COGS (Product Purchase Cost) -->
-                <div x-show="activeTab === 'all' || activeTab === 'profit'" class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-slate-900/60 border border-[#EBE3D8] dark:border-slate-700">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                        Product Purchase Cost (COGS)
+                <!-- Metric 6: Real COGS -->
+                <div class="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#140105] border border-[#EBE3D8] dark:border-[#4A0E17]">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-[#A89C91]">
+                        Product Cost (COGS)
                     </div>
                     <div class="font-cinzel text-lg sm:text-xl font-bold text-espresso-950 dark:text-white mt-1">
                         Rs. {{ number_format($filterRealCogs) }}
                     </div>
-                    <div class="text-[10px] text-gray-500 mt-0.5">
-                        Real raw material & craft cost
-                    </div>
                 </div>
 
                 <!-- Metric 7: Lost Courier Charges on Returns -->
-                <div x-show="activeTab === 'all' || activeTab === 'profit'" class="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <div class="p-3 rounded-xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/30">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                        Courier Return Freight Loss
+                        Courier Return Loss
                     </div>
                     <div class="font-cinzel text-lg sm:text-xl font-bold text-amber-800 dark:text-amber-300 mt-1">
                         Rs. {{ number_format($filterReturnLosses) }}
                     </div>
-                    <div class="text-[10px] text-amber-700/80 dark:text-amber-400 mt-0.5">
-                        Non-delivery courier invoice
-                    </div>
                 </div>
 
-                <!-- Metric 8: Net Realized Profit (Real In-Pocket Cash) -->
-                <div x-show="activeTab === 'all' || activeTab === 'profit'" class="p-3 rounded-xl bg-gradient-to-br from-emerald-500/10 via-tan-500/10 to-gold/20 border border-gold/40">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-gold-300 flex items-center justify-between">
+                <!-- Metric 8: Net Realized Profit -->
+                <div class="p-3 rounded-xl bg-gradient-to-br from-emerald-500/10 via-[#2A050D] to-[#140105] border border-gold/40">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-gold-300 flex items-center justify-between">
                         <span>Net Realized Profit</span>
-                        <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[9px] font-bold">
+                        <span class="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[9px] font-bold">
                             {{ $filterProfitMargin }}% Margin
                         </span>
                     </div>
-                    <div class="font-cinzel text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">
+                    <div class="font-cinzel text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-300 mt-1">
                         Rs. {{ number_format($filterNetProfit) }}
-                    </div>
-                    <div class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium">
-                        (Revenue - COGS - Return Losses)
                     </div>
                 </div>
 

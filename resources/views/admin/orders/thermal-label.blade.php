@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shipping Label #{{ $order->order_number }} - By Zunash</title>
+    <title>Shipping Label #{{ $order->order_number }} - Maison Mehaaj</title>
     <style>
         @page {
             size: 4in 6in;
@@ -223,7 +223,7 @@
         <!-- Header -->
         <div class="header">
             <div>
-                <div class="brand-title">BY ZUNASH</div>
+                <div class="brand-title">MAISON MEHAAJ</div>
                 <div class="brand-sub">Luxury Leathercraft Pakistan</div>
             </div>
             <div style="text-align: right; font-size: 9px; font-weight: 700;">
@@ -246,18 +246,18 @@
         <div class="grid-2">
             <div class="sender-box">
                 <div style="font-size: 8px; font-weight: 800; text-transform: uppercase; color: #555;">SHIP FROM:</div>
-                <div style="font-weight: 800;">By Zunash Atelier</div>
-                <div>Executive Leathercraft Studio</div>
-                <div>Rawalpindi / Islamabad, Pakistan</div>
-                <div style="font-family: monospace; font-weight: 700;">Helpline: +92 300 0000000</div>
+                <div style="font-weight: 800;">Maison MEHAAJ Atelier</div>
+                <div>Kurfürstendamm 194</div>
+                <div>10707 Berlin, Deutschland</div>
+                <div style="font-family: monospace; font-weight: 700;">Atelier Concierge: +49 30 8965 2410</div>
             </div>
             <div class="courier-box">
                 <div style="font-size: 8px; font-weight: 800; text-transform: uppercase; color: #555;">DESIGNATED COURIER:</div>
                 <div style="font-size: 13px; font-weight: 900; text-transform: uppercase;">
-                    {{ $order->courier_name ?: 'TCS Express' }}
+                    {{ $order->courier_name ?: 'DHL Paket' }}
                 </div>
                 <div style="font-size: 8.5px; font-weight: 700; margin-top: 2px;">
-                    SERVICE: OVERNIGHT / AIR CARGO
+                    SERVICE: DHL DEUTSCHLAND / EU PRIORITY
                 </div>
             </div>
         </div>
@@ -327,7 +327,7 @@
         <div class="footer">
             <span>✨ Authentic Pakistani Leathercraft</span>
             <span>Doorstep Inspection Allowed</span>
-            <span>byzunash.com</span>
+            <span>mehaaj.com</span>
         </div>
     </div>
 

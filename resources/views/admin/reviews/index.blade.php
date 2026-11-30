@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Customer Reviews & Testimonials | By Zunash Atelier')
+@section('title', 'Customer Reviews & Testimonials | Maison Mehaaj Atelier')
 
 @section('content')
 

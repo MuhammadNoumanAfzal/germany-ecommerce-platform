@@ -136,21 +136,30 @@ class Order extends Model
     }
 
     /**
-     * Clean WhatsApp phone number in international format (e.g. 923214700545).
+     * Clean WhatsApp phone number in international format (e.g. 4915123456789 or 923214700545).
      */
     public function getWhatsappPhoneAttribute(): string
     {
         $phone = preg_replace('/[^0-9]/', '', $this->customer_phone ?? '');
-        if (str_starts_with($phone, '03')) {
-            $phone = '92' . substr($phone, 1);
-        } elseif (str_starts_with($phone, '3')) {
-            $phone = '92' . $phone;
+        if (empty($phone)) {
+            return '';
         }
+
+        if (str_starts_with($phone, '00')) {
+            $phone = substr($phone, 2);
+        } elseif (str_starts_with($phone, '03')) {
+            // Pakistan legacy format: 03xxxxxxxxx -> 923xxxxxxxxx
+            $phone = '92' . substr($phone, 1);
+        } elseif (str_starts_with($phone, '0')) {
+            // German domestic format: 0151... / 030... -> 49151...
+            $phone = '49' . substr($phone, 1);
+        }
+
         return $phone;
     }
 
     /**
-     * Automated or custom tracking link for couriers in Pakistan.
+     * Automated or custom tracking link for DHL and European couriers.
      */
     public function getTrackingLinkAttribute(): string
     {
@@ -165,65 +174,162 @@ class Order extends Model
 
         $courier = strtolower($this->courier_name ?? '');
 
-        if (str_contains($courier, 'tcs')) {
-            return "https://www.tcsexpress.com/tracking?tracking_no={$code}";
-        }
-        if (str_contains($courier, 'trax')) {
-            return "https://sonic.pk/tracking?tracking_number={$code}";
-        }
-        if (str_contains($courier, 'leopard')) {
-            return "https://www.leopardscourier.com/leopards-tracking/?track_no={$code}";
-        }
-        if (str_contains($courier, 'call')) {
-            return "https://callcourier.com.pk/tracking/?tc={$code}";
-        }
-        if (str_contains($courier, 'postex')) {
-            return "https://postex.pk/tracking?cn={$code}";
-        }
-        if (str_contains($courier, 'm&p') || str_contains($courier, 'mnp')) {
-            return "https://mulphilog.com/tracking?consignment={$code}";
-        }
-        if (str_contains($courier, 'rider')) {
-            return "https://withrider.com/track/{$code}";
+        // DHL Germany & Express
+        if (str_contains($courier, 'dhl')) {
+            if (str_contains($courier, 'express')) {
+                return "https://www.dhl.com/global-en/home/tracking/tracking-express.html?tracking-id={$code}";
+            }
+            return "https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode={$code}";
         }
 
-        return "https://sonic.pk/tracking?tracking_number={$code}";
+        // Hermes Germany
+        if (str_contains($courier, 'hermes')) {
+            return "https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsdetails#{$code}";
+        }
+
+        // DPD Germany
+        if (str_contains($courier, 'dpd')) {
+            return "https://tracking.dpd.de/status/de_DE/parcel/{$code}";
+        }
+
+        // UPS
+        if (str_contains($courier, 'ups')) {
+            return "https://www.ups.com/track?tracknum={$code}";
+        }
+
+        // GLS
+        if (str_contains($courier, 'gls')) {
+            return "https://gls-group.eu/DE/de/paketverfolgung?match={$code}";
+        }
+
+        // Default German Standard: DHL Paket
+        return "https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode={$code}";
     }
 
     /**
-     * Standardized Luxury Atelier WhatsApp Dispatch message.
+     * Get summary string of ordered items.
      */
-    public function getWhatsappDispatchMessageAttribute(): string
-    {
-        $courier = $this->courier_name ?: 'TCS Express';
-        $tracking = $this->tracking_number ?: 'BZ-TRK-' . rand(100000, 999999);
-        $link = $this->tracking_link;
-
-        return "Dear {$this->customer_name}, your By Zunash order #{$this->order_number} has been dispatched via {$courier}. Tracking ID: {$tracking}. Track here: {$link}";
-    }
-
-    /**
-     * Polite, Anti-RTO WhatsApp Order Confirmation Message for Pakistani Customers.
-     */
-    public function getWhatsappConfirmMessageAttribute(): string
+    public function getItemsSummaryAttribute(): string
     {
         $itemNames = [];
         if (is_array($this->items)) {
             foreach ($this->items as $it) {
                 $qty = $it['quantity'] ?? $it['qty'] ?? 1;
-                $itemNames[] = ($it['name'] ?? 'Leather Item') . ' (x' . $qty . ')';
+                $itemNames[] = ($it['name'] ?? 'Bespoke Leather Article') . ' (x' . $qty . ')';
             }
         }
-        $summary = !empty($itemNames) ? implode(', ', $itemNames) : 'Handcrafted Leather Selection';
-        $totalFormatted = number_format($this->total);
-        $payMode = $this->payment_method === 'COD' ? 'Cash on Delivery (COD)' : $this->payment_method;
+        return !empty($itemNames) ? implode(', ', $itemNames) : 'Handcrafted Leather Selection';
+    }
 
-        return "Assalam-o-Alaikum {$this->customer_name}!\n\n"
-             . "Thank you for choosing By Zunash Luxury Leather. We have recorded your order #{$this->order_number}:\n\n"
+    /**
+     * German Standard WhatsApp Dispatch Message (Versandbestätigung).
+     */
+    public function getWhatsappDispatchMessageDeAttribute(): string
+    {
+        $courier = $this->courier_name ?: 'DHL Paket';
+        $tracking = $this->tracking_number ?: 'DHL-' . rand(100000000, 999999999);
+        $link = $this->tracking_link;
+
+        return "Guten Tag {$this->customer_name},\n\n"
+             . "Ihre Maison MEHAAJ Bestellung #{$this->order_number} wurde soeben sorgfältig in unserem Atelier verpackt und an {$courier} übergeben! 📦✨\n\n"
+             . "🚚 Sendungsnummer (Tracking ID): {$tracking}\n"
+             . "🔗 Live-Sendungsverfolgung: {$link}\n\n"
+             . "Ihr Paket befindet sich nun auf dem Weg zu Ihnen. Bei Fragen zu Ihrer Zustellung steht Ihnen unser persönlicher WhatsApp Concierge jederzeit gerne zur Verfügung.\n\n"
+             . "Mit herzlichen Grüßen,\n"
+             . "Maison MEHAAJ Atelier\n"
+             . "Berlin • Deutschland";
+    }
+
+    /**
+     * English WhatsApp Dispatch Message.
+     */
+    public function getWhatsappDispatchMessageEnAttribute(): string
+    {
+        $courier = $this->courier_name ?: 'DHL Express';
+        $tracking = $this->tracking_number ?: 'DHL-' . rand(100000000, 999999999);
+        $link = $this->tracking_link;
+
+        return "Hello {$this->customer_name},\n\n"
+             . "Your Maison MEHAAJ order #{$this->order_number} has been carefully prepared in our atelier and handed over to {$courier}! 📦✨\n\n"
+             . "🚚 Tracking ID: {$tracking}\n"
+             . "🔗 Live Tracking: {$link}\n\n"
+             . "Your handcrafted parcel is now on its way to you. If you have any questions regarding your delivery, our personal WhatsApp concierge is always here to assist.\n\n"
+             . "Warm regards,\n"
+             . "Maison MEHAAJ Atelier\n"
+             . "Berlin, Germany";
+    }
+
+    /**
+     * Default Dispatch Message (German standard).
+     */
+    public function getWhatsappDispatchMessageAttribute(): string
+    {
+        return $this->whatsapp_dispatch_message_de;
+    }
+
+    /**
+     * German Standard WhatsApp Order Confirmation Message (Bestellbestätigung & Verifizierung).
+     */
+    public function getWhatsappConfirmMessageDeAttribute(): string
+    {
+        $summary = $this->items_summary;
+        $totalFormatted = number_format($this->total, 2);
+        $payMode = match(strtoupper((string)$this->payment_method)) {
+            'COD' => 'Nachnahme (Barzahlung bei Lieferung / COD)',
+            'PAYPAL' => 'PayPal',
+            'CREDIT_CARD' => 'Kreditkarte (Visa / Mastercard)',
+            'VORKASSE', 'BANK_TRANSFER' => 'Banküberweisung (Vorkasse)',
+            default => $this->payment_method ?: 'Rechnung'
+        };
+        $dest = trim(($this->postal_code ? $this->postal_code . ' ' : '') . $this->city);
+        $courier = $this->courier_name ?: 'DHL Paket';
+
+        return "Guten Tag {$this->customer_name}!\n\n"
+             . "Vielen Dank für Ihre Bestellung bei Maison MEHAAJ Atelier. Wir haben Ihren Auftrag #{$this->order_number} erfolgreich erfasst:\n\n"
+             . "📦 Artikel: {$summary}\n"
+             . "💶 Gesamtbetrag: €{$totalFormatted} ({$payMode})\n"
+             . "📍 Lieferadresse: {$this->shipping_address}, {$dest}\n"
+             . "🚚 Versanddienst: {$courier} (Deutschland & EU)\n\n"
+             . "Bitte antworten Sie kurz mit *JA* oder *BESTÄTIGEN* auf diese Nachricht, damit unser Atelier Ihre Fertigung verifizieren und heute noch priorisiert für den DHL-Versand vorbereiten kann.\n\n"
+             . "Mit besten Grüßen,\n"
+             . "Maison MEHAAJ Atelier\n"
+             . "Berlin • Deutschland";
+    }
+
+    /**
+     * English WhatsApp Order Confirmation Message.
+     */
+    public function getWhatsappConfirmMessageEnAttribute(): string
+    {
+        $summary = $this->items_summary;
+        $totalFormatted = number_format($this->total, 2);
+        $payMode = match(strtoupper((string)$this->payment_method)) {
+            'COD' => 'Cash on Delivery (Doorstep COD)',
+            'PAYPAL' => 'PayPal Secure',
+            'CREDIT_CARD' => 'Credit Card',
+            'VORKASSE', 'BANK_TRANSFER' => 'Bank Wire / Advance',
+            default => $this->payment_method ?: 'Invoice'
+        };
+        $dest = trim(($this->postal_code ? $this->postal_code . ' ' : '') . $this->city);
+        $courier = $this->courier_name ?: 'DHL Express / Paket';
+
+        return "Hello {$this->customer_name}!\n\n"
+             . "Thank you for choosing Maison MEHAAJ Atelier. We have received your order #{$this->order_number}:\n\n"
              . "📦 Items: {$summary}\n"
-             . "💰 Total Amount: PKR {$totalFormatted} ({$payMode})\n"
-             . "📍 Delivery Address: {$this->shipping_address}, {$this->city}\n\n"
-             . "Kindly reply *YES* or *CONFIRM* to this message so our atelier can verify and pack your parcel for priority dispatch today.\n\n"
-             . "Warm regards,\nBy Zunash Atelier\nLahore, Pakistan";
+             . "💶 Total Amount: €{$totalFormatted} ({$payMode})\n"
+             . "📍 Delivery Address: {$this->shipping_address}, {$dest}\n"
+             . "🚚 Shipping: {$courier}\n\n"
+             . "Kindly reply *YES* or *CONFIRM* to this message so our atelier can verify and prioritize your handcrafted piece for DHL dispatch today.\n\n"
+             . "Warm regards,\n"
+             . "Maison MEHAAJ Atelier\n"
+             . "Berlin, Germany";
+    }
+
+    /**
+     * Default Confirmation Message (German standard).
+     */
+    public function getWhatsappConfirmMessageAttribute(): string
+    {
+        return $this->whatsapp_confirm_message_de;
     }
 }

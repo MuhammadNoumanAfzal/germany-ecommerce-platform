@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Create Atelier Deal | By Zunash Control Center')
+@section('title', 'Create Atelier Deal | Maison Mehaaj Control Center')
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-6" x-data="dealForm()">

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Staff & Roles (RBAC) | By Zunash Atelier')
+@section('title', 'Staff & Roles (RBAC) | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -12,7 +12,7 @@
                 Staff & Access Roles (RBAC)
             </h1>
             <p class="text-xs text-[#8F8379] dark:text-[#A09387] mt-0.5">
-                Executive team accounts, privileges, and granular module access control for By Zunash Atelier.
+                Executive team accounts, privileges, and granular module access control for Maison Mehaaj Atelier.
             </p>
         </div>
 
@@ -141,7 +141,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold mb-1">Staff Email <span class="text-rose-500">*</span></label>
-                    <input type="email" name="email" required placeholder="fatima@byzunash.com" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
+                    <input type="email" name="email" required placeholder="fatima@mehaaj.com" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
                 </div>
             </div>
 

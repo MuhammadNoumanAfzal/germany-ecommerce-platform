@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Payment Receipt #{{ $order->order_number }} | By Zunash Atelier</title>
+    <title>Payment Receipt #{{ $order->order_number }} | Maison Mehaaj Atelier</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -78,7 +78,7 @@
         
         <div class="header">
             <div>
-                <h1 class="brand-name">BY ZUNASH</h1>
+                <h1 class="brand-name">MAISON MEHAAJ</h1>
                 <div class="voucher-title">Official Settlement Receipt & Payment Voucher</div>
             </div>
             <div style="text-align: right;">
@@ -132,7 +132,7 @@
                     @foreach($order->items as $item)
                         <tr>
                             <td>
-                                <strong>{{ $item['name'] ?? 'By Zunash Leather Article' }}</strong>
+                                <strong>{{ $item['name'] ?? 'Mehaaj Leather Article' }}</strong>
                                 @if(isset($item['sku']))<br><span style="font-size: 10px; color: #8F8379;">SKU: {{ $item['sku'] }}</span>@endif
                             </td>
                             <td class="text-right">{{ $item['qty'] ?? 1 }}</td>
@@ -163,13 +163,13 @@
         @if($order->payment_method === 'BANK_TRANSFER')
             <div class="bank-details">
                 <strong style="color: #976239; text-transform: uppercase; font-size: 11px;">Settlement Account Details (Official IBFT):</strong><br>
-                Bank: <strong>Meezan Bank Limited</strong> • Account Title: <strong>By Zunash</strong> • IBAN: <strong>PK82MEZN0001234567890123</strong><br>
+                Bank: <strong>Meezan Bank Limited</strong> • Account Title: <strong>Maison Mehaaj</strong> • IBAN: <strong>PK82MEZN0001234567890123</strong><br>
                 Branch: DHA Phase 5, Lahore, Pakistan • WhatsApp Clearance: <strong>+92 321 4700545</strong>
             </div>
         @elseif($order->payment_method === 'COD')
             <div class="bank-details" style="background: #FFFBEB; border-color: #FDE68A;">
                 <strong style="color: #92400E; text-transform: uppercase; font-size: 11px;">Cash on Delivery Settlement Voucher:</strong><br>
-                Amount receivable via authorized courier partner (TCS / Leopards / Trax) upon doorstep delivery in {{ $order->city }}.
+                Amount receivable via authorized courier partner (DHL Express / DHL Paket) upon doorstep delivery in {{ $order->city }}.
             </div>
         @endif
 
@@ -183,8 +183,8 @@
         </div>
 
         <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #8F8379; border-top: 1px solid #ECE6DE; padding-top: 14px;">
-            This document serves as an official electronic payment voucher for By Zunash Luxury Leather Goods.<br>
-            NTN: 8291045-3 • General Inquiries: concierge@byzunash.com • Phone/WhatsApp: +92 321 4700545
+            This document serves as an official electronic payment voucher for Maison Mehaaj Luxury Leather Goods.<br>
+            NTN: 8291045-3 • General Inquiries: concierge@mehaaj.com • Phone/WhatsApp: +92 321 4700545
         </div>
 
     </div>

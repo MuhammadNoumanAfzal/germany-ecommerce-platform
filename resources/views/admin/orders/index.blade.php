@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Store Orders & Dispatch | By Zunash Atelier')
+@section('title', 'Store Orders & Dispatch | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -40,7 +40,7 @@
                 Store Orders & Dispatch
             </h1>
             <p class="text-xs text-[#8F8379] dark:text-[#A09387] mt-0.5">
-                Manage luxury orders, track courier consignments (TCS, Trax, Leopards, PostEx), send 1-click WhatsApp dispatch alerts, and process bulk fulfillment.
+                Manage luxury orders, track courier consignments (DHL Paket, DHL Express, Hermes, DPD), send 1-click WhatsApp dispatch alerts in German & English, and process bulk fulfillment.
             </p>
         </div>
 
@@ -234,7 +234,7 @@
                 type="button" 
                 @click="submitBulk('export_csv')" 
                 class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors border border-white/20"
-                title="Export CSV formatted for TCS / Trax / PostEx Booking Sheet"
+                title="Export CSV formatted for DHL Paket / Express Booking Sheet"
             >
                 <i data-lucide="download" class="w-3.5 h-3.5 text-gold-400"></i>
                 <span>Export Courier CSV</span>
@@ -343,13 +343,13 @@
                         </div>
 
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <!-- 1-Click WhatsApp Order Confirmation -->
+                            <!-- 1-Click WhatsApp Order Confirmation (DE) -->
                             @if($order->order_status === 'pending' || !$order->confirmed_at)
                                 <a 
-                                    href="{{ route('admin.orders.whatsapp-confirm', $order) }}" 
+                                    href="{{ route('admin.orders.whatsapp-confirm', ['order' => $order, 'lang' => 'de']) }}" 
                                     target="_blank" 
                                     class="w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white inline-flex items-center justify-center shadow-2xs transition-colors"
-                                    title="Confirm on WhatsApp"
+                                    title="WhatsApp Bestätigung auf Deutsch senden"
                                 >
                                     <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
                                 </a>
@@ -365,13 +365,13 @@
                                 <i data-lucide="tag" class="w-3.5 h-3.5"></i>
                             </a>
 
-                            <!-- Direct WhatsApp Concierge Button -->
+                            <!-- Direct WhatsApp DHL Dispatch Button -->
                             @if($order->whatsapp_phone)
                                 <a 
-                                    href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message) }}" 
+                                    href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message_de) }}" 
                                     target="_blank" 
                                     class="w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center justify-center shadow-2xs transition-colors"
-                                    title="WhatsApp: Send Dispatched Notification"
+                                    title="WhatsApp: DHL Versandbenachrichtigung senden"
                                 >
                                     <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                                 </a>
@@ -379,9 +379,9 @@
 
                             <button 
                                 type="button" 
-                                onclick="openQuickCourierModal({{ $order->id }}, '{{ $order->order_number }}', '{{ $order->courier_name ?: 'TCS Express' }}', '{{ $order->tracking_number }}', '{{ $order->whatsapp_phone }}', '{{ addslashes($order->whatsapp_dispatch_message) }}')"
+                                onclick="openQuickCourierModal({{ $order->id }}, '{{ $order->order_number }}', '{{ $order->courier_name ?: 'DHL Paket' }}', '{{ $order->tracking_number }}', '{{ $order->whatsapp_phone }}', '{{ addslashes($order->whatsapp_dispatch_message_de) }}', '{{ addslashes($order->whatsapp_dispatch_message_en) }}')"
                                 class="w-7 h-7 rounded-full border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 inline-flex items-center justify-center transition-colors"
-                                title="Quick Courier Dispatch"
+                                title="Quick DHL Courier Dispatch"
                             >
                                 <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                             </button>
@@ -612,10 +612,10 @@
                                     <!-- 1-Click WhatsApp Concierge Dispatch Button -->
                                     @if($order->whatsapp_phone)
                                         <a 
-                                            href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message) }}" 
+                                            href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode($order->whatsapp_dispatch_message_de) }}" 
                                             target="_blank"
                                             class="w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 inline-flex items-center justify-center text-white shadow-2xs transition-colors"
-                                            title="Direct WhatsApp: Send Dispatched Notification"
+                                            title="WhatsApp: DHL Versandmeldung senden"
                                         >
                                             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                                         </a>
@@ -624,9 +624,9 @@
                                     <!-- Quick Courier / Dispatch Modal Trigger -->
                                     <button 
                                         type="button" 
-                                        onclick="openQuickCourierModal({{ $order->id }}, '{{ $order->order_number }}', '{{ $order->courier_name ?: 'TCS Express' }}', '{{ $order->tracking_number }}', '{{ $order->whatsapp_phone }}', '{{ addslashes($order->whatsapp_dispatch_message) }}')"
+                                        onclick="openQuickCourierModal({{ $order->id }}, '{{ $order->order_number }}', '{{ $order->courier_name ?: 'DHL Paket' }}', '{{ $order->tracking_number }}', '{{ $order->whatsapp_phone }}', '{{ addslashes($order->whatsapp_dispatch_message_de) }}', '{{ addslashes($order->whatsapp_dispatch_message_en) }}')"
                                         class="w-7 h-7 rounded-full border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 inline-flex items-center justify-center transition-colors"
-                                        title="Quick Courier & Tracking Setup"
+                                        title="Quick DHL Courier & Tracking Setup"
                                     >
                                         <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                                     </button>
@@ -714,36 +714,50 @@
         <form id="quickCourierForm" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-semibold mb-1">Courier Partner <span class="text-rose-500">*</span></label>
-                <select name="courier_name" id="modalCourierName" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#DFD6CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-semibold">
-                    <option value="TCS Express">TCS Express</option>
-                    <option value="Trax Logistics">Trax Logistics</option>
-                    <option value="Leopards Courier">Leopards Courier</option>
-                    <option value="PostEx">PostEx</option>
-                    <option value="Call Courier">Call Courier</option>
-                    <option value="M&P Express">M&P Express</option>
-                    <option value="Rider PK">Rider PK</option>
+                <label class="block text-xs font-semibold mb-1">Courier Partner (German / EU Standard) <span class="text-rose-500">*</span></label>
+                <select name="courier_name" id="modalCourierName" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-[#DFD6CB] dark:border-[#5C131D] text-espresso-900 dark:text-white font-semibold">
+                    <option value="DHL Paket">DHL Paket (Deutschland)</option>
+                    <option value="DHL Express">DHL Express (EU & International)</option>
+                    <option value="Hermes Deutschland">Hermes Deutschland</option>
+                    <option value="DPD Deutschland">DPD Deutschland</option>
+                    <option value="UPS Europe">UPS Europe</option>
+                    <option value="GLS Germany">GLS Germany</option>
                 </select>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold mb-1">Tracking ID / Consignment Number (CN #)</label>
+                <label class="block text-xs font-semibold mb-1">DHL Tracking ID / Sendungsnummer</label>
                 <input 
                     type="text" 
                     name="tracking_number" 
                     id="modalTrackingNumber" 
-                    placeholder="e.g. 192837465" 
-                    class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#DFD6CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono"
+                    placeholder="z.B. 003404342921345678" 
+                    class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#1E0308] border border-[#DFD6CB] dark:border-[#5C131D] text-espresso-900 dark:text-white font-mono"
                 >
+            </div>
+
+            <!-- Language selection for WhatsApp message -->
+            <div>
+                <label class="block text-xs font-semibold mb-1.5">WhatsApp Nachrichtensprache</label>
+                <div class="flex items-center gap-4 text-xs font-medium">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="wa_lang" id="modalWaLangDe" value="de" checked onchange="updateModalWaPreview()" class="text-emerald-600 focus:ring-emerald-500">
+                        <span>🇩🇪 Deutsch (Standard)</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="wa_lang" id="modalWaLangEn" value="en" onchange="updateModalWaPreview()" class="text-emerald-600 focus:ring-emerald-500">
+                        <span>🇬🇧 English</span>
+                    </label>
+                </div>
             </div>
 
             <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
                 <div class="font-bold flex items-center gap-1.5 mb-1 text-[11px]">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-                    <span>Personalized WhatsApp Alert:</span>
+                    <span>Personalized WhatsApp Alert Preview:</span>
                 </div>
-                <p class="text-[11px] italic" id="modalWaPreview">
-                    "Dear [Customer], your By Zunash order #[OrderNumber] has been dispatched via TCS Express. Tracking ID: [12345]. Track here: [Link]"
+                <p class="text-[11px] italic whitespace-pre-line" id="modalWaPreview">
+                    "Guten Tag, Ihre Maison MEHAAJ Bestellung wurde soeben verpackt und an DHL übergeben! 📦✨"
                 </p>
             </div>
 
@@ -752,11 +766,11 @@
                 <span>Mark Order Fulfillment Status as Dispatched</span>
             </label>
 
-            <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE6DE] dark:border-[#2C2420]">
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE6DE] dark:border-[#5C131D]">
                 <button type="button" onclick="document.getElementById('quickCourierModal').close()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-gray-600 hover:bg-gray-100">
                     Cancel
                 </button>
-                <button type="submit" class="px-4 py-2 rounded-xl border border-[#DFD6CB] dark:border-[#382D27] text-xs font-semibold text-espresso-900 dark:text-white hover:bg-gray-100 dark:hover:bg-[#201A18]">
+                <button type="submit" class="px-4 py-2 rounded-xl border border-[#DFD6CB] dark:border-[#5C131D] text-xs font-semibold text-espresso-900 dark:text-white hover:bg-gray-100 dark:hover:bg-[#1E0308]">
                     Save Only
                 </button>
                 <button type="submit" name="open_whatsapp" value="1" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md flex items-center gap-1.5">
@@ -770,21 +784,33 @@
 
 @push('scripts')
 <script>
-function openQuickCourierModal(orderId, orderNum, courier, tracking, waPhone, waMsg) {
+let currentWaMsgDe = '';
+let currentWaMsgEn = '';
+
+function updateModalWaPreview() {
+    const isDe = document.getElementById('modalWaLangDe')?.checked;
+    const preview = document.getElementById('modalWaPreview');
+    if (preview) {
+        preview.textContent = isDe ? currentWaMsgDe : currentWaMsgEn;
+    }
+}
+
+function openQuickCourierModal(orderId, orderNum, courier, tracking, waPhone, waMsgDe, waMsgEn) {
     const modal = document.getElementById('quickCourierModal');
     const form = document.getElementById('quickCourierForm');
     const title = document.getElementById('modalOrderTitle');
     const courierSelect = document.getElementById('modalCourierName');
     const trackingInput = document.getElementById('modalTrackingNumber');
-    const preview = document.getElementById('modalWaPreview');
+    
+    currentWaMsgDe = waMsgDe || '';
+    currentWaMsgEn = waMsgEn || waMsgDe || '';
 
     form.action = '/admin/orders/' + orderId + '/courier';
     title.textContent = 'Dispatch Order ' + orderNum;
-    courierSelect.value = courier || 'TCS Express';
+    courierSelect.value = courier || 'DHL Paket';
     trackingInput.value = tracking || '';
-    if (waMsg) {
-        preview.textContent = '"' + waMsg + '"';
-    }
+    
+    updateModalWaPreview();
 
     modal.showModal();
 }

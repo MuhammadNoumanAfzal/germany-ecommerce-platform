@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Orders Summary Manifest | By Zunash Atelier</title>
+    <title>Orders Summary Manifest | Maison Mehaaj Atelier</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -43,12 +43,12 @@
         
         <div class="header">
             <div>
-                <h1 class="brand-title">BY ZUNASH</h1>
+                <h1 class="brand-title">MAISON MEHAAJ</h1>
                 <div class="brand-sub">Master Orders & Dispatch Manifest</div>
             </div>
             <div style="text-align: right; font-size: 11px; color: #7F7368;">
                 <strong>Generated:</strong> {{ now()->format('d M Y, h:i A') }}<br>
-                <strong>Storefront:</strong> byzunash.com • Pakistan
+                <strong>Storefront:</strong> mehaaj.com • Pakistan
             </div>
         </div>
 
@@ -134,7 +134,7 @@
         </table>
 
         <div style="margin-top: 24px; text-align: center; font-size: 10px; color: #8F8379; border-top: 1px solid #ECE6DE; padding-top: 10px;">
-            By Zunash Luxury Leather • Internal Operations Manifest • Confidential
+            Maison Mehaaj Luxury Leather • Internal Operations Manifest • Confidential
         </div>
 
     </div>

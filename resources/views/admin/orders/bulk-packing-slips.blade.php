@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Bulk Packing Slips ({{ count($orders) }} Orders) | By Zunash Luxury Atelier</title>
+    <title>Bulk Packing Slips ({{ count($orders) }} Orders) | Maison Mehaaj Luxury Atelier</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -57,7 +57,7 @@
             
             <div class="header">
                 <div>
-                    <h1 class="brand-title">BY ZUNASH</h1>
+                    <h1 class="brand-title">MAISON MEHAAJ</h1>
                     <div class="brand-sub">Artisanal Leathercraft Atelier • Pakistan</div>
                     <div class="slip-badge">
                         Packaging & Courier Dispatch Slip ({{ $index + 1 }} of {{ count($orders) }})
@@ -144,7 +144,7 @@
 
                     <div style="font-size: 11px; color: #7F7368; margin-top: 10px;">
                         <strong>Fulfillment Status:</strong> {{ strtoupper($order->order_status) }}<br>
-                        <strong>Sender:</strong> By Zunash Atelier, Lahore, Pakistan (+92-321-4700545)
+                        <strong>Sender:</strong> Maison Mehaaj Atelier, Lahore, Pakistan (+92-321-4700545)
                     </div>
                 </div>
             </div>
@@ -173,7 +173,7 @@
                                         <span class="check-box"></span>
                                     </td>
                                     <td>
-                                        <strong style="color: #120E0C;">{{ $item['name'] ?? 'By Zunash Leather Article' }}</strong>
+                                        <strong style="color: #120E0C;">{{ $item['name'] ?? 'Mehaaj Leather Article' }}</strong>
                                         <div style="font-size: 10px; color: #7F7368;">Includes dust bag & authenticity care card</div>
                                     </td>
                                     <td style="font-family: monospace; font-size: 11px; color: #6E6359;">
@@ -215,7 +215,7 @@
 
             <!-- Footer -->
             <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #8F8379; border-top: 1px solid #ECE6DE; padding-top: 14px;">
-                By Zunash Atelier • Genuine Full-Grain Leather Handcrafted in Pakistan • WhatsApp Concierge: +92 321 4700545
+                Maison Mehaaj Atelier • Genuine Full-Grain Leather Handcrafted in Pakistan • WhatsApp Concierge: +92 321 4700545
             </div>
 
         </div>

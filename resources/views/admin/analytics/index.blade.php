@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Financial Analytics & Capital Intelligence | By Zunash Atelier')
+@section('title', 'Financial Analytics & Capital Intelligence | Maison Mehaaj Atelier')
 
 @section('content')
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Closing Summary ({{ $closingDate->format('d M Y') }}) | By Zunash Atelier</title>
+    <title>Daily Closing Summary ({{ $closingDate->format('d M Y') }}) | Maison Mehaaj Atelier</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -448,7 +448,7 @@
         <!-- Document Header -->
         <div class="doc-header">
             <div style="display: flex; align-items: center; gap: 14px;">
-                <img src="{{ asset('images/logo-dark-bg.png') }}" alt="By Zunash" style="height: 46px; width: auto; max-width: 160px; object-fit: contain;">
+                <img src="{{ asset('images/logo-dark-bg.png') }}" alt="Maison Mehaaj" style="height: 46px; width: auto; max-width: 160px; object-fit: contain;">
                 <div>
                     <div class="brand-sub">Luxury Leather Atelier • Lahore, Pakistan</div>
                     <div class="report-badge">Daily Sales & Cashier Closing Report (Z-Report)</div>
@@ -717,7 +717,7 @@
 
         <!-- Footer -->
         <div class="doc-footer">
-            CONFIDENTIAL FINANCIAL DOCUMENT • FOR INTERNAL ATELIER AUDIT & TAX RECONCILIATION ONLY • BY ZUNASH LUXURY LEATHER
+            CONFIDENTIAL FINANCIAL DOCUMENT • FOR INTERNAL ATELIER AUDIT & TAX RECONCILIATION ONLY • MAISON MEHAAJ LUXURY LEATHER
         </div>
 
     </div>

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Atelier Deals & Bundles | By Zunash Control Center')
+@section('title', 'Atelier Deals & Bundles | Maison Mehaaj Control Center')
 
 @section('content')
 <div class="space-y-6">

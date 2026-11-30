@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Add New Luxury Creation | By Zunash Atelier')
+@section('title', 'Add New Luxury Creation | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -1123,7 +1123,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">Meta Title</label>
-                            <input type="text" name="meta_title" value="{{ old('meta_title') }}" placeholder="By Zunash | Handcrafted Leather..." class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white">
+                            <input type="text" name="meta_title" value="{{ old('meta_title') }}" placeholder="Maison Mehaaj | Handcrafted Leather..." class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">Meta Description</label>

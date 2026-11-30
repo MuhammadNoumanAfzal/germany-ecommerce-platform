@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Artisan Inventory & Stock Health | By Zunash Atelier')
+@section('title', 'Artisan Inventory & Stock Health | Maison Mehaaj Atelier')
 
 @section('content')
 

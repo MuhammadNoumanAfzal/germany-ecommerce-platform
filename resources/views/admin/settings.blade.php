@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Store Settings | By Zunash Atelier')
+@section('title', 'Store Settings | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -26,7 +26,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 <div>
                     <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Store Brand Name</label>
-                    <input type="text" name="store_name" value="{{ $settings['store_name'] ?? '' }}" placeholder="e.g., By Zunash Atelier" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
+                    <input type="text" name="store_name" value="{{ $settings['store_name'] ?? '' }}" placeholder="e.g., Maison Mehaaj Atelier" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
                 </div>
 
                 <div>
@@ -54,7 +54,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 <div>
                     <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Concierge Email</label>
-                    <input type="email" name="contact_email" value="{{ $settings['contact_email'] ?? '' }}" placeholder="e.g., concierge@byzunash.com" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
+                    <input type="email" name="contact_email" value="{{ $settings['contact_email'] ?? '' }}" placeholder="e.g., concierge@mehaaj.com" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500">
                 </div>
 
                 <div>
@@ -240,7 +240,7 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">Account Title</label>
-                        <input type="text" name="payment_bank_account_title" value="{{ $settings['payment_bank_account_title'] ?? 'BY ZUNASH LEATHER ATELIER' }}" placeholder="e.g. BY ZUNASH" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
+                        <input type="text" name="payment_bank_account_title" value="{{ $settings['payment_bank_account_title'] ?? 'MAISON MEHAAJ LEATHER ATELIER' }}" placeholder="e.g. MAISON MEHAAJ" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">Account Number (Optional)</label>
@@ -283,7 +283,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E8DFD5] dark:border-white/5">
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">JazzCash Account Title</label>
-                        <input type="text" name="payment_jazzcash_account_title" value="{{ $settings['payment_jazzcash_account_title'] ?? 'By Zunash Leather Atelier' }}" placeholder="e.g. By Zunash" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
+                        <input type="text" name="payment_jazzcash_account_title" value="{{ $settings['payment_jazzcash_account_title'] ?? 'Maison Mehaaj Leather Atelier' }}" placeholder="e.g. Maison Mehaaj" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">JazzCash Mobile Number</label>
@@ -322,7 +322,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E8DFD5] dark:border-white/5">
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">EasyPaisa Account Title</label>
-                        <input type="text" name="payment_easypaisa_account_title" value="{{ $settings['payment_easypaisa_account_title'] ?? 'By Zunash Leather Atelier' }}" placeholder="e.g. By Zunash" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
+                        <input type="text" name="payment_easypaisa_account_title" value="{{ $settings['payment_easypaisa_account_title'] ?? 'Maison Mehaaj Leather Atelier' }}" placeholder="e.g. Maison Mehaaj" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-[#16100E] border border-[#DCD3C7] dark:border-[#382D27] text-espresso-900 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-[#6E645E] dark:text-[#C5B8AC] mb-1">EasyPaisa Mobile Number</label>
@@ -343,7 +343,7 @@
 
         <div class="pt-4 border-t border-[#F0EAE1] dark:border-[#2C2420] flex justify-end">
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-espresso-900 hover:bg-tan-600 text-white font-semibold text-xs shadow-md transition-colors border border-gold-400/20">
-                Save By Zunash Settings
+                Save Maison Mehaaj Settings
             </button>
         </div>
 

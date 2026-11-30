@@ -47,15 +47,18 @@ class AbandonedCartController extends Controller
     }
 
     /**
-     * Launch WhatsApp Recovery with pre-filled concierge message and mark as Contacted.
+     * Launch WhatsApp Recovery with pre-filled concierge message and mark as Contacted (German & English).
      */
     public function sendRecovery(Request $request, AbandonedCart $cart)
     {
         $template = $request->input('template', 'gentle');
+        $lang = strtolower($request->input('lang', 'de'));
 
-        $message = $template === 'discount'
-            ? $cart->special_discount_message
-            : $cart->gentle_reminder_message;
+        if ($template === 'discount') {
+            $message = $lang === 'en' ? $cart->special_discount_en : $cart->special_discount_de;
+        } else {
+            $message = $lang === 'en' ? $cart->gentle_reminder_en : $cart->gentle_reminder_de;
+        }
 
         $cart->update([
             'status' => 'contacted',

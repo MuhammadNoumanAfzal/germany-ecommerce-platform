@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', (!empty($query) ? 'Search: "' . $query . '"' : 'Unified Search') . ' | By Zunash Control')
+@section('title', (!empty($query) ? 'Search: "' . $query . '"' : 'Unified Search') . ' | Maison Mehaaj Control')
 
 @section('content')
 

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Client Concierge & VIP Inquiries | By Zunash Atelier')
+@section('title', 'Client Concierge & VIP Inquiries | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -127,7 +127,7 @@
                         <!-- WhatsApp Direct Contact -->
                         @if($cleanPhone)
                             <a 
-                                href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $inquiry->name . ', regarding your By Zunash inquiry: ' . $inquiry->subject) }}" 
+                                href="https://wa.me/{{ $cleanPhone }}?text={{ urlencode('Assalam o Alaikum ' . $inquiry->name . ', regarding your Maison Mehaaj inquiry: ' . $inquiry->subject) }}" 
                                 target="_blank"
                                 class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center gap-1.5 transition-colors shadow-2xs"
                                 title="Chat with patron on WhatsApp"
@@ -139,7 +139,7 @@
 
                         <!-- Email Direct Contact -->
                         <a 
-                            href="mailto:{{ $inquiry->email }}?subject={{ urlencode('Re: ' . $inquiry->subject . ' — By Zunash Atelier') }}" 
+                            href="mailto:{{ $inquiry->email }}?subject={{ urlencode('Re: ' . $inquiry->subject . ' — Maison Mehaaj Atelier') }}" 
                             class="px-3 py-1.5 rounded-xl border border-[#DFD6CB] dark:border-[#382D27] text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#201A18] text-[11px] font-semibold flex items-center gap-1.5 transition-colors"
                             title="Reply via Email"
                         >

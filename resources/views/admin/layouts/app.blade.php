@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#F7F4ED] dark:bg-[#1E2738]">
+<html lang="en" class="scroll-smooth bg-[#F7F4ED] dark:bg-[#120104]">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'By Zunash Atelier Control Center | Luxury Leather Goods')</title>
+    <title>@yield('title', 'Maison Mehaaj Control Center | Haute Maroquinerie')</title>
 
     <!-- Official Brand Favicons -->
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
@@ -19,22 +19,20 @@
     <script>
         (function() {
             try {
-                let storedTheme = localStorage.getItem('zunash_admin_theme');
-                if (!storedTheme) {
-                    storedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'slate' : 'creme';
-                } else if (storedTheme === 'dark') {
-                    storedTheme = 'slate';
+                let storedTheme = localStorage.getItem('mehaaj_admin_theme') || localStorage.getItem('zunash_admin_theme');
+                if (!storedTheme || storedTheme === 'slate' || storedTheme === 'dark') {
+                    storedTheme = 'maroon';
                 } else if (storedTheme === 'light') {
                     storedTheme = 'creme';
                 }
                 
-                document.documentElement.classList.remove('dark', 'theme-creme', 'theme-slate', 'theme-blackish');
+                document.documentElement.classList.remove('dark', 'theme-creme', 'theme-slate', 'theme-maroon', 'theme-blackish');
                 if (storedTheme === 'blackish') {
                     document.documentElement.classList.add('dark', 'theme-blackish');
-                } else if (storedTheme === 'slate') {
-                    document.documentElement.classList.add('dark', 'theme-slate');
-                } else {
+                } else if (storedTheme === 'creme') {
                     document.documentElement.classList.add('theme-creme');
+                } else {
+                    document.documentElement.classList.add('dark', 'theme-maroon');
                 }
             } catch (e) {}
         })();
@@ -53,17 +51,31 @@
             theme: {
                 extend: {
                     colors: {
+                        maroon: {
+                            50: '#FDF2F4',
+                            100: '#FCE7EB',
+                            200: '#FACFD7',
+                            300: '#F5A3B3',
+                            400: '#EC6B85',
+                            500: '#D42D52',
+                            600: '#A81838',
+                            700: '#7B1123',
+                            800: '#5C0D1A',
+                            900: '#3D0811',
+                            950: '#140105',
+                            DEFAULT: '#4A0E17',
+                        },
                         espresso: {
-                            50: '#F5F5F5',
-                            100: '#E8E6E3',
-                            200: '#D2CEC8',
-                            300: '#A9A39A',
-                            400: '#736B61',
-                            700: '#3F506D',
-                            800: '#303E56',
-                            900: '#28364E', // Softer Elevated Card
-                            950: '#1E2738', // Softer Eye-Friendly Midnight Blue Canvas
-                            DEFAULT: '#28364E',
+                            50: '#FDF8F6',
+                            100: '#F2E8E4',
+                            200: '#E4CFCA',
+                            300: '#C8A8A0',
+                            400: '#946B63',
+                            700: '#4A0E17',
+                            800: '#330810',
+                            900: '#1E0308', // Velvet Maroon Card
+                            950: '#120104', // Obsidian Velvet Maroon Canvas
+                            DEFAULT: '#1E0308',
                         },
                         tan: {
                             50: '#FDF9F5',
@@ -82,7 +94,7 @@
                             100: '#F5F0DF',
                             200: '#E9DDBC',
                             300: '#DAC694',
-                            400: '#C5A16B', // Signature By Zunash Antique Gold
+                            400: '#C5A16B', // Signature Maison Mehaaj Antique Gold
                             500: '#B38D4F',
                             600: '#947137',
                             700: '#735425',
@@ -104,9 +116,9 @@
                         heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
                     },
                     boxShadow: {
-                        'zunash': '0 10px 30px -5px rgba(18, 14, 12, 0.08), 0 4px 12px -2px rgba(151, 98, 57, 0.06)',
+                        'mehaaj': '0 10px 30px -5px rgba(20, 1, 5, 0.25), 0 4px 12px -2px rgba(197, 161, 107, 0.15)',
                         'gold-glow': '0 0 25px -4px rgba(197, 161, 107, 0.35)',
-                        'card': '0 2px 8px -1px rgba(18, 14, 12, 0.04), 0 8px 20px -3px rgba(151, 98, 57, 0.05)',
+                        'card': '0 2px 8px -1px rgba(20, 1, 5, 0.1), 0 8px 20px -3px rgba(197, 161, 107, 0.08)',
                     }
                 }
             }
@@ -175,10 +187,10 @@
         }
 
         html.dark dialog {
-            background: #28364E !important;
-            color: #F1F5F9 !important;
-            border-color: #3F506D !important;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(197, 161, 107, 0.3) !important;
+            background: #1E0308 !important;
+            color: #FAF7F2 !important;
+            border-color: #4A0E17 !important;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(197, 161, 107, 0.3) !important;
         }
 
         /* Wider card only for Staff Modal with 12 module checkboxes */
@@ -211,7 +223,7 @@
         }
 
         dialog::backdrop {
-            background: rgba(20, 28, 42, 0.7) !important;
+            background: rgba(18, 1, 4, 0.78) !important;
             backdrop-filter: blur(8px) !important;
             -webkit-backdrop-filter: blur(8px) !important;
             z-index: 9998 !important;
@@ -223,13 +235,13 @@
             to { opacity: 1; }
         }
 
-        /* ===== By Zunash Luxury Quill Editor Styling ===== */
+        /* ===== Maison Mehaaj Luxury Quill Editor Styling ===== */
         .quill-wrapper {
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .quill-wrapper:focus-within {
-            border-color: #A87548 !important;
-            box-shadow: 0 0 0 1px rgba(168, 117, 72, 0.25) !important;
+            border-color: #C5A16B !important;
+            box-shadow: 0 0 0 1px rgba(197, 161, 107, 0.35) !important;
         }
         .ql-toolbar.ql-snow {
             border: none !important;
@@ -244,8 +256,8 @@
             align-items: center;
         }
         .dark .ql-toolbar.ql-snow {
-            border-bottom: 1px solid #3F506D !important;
-            background-color: #212C3F;
+            border-bottom: 1px solid #4A0E17 !important;
+            background-color: #190206;
         }
         .ql-container.ql-snow {
             border: none !important;
@@ -261,7 +273,7 @@
             line-height: 1.6;
         }
         .dark .ql-editor {
-            color: #F1F5F9;
+            color: #FAF7F2;
         }
         .ql-editor.ql-blank::before {
             color: #A89C91 !important;
@@ -270,21 +282,21 @@
             right: 14px !important;
         }
         .dark .ql-editor.ql-blank::before {
-            color: #8C9EB5 !important;
+            color: #9C8F85 !important;
         }
         /* Toolbar icons color in dark mode */
         .dark .ql-snow .ql-stroke {
-            stroke: #CBD5E1 !important;
+            stroke: #DFD5C4 !important;
         }
         .dark .ql-snow .ql-fill {
-            fill: #CBD5E1 !important;
+            fill: #DFD5C4 !important;
         }
         .dark .ql-snow .ql-picker {
-            color: #CBD5E1 !important;
+            color: #DFD5C4 !important;
         }
         .dark .ql-snow .ql-picker-options {
-            background-color: #28364E !important;
-            border-color: #3F506D !important;
+            background-color: #1E0308 !important;
+            border-color: #4A0E17 !important;
         }
         /* Active / Hover icons in Tan & Gold */
         .ql-snow.ql-toolbar button:hover,
@@ -325,7 +337,7 @@
         }
 
         /* ========================================================
-           BY ZUNASH ATELIER LUXURY CREME LIGHT THEME
+           MAISON MEHAAJ ATELIER LUXURY CREME LIGHT THEME
            Warm artisan creme canvas (#F7F4ED), soft pearl-creme cards (#FCFAF5),
            warm saddle-stitch borders (#E5DDD0), and rich deep espresso text.
            ZERO stark cold blinding white.
@@ -404,29 +416,36 @@
         }
 
         /* ========================================================
-           BY ZUNASH ATELIER SOFT EXECUTIVE SLATE-NAVY DARK THEME
-           Eye-friendly Midnight Canvas (#1E2738), Soft Indigo-Slate Cards (#28364E),
-           Muted Borders (#3F506D), Soft Non-Glare Off-White Typography (#F1F5F9),
-           and Refined Gold Highlights. Eliminates eye strain & gives ultra-premium look.
+           MAISON MEHAAJ VELVET MAROON ATELIER DARK THEME (SIGNATURE)
+           Deep obsidian velvet maroon canvas (#120104), rich burgundy-maroon cards (#1E0308),
+           luxurious antique gold and maroon borders (#4A0E17 / rgba(197, 161, 107, 0.22)),
+           soft warm pearl typography (#FAF7F2), and radiant champagne gold accents (#C5A16B).
+           Refined, high-fashion Haute Maroquinerie aesthetic.
            ======================================================== */
-        html.dark {
+        html.dark,
+        html.theme-maroon {
             color-scheme: dark;
         }
 
-        /* 1. Base Canvas & Main Backgrounds (Lighter, Softer than #0F172A) */
+        /* 1. Base Canvas & Main Backgrounds */
         html.dark,
         html.dark body,
         html.dark main,
+        html.theme-maroon,
+        html.theme-maroon body,
+        html.theme-maroon main,
         html.dark .dark\:bg-\[\#0D0A09\],
         html.dark .dark\:bg-\[\#0F172A\],
+        html.dark .dark\:bg-\[\#1E2738\],
         html.dark .dark\:bg-espresso-950,
         html.dark .dark\:bg-espresso-900 {
-            background-color: #1E2738 !important;
+            background-color: #120104 !important;
         }
 
         /* 2. Primary Elevated Cards, Panels, Modals, Nav Header & Sidebar */
         html.dark aside,
         html.dark header,
+        html.dark dialog,
         html.dark .dark\:bg-\[\#161210\],
         html.dark .dark\:bg-\[\#1A1513\],
         html.dark .dark\:bg-\[\#1A1412\],
@@ -440,12 +459,17 @@
         html.dark .dark\:bg-\[\#201D1A\],
         html.dark .dark\:bg-\[\#26221E\],
         html.dark .dark\:bg-slate-800,
+        html.dark .dark\:bg-\[\#111827\],
+        html.dark .dark\:bg-\[\#1E293B\],
         html.dark .bg-white.dark\:bg-slate-800,
         html.dark .bg-white.dark\:bg-\[\#161210\],
         html.dark .bg-white.dark\:bg-\[\#1A1513\],
         html.dark .bg-white.dark\:bg-\[\#1C1613\],
-        html.dark .bg-white.dark\:bg-\[\#26221E\] {
-            background-color: #28364E !important;
+        html.dark .bg-white.dark\:bg-\[\#26221E\],
+        html.dark .bg-white.dark\:bg-\[\#111827\],
+        html.dark .bg-white.dark\:bg-\[\#1E293B\] {
+            background-color: #1E0308 !important;
+            border-color: #4A0E17 !important;
         }
 
         /* 3. Secondary Surfaces, Stat Wells, Filters, Search Bars & Sub-Cards */
@@ -483,12 +507,18 @@
         html.dark .dark\:bg-slate-900,
         html.dark .dark\:bg-slate-900\/60,
         html.dark .dark\:bg-slate-900\/80,
-        html.dark .dark\:bg-slate-900\/90 {
-            background-color: #303E56 !important;
+        html.dark .dark\:bg-slate-900\/90,
+        html.dark .dark\:bg-\[\#182130\]\/80,
+        html.dark .dark\:bg-\[\#212C3F\],
+        html.dark .dark\:bg-\[\#26344B\] {
+            background-color: #28040B !important;
         }
 
-        /* 4. Crisp, Soft Muted Slate Borders */
+        /* 4. Crisp Velvet Maroon & Antique Gold Borders */
+        html.dark aside,
+        html.dark header,
         html.dark .dark\:border-\[\#1A1513\],
+        html.dark .dark\:border-\[\#1F2937\],
         html.dark .dark\:border-\[\#223E32\],
         html.dark .dark\:border-\[\#241C18\],
         html.dark .dark\:border-\[\#261E1A\],
@@ -501,15 +531,18 @@
         html.dark .dark\:border-\[\#2E2420\],
         html.dark .dark\:border-\[\#2F231D\],
         html.dark .dark\:border-\[\#332620\],
+        html.dark .dark\:border-\[\#334155\],
         html.dark .dark\:border-\[\#342823\],
         html.dark .dark\:border-\[\#38261E\],
         html.dark .dark\:border-\[\#382B24\],
         html.dark .dark\:border-\[\#382D27\],
         html.dark .dark\:border-\[\#3A2824\],
         html.dark .dark\:border-\[\#3A2F29\],
+        html.dark .dark\:border-\[\#3A4B68\],
         html.dark .dark\:border-\[\#3D2B24\],
         html.dark .dark\:border-\[\#3E291C\],
         html.dark .dark\:border-\[\#3E2A24\],
+        html.dark .dark\:border-\[\#3F506D\],
         html.dark .dark\:border-\[\#42322C\],
         html.dark .dark\:border-\[\#383029\],
         html.dark .dark\:border-\[\#3D352E\],
@@ -517,10 +550,10 @@
         html.dark .dark\:border-slate-700,
         html.dark .dark\:border-slate-700\/80,
         html.dark .dark\:border-slate-700\/60 {
-            border-color: #3F506D !important;
+            border-color: #4A0E17 !important;
         }
 
-        /* 5. Form Controls: Inputs, Selects, Textareas (Comfortable Contrast) */
+        /* 5. Form Controls: Inputs, Selects, Textareas */
         html.dark input[type="text"],
         html.dark input[type="search"],
         html.dark input[type="email"],
@@ -531,14 +564,14 @@
         html.dark input[type="tel"],
         html.dark select,
         html.dark textarea {
-            background-color: #212C3F !important;
-            border-color: #445777 !important;
-            color: #F1F5F9 !important;
+            background-color: #190206 !important;
+            border-color: #4A0E17 !important;
+            color: #FAF7F2 !important;
         }
 
         html.dark input::placeholder,
         html.dark textarea::placeholder {
-            color: #8C9EB5 !important;
+            color: #A89C91 !important;
         }
 
         html.dark input:focus,
@@ -546,64 +579,65 @@
         html.dark textarea:focus {
             border-color: #C5A16B !important;
             box-shadow: 0 0 0 2px rgba(197, 161, 107, 0.35) !important;
-            background-color: #263348 !important;
+            background-color: #240309 !important;
         }
 
-        /* 6. Soft, Non-Glare Typography in Dark Mode (No Eyestrain) */
+        /* 6. Soft, Luxury Pearl & Warm Off-White Typography */
         html.dark .text-espresso-950,
         html.dark .text-espresso-900,
         html.dark .dark\:text-white {
-            color: #F1F5F9 !important;
+            color: #FAF7F2 !important;
         }
 
         html.dark .text-espresso-800,
         html.dark .text-\[\#6C635B\],
         html.dark .text-\[\#7F746A\] {
-            color: #CBD5E1 !important;
+            color: #DFD5C4 !important;
         }
 
         html.dark .text-\[\#8F8379\],
         html.dark .text-\[\#9C8F85\],
         html.dark .text-\[\#A89C91\],
         html.dark .dark\:text-slate-400 {
-            color: #9FB0C8 !important;
+            color: #B3A69C !important;
         }
 
         /* 7. Table Headers & Rows */
         html.dark table thead th {
-            background-color: #28364E !important;
-            color: #E2E8F0 !important;
-            border-bottom: 1px solid #3F506D !important;
+            background-color: #220308 !important;
+            color: #FAF7F2 !important;
+            border-bottom: 1px solid #4A0E17 !important;
         }
         html.dark table tbody tr {
-            border-bottom: 1px solid #32425D !important;
+            border-bottom: 1px solid #2D050D !important;
         }
         html.dark table tbody tr:hover {
-            background-color: #2E3D56 !important;
+            background-color: #2A040B !important;
         }
 
         /* ========================================================
-           BY ZUNASH ATELIER OBSIDIAN BLACKISH THEME (TRUE DARK)
-           Deep true blackish charcoal canvas (#0B0F14), rich dark obsidian cards (#161B22),
-           sleek borders (#30363D), vibrant gold luxury accents, and crisp typography (#F0F6FC).
-           Zero bluish tint — pure refined black luxury.
+           MAISON MEHAAJ OBSIDIAN NOIR LUXURY DARK THEME
+           Deep obsidian noir charcoal canvas (#0A0507), midnight noir cards (#140B10),
+           refined burgundy borders (#361A24 / #42202C), vibrant champagne gold accents,
+           and crisp luxury typography (#FAF7F2).
            ======================================================== */
         html.theme-blackish {
             color-scheme: dark;
         }
 
-        /* 1. Base Canvas & Main Backgrounds in Blackish */
+        /* 1. Base Canvas & Main Backgrounds in Noir */
         html.theme-blackish,
         html.theme-blackish body,
         html.theme-blackish main,
         html.theme-blackish .dark\:bg-\[\#0D0A09\],
         html.theme-blackish .dark\:bg-\[\#0F172A\],
+        html.theme-blackish .dark\:bg-\[\#1E2738\],
         html.theme-blackish .dark\:bg-espresso-950,
         html.theme-blackish .dark\:bg-espresso-900 {
-            background-color: #0B0F14 !important;
+            background-color: #0A0507 !important;
         }
 
-        /* 2. Elevated Cards, Panels, Modals, Nav Header & Sidebar in Blackish */
+        /* 2. Elevated Cards, Panels, Modals, Nav Header & Sidebar in Noir */
         html.theme-blackish aside,
         html.theme-blackish header,
         html.theme-blackish dialog,
@@ -620,12 +654,17 @@
         html.theme-blackish .dark\:bg-\[\#201D1A\],
         html.theme-blackish .dark\:bg-\[\#26221E\],
         html.theme-blackish .dark\:bg-slate-800,
+        html.theme-blackish .dark\:bg-\[\#111827\],
+        html.theme-blackish .dark\:bg-\[\#1E293B\],
         html.theme-blackish .bg-white.dark\:bg-slate-800,
         html.theme-blackish .bg-white.dark\:bg-\[\#161210\],
         html.theme-blackish .bg-white.dark\:bg-\[\#1A1513\],
         html.theme-blackish .bg-white.dark\:bg-\[\#1C1613\],
-        html.theme-blackish .bg-white.dark\:bg-\[\#26221E\] {
-            background-color: #161B22 !important;
+        html.theme-blackish .bg-white.dark\:bg-\[\#26221E\],
+        html.theme-blackish .bg-white.dark\:bg-\[\#111827\],
+        html.theme-blackish .bg-white.dark\:bg-\[\#1E293B\] {
+            background-color: #140B10 !important;
+            border-color: #361A24 !important;
         }
 
         /* 3. Secondary Surfaces, Stat Wells, Filters, Search Bars & Sub-Cards */
@@ -663,12 +702,18 @@
         html.theme-blackish .dark\:bg-slate-900,
         html.theme-blackish .dark\:bg-slate-900\/60,
         html.theme-blackish .dark\:bg-slate-900\/80,
-        html.theme-blackish .dark\:bg-slate-900\/90 {
-            background-color: #21262D !important;
+        html.theme-blackish .dark\:bg-slate-900\/90,
+        html.theme-blackish .dark\:bg-\[\#182130\]\/80,
+        html.theme-blackish .dark\:bg-\[\#212C3F\],
+        html.theme-blackish .dark\:bg-\[\#26344B\] {
+            background-color: #1C1017 !important;
         }
 
-        /* 4. Crisp Borders in Blackish Mode */
+        /* 4. Crisp Borders in Noir Mode */
+        html.theme-blackish aside,
+        html.theme-blackish header,
         html.theme-blackish .dark\:border-\[\#1A1513\],
+        html.theme-blackish .dark\:border-\[\#1F2937\],
         html.theme-blackish .dark\:border-\[\#223E32\],
         html.theme-blackish .dark\:border-\[\#241C18\],
         html.theme-blackish .dark\:border-\[\#261E1A\],
@@ -681,15 +726,18 @@
         html.theme-blackish .dark\:border-\[\#2E2420\],
         html.theme-blackish .dark\:border-\[\#2F231D\],
         html.theme-blackish .dark\:border-\[\#332620\],
+        html.theme-blackish .dark\:border-\[\#334155\],
         html.theme-blackish .dark\:border-\[\#342823\],
         html.theme-blackish .dark\:border-\[\#38261E\],
         html.theme-blackish .dark\:border-\[\#382B24\],
         html.theme-blackish .dark\:border-\[\#382D27\],
         html.theme-blackish .dark\:border-\[\#3A2824\],
         html.theme-blackish .dark\:border-\[\#3A2F29\],
+        html.theme-blackish .dark\:border-\[\#3A4B68\],
         html.theme-blackish .dark\:border-\[\#3D2B24\],
         html.theme-blackish .dark\:border-\[\#3E291C\],
         html.theme-blackish .dark\:border-\[\#3E2A24\],
+        html.theme-blackish .dark\:border-\[\#3F506D\],
         html.theme-blackish .dark\:border-\[\#42322C\],
         html.theme-blackish .dark\:border-\[\#383029\],
         html.theme-blackish .dark\:border-\[\#3D352E\],
@@ -697,10 +745,10 @@
         html.theme-blackish .dark\:border-slate-700,
         html.theme-blackish .dark\:border-slate-700\/80,
         html.theme-blackish .dark\:border-slate-700\/60 {
-            border-color: #30363D !important;
+            border-color: #361A24 !important;
         }
 
-        /* 5. Inputs in Blackish Mode */
+        /* 5. Inputs in Noir Mode */
         html.theme-blackish input[type="text"],
         html.theme-blackish input[type="search"],
         html.theme-blackish input[type="email"],
@@ -711,14 +759,14 @@
         html.theme-blackish input[type="tel"],
         html.theme-blackish select,
         html.theme-blackish textarea {
-            background-color: #0D1117 !important;
-            border-color: #30363D !important;
-            color: #F0F6FC !important;
+            background-color: #0E070B !important;
+            border-color: #361A24 !important;
+            color: #FAF7F2 !important;
         }
 
         html.theme-blackish input::placeholder,
         html.theme-blackish textarea::placeholder {
-            color: #8B949E !important;
+            color: #8C7B83 !important;
         }
 
         html.theme-blackish input:focus,
@@ -726,40 +774,40 @@
         html.theme-blackish textarea:focus {
             border-color: #C5A16B !important;
             box-shadow: 0 0 0 2px rgba(197, 161, 107, 0.35) !important;
-            background-color: #161B22 !important;
+            background-color: #160D12 !important;
         }
 
-        /* 6. Typography in Blackish Mode */
+        /* 6. Typography in Noir Mode */
         html.theme-blackish .text-espresso-950,
         html.theme-blackish .text-espresso-900,
         html.theme-blackish .dark\:text-white {
-            color: #F0F6FC !important;
+            color: #FAF7F2 !important;
         }
 
         html.theme-blackish .text-espresso-800,
         html.theme-blackish .text-\[\#6C635B\],
         html.theme-blackish .text-\[\#7F746A\] {
-            color: #C9D1D9 !important;
+            color: #DFD5C4 !important;
         }
 
         html.theme-blackish .text-\[\#8F8379\],
         html.theme-blackish .text-\[\#9C8F85\],
         html.theme-blackish .text-\[\#A89C91\],
         html.theme-blackish .dark\:text-slate-400 {
-            color: #8B949E !important;
+            color: #9C8C94 !important;
         }
 
-        /* 7. Table in Blackish Mode */
+        /* 7. Table in Noir Mode */
         html.theme-blackish table thead th {
-            background-color: #161B22 !important;
-            color: #F0F6FC !important;
-            border-bottom: 1px solid #30363D !important;
+            background-color: #140B10 !important;
+            color: #FAF7F2 !important;
+            border-bottom: 1px solid #361A24 !important;
         }
         html.theme-blackish table tbody tr {
-            border-bottom: 1px solid #21262D !important;
+            border-bottom: 1px solid #22121B !important;
         }
         html.theme-blackish table tbody tr:hover {
-            background-color: #1F242C !important;
+            background-color: #1E1018 !important;
         }
     </style>
 
@@ -769,10 +817,10 @@
     x-data="{ 
         sidebarOpen: false,
         theme: (function() {
-            let t = localStorage.getItem('zunash_admin_theme');
+            let t = localStorage.getItem('mehaaj_admin_theme') || localStorage.getItem('zunash_admin_theme');
             if (t === 'blackish') return 'blackish';
-            if (t === 'slate' || t === 'dark') return 'slate';
-            return 'creme';
+            if (t === 'creme') return 'creme';
+            return 'maroon';
         })(),
         categoriesOpen: {{ request()->routeIs('admin.categories*') ? 'true' : 'false' }},
         subcategoriesOpen: {{ request()->routeIs('admin.subcategories*') ? 'true' : 'false' }},
@@ -790,32 +838,34 @@
         activeToast: null,
         toastTimer: null,
         notifFilter: 'all',
-        soundEnabled: localStorage.getItem('zunash_sound_enabled') !== 'false',
+        soundEnabled: (localStorage.getItem('mehaaj_sound_enabled') || localStorage.getItem('zunash_sound_enabled')) !== 'false',
         toggleSound() {
             this.soundEnabled = !this.soundEnabled;
+            localStorage.setItem('mehaaj_sound_enabled', this.soundEnabled ? 'true' : 'false');
             localStorage.setItem('zunash_sound_enabled', this.soundEnabled ? 'true' : 'false');
             if (this.soundEnabled) this.playChime();
         },
         setTheme(newTheme) {
             this.theme = newTheme;
+            localStorage.setItem('mehaaj_admin_theme', newTheme);
             localStorage.setItem('zunash_admin_theme', newTheme);
-            document.documentElement.classList.remove('dark', 'theme-creme', 'theme-slate', 'theme-blackish');
+            document.documentElement.classList.remove('dark', 'theme-creme', 'theme-slate', 'theme-maroon', 'theme-blackish');
             if (newTheme === 'blackish') {
                 document.documentElement.classList.add('dark', 'theme-blackish');
-            } else if (newTheme === 'slate') {
-                document.documentElement.classList.add('dark', 'theme-slate');
-            } else {
+            } else if (newTheme === 'creme') {
                 document.documentElement.classList.add('theme-creme');
+            } else {
+                document.documentElement.classList.add('dark', 'theme-maroon');
             }
             window.dispatchEvent(new CustomEvent('themechanged', { detail: newTheme }));
         },
         cycleTheme() {
-            if (this.theme === 'creme') {
-                this.setTheme('slate');
-            } else if (this.theme === 'slate') {
+            if (this.theme === 'maroon') {
                 this.setTheme('blackish');
-            } else {
+            } else if (this.theme === 'blackish') {
                 this.setTheme('creme');
+            } else {
+                this.setTheme('maroon');
             }
         },
         toggleTheme() {
@@ -909,7 +959,7 @@
             }, 10000);
         }
     }"
-    class="bg-[#F7F4ED] dark:bg-[#1E2738] text-espresso-900 dark:text-[#F1F5F9] antialiased selection:bg-gold selection:text-espresso-950 min-h-screen flex flex-col transition-colors duration-200 w-full max-w-full overflow-x-hidden"
+    class="bg-[#F7F4ED] dark:bg-[#120104] text-espresso-900 dark:text-[#FAF7F2] antialiased selection:bg-gold selection:text-espresso-950 min-h-screen flex flex-col transition-colors duration-200 w-full max-w-full overflow-x-hidden"
 >
 
     <div class="min-h-screen flex flex-1 w-full min-w-0 max-w-full overflow-x-hidden">
@@ -917,23 +967,23 @@
         <!-- ======================= LEFT SIDEBAR ======================= -->
         <aside 
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#111827] border-r border-[#ECE6DE] dark:border-[#1F2937] transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-xs"
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#1E0308] border-r border-[#ECE6DE] dark:border-[#4A0E17] transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-xs"
         >
             <!-- Top Logo & Brand Identity (Mehaaj Luxury Leather Emblem) -->
-            <div class="px-5 py-4 border-b border-[#ECE6DE] dark:border-[#1F2937] flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-[#ECE6DE] dark:border-[#4A0E17] flex items-center justify-between">
                 <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-start gap-1 group">
                     <img 
                         src="{{ asset('images/logo.png') }}" 
-                        alt="Mehaaj Luxury Leather" 
+                        alt="Maison Mehaaj" 
                         class="dark:hidden h-9 w-auto max-w-[175px] object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
                     >
                     <img 
                         src="{{ asset('images/logo-white.png') }}" 
-                        alt="Mehaaj Luxury Leather" 
+                        alt="Maison Mehaaj" 
                         class="hidden dark:block h-9 w-auto max-w-[175px] object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
                     >
                     <span class="text-[7.5px] font-bold tracking-[0.2em] uppercase text-gold-600 dark:text-gold-400 pl-0.5">
-                        MEHAAJ CONTROL CENTER
+                        MAISON MEHAAJ CONTROL CENTER
                     </span>
                 </a>
 
@@ -1260,23 +1310,23 @@
             </nav>
 
             <!-- Bottom Super Admin Profile & Logout Bar -->
-            <div class="p-3.5 border-t border-[#ECE6DE] dark:border-[#1F2937] bg-[#FAF9F6]/60 dark:bg-[#111827]">
-                <div class="flex items-center justify-between gap-3 p-2 rounded-xl bg-white dark:bg-[#1E293B] border border-[#EAE3DA] dark:border-[#334155] shadow-2xs">
+            <div class="p-3.5 border-t border-[#ECE6DE] dark:border-[#4A0E17] bg-[#FAF9F6]/60 dark:bg-[#1A0207]">
+                <div class="flex items-center justify-between gap-3 p-2 rounded-xl bg-white dark:bg-[#25040B] border border-[#EAE3DA] dark:border-[#4A0E17] shadow-2xs">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-espresso-900 to-tan-700 text-gold font-cinzel font-bold text-xs flex items-center justify-center shrink-0 shadow-xs border border-gold/40">
-                            ZA
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#4A0E17] to-tan-700 text-gold font-cinzel font-bold text-xs flex items-center justify-center shrink-0 shadow-xs border border-gold/40">
+                            MM
                         </div>
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-espresso-900 dark:text-[#F3EDE6] truncate leading-tight">
-                                {{ auth('admin')->user()->name ?? 'Zunash Super Admin' }}
+                            <div class="text-xs font-bold text-espresso-900 dark:text-[#FAF7F2] truncate leading-tight">
+                                {{ auth('admin')->user()->name ?? 'Mehaaj Super Admin' }}
                             </div>
                             <div class="flex items-center gap-1 mt-0.5">
                                 <span class="px-1 py-0.2 rounded text-[8px] font-black uppercase tracking-wider bg-gold/15 text-gold-700 dark:text-gold border border-gold/30">
                                     {{ auth('admin')->user()->role ?? 'SUPER ADMIN' }}
                                 </span>
                             </div>
-                            <div class="text-[10px] text-[#8F8379] truncate mt-0.5">
-                                {{ auth('admin')->user()->email ?? 'admin@byzunash.com' }}
+                            <div class="text-[10px] text-[#8F8379] dark:text-[#A89C91] truncate mt-0.5">
+                                {{ auth('admin')->user()->email ?? 'concierge@mehaaj.com' }}
                             </div>
                         </div>
                     </div>
@@ -1286,8 +1336,8 @@
                         @csrf
                         <button 
                             type="submit" 
-                            title="Sign out of By Zunash Control Center" 
-                            class="p-1.5 rounded-lg text-gray-400 hover:text-tan-700 hover:bg-[#FAF4ED] dark:hover:bg-[#251A14] transition-colors"
+                            title="Sign out of Maison Mehaaj Control Center" 
+                            class="p-1.5 rounded-lg text-gray-400 hover:text-gold dark:hover:text-gold hover:bg-[#FAF4ED] dark:hover:bg-[#380710] transition-colors"
                         >
                             <i data-lucide="log-out" class="w-4 h-4"></i>
                         </button>
@@ -1306,10 +1356,10 @@
         ></div>
 
         <!-- ======================= MAIN CONTENT WRAPPER ======================= -->
-        <div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full min-w-0 max-w-full overflow-x-hidden bg-[#F7F4ED] dark:bg-[#1E2738] transition-colors duration-200">
+        <div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full min-w-0 max-w-full overflow-x-hidden bg-[#F7F4ED] dark:bg-[#120104] transition-colors duration-200">
 
             <!-- Top Header Bar (Compact Sleek h-14) -->
-            <header class="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-[#ECE6DE] dark:border-[#1F2937] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+            <header class="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#1E0308]/95 backdrop-blur-md border-b border-[#ECE6DE] dark:border-[#4A0E17] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
                 
                 <!-- Left: Hamburger (mobile) + Global Search -->
                 <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-xl">
@@ -1360,7 +1410,7 @@
                                 @input="search()"
                                 @focus="if (searchQuery.trim().length >= 1) open = true"
                                 autocomplete="off"
-                                class="w-full pl-9 pr-8 py-1.5 text-xs rounded-full bg-[#FAF9F6] dark:bg-[#1E293B] border border-[#E8E1D7] dark:border-[#334155] text-espresso-900 dark:text-[#F8FAFC] placeholder-[#A89C91] focus:outline-hidden focus:border-gold focus:bg-white transition-all shadow-2xs"
+                                class="w-full pl-9 pr-8 py-1.5 text-xs rounded-full bg-[#FAF9F6] dark:bg-[#1E293B] border border-[#E8E1D7] dark:border-[#4A0E17] text-espresso-900 dark:text-[#F8FAFC] placeholder-[#A89C91] focus:outline-hidden focus:border-gold focus:bg-white transition-all shadow-2xs"
                             >
                             <!-- Mini Loading Spinner -->
                             <div x-show="loading" class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" x-cloak>
@@ -1378,7 +1428,7 @@
                             x-transition:enter="transition ease-out duration-150"
                             x-transition:enter-start="opacity-0 translate-y-2"
                             x-transition:enter-end="opacity-100 translate-y-0"
-                            class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#ECE6DE] dark:border-[#334155] overflow-hidden z-50 max-h-[75vh] overflow-y-auto scrollbar-thin text-espresso-900 dark:text-[#F8FAFC] divide-y divide-gray-100 dark:divide-white/10"
+                            class="absolute left-0 right-0 top-full mt-2 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#ECE6DE] dark:border-[#4A0E17] overflow-hidden z-50 max-h-[75vh] overflow-y-auto scrollbar-thin text-espresso-900 dark:text-[#F8FAFC] divide-y divide-gray-100 dark:divide-white/10"
                         >
                             <!-- If no results -->
                             <div x-show="!loading && results.total === 0" class="p-6 text-center text-xs text-muted">
@@ -1744,31 +1794,27 @@
                         </template>
                     </button>
 
-                    <!-- 3-Theme Switcher: Luxury Creme / Soft Midnight Slate / Obsidian Blackish -->
+                    <!-- 3-Theme Switcher: Velvet Maroon / Obsidian Noir / Luxury Creme -->
                     <div class="relative" x-data="{ openThemeMenu: false }">
                         <button 
-                            type="button"
+                            type="button" 
                             @click="openThemeMenu = !openThemeMenu" 
-                            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition-all text-xs font-semibold cursor-pointer border-[#E0D7CB] dark:border-slate-700 hover:border-gold-500 bg-[#FCFAF5] dark:bg-slate-800 text-espresso-950 dark:text-white shadow-2xs"
-                            title="Switch Atelier Appearance (Creme / Slate Navy / Obsidian Blackish)"
+                            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border transition-all text-xs font-semibold cursor-pointer border-[#E0D7CB] dark:border-[#4A0E17] hover:border-gold-500 bg-[#FCFAF5] dark:bg-[#25040B] text-espresso-950 dark:text-[#FAF7F2] shadow-2xs"
+                            title="Switch Maison Mehaaj Appearance (Velvet Maroon / Obsidian Noir / Luxury Creme)"
                         >
-                            <span x-show="theme === 'creme'" class="flex items-center gap-1 text-amber-600">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                                <span class="hidden md:inline text-[10px] font-bold">Creme</span>
+                            <span x-show="theme === 'maroon'" class="flex items-center gap-1.5 text-rose-400">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#7B1123] border border-gold-400"></span>
+                                <span class="hidden md:inline text-[10px] font-bold tracking-wide">Velvet Maroon</span>
                             </span>
 
-                            <span x-show="theme === 'slate'" class="flex items-center gap-1 text-sky-400">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                                </svg>
-                                <span class="hidden md:inline text-[10px] font-bold">Slate Blue</span>
-                            </span>
-
-                            <span x-show="theme === 'blackish'" class="flex items-center gap-1 text-gold-400">
+                            <span x-show="theme === 'blackish'" class="flex items-center gap-1.5 text-gold-400">
                                 <span class="w-2.5 h-2.5 rounded-full bg-black border border-gold-400/80"></span>
-                                <span class="hidden md:inline text-[10px] font-bold">Blackish</span>
+                                <span class="hidden md:inline text-[10px] font-bold tracking-wide">Obsidian Noir</span>
+                            </span>
+
+                            <span x-show="theme === 'creme'" class="flex items-center gap-1.5 text-amber-700">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#F7F4ED] border border-[#E5DDD0]"></span>
+                                <span class="hidden md:inline text-[10px] font-bold tracking-wide">Luxury Creme</span>
                             </span>
 
                             <svg class="w-3 h-3 text-gray-400 transition-transform duration-200" :class="openThemeMenu ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1782,52 +1828,52 @@
                             @click.away="openThemeMenu = false" 
                             x-cloak 
                             x-transition.opacity.duration.150ms
-                            class="absolute right-0 mt-1.5 w-52 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-xl py-1.5 z-50 text-xs"
+                            class="absolute right-0 mt-1.5 w-52 rounded-xl bg-white dark:bg-[#1E0308] border border-gray-200 dark:border-[#4A0E17] shadow-xl py-1.5 z-50 text-xs"
                         >
-                            <div class="px-3 py-1 text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">
+                            <div class="px-3 py-1 text-[10px] font-bold text-gray-400 dark:text-[#A89C91] uppercase tracking-wider">
                                 Atelier Appearance
                             </div>
 
-                            <!-- 1. Luxury Creme (Light) -->
+                            <!-- 1. Velvet Maroon (Signature Mehaaj Dark) -->
+                            <button 
+                                type="button" 
+                                @click="setTheme('maroon'); openThemeMenu = false;" 
+                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-rose-50 dark:hover:bg-[#2C050E] transition-colors cursor-pointer"
+                                :class="theme === 'maroon' ? 'text-rose-400 font-bold bg-rose-500/10' : 'text-gray-700 dark:text-[#DFD5C4]'"
+                            >
+                                <span class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-[#7B1123] border border-gold-400"></span>
+                                    <span>🍷 Velvet Maroon <span class="text-[10px] text-gray-400">(Signature)</span></span>
+                                </span>
+                                <span x-show="theme === 'maroon'" class="text-gold-400 font-bold">✓</span>
+                            </button>
+
+                            <!-- 2. Obsidian Noir (True Dark) -->
+                            <button 
+                                type="button" 
+                                @click="setTheme('blackish'); openThemeMenu = false;" 
+                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-[#140B10] transition-colors cursor-pointer"
+                                :class="theme === 'blackish' ? 'text-gold-400 font-bold bg-gold/10' : 'text-gray-700 dark:text-[#DFD5C4]'"
+                            >
+                                <span class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-[#0A0507] border border-gold-400"></span>
+                                    <span>🌑 Obsidian Noir <span class="text-[10px] text-gray-400">(Pure Dark)</span></span>
+                                </span>
+                                <span x-show="theme === 'blackish'" class="text-gold-400 font-bold">✓</span>
+                            </button>
+
+                            <!-- 3. Luxury Creme (Day Light) -->
                             <button 
                                 type="button" 
                                 @click="setTheme('creme'); openThemeMenu = false;" 
-                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                                :class="theme === 'creme' ? 'text-amber-700 dark:text-gold-400 font-bold bg-amber-500/10' : 'text-gray-700 dark:text-slate-200'"
+                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-[#2C050E] transition-colors cursor-pointer"
+                                :class="theme === 'creme' ? 'text-amber-700 dark:text-gold-400 font-bold bg-amber-500/10' : 'text-gray-700 dark:text-[#DFD5C4]'"
                             >
                                 <span class="flex items-center gap-2">
                                     <span class="w-3.5 h-3.5 rounded-full bg-[#F7F4ED] border border-[#E5DDD0]"></span>
                                     <span>☀️ Luxury Creme <span class="text-[10px] text-gray-400">(Day)</span></span>
                                 </span>
                                 <span x-show="theme === 'creme'" class="text-amber-600 font-bold">✓</span>
-                            </button>
-
-                            <!-- 2. Midnight Slate (Soft Dark) -->
-                            <button 
-                                type="button" 
-                                @click="setTheme('slate'); openThemeMenu = false;" 
-                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                                :class="theme === 'slate' ? 'text-sky-400 font-bold bg-sky-500/10' : 'text-gray-700 dark:text-slate-200'"
-                            >
-                                <span class="flex items-center gap-2">
-                                    <span class="w-3.5 h-3.5 rounded-full bg-[#1E2738] border border-sky-400"></span>
-                                    <span>🌙 Midnight Slate <span class="text-[10px] text-gray-400">(Soft Blue)</span></span>
-                                </span>
-                                <span x-show="theme === 'slate'" class="text-sky-400 font-bold">✓</span>
-                            </button>
-
-                            <!-- 3. Obsidian Blackish (True Dark) -->
-                            <button 
-                                type="button" 
-                                @click="setTheme('blackish'); openThemeMenu = false;" 
-                                class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                                :class="theme === 'blackish' ? 'text-gold-400 font-bold bg-gold/10' : 'text-gray-700 dark:text-slate-200'"
-                            >
-                                <span class="flex items-center gap-2">
-                                    <span class="w-3.5 h-3.5 rounded-full bg-[#0B0F14] border border-gold-400"></span>
-                                    <span>🌑 Obsidian Blackish <span class="text-[10px] text-gray-400">(True Dark)</span></span>
-                                </span>
-                                <span x-show="theme === 'blackish'" class="text-gold-400 font-bold">✓</span>
                             </button>
                         </div>
                     </div>
@@ -1840,8 +1886,8 @@
                     </div>
 
                     <!-- User Initials Circle -->
-                    <div class="w-8 h-8 rounded-full bg-espresso-900 text-gold font-cinzel font-bold text-[11px] flex items-center justify-center border border-gold/50 shadow-xs">
-                        ZA
+                    <div class="w-8 h-8 rounded-full bg-[#4A0E17] text-gold font-cinzel font-bold text-[11px] flex items-center justify-center border border-gold/50 shadow-xs">
+                        MM
                     </div>
 
                 </div>
@@ -1849,7 +1895,7 @@
             </header>
 
             <!-- Main Page View Content (Compact Padding & Tighter Gaps) -->
-            <main class="flex-1 p-3 sm:p-5 space-y-3.5 w-full min-w-0 max-w-full overflow-x-hidden bg-[#F7F4ED] dark:bg-[#1E2738] transition-colors duration-200">
+            <main class="flex-1 p-3 sm:p-5 space-y-3.5 w-full min-w-0 max-w-full overflow-x-hidden bg-[#F7F4ED] dark:bg-[#120104] transition-colors duration-200">
                 @yield('content')
             </main>
 
@@ -1869,10 +1915,10 @@
                     showConfirmButton: false,
                     timer: 3500,
                     timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1E293B' : '#FFFFFF',
+                    background: document.documentElement.classList.contains('dark') ? '#1E0308' : '#FFFFFF',
                     color: document.documentElement.classList.contains('dark') ? '#F8FAFC' : '#120E0C',
                     iconColor: '#C5A16B',
-                    customClass: { popup: 'rounded-2xl border border-[#ECE6DE] dark:border-[#334155] shadow-xl text-xs' }
+                    customClass: { popup: 'rounded-2xl border border-[#ECE6DE] dark:border-[#4A0E17] shadow-xl text-xs' }
                 });
             });
         </script>
@@ -1889,7 +1935,7 @@
                     showConfirmButton: false,
                     timer: 4000,
                     timerProgressBar: true,
-                    background: document.documentElement.classList.contains('dark') ? '#1E293B' : '#FFFFFF',
+                    background: document.documentElement.classList.contains('dark') ? '#1E0308' : '#FFFFFF',
                     color: document.documentElement.classList.contains('dark') ? '#F8FAFC' : '#120E0C',
                     customClass: { popup: 'rounded-2xl border border-rose-200 dark:border-rose-900/50 shadow-xl text-xs' }
                 });
@@ -2033,7 +2079,7 @@
         x-transition:leave="transition ease-in duration-200 transform"
         x-transition:leave-start="opacity-100 scale-100"
         x-transition:leave-end="opacity-0 scale-95"
-        class="fixed bottom-5 right-5 z-50 max-w-sm w-full bg-[#1E293B] text-white rounded-2xl shadow-2xl border-2 border-gold/70 p-4 overflow-hidden"
+        class="fixed bottom-5 right-5 z-50 max-w-sm w-full bg-[#1E0308] text-[#FAF7F2] rounded-2xl shadow-2xl border-2 border-gold/70 p-4 overflow-hidden"
     >
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-gold/20 rounded-full blur-xl pointer-events-none"></div>
         <div class="flex items-start gap-3 relative z-10">

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Abandoned Cart Recovery & Drop-offs | By Zunash Atelier')
+@section('title', 'Abandoned Cart Recovery & Drop-offs | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -188,31 +188,47 @@
                                 <div class="inline-flex items-center gap-1.5 justify-end">
                                     
                                     @if($cart->whatsapp_phone)
-                                        <!-- Template 1: Gentle Bag Reminder -->
+                                        <!-- Template 1: Gentle Bag Reminder (DE) -->
                                         <form action="{{ route('admin.abandoned-carts.whatsapp', $cart) }}" method="POST" target="_blank">
                                             @csrf
                                             <input type="hidden" name="template" value="gentle">
+                                            <input type="hidden" name="lang" value="de">
                                             <button 
                                                 type="submit" 
                                                 class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] shadow-2xs transition-colors flex items-center gap-1"
-                                                title="Send Gentle WhatsApp Bag Reminder"
+                                                title="Warenkorb-Erinnerung auf Deutsch per WhatsApp senden"
                                             >
                                                 <i data-lucide="message-circle" class="w-3 h-3"></i>
-                                                <span>Remind</span>
+                                                <span>🇩🇪 Erinnern</span>
                                             </button>
                                         </form>
 
-                                        <!-- Template 2: 5% Courtesy Voucher -->
+                                        <!-- Template 2: 5% Courtesy Voucher (DE) -->
                                         <form action="{{ route('admin.abandoned-carts.whatsapp', $cart) }}" method="POST" target="_blank">
                                             @csrf
                                             <input type="hidden" name="template" value="discount">
+                                            <input type="hidden" name="lang" value="de">
                                             <button 
                                                 type="submit" 
                                                 class="px-2.5 py-1.5 rounded-xl bg-tan-600 hover:bg-tan-700 text-white font-semibold text-[11px] shadow-2xs transition-colors flex items-center gap-1"
-                                                title="Send 5% Courtesy Discount Code [ATELIER5] via WhatsApp"
+                                                title="5% Rabatt-Gutschein [ATELIER5] auf Deutsch senden"
                                             >
                                                 <i data-lucide="tag" class="w-3 h-3 text-gold-300"></i>
-                                                <span>5% Perk</span>
+                                                <span>🇩🇪 5% Gutschein</span>
+                                            </button>
+                                        </form>
+
+                                        <!-- English Dropdown/Button -->
+                                        <form action="{{ route('admin.abandoned-carts.whatsapp', $cart) }}" method="POST" target="_blank">
+                                            @csrf
+                                            <input type="hidden" name="template" value="gentle">
+                                            <input type="hidden" name="lang" value="en">
+                                            <button 
+                                                type="submit" 
+                                                class="px-2 py-1.5 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-[10px] font-bold transition-colors"
+                                                title="Send Recovery Reminder in English"
+                                            >
+                                                <span>🇬🇧 EN</span>
                                             </button>
                                         </form>
                                     @endif

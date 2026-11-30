@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $reportTitle }} ({{ $periodLabel }}) | By Zunash Atelier</title>
+    <title>{{ $reportTitle }} ({{ $periodLabel }}) | Maison Mehaaj Atelier</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@
         
         <div class="doc-header">
             <div style="display: flex; align-items: center; gap: 14px;">
-                <img src="{{ asset('images/logo-dark-bg.png') }}" alt="By Zunash" style="height: 46px; width: auto; max-width: 160px; object-fit: contain;">
+                <img src="{{ asset('images/logo-dark-bg.png') }}" alt="Maison Mehaaj" style="height: 46px; width: auto; max-width: 160px; object-fit: contain;">
                 <div>
                     <div class="brand-sub">Luxury Leather Atelier • Financial Audit</div>
                     <div class="report-badge">{{ $reportTitle }}</div>
@@ -338,7 +338,7 @@
         </div>
 
         <div class="doc-footer">
-            CONFIDENTIAL FINANCIAL DOCUMENT • BY ZUNASH LUXURY LEATHER ATELIER
+            CONFIDENTIAL FINANCIAL DOCUMENT • MAISON MEHAAJ LUXURY LEATHER ATELIER
         </div>
 
     </div>

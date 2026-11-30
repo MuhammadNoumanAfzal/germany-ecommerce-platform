@@ -1,7 +1,7 @@
 @extends('user.layouts.app')
 
-@section('title', 'Track Your Order & Consignment | By Zunash Luxury Leather Pakistan')
-@section('meta_description', 'Track your By Zunash leather order real-time. View atelier crafting status, courier consignment tracking number, and expected doorstep delivery date.')
+@section('title', 'Track Your Order & Consignment | Maison MEHAAJ Germany & EU')
+@section('meta_description', 'Track your Maison MEHAAJ leather order real-time. View atelier crafting status, DHL consignment tracking number, and live delivery updates across Europe.')
 @section('canonical', route('track-order'))
 
 @section('content')
@@ -280,14 +280,14 @@
 
                         <!-- Direct WhatsApp Concierge Help -->
                         <div class="pt-6 border-t border-[#F0EAE1] mt-4">
-                            <div class="text-[11px] text-gray-500 mb-2">Have a question regarding delivery time or need address revision?</div>
+                            <div class="text-[11px] text-gray-500 mb-2">Haben Sie Fragen zur Zustellung oder möchten Sie Ihre Adresse anpassen? / Questions about delivery?</div>
                             <a 
-                                href="https://wa.me/{{ $order->whatsapp_phone }}?text={{ urlencode('Salam By Zunash team, I would like to inquire about my order #' . $order->order_number) }}" 
+                                href="https://wa.me/493089652410?text={{ urlencode('Guten Tag Maison MEHAAJ Atelier, ich möchte mich nach dem Status meiner Bestellung #' . $order->order_number . ' erkundigen.') }}" 
                                 target="_blank"
                                 class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-2xs transition-colors"
                             >
                                 <i data-lucide="message-circle" class="w-4 h-4"></i>
-                                <span>Message Concierge on WhatsApp</span>
+                                <span>WhatsApp Concierge (+49 30 8965 2410)</span>
                             </a>
                         </div>
                     </div>
@@ -303,7 +303,7 @@
                 </div>
                 <h2 class="font-cinzel text-xl font-bold text-espresso-950 mb-2">Order Not Found</h2>
                 <p class="text-xs text-gray-600 mb-6 leading-relaxed">
-                    We could not locate an order matching "<span class="font-mono font-semibold">{{ $search }}</span>". Please ensure you entered the complete Order Number (e.g., <span class="font-mono">BZ-202611-1234</span>) or the exact 11-digit phone number provided during checkout.
+                    We could not locate an order matching "<span class="font-mono font-semibold">{{ $search }}</span>". Please ensure you entered the complete Order Number (e.g., <span class="font-mono">MM-202611-1234</span>) or the exact phone number provided during checkout.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
                     <a 
@@ -313,7 +313,7 @@
                         Try Another Search
                     </a>
                     <a 
-                        href="https://wa.me/923000000000?text={{ urlencode('Salam By Zunash team, I need help locating my order: ' . $search) }}" 
+                        href="https://wa.me/493089652410?text={{ urlencode('Guten Tag Maison MEHAAJ Atelier, ich brauche Hilfe bei der Suche nach meiner Bestellung: ' . $search) }}" 
                         target="_blank"
                         class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-2xs"
                     >
@@ -332,7 +332,7 @@
                     </div>
                     <h3 class="font-cinzel text-sm font-bold text-espresso-950 mb-1.5">Doorstep Parcel Inspection</h3>
                     <p class="text-xs text-gray-600 leading-relaxed">
-                        Every patron across Pakistan is invited to open and inspect the leather grain, stitching, and hardware at their doorstep before paying Cash on Delivery.
+                        Every patron across Germany & EU is invited to inspect the leather grain, stitching, and hardware at their doorstep before completing their payment.
                     </p>
                 </div>
 
@@ -340,9 +340,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-tan-50 text-tan-700 mx-auto flex items-center justify-center mb-3">
                         <i data-lucide="plane" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-cinzel text-sm font-bold text-espresso-950 mb-1.5">Air Express Consignment</h3>
+                    <h3 class="font-cinzel text-sm font-bold text-espresso-950 mb-1.5">DHL Express Consignment</h3>
                     <p class="text-xs text-gray-600 leading-relaxed">
-                        Dispatched via top courier partners (TCS, Trax, Leopards, PostEx) with real-time tracking SMS and overnight priority air routes.
+                        Dispatched via DHL Paket & DHL Express across Germany and Europe with real-time tracking updates and insured priority routes.
                     </p>
                 </div>
 
@@ -350,9 +350,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-tan-50 text-tan-700 mx-auto flex items-center justify-center mb-3">
                         <i data-lucide="refresh-cw" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-cinzel text-sm font-bold text-espresso-950 mb-1.5">7-Day Fit Guarantee</h3>
+                    <h3 class="font-cinzel text-sm font-bold text-espresso-950 mb-1.5">30-Day Fit Guarantee</h3>
                     <p class="text-xs text-gray-600 leading-relaxed">
-                        Need a different belt waist size or color? Our concierge arranges doorstep size replacement without unnecessary interrogations.
+                        Need a different belt waist size or color? Our concierge arranges doorstep size exchange without unnecessary delays.
                     </p>
                 </div>
             </div>

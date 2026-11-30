@@ -194,7 +194,7 @@ class OrderController extends Controller
     }
 
     /**
-     * 1-Click WhatsApp Order Confirmation (Anti-RTO verification).
+     * 1-Click WhatsApp Order Confirmation (German & English Atelier verification).
      */
     public function whatsappConfirm(Request $request, Order $order)
     {
@@ -206,13 +206,16 @@ class OrderController extends Controller
         }
 
         $phone = $order->whatsapp_phone;
-        $msg = urlencode($order->whatsapp_confirm_message);
+        $lang = strtolower($request->query('lang', 'de'));
+        $msg = $lang === 'en'
+            ? urlencode($order->whatsapp_confirm_message_en)
+            : urlencode($order->whatsapp_confirm_message_de);
 
         return redirect("https://wa.me/{$phone}?text={$msg}");
     }
 
     /**
-     * Update Courier & Tracking details with optional WhatsApp redirect.
+     * Update Courier & Tracking details with optional WhatsApp redirect (German / English).
      */
     public function updateCourier(Request $request, Order $order)
     {
@@ -221,6 +224,7 @@ class OrderController extends Controller
             'tracking_number' => 'nullable|string|max:100',
             'tracking_url' => 'nullable|url|max:500',
             'mark_dispatched' => 'nullable|boolean',
+            'wa_lang' => 'nullable|string|in:de,en',
         ]);
 
         $data = [
@@ -238,11 +242,14 @@ class OrderController extends Controller
 
         if ($request->boolean('open_whatsapp')) {
             $phone = $order->whatsapp_phone;
-            $msg = urlencode($order->whatsapp_dispatch_message);
+            $lang = $request->input('wa_lang', 'de');
+            $msg = $lang === 'en'
+                ? urlencode($order->whatsapp_dispatch_message_en)
+                : urlencode($order->whatsapp_dispatch_message_de);
             return redirect("https://wa.me/{$phone}?text={$msg}");
         }
 
-        return back()->with('toast_success', "Courier & tracking updated for Order #{$order->order_number}.");
+        return back()->with('toast_success', "DHL / Courier & tracking updated for Order #{$order->order_number}.");
     }
 
     /**
@@ -276,7 +283,7 @@ class OrderController extends Controller
         }
 
         if ($action === 'export_csv') {
-            $filename = 'ByZunash_Orders_Courier_Export_' . now()->format('Y-m-d_Hi') . '.csv';
+            $filename = 'MaisonMehaaj_Orders_DHL_Export_' . now()->format('Y-m-d_Hi') . '.csv';
             $headers = [
                 'Content-Type' => 'text/csv; charset=UTF-8',
                 'Content-Disposition' => "attachment; filename=\"{$filename}\"",
@@ -295,7 +302,7 @@ class OrderController extends Controller
                     'Shipping Address',
                     'Postal Code',
                     'Payment Method',
-                    'COD Collection Amount (PKR)',
+                    'COD Collection Amount',
                     'Order Status',
                     'Courier',
                     'Tracking ID',
@@ -325,7 +332,7 @@ class OrderController extends Controller
                         $order->payment_method,
                         $codAmount,
                         $order->order_status,
-                        $order->courier_name ?: 'TCS Express',
+                        $order->courier_name ?: 'DHL Paket',
                         $order->tracking_number ?: '',
                         $itemsSummary,
                         $order->order_notes ?: ''

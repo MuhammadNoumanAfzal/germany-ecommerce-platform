@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Subcategories Management | By Zunash Atelier')
+@section('title', 'Subcategories Management | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -13,7 +13,7 @@
                 Subcategories & Silhouettes
             </h1>
             <p class="text-xs text-[#8F8379] dark:text-[#A09387] mt-0.5">
-                Manage granular cuts, silhouettes, and hardware sub-classifications across By Zunash collections.
+                Manage granular cuts, silhouettes, and hardware sub-classifications across Maison Mehaaj collections.
             </p>
         </div>
 

@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Coupons & Promotional Rules | By Zunash Atelier')
+@section('title', 'Coupons & Promotional Rules | Maison Mehaaj Atelier')
 
 @section('content')
 
@@ -68,7 +68,7 @@
                     type="text" 
                     name="q" 
                     value="{{ request('q') }}"
-                    placeholder="Search by promo code or description (e.g. ZUNASH15)..." 
+                    placeholder="Search by promo code or description (e.g. MEHAAJ15)..." 
                     class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500 font-mono"
                 >
             </div>
@@ -124,7 +124,7 @@
                                     </span>
                                     <button 
                                         type="button" 
-                                        onclick="navigator.clipboard.writeText('{{ $coupon->code }}'); if(window.ZunashAlert) window.ZunashAlert.toast('Code copied: {{ $coupon->code }}', 'success');"
+                                        onclick="navigator.clipboard.writeText('{{ $coupon->code }}'); if(window.MehaajAlert) window.MehaajAlert.toast('Code copied: {{ $coupon->code }}', 'success');"
                                         class="text-gray-400 hover:text-tan-600 p-1 rounded-md transition-colors"
                                         title="Copy code to clipboard"
                                     >
@@ -300,7 +300,7 @@
                     type="text" 
                     name="code" 
                     required 
-                    placeholder="e.g. ZUNASH15 or EID2026" 
+                    placeholder="e.g. MEHAAJ15 or EID2026" 
                     style="text-transform: uppercase;"
                     class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono font-bold tracking-wider"
                 >

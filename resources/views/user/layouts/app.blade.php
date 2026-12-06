@@ -6,49 +6,42 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Primary SEO Meta Tags -->
-    <title>@yield('title', 'By Zunash | Luxury Pakistani Leather Goods — Belts, Wallets & Bags')</title>
-    <meta name="title" content="@yield('title', 'By Zunash | Luxury Pakistani Leather Goods — Belts, Wallets & Bags')">
-    <meta name="description" content="@yield('meta_description', 'Discover handcrafted full-grain leather belts, luxury bifold wallets, sculpted handbags, shoulder bags, and accessories in Pakistan by By Zunash. Nationwide Cash on Delivery.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'pure leather belts Pakistan, full grain leather wallets Pakistan, luxury leather handbags Lahore, handmade leather bags Karachi, Pakistani leather goods, By Zunash')">
+    <title>@yield('title', 'Maison MEHAAJ | Luxury in your pocket — Handcrafted Leather Atelier')</title>
+    <meta name="title" content="@yield('title', 'Maison MEHAAJ | Luxury in your pocket — Handcrafted Leather Atelier')">
+    <meta name="description" content="@yield('meta_description', 'Maison MEHAAJ — Luxury in your pocket. Handcrafted full-grain leather belts, luxury bifold wallets, cowhide weekender bags, and accessories across Germany and Europe.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'Maison MEHAAJ, luxury leather Germany, full grain leather wallets, cowhide weekender duffle, handcrafted leather belts Europe, mehaaj.de')">
     <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
-    <meta name="author" content="By Zunash Atelier">
-    <!-- Canonical & Standardized Favicons for Google Search & Browsers -->
+    <meta name="author" content="Maison MEHAAJ Atelier">
+    <!-- Canonical & Maison MEHAAJ Favicons -->
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon-48x48.png') }}">
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('favicon-96x96.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-    <meta name="theme-color" content="#231B15">
+    <link rel="shortcut icon" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/logo.png') }}">
+    <meta name="theme-color" content="#180205">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <!-- Regional & Local Pakistani E-Commerce SEO -->
-    <meta name="geo.region" content="PK">
-    <meta name="geo.placename" content="Lahore, Karachi, Islamabad, Pakistan">
-    <meta name="geo.position" content="31.5204;74.3587">
-    <meta name="ICBM" content="31.5204, 74.3587">
+    <!-- Regional & European E-Commerce SEO -->
+    <meta name="geo.region" content="DE">
+    <meta name="geo.placename" content="Munich, Frankfurt, Germany">
     <meta name="language" content="English">
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:site_name" content="By Zunash">
+    <meta property="og:site_name" content="Maison MEHAAJ">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('og_title', View::getSection('title', 'By Zunash | Luxury Pakistani Leather Goods'))">
-    <meta property="og:description" content="@yield('og_description', View::getSection('meta_description', 'Handcrafted full-grain leather silhouettes, reversible belts, and accessories in Pakistan.'))">
-    <meta property="og:image" content="@yield('og_image', asset('images/hero/slide-bag.jpg'))">
-    <meta property="og:image:alt" content="By Zunash Luxury Pakistani Leathercraft">
-    <meta property="og:locale" content="en_PK">
+    <meta property="og:title" content="@yield('og_title', View::getSection('title', 'Maison MEHAAJ | Luxury in your pocket'))">
+    <meta property="og:description" content="@yield('og_description', View::getSection('meta_description', 'Handcrafted full-grain leather silhouettes, cowhide weekender duffles, reversible belts, and slim wallets across Germany and the EU.'))">
+    <meta property="og:image" content="@yield('og_image', asset('images/hero/slide-mehaaj-1.jpg'))">
+    <meta property="og:image:alt" content="Maison MEHAAJ Luxury Leathercraft">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="@yield('og_title', View::getSection('title', 'By Zunash | Luxury Pakistani Leather Goods'))">
-    <meta name="twitter:description" content="@yield('og_description', View::getSection('meta_description', 'Handcrafted full-grain leather silhouettes, reversible belts, and accessories in Pakistan.'))">
-    <meta name="twitter:image" content="@yield('og_image', asset('images/hero/slide-bag.jpg'))">
+    <meta name="twitter:title" content="@yield('og_title', View::getSection('title', 'Maison MEHAAJ | Luxury in your pocket'))">
+    <meta name="twitter:description" content="@yield('og_description', View::getSection('meta_description', 'Handcrafted full-grain leather silhouettes, cowhide weekender duffles, reversible belts, and slim wallets across Germany and the EU.'))">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/hero/slide-mehaaj-1.jpg'))">
 
     <!-- Google Global Structured Data (Organization, Brand, Knowledge Graph & Sitelinks) -->
     <script type="application/ld+json">

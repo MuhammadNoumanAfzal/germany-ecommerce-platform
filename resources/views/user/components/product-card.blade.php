@@ -113,17 +113,24 @@
                     class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105 {{ $isOutOfStock ? 'grayscale-[20%] opacity-85' : '' }}"
                 >
             </picture>
-            <!-- Secondary Image Hover Transition (if gallery has 2+ images) -->
-            @if(!empty($product['gallery']) && count($product['gallery']) > 1 && !$isOutOfStock)
+            <!-- Secondary Image Hover Transition (Gallery 2nd image or curated detail fallback) -->
+            @if(!$isOutOfStock)
                 @php
-                    $hoverWebp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $product['gallery'][1]);
+                    $hoverSrc = (!empty($product['gallery']) && count($product['gallery']) > 1)
+                        ? $product['gallery'][1]
+                        : match($product['category'] ?? '') {
+                            'handbags', 'travel-duffles' => 'images/brand/chronicle-cowhide-duffle.webp',
+                            'wallets' => 'images/brand/chronicle-pocket-architecture.webp',
+                            default => 'images/brand/chronicle-artisan-bench.webp',
+                        };
+                    $hoverWebp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $hoverSrc);
                 @endphp
                 <picture>
                     @if(file_exists(public_path($hoverWebp)))
                         <source srcset="{{ asset($hoverWebp) }}" type="image/webp">
                     @endif
                     <img 
-                        src="{{ asset($product['gallery'][1]) }}" 
+                        src="{{ asset($hoverSrc) }}" 
                         alt="{{ $product['name'] }} - Atelier Craftsmanship Detail Angle" 
                         width="400"
                         height="400"

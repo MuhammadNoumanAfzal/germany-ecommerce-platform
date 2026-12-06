@@ -1501,8 +1501,8 @@
             </a>
         </div>
 
-        <!-- 4 High-Fashion Editorial Frames (Aspect 4/5 Portrait Proportions) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- 5 High-Fashion Editorial Frames (Single 5-Column Row on Desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
             
             <!-- Frame 1: Pocket Architecture in Motion -->
             <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
@@ -1606,11 +1606,11 @@
                 </div>
             </div>
 
-            <!-- Frame 4: Couture Statement in Munich Gallery -->
+            <!-- Frame 4: Atelier Heritage & Fine Grain -->
             <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
-                    src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
-                    alt="Holstein Friesian & Brown Swiss cowhide duffle bags on travertine" 
+                    src="{{ asset('images/brand/mehaaj-atelier-feature.webp') }}" 
+                    alt="Maison MEHAAJ Fine Full-Grain Leather Atelier Craft" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
@@ -1621,25 +1621,25 @@
 
                 <div class="absolute top-3 left-3 z-10">
                     <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        03 • CONTINENTAL TRAVEL
+                        04 • ATELIER HERITAGE
                     </span>
                 </div>
 
                 <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
                     <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        Hair-On Cowhide Carryalls
+                        Full-Grain Vegetable Tanning
                     </h3>
                     <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        100% authentic unclipped cowhide with solid palladium fittings.
+                        Rich organic hides that mature into a timeless personal patina.
                     </p>
                     <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>Unique Natural Pattern</span>
+                        <span>LWG Certified Hides</span>
                         <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
                     </div>
                 </div>
             </div>
 
-            <!-- Frame 4: Couture Statement in Munich Gallery -->
+            <!-- Frame 5: Couture Statement in Munich Gallery -->
             <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
                 <img 
                     src="{{ asset('images/brand/chronicle-couture-runway.webp') }}" 
@@ -1654,7 +1654,7 @@
 
                 <div class="absolute top-3 left-3 z-10">
                     <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        04 • COUTURE RUNWAY
+                        05 • COUTURE RUNWAY
                     </span>
                 </div>
 

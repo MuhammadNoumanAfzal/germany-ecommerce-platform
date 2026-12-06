@@ -305,7 +305,7 @@
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-700 hover:text-[#1E0205] font-bold px-4 py-2.5 rounded-xl border border-stone-200 hover:border-[#C5A16B]/50 hover:bg-[#FAF8F5] transition-all"
                     >
                         <i data-lucide="arrow-left" class="w-4 h-4 text-[#8A1A28]"></i>
-                        <span>Weitere Meisterstücke ansehen</span>
+                        <span>{{ $isGerman ? 'Weitere Meisterstücke ansehen' : 'Continue Shopping' }}</span>
                     </a>
 
                     <button 
@@ -314,17 +314,21 @@
                         class="text-xs text-stone-400 hover:text-red-700 flex items-center gap-1.5 transition-colors cursor-pointer underline decoration-stone-300 hover:decoration-red-700"
                     >
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        <span>Gesamten Warenkorb leeren</span>
+                        <span>{{ $isGerman ? 'Gesamten Warenkorb leeren' : 'Clear Shopping Bag' }}</span>
                     </button>
                 </div>
 
-                <!-- German Shipping Note Banner -->
+                <!-- Shipping Note Banner -->
                 <div class="p-4 bg-white/70 rounded-2xl border border-stone-200/80 flex items-center gap-3 text-xs text-stone-600">
                     <div class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#8A1A28] shrink-0">
                         <i data-lucide="truck" class="w-4 h-4 text-[#8A1A28]"></i>
                     </div>
                     <div class="leading-relaxed">
-                        <strong class="font-semibold text-stone-900">Kostenfreier DHL Express Versand:</strong> Alle Bestellungen nach Deutschland und Österreich werden versichert mit Sendungsverfolgung versendet.
+                        @if($isGerman)
+                            <strong class="font-semibold text-stone-900">Kostenfreier DHL Express Versand:</strong> Alle Bestellungen nach Deutschland und Österreich werden versichert mit Sendungsverfolgung versendet.
+                        @else
+                            <strong class="font-semibold text-stone-900">Complimentary DHL Express Delivery:</strong> All orders across Germany, Austria, and the EU ship fully insured with live tracking.
+                        @endif
                     </div>
                 </div>
 
@@ -461,8 +465,8 @@
                             </div>
                             <div class="text-right">
                                 <span class="font-serif text-2xl font-bold text-[#1E0205] block" x-text="$store.cart.formatPrice($store.cart.total)"></span>
-                                <span class="text-[10px] text-stone-500 font-mono">
-                                    Enthaltene MwSt.: <span x-text="$store.cart.formatPrice($store.cart.vatAmount)"></span>
+                                <span class="text-[10px] text-stone-500">
+                                    {{ $isGerman ? 'Enthaltene MwSt.:' : 'Includes VAT:' }} <span x-text="$store.cart.formatPrice($store.cart.vatAmount)"></span>
                                 </span>
                             </div>
                         </div>
@@ -473,48 +477,48 @@
                     <div class="space-y-3 pt-2">
                         <a 
                             href="{{ route('checkout') }}" 
-                            class="relative group/btn overflow-hidden w-full py-4 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] hover:from-[#2A040B] hover:to-[#2A040B] text-white text-xs uppercase tracking-widest font-serif font-bold rounded-2xl text-center shadow-xl shadow-[#180205]/20 transition-all border border-[#C5A16B]/40 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]"
+                            class="relative group/btn overflow-hidden w-full py-4 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] hover:from-[#2A040B] hover:to-[#2A040B] text-white text-xs uppercase tracking-[0.18em] font-bold rounded-2xl text-center shadow-xl shadow-[#180205]/20 transition-all border border-[#C5A16B]/40 flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]"
                         >
                             <!-- Ambient Light Shimmer -->
                             <div class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[300%] transition-transform duration-1000 pointer-events-none"></div>
 
-                            <span class="relative z-10">Zur Kasse gehen</span>
+                            <span class="relative z-10">{{ $isGerman ? 'Zur Kasse gehen' : 'Proceed to Checkout' }}</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 text-[#E5C287] group-hover/btn:translate-x-1 transition-transform relative z-10"></i>
                         </a>
 
-                        <p class="text-[10px] text-center text-stone-500 font-mono">
-                            Sichere 256-Bit SSL-Verbindung • Keine versteckten Kosten
+                        <p class="text-[10px] text-center text-stone-500">
+                            {{ $isGerman ? 'Sichere 256-Bit SSL-Verbindung • Keine versteckten Kosten' : 'Secure 256-Bit SSL Checkout • No Hidden Fees' }}
                         </p>
                     </div>
 
-                    <!-- German Quality & Legal Pillars -->
+                    <!-- Quality & Legal Pillars -->
                     <div class="space-y-2.5 pt-4 border-t border-stone-200/80 text-[11px] text-stone-600">
                         <div class="flex items-center gap-2.5">
                             <div class="w-6 h-6 rounded-lg bg-[#38050E]/10 flex items-center justify-center text-[#8A1A28] shrink-0">
                                 <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#8A1A28]"></i>
                             </div>
-                            <span>30 Tage EU-Garantie &amp; unkomplizierte Rückgabe</span>
+                            <span>{{ $isGerman ? '30 Tage EU-Garantie & unkomplizierte Rückgabe' : '30-Day EU Guarantee & Effortless Returns' }}</span>
                         </div>
 
                         <div class="flex items-center gap-2.5">
                             <div class="w-6 h-6 rounded-lg bg-[#38050E]/10 flex items-center justify-center text-[#8A1A28] shrink-0">
                                 <i data-lucide="award" class="w-3.5 h-3.5 text-[#8A1A28]"></i>
                             </div>
-                            <span>100% DIN EN ISO 14931 Vollnarbenleder</span>
+                            <span>{{ $isGerman ? '100% DIN EN ISO 14931 Vollnarbenleder' : '100% DIN EN ISO 14931 Full-Grain Leather' }}</span>
                         </div>
 
                         <div class="flex items-center gap-2.5">
                             <div class="w-6 h-6 rounded-lg bg-[#38050E]/10 flex items-center justify-center text-[#8A1A28] shrink-0">
                                 <i data-lucide="lock" class="w-3.5 h-3.5 text-[#8A1A28]"></i>
                             </div>
-                            <span>DSGVO-konform &amp; 256-Bit SSL-Verschlüsselung</span>
+                            <span>{{ $isGerman ? 'DSGVO-konform & 256-Bit SSL-Verschlüsselung' : 'GDPR Compliant & 256-Bit SSL Encryption' }}</span>
                         </div>
                     </div>
 
                     <!-- Accepted Payment Badges -->
                     <div class="pt-4 border-t border-stone-200/80">
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-stone-400 block mb-2 text-center">
-                            Akzeptierte Zahlungsmethoden
+                        <span class="text-[10px] uppercase tracking-wider text-stone-400 block mb-2 text-center font-medium">
+                            {{ $isGerman ? 'Akzeptierte Zahlungsmethoden' : 'Accepted Payment Methods' }}
                         </span>
                         <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono text-stone-600">
                             <span class="px-2 py-1 rounded bg-[#FAF8F5] border border-stone-200">Klarna</span>

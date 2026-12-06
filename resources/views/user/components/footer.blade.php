@@ -71,36 +71,39 @@
 <!-- =========================================================================
      CLEAN LUXURY EDITORIAL FOOTER
      ========================================================================= -->
-<footer class="no-print print:hidden bg-gradient-to-b from-[#160206] to-[#0B0103] text-ivory border-t border-[#C5A16B]/20 relative overflow-hidden pt-12 sm:pt-14 pb-8">
+<footer 
+    class="no-print print:hidden bg-gradient-to-b from-[#130205] to-[#0A0102] text-ivory border-t border-[#6E101D]/80 relative overflow-hidden pt-12 sm:pt-14 pb-8"
+    style="background: linear-gradient(180deg, #130205 0%, #0A0102 100%); color: #FAF9F6;"
+>
     <!-- Subtle Ambient Glow -->
-    <div class="absolute -top-32 -left-32 w-80 h-80 bg-[#8B0000]/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-[#C5A16B]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-32 -left-32 w-80 h-80 bg-[#8B0000]/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Main Footer Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-white/10">
             
             <!-- Col 1: Brand Identity (lg:col-span-4) -->
             <div class="lg:col-span-4 space-y-4">
                 <div>
                     <x-user.components.logo variant="white" height="h-9 sm:h-10" />
-                    <span class="text-[10.5px] uppercase tracking-[0.26em] font-medium text-[#E5C287] block mt-2">
+                    <span class="text-[11px] uppercase tracking-[0.25em] font-medium text-gold-300 block mt-2">
                         {{ $isGerman ? 'Luxus in Ihrer Tasche' : 'Luxury in your pocket' }}
                     </span>
                 </div>
                 
-                <p class="text-xs text-white/70 leading-relaxed font-light max-w-xs">
+                <p class="text-xs text-ivory-300 leading-relaxed font-light max-w-xs">
                     {{ $isGerman 
                         ? 'Maison MEHAAJ vereint traditionsreiche Sattlerkunst mit kompromissloser deutscher Präzision – gefertigt für Deutschland und die EU.' 
                         : 'Maison MEHAAJ unites ancestral saddlery mastery with uncompromising German precision — sculpted for Germany and the European Union.' }}
                 </p>
 
                 <div class="flex items-center gap-3 pt-1">
-                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Follow Maison MEHAAJ on Instagram" class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#E5C287] hover:bg-[#E5C287] hover:text-[#160206] transition-colors p-1.5" title="Instagram @MehaajOfficial">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Follow Maison MEHAAJ on Instagram" class="w-8 h-8 rounded-full bg-white/5 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-espresso-950 transition-colors p-1.5" title="Instagram @MehaajOfficial">
                         <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                     </a>
-                    <a href="https://wa.me/493089652410" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-8 h-8 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#E5C287] hover:bg-[#E5C287] hover:text-[#160206] transition-colors p-1.5" title="WhatsApp Concierge">
+                    <a href="https://wa.me/493089652410" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-8 h-8 rounded-full bg-white/5 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-espresso-950 transition-colors p-1.5" title="WhatsApp Concierge">
                         <svg class="w-full h-full fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                     </a>
                 </div>
@@ -108,66 +111,66 @@
 
             <!-- Col 2: Collections (lg:col-span-2) -->
             <div class="lg:col-span-2">
-                <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#E5C287] font-semibold mb-4">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">
                     {{ $isGerman ? 'Kollektionen' : 'Collections' }}
                 </h3>
-                <ul class="space-y-2.5 text-xs text-white/75">
-                    <li><a href="{{ route('category', 'travel-duffles') }}" class="hover:text-[#E5C287] transition-colors">Cowhide Travel Duffels</a></li>
-                    <li><a href="{{ route('category', 'handbags') }}" class="hover:text-[#E5C287] transition-colors">Luxury Handbags &amp; Totes</a></li>
-                    <li><a href="{{ route('category', 'leather-belts') }}" class="hover:text-[#E5C287] transition-colors">Reversible Calfskin Belts</a></li>
-                    <li><a href="{{ route('category', 'wallets') }}" class="hover:text-[#E5C287] transition-colors">8mm Pocket Wallets</a></li>
-                    <li><a href="{{ route('category', 'accessories') }}" class="hover:text-[#E5C287] transition-colors">Key Fobs &amp; Accessories</a></li>
-                    <li><a href="{{ route('shop') }}" class="hover:text-[#E5C287] transition-colors text-[#E5C287] font-medium">{{ $isGerman ? 'Alle Kollektionen →' : 'All Collections →' }}</a></li>
+                <ul class="space-y-2.5 text-xs text-ivory-300">
+                    <li><a href="{{ route('category', 'travel-duffles') }}" class="hover:text-gold transition-colors">Cowhide Travel Duffels</a></li>
+                    <li><a href="{{ route('category', 'handbags') }}" class="hover:text-gold transition-colors">Luxury Handbags &amp; Totes</a></li>
+                    <li><a href="{{ route('category', 'leather-belts') }}" class="hover:text-gold transition-colors">Reversible Calfskin Belts</a></li>
+                    <li><a href="{{ route('category', 'wallets') }}" class="hover:text-gold transition-colors">8mm Pocket Wallets</a></li>
+                    <li><a href="{{ route('category', 'accessories') }}" class="hover:text-gold transition-colors">Key Fobs &amp; Accessories</a></li>
+                    <li><a href="{{ route('shop') }}" class="hover:text-gold transition-colors text-gold-300 font-medium">{{ $isGerman ? 'Alle Kollektionen →' : 'All Collections →' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 3: Customer Service (lg:col-span-2) -->
             <div class="lg:col-span-2">
-                <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#E5C287] font-semibold mb-4">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">
                     {{ $isGerman ? 'Kundenservice' : 'Customer Service' }}
                 </h3>
-                <ul class="space-y-2.5 text-xs text-white/75">
-                    <li><a href="{{ route('track-order') }}" class="text-[#E5C287] hover:underline font-medium transition-colors">{{ $isGerman ? 'Sendungsverfolgung' : 'Shipment Tracking' }}</a></li>
-                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Versand & DHL-Lieferung' : 'Shipping & DHL Delivery' }}</a></li>
-                    <li><a href="{{ route('policy.returns') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? '30-Tage Rückgabe' : '30-Day Returns' }}</a></li>
-                    <li><a href="{{ route('faq') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Häufige Fragen (FAQ)' : 'FAQ' }}</a></li>
-                    <li><a href="{{ route('about') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Das Atelier MEHAAJ' : 'The MEHAAJ Atelier' }}</a></li>
+                <ul class="space-y-2.5 text-xs text-ivory-300">
+                    <li><a href="{{ route('track-order') }}" class="text-gold hover:underline font-medium transition-colors">{{ $isGerman ? 'Sendungsverfolgung' : 'Shipment Tracking' }}</a></li>
+                    <li><a href="{{ route('policy.shipping') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Versand & DHL-Lieferung' : 'Shipping & DHL Delivery' }}</a></li>
+                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">{{ $isGerman ? '30-Tage Rückgabe' : '30-Day Returns' }}</a></li>
+                    <li><a href="{{ route('faq') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Häufige Fragen (FAQ)' : 'FAQ' }}</a></li>
+                    <li><a href="{{ route('about') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Das Atelier MEHAAJ' : 'The MEHAAJ Atelier' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 4: Legal (lg:col-span-2) -->
             <div class="lg:col-span-2">
-                <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#E5C287] font-semibold mb-4">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">
                     {{ $isGerman ? 'Rechtliches' : 'Legal' }}
                 </h3>
-                <ul class="space-y-2.5 text-xs text-white/75">
-                    <li><a href="{{ route('policy.impressum') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Impressum' : 'Legal Notice' }}</a></li>
-                    <li><a href="{{ route('policy.privacy') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Datenschutz (DSGVO)' : 'Privacy Policy (GDPR)' }}</a></li>
-                    <li><a href="{{ route('policy.returns') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Widerrufsbelehrung' : 'Cancellation Policy' }}</a></li>
-                    <li><a href="{{ route('contact') }}" class="hover:text-[#E5C287] transition-colors">{{ $isGerman ? 'Kontakt' : 'Contact Concierge' }}</a></li>
+                <ul class="space-y-2.5 text-xs text-ivory-300">
+                    <li><a href="{{ route('policy.impressum') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Impressum' : 'Legal Notice' }}</a></li>
+                    <li><a href="{{ route('policy.privacy') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Datenschutz (DSGVO)' : 'Privacy Policy (GDPR)' }}</a></li>
+                    <li><a href="{{ route('policy.returns') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Widerrufsbelehrung' : 'Cancellation Policy' }}</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-gold transition-colors">{{ $isGerman ? 'Kontakt' : 'Contact Concierge' }}</a></li>
                 </ul>
             </div>
 
             <!-- Col 5: Contact & Atelier (lg:col-span-2) -->
             <div class="lg:col-span-2">
-                <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#E5C287] font-semibold mb-4">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">
                     {{ $isGerman ? 'Kontakt & Atelier' : 'Contact & Atelier' }}
                 </h3>
-                <ul class="space-y-2.5 text-xs text-white/75">
+                <ul class="space-y-2.5 text-xs text-ivory-300">
                     <li class="flex items-start gap-2">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E5C287] flex-shrink-0 mt-0.5"></i>
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5"></i>
                         <span>Munich &amp; Frankfurt, Germany</span>
                     </li>
                     <li class="flex items-center gap-2">
-                        <i data-lucide="mail" class="w-3.5 h-3.5 text-[#E5C287] flex-shrink-0"></i>
-                        <a href="mailto:concierge@mehaaj.com" class="hover:text-[#E5C287] transition-colors">concierge@mehaaj.com</a>
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <a href="mailto:concierge@mehaaj.com" class="hover:text-gold transition-colors">concierge@mehaaj.com</a>
                     </li>
                     <li class="flex items-center gap-2">
-                        <i data-lucide="phone" class="w-3.5 h-3.5 text-[#E5C287] flex-shrink-0"></i>
-                        <a href="https://wa.me/493089652410" target="_blank" rel="noopener noreferrer" class="hover:text-[#E5C287] transition-colors">+49 30 8965 2410</a>
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-gold flex-shrink-0"></i>
+                        <a href="https://wa.me/493089652410" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">+49 30 8965 2410</a>
                     </li>
                     <li class="flex items-start gap-2">
-                        <i data-lucide="clock" class="w-3.5 h-3.5 text-[#E5C287] flex-shrink-0 mt-0.5"></i>
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5"></i>
                         <span>{{ $isGerman ? 'Mo – Fr: 09:00 – 18:00 MEZ' : 'Mon – Fri: 09:00 – 18:00 CET' }}</span>
                     </li>
                 </ul>
@@ -176,9 +179,9 @@
         </div>
 
         <!-- Clean Minimal Bottom Bar -->
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/55 text-center sm:text-left">
-            <p>&copy; {{ date('Y') }} Maison MEHAAJ. {{ $isGerman ? 'Alle Rechte vorbehalten.' : 'All Rights Reserved.' }}</p>
-            <p class="text-[11px] text-white/50">
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory-400 text-center sm:text-left">
+            <p class="font-light">&copy; {{ date('Y') }} Maison MEHAAJ. {{ $isGerman ? 'Alle Rechte vorbehalten.' : 'All Rights Reserved.' }}</p>
+            <p class="text-[11px] text-ivory-400/80 font-light">
                 {{ $isGerman 
                     ? 'Alle Preise inkl. MwSt. • Zollfreier Versand innerhalb Deutschlands und der EU.' 
                     : 'All prices include VAT • Duty-free dispatch within Germany and the EU.' }}

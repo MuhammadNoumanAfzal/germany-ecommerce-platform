@@ -1298,85 +1298,113 @@
                         <i data-lucide="badge-check" class="w-4 h-4 text-[#C5A16B]"></i>
                         <span>Verifizierte Käufer • DIN EN ISO Prüfberichte</span>
                     </div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">Kundenstimmen &amp; Atelier-Erfahrungen</h2>
-                    <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">Echte Rückmeldungen europäischer Patrone über Haptik, Verarbeitung und DHL Express Lieferung.</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-normal text-stone-900 dark:text-white tracking-tight">
+                        {{ $isGerman ? 'Kundenstimmen & Atelier-Erfahrungen' : 'Verified Patron Reviews' }}
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+                        {{ $isGerman 
+                            ? 'Echte Rückmeldungen europäischer Patrone über Haptik, Verarbeitung und DHL Express Lieferung.' 
+                            : 'Authentic impressions from European patrons on leather quality, craftsmanship, and DHL Express delivery.' }}
+                    </p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                    <span class="text-xs font-medium text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                        <span>100% Verifizierte Käufe (DACH &amp; EU)</span>
+                        <span>{{ $isGerman ? '100% Verifizierte Käufe (DACH & EU)' : '100% Verified Purchases (EU)' }}</span>
                     </span>
                 </div>
             </div>
 
-            <!-- Review Cards Grid -->
+            <!-- Review Cards Grid (Dynamic EN / DE) -->
             @php
-                $germanReviews = [
+                $patronReviews = $isGerman ? [
                     (object)[
                         'author' => 'Dr. Maximilian von Bernburg',
-                        'city' => 'München (Bogenhausen)',
+                        'city' => 'München',
                         'rating' => 5,
                         'title' => 'Vollnarbenleder von herausragender Haptik & Duft',
                         'comment' => 'Das Leder hat diesen charakteristischen, unverwechselbaren Geruch rein pflanzlicher Grubengerbung. Die personalisierte Heißfolienprägung meiner Initialen ist bis ins Detail randscharf ausgeführt. Lieferung via DHL Express erfolgte bereits am nächsten Vormittag.',
-                        'image' => '/images/products/prod-reversible-belt.jpg',
                         'date' => 'Vor 3 Tagen'
                     ],
                     (object)[
                         'author' => 'Sophie Lindemann',
-                        'city' => 'Hamburg (Rotherbaum)',
+                        'city' => 'Hamburg',
                         'rating' => 5,
                         'title' => 'Luxuriöse Geschenkverpackung & edle Messingbeschläge',
                         'comment' => 'Habe das Meisterstück als Jubiläumsgeschenk bestellt. Die edle Schatulle mit seidiger Auskleidung und Zertifikat übertrifft selbst Pariser Traditionshäuser. Kantenversiegelung und Sattlernaht sind makellos verarbeitet.',
-                        'image' => '/images/products/prod-bifold-wallet.jpg',
                         'date' => 'Vor 1 Woche'
                     ],
                     (object)[
                         'author' => 'Alexander Weber',
-                        'city' => 'Frankfurt am Main (Westend)',
+                        'city' => 'Frankfurt am Main',
                         'rating' => 5,
-                        'title' => 'Höchster deutscher Qualitätsstandard & Klarna-Kauf',
-                        'comment' => 'Habe mit Klarna auf Rechnung bestellt. Das Vollnarbenleder ist griffig, robust und entwickelt bereits nach kurzer Zeit eine faszinierende Patina. Ein echter Begleiter für das Berufsleben.',
-                        'image' => '/images/products/prod-key-fob.jpg',
+                        'title' => 'Höchster deutscher Qualitätsstandard & schnelle Lieferung',
+                        'comment' => 'Das Vollnarbenleder ist griffig, robust und entwickelt bereits nach kurzer Zeit eine faszinierende Patina. Ein echter Begleiter für das Berufsleben.',
                         'date' => 'Vor 2 Wochen'
+                    ]
+                ] : [
+                    (object)[
+                        'author' => 'Dr. Maximilian von Bernburg',
+                        'city' => 'Munich, Germany',
+                        'rating' => 5,
+                        'title' => 'Exceptional full-grain feel & natural aroma',
+                        'comment' => 'The leather carries that unmistakable aroma of true vegetable tanning. My personalized hot-foil monogram is razor-sharp down to the millimeter. DHL Express delivered it the very next morning.',
+                        'date' => '3 days ago'
+                    ],
+                    (object)[
+                        'author' => 'Sophie Lindemann',
+                        'city' => 'Hamburg, Germany',
+                        'rating' => 5,
+                        'title' => 'Luxury presentation box & solid brass hardware',
+                        'comment' => 'Ordered this piece as an anniversary gift. The velvet-lined presentation box and certificate rival Parisian heritage houses. Every edge burnish and saddle stitch is flawless.',
+                        'date' => '1 week ago'
+                    ],
+                    (object)[
+                        'author' => 'Alexander Weber',
+                        'city' => 'Frankfurt, Germany',
+                        'rating' => 5,
+                        'title' => 'Unmatched German precision & fast EU dispatch',
+                        'comment' => 'Substantial, supple full-grain hide that already began developing a rich personal patina within weeks. A true heirloom companion for daily travel and business.',
+                        'date' => '2 weeks ago'
                     ]
                 ];
             @endphp
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                @foreach($germanReviews as $rev)
-                    <div class="rounded-2xl p-6 bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 shadow-md flex flex-col justify-between space-y-4">
+                @foreach($patronReviews as $rev)
+                    <div class="rounded-2xl p-6 bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between space-y-5">
                         <div class="space-y-3">
                             <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-1 text-[#C5A16B]">
+                                <div class="flex items-center gap-0.5 text-[#C5A16B]">
                                     @for($s = 0; $s < $rev->rating; $s++)
                                         <i data-lucide="star" class="w-3.5 h-3.5 fill-[#C5A16B]"></i>
                                     @endfor
                                 </div>
-                                <span class="text-[11px] font-mono text-stone-400">{{ $rev->date }}</span>
+                                <span class="text-[11px] text-stone-400">{{ $rev->date }}</span>
                             </div>
 
-                            <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base">
-                                „{{ $rev->title }}“
+                            <h4 class="font-serif font-semibold text-stone-900 dark:text-white text-base leading-snug">
+                                “{{ $rev->title }}”
                             </h4>
 
-                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
                                 {{ $rev->comment }}
                             </p>
                         </div>
 
                         <div class="pt-4 border-t border-stone-100 dark:border-white/10 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-full bg-[#180205] text-[#C5A16B] border border-[#C5A16B]/40 flex items-center justify-center font-mono font-bold text-xs shadow-xs">
-                                    {{ strtoupper(substr($rev->author, 4, 1)) }}
+                                <div class="w-8 h-8 rounded-full bg-[#180205] text-[#E5C287] border border-[#C5A16B]/40 flex items-center justify-center font-semibold text-xs">
+                                    {{ strtoupper(substr($rev->author, 0, 1)) }}
                                 </div>
                                 <div>
-                                    <span class="text-xs font-bold text-stone-900 dark:text-white block">{{ $rev->author }}</span>
-                                    <span class="text-[10px] text-stone-500 dark:text-stone-400 font-mono">{{ $rev->city }}</span>
+                                    <span class="text-xs font-semibold text-stone-900 dark:text-white block">{{ $rev->author }}</span>
+                                    <span class="text-[11px] text-stone-500 dark:text-stone-400">{{ $rev->city }}</span>
                                 </div>
                             </div>
-                            <span class="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                                 <i data-lucide="check" class="w-3 h-3"></i>
-                                <span>Verifizierter Kauf</span>
+                                <span>{{ $isGerman ? 'Verifiziert' : 'Verified' }}</span>
                             </span>
                         </div>
                     </div>
@@ -1384,22 +1412,31 @@
             </div>
         </div>
 
-        <!-- Related Products Section -->
-        @if(!empty($relatedProducts) && count($relatedProducts) > 0)
+        <!-- Explore More / Recommended Products Section (Always Populated) -->
+        @php
+            $displayRelated = (!empty($relatedProducts) && count($relatedProducts) > 0)
+                ? $relatedProducts
+                : \App\Models\Product::where('id', '!=', $product['id'])->inRandomOrder()->take(4)->get();
+        @endphp
+        @if($displayRelated->count() > 0)
             <div class="mt-16 pt-12 border-t border-stone-200 dark:border-white/10">
-                <div class="flex items-center justify-between mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <span class="text-xs uppercase tracking-widest text-[#C5A16B] font-mono font-bold">Ergänzende Meisterstücke</span>
-                        <h2 class="font-serif text-2xl font-bold text-stone-900 dark:text-white mt-1">Passend zu Ihrem Ensemble</h2>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#947137] dark:text-[#E5C287] font-semibold block mb-1">
+                            {{ $isGerman ? 'Für Sie Kuratiert' : 'Curated For You' }}
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-normal text-stone-900 dark:text-white tracking-tight">
+                            {{ $isGerman ? 'Weitere Meisterstücke Entdecken' : 'Explore More Creations' }}
+                        </h2>
                     </div>
-                    <a href="{{ route('category', $product['category']) }}" class="text-xs uppercase tracking-wider text-stone-500 dark:text-stone-400 hover:text-[#C5A16B] font-mono font-semibold transition-colors flex items-center gap-1">
-                        <span>Alle {{ $product['category_name'] }}</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    <a href="{{ route('shop') }}" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-stone-900 dark:text-[#E5C287] hover:text-[#947137] transition-colors">
+                        <span>{{ $isGerman ? 'Alle Kollektionen' : 'Explore All Collections' }}</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-                    @foreach($relatedProducts as $rel)
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    @foreach($displayRelated as $rel)
                         <x-user.components.product-card :product="$rel" />
                     @endforeach
                 </div>

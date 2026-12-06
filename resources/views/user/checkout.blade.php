@@ -1,7 +1,12 @@
 @extends('user.layouts.app')
 
-@section('title', 'Sicherer Checkout & Meisterprüfung | Maison MEHAAJ Deutschland')
-@section('meta_description', 'Schließen Sie Ihre Bestellung bei Maison MEHAAJ sicher ab. Handgefertigte Feintäschnerkunst, kostenloser DHL Express Versand in Deutschland & der EU. Zahlung per Klarna, PayPal, Kreditkarte oder SEPA.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
+@section('title', $isGerman ? 'Sicherer Checkout | Maison MEHAAJ' : 'Secure Checkout | Maison MEHAAJ')
+@section('meta_description', $isGerman ? 'Schließen Sie Ihre Bestellung bei Maison MEHAAJ sicher ab.' : 'Complete your Maison MEHAAJ order securely with complimentary DHL Express delivery across Germany and the EU.')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -10,107 +15,65 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: LUXURY ATELIER MASTHEAD & GERMAN STEPPER
+         SECTION 1: BRAND-NEW MODERN EDITORIAL CHECKOUT HERO & STEPPER (EN / DE)
          ========================================================================= -->
-    <header class="relative bg-gradient-to-b from-[#160205] via-[#2A040B] to-[#180205] text-amber-50 py-10 lg:py-14 border-b border-[#C5A16B]/30 overflow-hidden no-print" x-show="!orderPlaced">
-        <!-- Ambient Radial Glows -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
+    <section class="relative overflow-hidden text-white border-b border-[#C5A16B]/25 py-10 sm:py-12 lg:py-14 no-print" style="background: linear-gradient(135deg, #160205 0%, #2B050C 55%, #120104 100%);" x-show="!orderPlaced">
+        <!-- Subtle Atelier Photography Background -->
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" alt="" class="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#140104]/95 via-[#220308]/85 to-[#140104]/90"></div>
+        </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 
-                <!-- Gold Hallmark Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                        Maison MEHAAJ • Atelier Kasse &amp; Meisterabschluss
-                    </span>
-                    <span class="text-amber-200/40 text-[10px]">•</span>
-                    <span class="text-[10px] text-amber-200/90 font-mono flex items-center gap-1">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        <span>256-Bit SSL Verschlüsselt</span>
-                    </span>
+                <!-- Left: Clean Editorial Title Lockup -->
+                <div class="space-y-3 max-w-xl">
+                    <div class="inline-flex items-center gap-3">
+                        <span class="w-8 h-px bg-[#E5C287]"></span>
+                        <span class="text-[11px] uppercase tracking-[0.26em] text-[#E5C287] font-medium">
+                            {{ $isGerman ? 'Maison MEHAAJ • Sicherer Checkout' : 'Maison MEHAAJ • Secure Checkout' }}
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-white tracking-tight leading-[1.1]">
+                        {{ $isGerman ? 'Bestellung' : 'Complete Your' }}
+                        <span class="italic font-light text-[#E5C287]">{{ $isGerman ? 'abschließen' : 'Order' }}</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-white/75 font-light leading-relaxed">
+                        {{ $isGerman 
+                            ? '100% zertifiziertes Vollnarbenleder mit kostenlosem DHL Express Versand & 256-Bit SSL-Schutz.' 
+                            : '100% certified full-grain European leather with complimentary DHL Express & 256-bit SSL security.' }}
+                    </p>
                 </div>
 
-                <!-- Editorial Headline -->
-                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF7F2] tracking-tight leading-tight">
-                    Bestellung <span class="font-serif italic font-normal text-[#E5C287]">abschließen</span>
-                </h1>
-
-                <!-- Subtitle -->
-                <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-xl mx-auto">
-                    Ausschließlich zertifiziertes Vollnarbenleder höchster Güte. Klimaneutraler DHL Express Versand mit persönlicher Sendungsverfolgung.
-                </p>
-
-                <!-- German Legal & Trust Pillars -->
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] font-mono text-[#EBD9B4]">
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DHL Express: 1–2 Werktage</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>30 Tage Rückgaberecht</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="scale" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>§ 312j BGB Konform</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DSGVO Datenschutz</span>
-                    </span>
+                <!-- Right: Sleek 3-Step Luxury Checkout Stepper -->
+                <div class="w-full lg:w-auto lg:min-w-[420px] p-4 rounded-2xl bg-black/35 backdrop-blur-md border border-white/10">
+                    <div class="flex items-center justify-between text-xs font-medium">
+                        <!-- Step 1: Completed -->
+                        <a href="{{ route('cart') }}" class="flex items-center gap-2 text-white/75 hover:text-white transition-colors">
+                            <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span class="hidden sm:inline">{{ $isGerman ? 'Warenkorb' : 'Bag' }}</span>
+                        </a>
+                        <div class="flex-1 h-px mx-3 bg-[#E5C287]/60"></div>
+                        <!-- Step 2: Active -->
+                        <div class="flex items-center gap-2 text-white">
+                            <span class="w-7 h-7 rounded-full bg-[#E5C287] text-[#180205] font-bold flex items-center justify-center text-xs shadow-sm">2</span>
+                            <span>{{ $isGerman ? 'Kasse & Zahlung' : 'Checkout' }}</span>
+                        </div>
+                        <div class="flex-1 h-px mx-3 bg-white/15"></div>
+                        <!-- Step 3 -->
+                        <div class="flex items-center gap-2 text-white/45">
+                            <span class="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-xs">3</span>
+                            <span class="hidden sm:inline">{{ $isGerman ? 'Bestätigung' : 'Confirm' }}</span>
+                        </div>
+                    </div>
                 </div>
 
             </div>
-
-            <!-- Integrated Luxury Stepper -->
-            <div class="mt-8 max-w-xl mx-auto pt-6 border-t border-[#C5A16B]/20">
-                <div class="flex items-center justify-between text-xs font-mono font-semibold">
-                    
-                    <!-- Step 1: Warenkorb -->
-                    <a href="{{ route('cart') }}" class="flex items-center gap-2 text-stone-300 hover:text-white transition-colors group">
-                        <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-[10px] font-bold group-hover:bg-emerald-500/30 transition-all">
-                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                        </span>
-                        <span class="hidden sm:inline">1. Warenkorb</span>
-                    </a>
-
-                    <!-- Connector Line -->
-                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-[#C5A16B]" style="width: 100%"></div>
-                    </div>
-
-                    <!-- Step 2: Kasse & Zahlung (Active) -->
-                    <div class="flex items-center gap-2 text-[#E5C287]">
-                        <span class="w-7 h-7 rounded-full bg-[#C5A16B] text-[#1E0205] font-bold flex items-center justify-center text-xs shadow-md shadow-[#C5A16B]/30 ring-2 ring-[#FAF7F2]/40">
-                            <span>2</span>
-                        </span>
-                        <span class="font-serif font-bold text-white tracking-wide">2. Kasse &amp; Zahlung</span>
-                    </div>
-
-                    <!-- Connector Line -->
-                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-[#C5A16B]" :style="orderPlaced ? 'width: 100%' : 'width: 0%'"></div>
-                    </div>
-
-                    <!-- Step 3: Bestätigung -->
-                    <div class="flex items-center gap-2 text-stone-400">
-                        <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-stone-400 flex items-center justify-center text-xs font-mono">
-                            <span>3</span>
-                        </span>
-                        <span class="hidden sm:inline">3. Bestätigung</span>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </header>
+    </section>
 
 
     <!-- =========================================================================
@@ -476,10 +439,10 @@
                                 </span>
                                 <div>
                                     <h2 class="font-serif text-base font-bold text-white tracking-wide">
-                                        Liefer- &amp; Rechnungsadresse
+                                        {{ $isGerman ? 'Liefer- & Rechnungsadresse' : 'Shipping & Billing Address' }}
                                     </h2>
                                     <p class="text-[11px] text-stone-300 font-light">
-                                        Versandkostenfrei via DHL Express Deutschland &amp; EU
+                                        {{ $isGerman ? 'Versandkostenfrei via DHL Express Deutschland & EU' : 'Complimentary DHL Express across Germany & EU' }}
                                     </p>
                                 </div>
                             </div>
@@ -489,11 +452,11 @@
                         <!-- Card Body Fields -->
                         <div class="p-6 sm:p-7 space-y-5">
                             
-                            <!-- Land / Region -->
+                            <!-- Country / Region -->
                             <div>
-                                <label for="checkout-country" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
-                                    <span>Land / Region <span class="text-[#8A1A28]">*</span></span>
-                                    <span class="text-[10px] text-emerald-700 font-normal">Kostenloser DHL Express Versand</span>
+                                <label for="checkout-country" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                    <span>{{ $isGerman ? 'Land / Region' : 'Country / Region' }} <span class="text-[#8A1A28]">*</span></span>
+                                    <span class="text-[10px] text-emerald-700 font-medium">{{ $isGerman ? 'Kostenloser DHL Express Versand' : 'Free DHL Express Delivery' }}</span>
                                 </label>
                                 <div class="relative">
                                     <select 
@@ -503,7 +466,7 @@
                                         class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium appearance-none cursor-pointer pr-10"
                                     >
                                         @foreach($europeanCountries ?? ['Deutschland', 'Österreich', 'Schweiz'] as $c)
-                                            <option value="{{ $c }}">{{ $c }} (Kostenloser DHL Express)</option>
+                                            <option value="{{ $c }}">{{ $c }} ({{ $isGerman ? 'Kostenloser DHL Express' : 'Free DHL Express' }})</option>
                                         @endforeach
                                     </select>
                                     <div class="absolute inset-y-0 right-0 flex items-center px-3.5 pointer-events-none text-stone-500">
@@ -512,57 +475,57 @@
                                 </div>
                             </div>
 
-                            <!-- Name Fields (Vorname & Nachname) -->
+                            <!-- Name Fields -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="checkout-first-name" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
-                                        Vorname <span class="text-[#8A1A28]">*</span>
+                                    <label for="checkout-first-name" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        {{ $isGerman ? 'Vorname' : 'First Name' }} <span class="text-[#8A1A28]">*</span>
                                     </label>
                                     <input 
                                         id="checkout-first-name"
                                         type="text" 
                                         x-model="firstName" 
                                         required 
-                                        placeholder="z.B. Maximilian" 
+                                        placeholder="{{ $isGerman ? 'z.B. Maximilian' : 'e.g. Maximilian' }}" 
                                         class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                     >
                                 </div>
                                 <div>
-                                    <label for="checkout-last-name" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
-                                        Nachname <span class="text-[#8A1A28]">*</span>
+                                    <label for="checkout-last-name" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        {{ $isGerman ? 'Nachname' : 'Last Name' }} <span class="text-[#8A1A28]">*</span>
                                     </label>
                                     <input 
                                         id="checkout-last-name"
                                         type="text" 
                                         x-model="lastName" 
                                         required 
-                                        placeholder="z.B. von Weber" 
+                                        placeholder="{{ $isGerman ? 'z.B. von Weber' : 'e.g. von Weber' }}" 
                                         class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                     >
                                 </div>
                             </div>
 
-                            <!-- Straße und Hausnummer -->
+                            <!-- Street Address -->
                             <div>
-                                <label for="checkout-address" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
-                                    <span>Straße und Hausnummer <span class="text-[#8A1A28]">*</span></span>
-                                    <span class="text-[10px] text-stone-400 font-normal">Packstationen möglich</span>
+                                <label for="checkout-address" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
+                                    <span>{{ $isGerman ? 'Straße und Hausnummer' : 'Street Address & House Number' }} <span class="text-[#8A1A28]">*</span></span>
+                                    <span class="text-[10px] text-stone-400 font-normal">{{ $isGerman ? 'Packstationen möglich' : 'Packstation supported' }}</span>
                                 </label>
                                 <input 
                                     id="checkout-address"
                                     type="text" 
                                     x-model="address" 
                                     required 
-                                    placeholder="z.B. Maximilianstraße 35" 
+                                    placeholder="{{ $isGerman ? 'z.B. Maximilianstraße 35' : 'e.g. Maximilianstraße 35' }}" 
                                     class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                 >
                             </div>
 
-                            <!-- PLZ & Ort -->
+                            <!-- Postal Code & City -->
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
                                 <div class="sm:col-span-4">
-                                    <label for="checkout-postal-code" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
-                                        Postleitzahl <span class="text-[#8A1A28]">*</span>
+                                    <label for="checkout-postal-code" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        {{ $isGerman ? 'Postleitzahl' : 'Postal Code' }} <span class="text-[#8A1A28]">*</span>
                                     </label>
                                     <input 
                                         id="checkout-postal-code"
@@ -570,19 +533,19 @@
                                         x-model="postalCode" 
                                         required 
                                         placeholder="80539" 
-                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-mono font-medium placeholder-stone-400"
+                                        class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                     >
                                 </div>
                                 <div class="sm:col-span-8">
-                                    <label for="checkout-city" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
-                                        Ort / Stadt <span class="text-[#8A1A28]">*</span>
+                                    <label for="checkout-city" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        {{ $isGerman ? 'Ort / Stadt' : 'City' }} <span class="text-[#8A1A28]">*</span>
                                     </label>
                                     <input 
                                         id="checkout-city"
                                         type="text" 
                                         x-model="city" 
                                         required 
-                                        placeholder="z.B. München" 
+                                        placeholder="{{ $isGerman ? 'z.B. München' : 'e.g. Munich' }}" 
                                         list="german-cities-list"
                                         class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                     >
@@ -594,21 +557,21 @@
                                 </div>
                             </div>
 
-                            <!-- E-Mail & Telefon -->
+                            <!-- Email & Phone -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="checkout-email" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
-                                        E-Mail-Adresse <span class="text-[#8A1A28]">*</span>
+                                    <label for="checkout-email" class="block text-[11px] uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                                        {{ $isGerman ? 'E-Mail-Adresse' : 'Email Address' }} <span class="text-[#8A1A28]">*</span>
                                     </label>
                                     <input 
                                         id="checkout-email"
                                         type="email" 
                                         x-model="email" 
                                         required 
-                                        placeholder="fuer.dhl.tracking@beispiel.de" 
+                                        placeholder="tracking@example.de" 
                                         class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-300 focus:bg-white focus:border-[#C5A16B] focus:ring-2 focus:ring-[#C5A16B]/20 text-xs sm:text-sm text-stone-900 transition-all font-medium placeholder-stone-400"
                                     >
-                                    <span class="text-[10px] text-stone-500 mt-1 block">Für DHL Express Tracking &amp; Bestellbeleg</span>
+                                    <span class="text-[10px] text-stone-500 mt-1 block">{{ $isGerman ? 'Für DHL Express Tracking & Bestellbeleg' : 'For DHL Express tracking & order receipt' }}</span>
                                 </div>
                                 <div>
                                     <label for="checkout-phone" class="block text-[11px] font-mono uppercase tracking-wider text-stone-700 font-semibold mb-1.5 flex items-center justify-between">
@@ -659,7 +622,7 @@
                                 <div>
                                     <div class="flex items-center gap-2">
                                         <h2 class="font-serif text-base font-bold text-white tracking-wide">
-                                            Art of Gifting — Luxusverpackung &amp; Kalligrafie
+                                            {{ $isGerman ? 'Art of Gifting — Luxusverpackung & Kalligrafie' : 'Art of Gifting — Luxury Packaging & Calligraphy' }}
                                         </h2>
                                         <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold border border-amber-500/30">
                                             Optional
@@ -750,7 +713,7 @@
                                 </span>
                                 <div>
                                     <h2 class="font-serif text-base font-bold text-white tracking-wide">
-                                        Zahlungsart wählen
+                                        {{ $isGerman ? 'Zahlungsart wählen' : 'Select Payment Method' }}
                                     </h2>
                                     <p class="text-[11px] text-stone-300 font-light">
                                         Zertifizierte deutsche &amp; europäische Zahlungsanbieter
@@ -983,7 +946,7 @@
                                 <template x-if="!isSubmitting">
                                     <span class="flex items-center gap-2.5">
                                         <i data-lucide="lock" class="w-4 h-4 text-[#E5C287]"></i>
-                                        <span>Zahlungspflichtig bestellen</span>
+                                        <span>{{ $isGerman ? 'Zahlungspflichtig bestellen' : 'Place Order Now' }}</span>
                                     </span>
                                 </template>
                             </button>
@@ -1019,7 +982,7 @@
                     <div class="pb-4 border-b border-stone-200 flex items-center justify-between">
                         <div>
                             <h3 class="font-serif text-lg font-bold text-stone-900 tracking-tight">
-                                Ihre Bestellung
+                                {{ $isGerman ? 'Ihre Bestellung' : 'Your Order' }}
                             </h3>
                             <p class="text-[11px] text-stone-500 font-light">
                                 Handgefertigte Meisterstücke

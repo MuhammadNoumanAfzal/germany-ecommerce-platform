@@ -372,26 +372,26 @@
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Breadcrumb Navigation (German Commerce Standard) -->
-        <nav class="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400 mb-6 uppercase tracking-widest font-mono">
-            <a href="{{ route('home') }}" class="hover:text-[#C5A16B] transition-colors">Startseite</a>
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex items-center gap-2 text-[11px] text-stone-500 dark:text-stone-400 mb-6 uppercase tracking-[0.16em]">
+            <a href="{{ route('home') }}" class="hover:text-[#C5A16B] transition-colors">{{ $isGerman ? 'Startseite' : 'Home' }}</a>
             <span class="text-stone-300 dark:text-white/20">/</span>
-            <a href="{{ route('shop') }}" class="hover:text-[#C5A16B] transition-colors">Kollektionen</a>
+            <a href="{{ route('shop') }}" class="hover:text-[#C5A16B] transition-colors">{{ $isGerman ? 'Kollektionen' : 'Collections' }}</a>
             <span class="text-stone-300 dark:text-white/20">/</span>
             <a href="{{ route('category', $product['category']) }}" class="hover:text-[#C5A16B] transition-colors">{{ $product['category_name'] }}</a>
             <span class="text-stone-300 dark:text-white/20">/</span>
             <span class="text-stone-900 dark:text-white font-semibold truncate">{{ $product['name'] }}</span>
         </nav>
 
-        <!-- Product Presentation Grid: Balanced 6/6 split -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Brand-New Modern Luxury Split Layout (7-Col Gallery / 5-Col Buy Column) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             
-            <!-- Gallery Section (Left 6 Cols) - Sticky & Compact -->
-            <div class="lg:col-span-6 space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <!-- Left 7 Cols: Sticky Editorial Gallery -->
+            <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-24 lg:self-start">
                 
-                <!-- Main Product Photo Viewport (Touch Swipeable on Mobile) -->
+                <!-- Main Product Photo Viewport -->
                 <div 
-                    class="relative aspect-[4/3.8] max-h-[460px] sm:max-h-[500px] w-full rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-[#C5A16B]/30 shadow-xl group select-none cursor-crosshair transition-all"
+                    class="relative aspect-[4/4.1] max-h-[560px] w-full rounded-3xl overflow-hidden bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
                     @mouseenter="isZoomed = true"
                     @mouseleave="isZoomed = false"
                     @mousemove="handleMouseMove($event)"
@@ -403,48 +403,40 @@
                         :src="activeImage" 
                         alt="{{ $product['name'] }} - Maison MEHAAJ" 
                         class="w-full h-full object-cover object-center transition-transform duration-150 ease-out will-change-transform"
-                        :style="isZoomed ? `transform-origin: ${zoomX}% ${zoomY}%; transform: scale(2.2);` : 'transform-origin: center center; transform: scale(1);'"
+                        :style="isZoomed ? `transform-origin: ${zoomX}% ${zoomY}%; transform: scale(2.1);` : 'transform-origin: center center; transform: scale(1);'"
                     >
 
-                    <!-- Product Badge -->
-                    @if(!empty($product['badge']))
-                        <div class="absolute top-4 left-4 z-10 pointer-events-none">
-                            <span class="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold bg-[#1E0205] text-[#C5A16B] border border-[#C5A16B]/40 shadow-lg backdrop-blur-md">
-                                {{ $product['badge'] }}
-                            </span>
-                        </div>
-                    @else
-                        <div class="absolute top-4 left-4 z-10 pointer-events-none">
-                            <span class="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold bg-[#1E0205]/90 text-[#C5A16B] border border-[#C5A16B]/30 shadow-md backdrop-blur-md">
-                                100% Vollnarbenleder
-                            </span>
-                        </div>
-                    @endif
+                    <!-- Minimalist Top-Left Hallmark -->
+                    <div class="absolute top-4 left-4 z-10 pointer-events-none">
+                        <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold bg-[#180205]/85 text-[#E5C287] border border-[#C5A16B]/30 backdrop-blur-md">
+                            {{ !empty($product['badge']) ? $product['badge'] : ($isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather') }}
+                        </span>
+                    </div>
 
-                    <!-- Expand / Fullscreen Lightbox Button -->
+                    <!-- Expand Lightbox Button -->
                     <button 
                         type="button"
                         @click.stop="lightboxOpen = true"
-                        class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 dark:bg-[#1E0308]/90 backdrop-blur-md text-stone-900 dark:text-[#FAF7F2] border border-stone-200 dark:border-white/10 shadow-sm hover:border-[#C5A16B] hover:text-[#C5A16B] transition-all transform hover:scale-110 focus:outline-none"
-                        title="Vollbildansicht"
-                        aria-label="Vollbildansicht öffnen"
+                        class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-white/90 dark:bg-[#1E0308]/90 backdrop-blur-md text-stone-800 dark:text-[#FAF7F2] border border-stone-200/80 dark:border-white/10 shadow-sm hover:border-[#C5A16B] hover:text-[#C5A16B] transition-all focus:outline-none cursor-pointer"
+                        title="{{ $isGerman ? 'Vollbildansicht' : 'Fullscreen View' }}"
+                        aria-label="{{ $isGerman ? 'Vollbildansicht öffnen' : 'Open fullscreen view' }}"
                     >
                         <i data-lucide="maximize-2" class="w-4 h-4"></i>
                     </button>
 
-                    <!-- Interactive Zoom Guide Indicator Pill -->
-                    <div class="absolute bottom-4 right-4 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-900/80 dark:bg-black/80 backdrop-blur-md border border-white/15 text-white text-[11px] font-mono tracking-wide shadow-md">
-                        <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span x-text="isZoomed ? 'Lupenansicht (2.2x)' : 'Hover: Narbenbild vergrößern'"></span>
+                    <!-- Subtle Zoom Indicator -->
+                    <div class="absolute bottom-4 right-4 z-10 pointer-events-none hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white text-[11px] tracking-wide">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                        <span x-text="isZoomed ? '{{ $isGerman ? 'Lupenansicht (2.1x)' : 'Zoom Active (2.1x)' }}' : '{{ $isGerman ? 'Hover zum Vergrößern' : 'Hover to Zoom' }}'"></span>
                     </div>
 
-                    <!-- Slide Position Indicator -->
-                    <div class="absolute bottom-4 left-4 z-10 pointer-events-none px-3 py-1 rounded-full bg-white/90 dark:bg-[#1E0308]/90 backdrop-blur-md border border-stone-200 dark:border-white/10 text-stone-900 dark:text-stone-200 text-xs font-mono font-bold tracking-wider shadow-sm">
+                    <!-- Slide Counter -->
+                    <div class="absolute bottom-4 left-4 z-10 pointer-events-none px-3 py-1 rounded-full bg-white/90 dark:bg-[#1E0308]/90 backdrop-blur-md border border-stone-200/80 dark:border-white/10 text-stone-900 dark:text-stone-200 text-xs font-semibold tracking-wider">
                         <span x-text="(activeImageIndex + 1) + ' / ' + gallery.length"></span>
                     </div>
                 </div>
 
-                <!-- Mobile Swiper Pagination Dots -->
+                <!-- Mobile Pagination Dots -->
                 @if(!empty($product['gallery']) && count($product['gallery']) > 1)
                     <div class="flex sm:hidden items-center justify-center gap-1.5 pt-1">
                         @foreach($product['gallery'] as $idx => $img)
@@ -453,7 +445,7 @@
                                 @click="setActiveImage('{{ $img }}', {{ $idx }})"
                                 class="h-1.5 rounded-full transition-all duration-300"
                                 :class="activeImageIndex === {{ $idx }} ? 'w-6 bg-[#C5A16B]' : 'w-1.5 bg-stone-300 dark:bg-white/20'"
-                                aria-label="Gehe zu Bild {{ $idx + 1 }}"
+                                aria-label="Image {{ $idx + 1 }}"
                             ></button>
                         @endforeach
                     </div>
@@ -466,180 +458,153 @@
                             <button 
                                 type="button" 
                                 @click="setActiveImage('{{ $img }}', {{ $idx }})" 
-                                class="relative w-20 sm:w-22 h-20 sm:h-22 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all duration-200 focus:outline-none group/thumb bg-white dark:bg-[#1E0308]"
-                                :class="activeImage === '{{ $img }}' ? 'border-[#C5A16B] shadow-md ring-2 ring-[#C5A16B]/30 scale-[1.03]' : 'border-stone-200 dark:border-white/10 opacity-70 hover:opacity-100 hover:border-[#C5A16B]/50'"
+                                class="relative w-20 h-20 rounded-2xl overflow-hidden border-2 flex-shrink-0 transition-all duration-200 focus:outline-none group/thumb bg-white dark:bg-[#1E0308] cursor-pointer"
+                                :class="activeImage === '{{ $img }}' ? 'border-[#C5A16B] shadow-md ring-2 ring-[#C5A16B]/25' : 'border-stone-200 dark:border-white/10 opacity-70 hover:opacity-100'"
                             >
-                                <img src="{{ $img }}" alt="{{ $product['name'] }} Ansicht {{ $idx + 1 }}" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                <img src="{{ $img }}" alt="{{ $product['name'] }} {{ $idx + 1 }}" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
                             </button>
                         @endforeach
                     </div>
                 @endif
 
-                <!-- German DIN Assurance Quick Strip beneath gallery -->
-                <div class="hidden sm:grid grid-cols-2 gap-2 pt-2">
-                    <div class="p-2.5 rounded-xl bg-white/70 dark:bg-[#1E0308]/70 border border-stone-200/80 dark:border-white/10 flex items-center gap-2 text-[11px] text-stone-600 dark:text-stone-300">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-[#C5A16B] shrink-0"></i>
-                        <span>100% DIN EN ISO 14931 zertifiziert</span>
+                <!-- Clean 3-Column Assurance Strip Beneath Gallery -->
+                <div class="hidden sm:grid grid-cols-3 gap-3 pt-1">
+                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
+                        <i data-lucide="award" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
+                        <span>{{ $isGerman ? 'DIN EN ISO 14931' : 'Full-Grain Certified' }}</span>
                     </div>
-                    <div class="p-2.5 rounded-xl bg-white/70 dark:bg-[#1E0308]/70 border border-stone-200/80 dark:border-white/10 flex items-center gap-2 text-[11px] text-stone-600 dark:text-stone-300">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#C5A16B] shrink-0"></i>
-                        <span>DHL Express: 1–2 Werktage (DE &amp; AT)</span>
+                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
+                        <i data-lucide="truck" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
+                        <span>{{ $isGerman ? 'DHL Express 1–2 Tage' : 'DHL Express 1–2 Days' }}</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
+                        <span>{{ $isGerman ? '30 Tage Rückgabe' : '30-Day EU Returns' }}</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Product Action Details (Right 6 Cols) -->
-            <div class="lg:col-span-6 space-y-6">
+            <!-- Right 5 Cols: Clean Modern Flagship Buy Column -->
+            <div class="lg:col-span-5 space-y-5">
                 
-                <!-- Category & SKU Header -->
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs uppercase tracking-widest text-[#C5A16B] font-mono font-bold flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C5A16B]"></span>
-                            <span>{{ $product['category_name'] }} • HAUTE MAROQUINERIE</span>
+                <!-- Category Eyebrow + SKU -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#947137] dark:text-[#E5C287] font-semibold">
+                            {{ $product['category_name'] }}
                         </span>
-                        <span class="text-[11px] font-mono text-stone-500 dark:text-stone-400 uppercase tracking-wider bg-stone-100 dark:bg-[#1E0308] px-2 py-0.5 rounded border border-stone-200 dark:border-white/10">
-                            ART.-NR.: {{ $product['sku'] ?? ('MH-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT)) }}
+                        <span class="text-[11px] text-stone-400 dark:text-stone-500 uppercase tracking-wider">
+                            {{ $product['sku'] ?? ('MH-' . str_pad($product['id'], 4, '0', STR_PAD_LEFT)) }}
                         </span>
                     </div>
 
-                    <!-- Product Name -->
-                    <h1 class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-stone-900 dark:text-white leading-tight">
+                    <!-- Product Title -->
+                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-stone-900 dark:text-white leading-[1.12] tracking-tight">
                         {{ $product['name'] }}
                     </h1>
-                </div>
 
-                <!-- Rating, Client Reviews & Stock Status -->
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                    <div class="flex items-center gap-1.5 text-[#C5A16B]">
-                        @for($i = 0; $i < 5; $i++)
-                            <i data-lucide="star" class="w-4 h-4 {{ $i < round($ratingVal) ? 'fill-[#C5A16B] text-[#C5A16B]' : 'text-stone-300 dark:text-stone-600' }}"></i>
-                        @endfor
-                        <span class="text-xs font-mono font-bold text-stone-900 dark:text-stone-200 ml-1">{{ number_format($ratingVal, 1) }}</span>
+                    <!-- Rating + Stock Status Inline -->
+                    <div class="flex flex-wrap items-center gap-3 pt-0.5 text-xs">
+                        <div class="flex items-center gap-1 text-[#C5A16B]">
+                            @for($i = 0; $i < 5; $i++)
+                                <i data-lucide="star" class="w-3.5 h-3.5 {{ $i < round($ratingVal) ? 'fill-[#C5A16B] text-[#C5A16B]' : 'text-stone-300 dark:text-stone-600' }}"></i>
+                            @endfor
+                            <span class="font-semibold text-stone-900 dark:text-stone-200 ml-1">{{ number_format($ratingVal, 1) }}</span>
+                        </div>
+                        <a href="#patron-reviews" class="text-stone-500 dark:text-stone-400 hover:text-[#C5A16B] underline underline-offset-2 transition-colors">
+                            {{ $reviewsCount }} {{ $isGerman ? 'Bewertungen' : 'Reviews' }}
+                        </a>
+                        <span class="text-stone-300 dark:text-white/20">|</span>
+                        @if($isOutOfStock)
+                            <span class="inline-flex items-center gap-1.5 font-medium text-rose-700 dark:text-rose-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                                {{ $isGerman ? 'Zurzeit vergriffen' : 'Out of Stock' }}
+                            </span>
+                        @elseif($isOnDemand)
+                            <span class="inline-flex items-center gap-1.5 font-medium text-amber-800 dark:text-amber-300">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                {{ $isGerman ? 'Atelier-Einzelanfertigung' : 'Made to Order' }}
+                            </span>
+                        @else
+                            <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                {{ $isGerman ? 'Auf Lager (1–2 Werktage)' : 'In Stock — Ships in 1–2 Days' }}
+                            </span>
+                        @endif
                     </div>
-                    <span class="text-stone-300 dark:text-white/20">•</span>
-                    <a href="#patron-reviews" class="text-xs text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] underline underline-offset-2 transition-colors">
-                        ({{ $reviewsCount }} verifizierte Kundenstimmen)
-                    </a>
-                    <span class="text-stone-300 dark:text-white/20">•</span>
-                    
-                    <!-- German Legal Availability Status -->
-                    @if($isOutOfStock)
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 rounded-full border border-rose-300 dark:border-rose-800">
-                            <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-                            Zurzeit vergriffen – Atelier-Nachproduktion läuft
-                        </span>
-                    @elseif($isOnDemand)
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 rounded-full border border-amber-300 dark:border-amber-800">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
-                            Atelier-Einzelanfertigung ({{ $product['lead_time'] ?? '7–10 Werktage' }})
-                        </span>
-                    @else
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                            Auf Lager – Sofort lieferbar (1–2 Werktage)
-                        </span>
-                    @endif
                 </div>
 
-                <!-- Price Card with German PAngV Legal Compliance -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1A0307] border border-stone-200 dark:border-[#C5A16B]/30 shadow-md">
+                <!-- Modern Borderless Editorial Price Block -->
+                <div class="py-4 border-y border-stone-200 dark:border-white/10 space-y-1.5">
                     <div class="flex items-baseline flex-wrap gap-3">
-                        <span class="font-serif text-3xl sm:text-4xl font-bold text-[#1E0205] dark:text-white" x-text="$store.cart ? $store.cart.formatPrice(currentProductPrice) : '{{ number_format($product['price'], 2, ',', '.') }} €'">
+                        <span class="font-serif text-3xl sm:text-[34px] font-semibold text-stone-950 dark:text-white tracking-tight" x-text="$store.cart ? $store.cart.formatPrice(currentProductPrice) : '{{ number_format($product['price'], 2, ',', '.') }} €'">
                             {{ number_format($product['price'], 2, ',', '.') }} €
                         </span>
                         @if(!empty($product['original_price']) && $product['original_price'] > $product['price'])
-                            <span class="text-base text-stone-400 line-through font-mono">
+                            <span class="text-base text-stone-400 line-through">
                                 {{ number_format($product['original_price'], 2, ',', '.') }} €
                             </span>
                             @php
                                 $savings = $product['original_price'] - $product['price'];
                                 $pct = round(($savings / $product['original_price']) * 100);
                             @endphp
-                            <span class="text-xs px-2.5 py-1 bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158] rounded-full font-bold font-mono uppercase tracking-wider">
-                                Ersparnis {{ number_format($savings, 2, ',', '.') }} € ({{ $pct }}% Rabatt)
+                            <span class="text-[11px] px-2.5 py-0.5 bg-[#180205] text-[#E5C287] rounded-full font-semibold uppercase tracking-wider">
+                                {{ $isGerman ? "-{$pct}% Rabatt" : "Save {$pct}%" }}
                             </span>
                         @endif
                     </div>
-
-                    <!-- Mandatory German E-Commerce Pricing Notice (PAngV) -->
-                    <div class="mt-2.5 pt-2.5 border-t border-stone-100 dark:border-white/10 flex flex-col gap-1 text-[11.5px] font-mono text-stone-600 dark:text-stone-400">
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                            <span>Inklusive 19% gesetzlicher Mehrwertsteuer (MwSt.)</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span><strong>Kostenfreier DHL Expressversand</strong> nach Deutschland, Österreich &amp; EU</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>Zollfrei &amp; gebührenfrei innerhalb der Europäischen Union • 30 Tage Rückgaberecht</span>
-                        </div>
-                    </div>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">
+                        {{ $isGerman 
+                            ? 'Inkl. 19% MwSt. • Kostenfreier, zollfreier DHL Expressversand (DE & EU)' 
+                            : 'Incl. 19% VAT • Complimentary duty-free DHL Express across Germany & EU' }}
+                    </p>
                 </div>
 
                 <!-- Short Narrative Summary -->
-                <div class="text-sm text-stone-700 dark:text-stone-300 leading-relaxed font-light prose prose-sm dark:prose-invert max-w-none">
+                <div class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal max-w-none">
                     {!! $product['short_description'] !!}
                 </div>
 
-                <!-- VARIATION 1: Belt Size Selector (Metric cm & Inches according to DIN Norm) -->
+                <!-- VARIATION 1: Belt Size Selector -->
                 @if($isBelt)
-                    <div class="pt-3 border-t border-stone-200 dark:border-white/10">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <label class="text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white font-mono">
-                                Gürtelgröße (Bundweite): <span class="text-[#C5A16B] font-bold" x-text="selectedSize + ' cm'"></span>
+                    <div class="pt-2 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white">
+                                {{ $isGerman ? 'Gürtelgröße' : 'Belt Size' }}: <span class="text-[#947137] dark:text-[#E5C287]" x-text="selectedSize + ' cm'"></span>
                             </label>
                             <button 
                                 type="button" 
                                 @click="sizeGuideOpen = true"
-                                class="inline-flex items-center gap-1 text-xs text-[#C5A16B] hover:text-[#E5C158] font-semibold underline underline-offset-4 transition-colors"
+                                class="inline-flex items-center gap-1 text-xs text-[#947137] dark:text-[#E5C287] hover:underline font-medium cursor-pointer"
                             >
                                 <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
-                                <span>DIN-Größentabelle</span>
+                                <span>{{ $isGerman ? 'Größentabelle' : 'Size Guide' }}</span>
                             </button>
                         </div>
 
-                        <!-- Size Pills Grid -->
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
                             @foreach($beltSizes as $sz)
                                 <button 
                                     type="button" 
                                     @click="selectedSize = '{{ $sz['val'] }}'"
-                                    class="py-2.5 px-2 rounded-xl border text-xs font-semibold tracking-wider transition-all duration-200 focus:outline-none flex flex-col items-center justify-center gap-0.5"
+                                    class="py-2.5 px-2 rounded-xl border text-xs font-semibold transition-all duration-200 focus:outline-none flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                                     :class="selectedSize === '{{ $sz['val'] }}' 
-                                        ? 'bg-[#180205] text-white border-[#C5A16B] shadow-md ring-2 ring-[#C5A16B]/40 scale-[1.02]' 
-                                        : 'bg-white dark:bg-[#1E0308] text-stone-900 dark:text-[#FAF7F2] border-stone-200 dark:border-white/10 hover:border-[#C5A16B] hover:bg-stone-50 dark:hover:bg-white/5'"
+                                        ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm' 
+                                        : 'bg-white dark:bg-[#1E0308] text-stone-900 dark:text-[#FAF7F2] border-stone-200 dark:border-white/10 hover:border-[#C5A16B]'"
                                 >
-                                    <span class="font-bold">{{ $sz['val'] }} cm</span>
-                                    <span class="text-[9px] opacity-75 font-mono uppercase tracking-tight">Bund {{ $sz['waist'] }}</span>
+                                    <span>{{ $sz['val'] }} cm</span>
+                                    <span class="text-[9.5px] opacity-70">{{ $sz['waist'] }}</span>
                                 </button>
                             @endforeach
-                        </div>
-                        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 italic font-sans">
-                            Empfehlung: Gemessen wird vom Dornansatz bis zum mittleren Dornloch. Wählen Sie ca. 5 cm mehr als Ihren gemessenen Bundumfang.
-                        </p>
-                    </div>
-                @else
-                    <!-- Silhouette / Dimension Pill -->
-                    <div class="pt-3 border-t border-stone-200 dark:border-white/10">
-                        <div class="flex items-center justify-between text-xs text-stone-900 dark:text-white mb-1.5 font-mono">
-                            <span class="uppercase tracking-wider font-bold">Atelier-Proportion:</span>
-                            <span class="text-stone-500 dark:text-stone-400">{{ $product['specifications']['Maße'] ?? ($product['specifications']['Dimensions'] ?? 'Klassischer Meisterschnitt') }}</span>
-                        </div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 text-xs text-stone-800 dark:text-stone-200 font-medium">
-                            <i data-lucide="check" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>Standardgröße • DIN-gerechte Passform für europäische Währung &amp; Papiere</span>
                         </div>
                     </div>
                 @endif
 
-                <!-- VARIATION 2: Color / Leather Tone Selection -->
+                <!-- VARIATION 2: Leather Shade Swatches -->
                 @if(!empty($product['colors']))
-                    <div class="pt-3 border-t border-stone-200 dark:border-white/10">
-                        <label class="block text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white mb-2.5 font-mono">
-                            Lederfarbton: <span class="text-[#C5A16B] font-semibold" x-text="selectedColor"></span>
+                    <div class="pt-2 space-y-2.5">
+                        <label class="block text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white">
+                            {{ $isGerman ? 'Lederfarbton' : 'Leather Shade' }}: <span class="text-[#947137] dark:text-[#E5C287] font-medium" x-text="selectedColor"></span>
                         </label>
                         <div class="flex items-center gap-3">
                             @foreach($product['colors'] as $c)
@@ -647,11 +612,11 @@
                                     type="button" 
                                     @click="selectedColor = '{{ $c['name'] }}'"
                                     class="group/swatch relative p-1 rounded-full border-2 transition-all duration-200 focus:outline-none flex items-center justify-center cursor-pointer"
-                                    :class="selectedColor === '{{ $c['name'] }}' ? 'border-[#C5A16B] shadow-md ring-2 ring-[#C5A16B]/40 scale-110' : 'border-transparent hover:border-stone-300 dark:hover:border-white/20'"
+                                    :class="selectedColor === '{{ $c['name'] }}' ? 'border-[#C5A16B] shadow-sm scale-110' : 'border-transparent hover:border-stone-300 dark:hover:border-white/20'"
                                     title="{{ $c['name'] }}"
                                 >
                                     <span 
-                                        class="block w-8 h-8 rounded-full border border-black/25 shadow-inner transition-transform relative flex items-center justify-center" 
+                                        class="block w-8 h-8 rounded-full border border-black/20 shadow-inner relative flex items-center justify-center" 
                                         style="background-color: {{ $c['hex'] }};"
                                     >
                                         <template x-if="selectedColor === '{{ $c['name'] }}'">
@@ -1052,31 +1017,31 @@
                     class="font-mono text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
                     :class="activeTab === 'specifications' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] font-black -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
                 >
-                    Handwerkskunst &amp; Spezifikationen
+                    {{ $isGerman ? 'Handwerkskunst & Spezifikationen' : 'Craftsmanship & Specifications' }}
                 </button>
                 <button 
                     type="button" 
                     @click="activeTab = 'description'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
-                    class="font-mono text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'description' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] font-black -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
+                    class="text-xs sm:text-sm uppercase tracking-[0.14em] pb-3.5 px-3.5 font-semibold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
+                    :class="activeTab === 'description' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
                 >
-                    Die Atelier-Chronik
+                    {{ $isGerman ? 'Die Atelier-Chronik' : 'Atelier Story' }}
                 </button>
                 <button 
                     type="button" 
                     @click="activeTab = 'care'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
-                    class="font-mono text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'care' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] font-black -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
+                    class="text-xs sm:text-sm uppercase tracking-[0.14em] pb-3.5 px-3.5 font-semibold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
+                    :class="activeTab === 'care' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
                 >
-                    Lederpflege &amp; Werterhalt
+                    {{ $isGerman ? 'Lederpflege & Werterhalt' : 'Leather Care Guide' }}
                 </button>
                 <button 
                     type="button" 
                     @click="activeTab = 'shipping'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
-                    class="font-mono text-xs sm:text-sm uppercase tracking-wider pb-3.5 px-3.5 font-bold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
-                    :class="activeTab === 'shipping' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] font-black -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
+                    class="text-xs sm:text-sm uppercase tracking-[0.14em] pb-3.5 px-3.5 font-semibold transition-all relative whitespace-nowrap focus:outline-none cursor-pointer"
+                    :class="activeTab === 'shipping' ? 'text-[#8A1A28] dark:text-[#E5C158] border-b-2 border-[#C5A16B] -mb-[2px]' : 'text-stone-600 dark:text-stone-400 hover:text-[#C5A16B] border-b-2 border-transparent'"
                 >
-                    Versand, DHL Express &amp; Rückgabe
+                    {{ $isGerman ? 'Versand, DHL Express & Rückgabe' : 'Shipping & 30-Day Returns' }}
                 </button>
             </div>
 
@@ -1088,7 +1053,7 @@
                     <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-2xl border border-stone-200 dark:border-white/10 shadow-xs">
                         <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
                             <i data-lucide="award" class="w-5 h-5 text-[#C5A16B]"></i>
-                            <span>Meisterliche Qualitätsmerkmale</span>
+                            <span>{{ $isGerman ? 'Meisterliche Qualitätsmerkmale' : 'Signature Craftsmanship' }}</span>
                         </h3>
                         <ul class="space-y-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
                             @if(!empty($product['features']) && count($product['features']) > 0)
@@ -1122,7 +1087,7 @@
                     <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-2xl border border-stone-200 dark:border-white/10 shadow-xs">
                         <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
                             <i data-lucide="layers" class="w-5 h-5 text-[#C5A16B]"></i>
-                            <span>Technische Spezifikationen (DIN-Norm)</span>
+                            <span>{{ $isGerman ? 'Technische Spezifikationen (DIN-Norm)' : 'Technical Specifications' }}</span>
                         </h3>
                         <dl class="divide-y divide-stone-100 dark:divide-white/10 text-xs sm:text-sm">
                             <div class="py-2.5 flex justify-between gap-4">

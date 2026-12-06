@@ -1,7 +1,12 @@
 @extends('user.layouts.app')
 
-@section('title', 'Warenkorb | Maison MEHAAJ Feintäschnerkunst Deutschland')
-@section('meta_description', 'Ihr persönlicher Warenkorb bei Maison MEHAAJ. Ausgewählte handgefertigte Meisterstücke aus 100% Vollnarbenleder. Kostenloser DHL Express Versand & 30 Tage Rückgaberecht.')
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
+@section('title', $isGerman ? 'Warenkorb | Maison MEHAAJ' : 'Shopping Bag | Maison MEHAAJ')
+@section('meta_description', $isGerman ? 'Ihr persönlicher Warenkorb bei Maison MEHAAJ.' : 'Your personal Maison MEHAAJ shopping bag. Handcrafted full-grain leather creations with complimentary DHL Express delivery.')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -10,133 +15,90 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: EDITORIAL LUXURY MASTHEAD & GERMAN CHECKOUT STEPPER
+         SECTION 1: BRAND-NEW MODERN EDITORIAL CART HERO & STEPPER (EN / DE)
          ========================================================================= -->
-    <header class="relative bg-gradient-to-b from-[#160205] via-[#2A040B] to-[#180205] text-amber-50 py-10 lg:py-14 border-b border-[#C5A16B]/30 overflow-hidden reveal">
-        <!-- Ambient Radial Glows -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
+    <section class="relative overflow-hidden text-white border-b border-[#C5A16B]/25 py-10 sm:py-12 lg:py-14" style="background: linear-gradient(135deg, #160205 0%, #2B050C 55%, #120104 100%);">
+        <!-- Subtle Atelier Photography Background -->
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" alt="" class="w-full h-full object-cover object-center opacity-20 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#140104]/95 via-[#220308]/85 to-[#140104]/90"></div>
+        </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 
-                <!-- Gold Hallmark Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                        Maison MEHAAJ • Feintäschnerkunst • Ihre Auswahl
-                    </span>
-                    <span class="text-amber-200/40 text-[10px]">•</span>
-                    <span class="text-[10px] text-amber-200/90 font-mono flex items-center gap-1">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        <span>Atelier Reservierung Aktiv</span>
-                    </span>
+                <!-- Left: Clean Editorial Title Lockup -->
+                <div class="space-y-3 max-w-xl">
+                    <div class="inline-flex items-center gap-3">
+                        <span class="w-8 h-px bg-[#E5C287]"></span>
+                        <span class="text-[11px] uppercase tracking-[0.26em] text-[#E5C287] font-medium">
+                            {{ $isGerman ? 'Maison MEHAAJ • Ihre Auswahl' : 'Maison MEHAAJ • Your Selection' }}
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-white tracking-tight leading-[1.1]">
+                        {{ $isGerman ? 'Ihr persönlicher' : 'Your Personal' }}
+                        <span class="italic font-light text-[#E5C287]">{{ $isGerman ? 'Warenkorb' : 'Shopping Bag' }}</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-white/75 font-light leading-relaxed">
+                        {{ $isGerman 
+                            ? 'Handgefertigte Meisterstücke aus 100% Vollnarbenleder mit kostenlosem DHL Express Versand.' 
+                            : 'Handcrafted 100% full-grain European leather creations with complimentary DHL Express delivery.' }}
+                    </p>
                 </div>
 
-                <!-- Editorial Headline -->
-                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#FAF7F2] tracking-tight leading-tight">
-                    Ihr persönlicher <span class="font-serif italic font-normal text-[#E5C287]">Warenkorb</span>
-                </h1>
-
-                <!-- Subtitle -->
-                <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-xl mx-auto">
-                    Handgefertigte Meisterstücke aus erlesenem Vollnarbenleder. Klimaneutraler DHL Express Versand mit persönlicher Sendungsverfolgung.
-                </p>
-
-                <!-- German Legal & Trust Pillars -->
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] font-mono text-[#EBD9B4]">
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DHL Express: 1–2 Werktage</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>30 Tage Rückgaberecht</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>100% Vollnarbenleder</span>
-                    </span>
-                    <span class="text-[#C5A16B]/50 hidden sm:inline">◆</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DSGVO Datenschutz</span>
-                    </span>
+                <!-- Right: Sleek 3-Step Luxury Checkout Stepper -->
+                <div class="w-full lg:w-auto lg:min-w-[420px] p-4 rounded-2xl bg-black/35 backdrop-blur-md border border-white/10">
+                    <div class="flex items-center justify-between text-xs font-medium">
+                        <!-- Step 1 -->
+                        <div class="flex items-center gap-2 text-white">
+                            <span class="w-7 h-7 rounded-full bg-[#E5C287] text-[#180205] font-bold flex items-center justify-center text-xs shadow-sm">1</span>
+                            <span>{{ $isGerman ? 'Warenkorb' : 'Bag' }} (<span x-text="$store.cart.count"></span>)</span>
+                        </div>
+                        <div class="flex-1 h-px mx-3 bg-white/15"></div>
+                        <!-- Step 2 -->
+                        <a 
+                            :href="$store.cart.items.length > 0 ? '{{ route('checkout') }}' : '#'" 
+                            class="flex items-center gap-2 text-white/60 hover:text-white transition-colors"
+                            :class="$store.cart.items.length === 0 ? 'pointer-events-none opacity-40' : ''"
+                        >
+                            <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs">2</span>
+                            <span class="hidden sm:inline">{{ $isGerman ? 'Kasse' : 'Checkout' }}</span>
+                        </a>
+                        <div class="flex-1 h-px mx-3 bg-white/15"></div>
+                        <!-- Step 3 -->
+                        <div class="flex items-center gap-2 text-white/45">
+                            <span class="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-xs">3</span>
+                            <span class="hidden sm:inline">{{ $isGerman ? 'Bestätigung' : 'Confirm' }}</span>
+                        </div>
+                    </div>
                 </div>
 
             </div>
-
-            <!-- Integrated Luxury Stepper (Matches Checkout) -->
-            <div class="mt-8 max-w-xl mx-auto pt-6 border-t border-[#C5A16B]/20">
-                <div class="flex items-center justify-between text-xs font-mono font-semibold">
-                    
-                    <!-- Step 1: Warenkorb (Active) -->
-                    <div class="flex items-center gap-2 text-[#E5C287]">
-                        <span class="w-7 h-7 rounded-full bg-[#C5A16B] text-[#1E0205] font-bold flex items-center justify-center text-xs shadow-md shadow-[#C5A16B]/30 ring-2 ring-[#FAF7F2]/40">
-                            <span>1</span>
-                        </span>
-                        <span class="font-serif font-bold text-white tracking-wide">1. Warenkorb (<span x-text="$store.cart.count"></span>)</span>
-                    </div>
-
-                    <!-- Connector Line -->
-                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-[#C5A16B]/40" style="width: 50%"></div>
-                    </div>
-
-                    <!-- Step 2: Kasse & Zahlung -->
-                    <a 
-                        :href="$store.cart.items.length > 0 ? '{{ route('checkout') }}' : '#'" 
-                        class="flex items-center gap-2 text-stone-300 hover:text-white transition-colors group"
-                        :class="$store.cart.items.length === 0 ? 'pointer-events-none opacity-50' : ''"
-                    >
-                        <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-stone-400 group-hover:border-[#C5A16B] group-hover:text-white flex items-center justify-center text-xs font-mono transition-colors">
-                            <span>2</span>
-                        </span>
-                        <span class="hidden sm:inline">2. Kasse &amp; Zahlung</span>
-                    </a>
-
-                    <!-- Connector Line -->
-                    <div class="flex-1 h-0.5 mx-3 sm:mx-4 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-white/10" style="width: 0%"></div>
-                    </div>
-
-                    <!-- Step 3: Bestätigung -->
-                    <div class="flex items-center gap-2 text-stone-400">
-                        <span class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-stone-400 flex items-center justify-center text-xs font-mono">
-                            <span>3</span>
-                        </span>
-                        <span class="hidden sm:inline">3. Bestätigung</span>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </header>
+    </section>
 
 
     <!-- =========================================================================
          SECTION 2: BREADCRUMBS & CONCIERGE ASSURANCE BAR
          ========================================================================= -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-stone-500 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-500 reveal">
             <!-- Breadcrumb Navigation -->
             <nav aria-label="Breadcrumb">
-                <ol class="flex items-center gap-2">
+                <ol class="flex items-center gap-2 uppercase tracking-[0.14em] text-[11px]">
                     <li>
                         <a href="{{ route('home') }}" class="hover:text-stone-900 transition-colors flex items-center gap-1">
                             <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                            <span>Startseite</span>
+                            <span>{{ $isGerman ? 'Startseite' : 'Home' }}</span>
                         </a>
                     </li>
                     <li><span class="text-stone-300">/</span></li>
-                    <li class="text-stone-900 font-bold" aria-current="page">Warenkorb</li>
+                    <li class="text-stone-900 font-semibold" aria-current="page">{{ $isGerman ? 'Warenkorb' : 'Shopping Bag' }}</li>
                 </ol>
             </nav>
 
             <!-- Atelier Concierge Live Status -->
-            <div class="flex items-center gap-2 text-stone-600 bg-white px-3 py-1.5 rounded-full border border-stone-200/80 shadow-xs self-start sm:self-auto">
+            <div class="flex items-center gap-2 text-stone-600 bg-white px-3.5 py-1.5 rounded-full border border-stone-200/80 shadow-xs self-start sm:self-auto text-[11px]">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span class="text-[11px] font-mono">Atelier-Reservierung garantiert für diesen Einkauf</span>
             </div>
@@ -205,14 +167,14 @@
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#8A1A28]"></span>
                         <h2 class="font-serif text-base sm:text-lg font-bold text-stone-900 tracking-wide">
-                            Ausgewählte Meisterstücke (<span x-text="$store.cart.count"></span>)
+                            {{ $isGerman ? 'Ausgewählte Meisterstücke' : 'Selected Creations' }} (<span x-text="$store.cart.count"></span>)
                         </h2>
                     </div>
 
-                    <div class="hidden sm:flex items-center gap-8 text-[11px] font-mono uppercase tracking-wider font-bold text-stone-500">
-                        <span class="w-24 text-center">Einzelpreis</span>
-                        <span class="w-28 text-center">Anzahl</span>
-                        <span class="w-24 text-right">Gesamt</span>
+                    <div class="hidden sm:flex items-center gap-8 text-[11px] uppercase tracking-wider font-semibold text-stone-500">
+                        <span class="w-24 text-center">{{ $isGerman ? 'Einzelpreis' : 'Unit Price' }}</span>
+                        <span class="w-28 text-center">{{ $isGerman ? 'Anzahl' : 'Quantity' }}</span>
+                        <span class="w-24 text-right">{{ $isGerman ? 'Gesamt' : 'Total' }}</span>
                     </div>
                 </div>
 
@@ -260,8 +222,8 @@
                                             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10.5px] font-bold text-[#8A1A28] bg-amber-50 border border-amber-300/70" 
                                             x-show="item.engraved_name"
                                         >
-                                            <i data-lucide="sparkles" class="w-3 h-3 text-[#C5A16B]"></i>
-                                            <span>Gravur:</span> 
+                                            <i data-lucide="pen-tool" class="w-3 h-3 text-[#C5A16B]"></i>
+                                            <span>{{ $isGerman ? 'Gravur:' : 'Monogram:' }}</span> 
                                             <span class="font-mono" x-text="item.engraved_name"></span>
                                         </span>
                                     </div>
@@ -379,14 +341,14 @@
                     <!-- Card Header -->
                     <div class="pb-4 border-b border-stone-200/80 flex items-center justify-between">
                         <div>
-                            <span class="text-[10px] font-mono uppercase tracking-widest text-[#8A1A28] font-bold block">
-                                Endabrechnung
+                            <span class="text-[10px] uppercase tracking-widest text-[#8A1A28] font-bold block">
+                                {{ $isGerman ? 'Endabrechnung' : 'Summary' }}
                             </span>
                             <h2 class="font-serif text-xl font-bold text-stone-900">
-                                Bestellübersicht
+                                {{ $isGerman ? 'Bestellübersicht' : 'Order Summary' }}
                             </h2>
                         </div>
-                        <span class="px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#C5A16B]/30 text-[10px] font-mono font-bold text-[#8A1A28]">
+                        <span class="px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#C5A16B]/30 text-[10px] font-bold text-[#8A1A28]">
                             DE / EU
                         </span>
                     </div>
@@ -395,13 +357,15 @@
                     <div class="p-3.5 bg-gradient-to-r from-emerald-500/10 to-teal-500/5 rounded-2xl border border-emerald-500/20 space-y-1.5">
                         <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
                             <span class="flex items-center gap-1.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-                                <span>Kostenloser DHL Expressversand</span>
+                                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+                                <span>{{ $isGerman ? 'Kostenloser DHL Expressversand' : 'Complimentary DHL Express' }}</span>
                             </span>
-                            <span class="font-mono text-emerald-700">0,00 €</span>
+                            <span class="text-emerald-700">0,00 €</span>
                         </div>
                         <p class="text-[11px] text-emerald-800/80 font-light leading-snug">
-                            Zustellung in 1–2 Werktagen innerhalb Deutschlands via DHL Express mit lückenlosem Tracking.
+                            {{ $isGerman 
+                                ? 'Zustellung in 1–2 Werktagen innerhalb Deutschlands via DHL Express mit lückenlosem Tracking.' 
+                                : '1–2 business days delivery across Germany & EU via DHL Express with full tracking.' }}
                         </p>
                     </div>
 
@@ -410,11 +374,11 @@
                         <button 
                             type="button" 
                             @click="open = !open" 
-                            class="w-full flex items-center justify-between text-xs font-mono font-bold text-stone-700 hover:text-stone-950 transition-colors py-1 cursor-pointer"
+                            class="w-full flex items-center justify-between text-xs font-semibold text-stone-700 hover:text-stone-950 transition-colors py-1 cursor-pointer"
                         >
                             <span class="flex items-center gap-1.5">
                                 <i data-lucide="tag" class="w-3.5 h-3.5 text-[#8A1A28]"></i>
-                                <span>Gutschein- oder Aktionscode?</span>
+                                <span>{{ $isGerman ? 'Gutschein- oder Aktionscode?' : 'Have a promo code?' }}</span>
                             </span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
                         </button>
@@ -467,33 +431,33 @@
                         
                         <!-- Subtotal -->
                         <div class="flex justify-between items-center text-stone-700">
-                            <span>Warenwert (Zwischensumme)</span>
-                            <span class="font-mono font-semibold text-stone-900" x-text="$store.cart.formatPrice($store.cart.subtotal)"></span>
+                            <span>{{ $isGerman ? 'Warenwert (Zwischensumme)' : 'Subtotal' }}</span>
+                            <span class="font-semibold text-stone-900" x-text="$store.cart.formatPrice($store.cart.subtotal)"></span>
                         </div>
 
                         <!-- Discount (if applicable) -->
                         <div class="flex justify-between items-center text-emerald-700 font-semibold" x-show="$store.cart.discount > 0">
                             <span class="flex items-center gap-1">
-                                <span>Aktionsrabatt</span>
-                                <span class="font-mono text-[10px]" x-text="$store.cart.appliedCoupon ? '(' + $store.cart.appliedCoupon.code + ')' : ''"></span>
+                                <span>{{ $isGerman ? 'Aktionsrabatt' : 'Discount' }}</span>
+                                <span class="text-[10px]" x-text="$store.cart.appliedCoupon ? '(' + $store.cart.appliedCoupon.code + ')' : ''"></span>
                             </span>
-                            <span class="font-mono" x-text="'- ' + $store.cart.formatPrice($store.cart.discount)"></span>
+                            <span x-text="'- ' + $store.cart.formatPrice($store.cart.discount)"></span>
                         </div>
 
                         <!-- Shipping -->
                         <div class="flex justify-between items-center text-stone-700">
                             <span class="flex items-center gap-1">
-                                <span>DHL Express Versand</span>
-                                <span class="text-[10px] font-mono text-stone-400">(DE &amp; EU)</span>
+                                <span>{{ $isGerman ? 'DHL Express Versand' : 'DHL Express Delivery' }}</span>
+                                <span class="text-[10px] text-stone-400">(DE &amp; EU)</span>
                             </span>
-                            <span class="font-mono font-bold text-emerald-700">Kostenlos (0,00 €)</span>
+                            <span class="font-bold text-emerald-700">{{ $isGerman ? 'Kostenlos (0,00 €)' : 'Free (0,00 €)' }}</span>
                         </div>
 
                         <!-- Grand Total -->
                         <div class="pt-4 border-t border-stone-200/90 flex justify-between items-baseline">
                             <div>
-                                <span class="font-serif text-lg font-bold text-stone-950 block">Gesamtsumme</span>
-                                <span class="text-[10.5px] text-stone-500 font-mono block">inkl. 19% gesetzl. MwSt.</span>
+                                <span class="font-serif text-lg font-bold text-stone-950 block">{{ $isGerman ? 'Gesamtsumme' : 'Total' }}</span>
+                                <span class="text-[10.5px] text-stone-500 block">{{ $isGerman ? 'inkl. 19% gesetzl. MwSt.' : 'Incl. 19% statutory VAT' }}</span>
                             </div>
                             <div class="text-right">
                                 <span class="font-serif text-2xl font-bold text-[#1E0205] block" x-text="$store.cart.formatPrice($store.cart.total)"></span>

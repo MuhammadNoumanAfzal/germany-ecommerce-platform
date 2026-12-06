@@ -1048,69 +1048,77 @@
             <!-- Tab Content Viewport -->
             <div class="py-8">
                 
-                <!-- Tab 1: Specifications & Features -->
-                <div x-show="activeTab === 'specifications'" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-2xl border border-stone-200 dark:border-white/10 shadow-xs">
-                        <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
-                            <i data-lucide="award" class="w-5 h-5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? 'Meisterliche Qualitätsmerkmale' : 'Signature Craftsmanship' }}</span>
-                        </h3>
-                        <ul class="space-y-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
-                            @if(!empty($product['features']) && count($product['features']) > 0)
-                                @foreach($product['features'] as $feature)
-                                    <li class="flex items-start gap-2.5">
-                                        <i data-lucide="check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                                        <span>{{ $feature }}</span>
+                <!-- Tab 1: Specifications & Features (Brand-New Editorial Split) -->
+                <div x-show="activeTab === 'specifications'" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                    <!-- Left 5 Cols: Dark Velvet Craftsmanship Card -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl text-white border border-[#C5A16B]/30 shadow-lg flex flex-col justify-between space-y-6" style="background: linear-gradient(145deg, #1E0308 0%, #0E0103 100%);">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.24em] text-[#E5C287] font-semibold block mb-2">
+                                {{ $isGerman ? 'Ateliersignatur' : 'Atelier Hallmark' }}
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-normal text-white mb-5">
+                                {{ $isGerman ? 'Meisterliche Qualitätsmerkmale' : 'Signature Craftsmanship' }}
+                            </h3>
+                            <ul class="space-y-3.5 text-xs sm:text-sm text-white/85 leading-relaxed">
+                                @if(!empty($product['features']) && count($product['features']) > 0)
+                                    @foreach($product['features'] as $feature)
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-4 h-4 text-[#E5C287] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                            <span>{{ $feature }}</span>
+                                        </li>
+                                    @endforeach
+                                @else
+                                    <li class="flex items-start gap-3">
+                                        <svg class="w-4 h-4 text-[#E5C287] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        <span>{{ $isGerman ? '100% DIN-zertifiziertes Vollnarbenleder aus kontrollierter europäischer Herkunft.' : '100% DIN-certified European full-grain leather with zero synthetic fillers.' }}</span>
                                     </li>
-                                @endforeach
-                            @else
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                                    <span>100% DIN-zertifiziertes Vollnarbenleder aus kontrollierter europäischer Schlachtung.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                                    <span>Pflanzliche Grubengerbung mit natürlichen Baumrinden-Extrakten (0% synthetische Beschichtungen).</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                                    <span>Präzise Kantenversiegelung per Hand mit naturbelassenem Bienenwachs.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i data-lucide="check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                                    <span>Hochfester Sattlerzwirn für jahrzehntelange Formstabilität und unverwüstlichen Halt.</span>
-                                </li>
-                            @endif
-                        </ul>
+                                    <li class="flex items-start gap-3">
+                                        <svg class="w-4 h-4 text-[#E5C287] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        <span>{{ $isGerman ? 'Pflanzliche Grubengerbung mit natürlichen Baumrinden-Extrakten.' : 'Vegetable-tanned using natural tree-bark extracts for a rich evolving patina.' }}</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <svg class="w-4 h-4 text-[#E5C287] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        <span>{{ $isGerman ? 'Präzise Kantenversiegelung per Hand mit naturbelassenem Bienenwachs.' : 'Hand-beveled and burnished edges sealed with pure organic beeswax.' }}</span>
+                                    </li>
+                                @endif
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-[#E5C287]">
+                            <span>DIN EN ISO 14931</span>
+                            <span>{{ $isGerman ? 'Handgefertigt für Generationen' : 'Sculpted for Generations' }}</span>
+                        </div>
                     </div>
 
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-2xl border border-stone-200 dark:border-white/10 shadow-xs">
-                        <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
-                            <i data-lucide="layers" class="w-5 h-5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? 'Technische Spezifikationen (DIN-Norm)' : 'Technical Specifications' }}</span>
+                    <!-- Right 7 Cols: Clean Specification Matrix -->
+                    <div class="lg:col-span-7 bg-white dark:bg-[#1E0308] p-6 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-[#947137] dark:text-[#E5C287] font-semibold block mb-1.5">
+                            {{ $isGerman ? 'Material & Norm' : 'Material & Benchmarks' }}
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-normal text-stone-900 dark:text-white mb-5">
+                            {{ $isGerman ? 'Technische Spezifikationen' : 'Technical Specifications' }}
                         </h3>
                         <dl class="divide-y divide-stone-100 dark:divide-white/10 text-xs sm:text-sm">
-                            <div class="py-2.5 flex justify-between gap-4">
-                                <dt class="text-stone-500 dark:text-stone-400 font-mono uppercase tracking-wider">Leder-Klassifikation</dt>
-                                <dd class="text-stone-900 dark:text-white font-semibold text-right">100% Vollnarbenleder (Full-Grain)</dd>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[11px] font-medium">{{ $isGerman ? 'Leder-Klassifikation' : 'Leather Grade' }}</dt>
+                                <dd class="text-stone-900 dark:text-white font-semibold text-right">{{ $isGerman ? '100% Vollnarbenleder (Full-Grain)' : '100% Full-Grain Hide' }}</dd>
                             </div>
-                            <div class="py-2.5 flex justify-between gap-4">
-                                <dt class="text-stone-500 dark:text-stone-400 font-mono uppercase tracking-wider">Gerbverfahren</dt>
-                                <dd class="text-stone-900 dark:text-white font-semibold text-right">Vegetabile Grubengerbung</dd>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[11px] font-medium">{{ $isGerman ? 'Gerbverfahren' : 'Tanning Method' }}</dt>
+                                <dd class="text-stone-900 dark:text-white font-semibold text-right">{{ $isGerman ? 'Vegetabile Grubengerbung' : 'Vegetable Pit-Tanning' }}</dd>
                             </div>
-                            <div class="py-2.5 flex justify-between gap-4">
-                                <dt class="text-stone-500 dark:text-stone-400 font-mono uppercase tracking-wider">Normierung</dt>
-                                <dd class="text-stone-900 dark:text-white font-semibold text-right">DIN EN ISO 14931 Konform</dd>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[11px] font-medium">{{ $isGerman ? 'Normierung' : 'Quality Standard' }}</dt>
+                                <dd class="text-stone-900 dark:text-white font-semibold text-right">{{ $isGerman ? 'DIN EN ISO 14931 Konform' : 'DIN EN ISO 14931 Certified' }}</dd>
                             </div>
-                            <div class="py-2.5 flex justify-between gap-4">
-                                <dt class="text-stone-500 dark:text-stone-400 font-mono uppercase tracking-wider">Beschläge</dt>
-                                <dd class="text-stone-900 dark:text-white font-semibold text-right">Massives Messing / Edelstahl gebürstet</dd>
+                            <div class="py-3 flex justify-between gap-4">
+                                <dt class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[11px] font-medium">{{ $isGerman ? 'Beschläge' : 'Hardware' }}</dt>
+                                <dd class="text-stone-900 dark:text-white font-semibold text-right">{{ $isGerman ? 'Massives Messing / Palladium' : 'Solid Brass / Brushed Palladium' }}</dd>
                             </div>
                             @if(!empty($product['specifications']) && count($product['specifications']) > 0)
                                 @foreach($product['specifications'] as $key => $val)
                                     @if(!empty($val))
-                                        <div class="py-2.5 flex justify-between gap-4">
-                                            <dt class="text-stone-500 dark:text-stone-400 font-mono uppercase tracking-wider">{{ $key }}</dt>
+                                        <div class="py-3 flex justify-between gap-4">
+                                            <dt class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[11px] font-medium">{{ $key }}</dt>
                                             <dd class="text-stone-900 dark:text-white font-semibold text-right">{{ $val }}</dd>
                                         </div>
                                     @endif
@@ -1120,183 +1128,210 @@
                     </div>
                 </div>
 
-                <!-- Tab 2: Atelier Story -->
-                <div x-show="activeTab === 'description'" x-cloak class="w-full max-w-5xl mx-auto space-y-6">
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs space-y-4">
-                        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C5A16B]">
-                            <span>Maison MEHAAJ • Das Vermächtnis</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl text-stone-900 dark:text-white font-serif font-bold">
-                            Kultivierte Sattlerkunst für anspruchsvolle Reisende
+                <!-- Tab 2: Atelier Story (Editorial Two-Column Layout) -->
+                <div x-show="activeTab === 'description'" x-cloak class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                    <div class="lg:col-span-8 bg-white dark:bg-[#1E0308] p-6 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs space-y-4">
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-[#947137] dark:text-[#E5C287] font-semibold block">
+                            {{ $isGerman ? 'Maison MEHAAJ • Das Vermächtnis' : 'Maison MEHAAJ • Heritage' }}
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-normal text-stone-900 dark:text-white leading-tight">
+                            {{ $isGerman ? 'Kultivierte Sattlerkunst für anspruchsvolle Reisende' : 'Cultivated Saddlery for Discerning Travelers' }}
                         </h3>
-                        <div class="text-sm sm:text-base text-stone-700 dark:text-stone-300 font-sans font-light leading-relaxed space-y-4">
+                        <div class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed space-y-4">
                             @if(!empty($product['description']))
                                 {!! $product['description'] !!}
                             @else
                                 <p>
-                                    Jedes Meisterstück von Maison MEHAAJ entsteht in traditioneller Einzelfertigung nach strengen europäischen Handwerksrichtlinien. Wir verwenden ausschließlich naturbelassenes Vollnarbenleder aus kontrollierter europäischer Gerbung. Im Gegensatz zu industriell beschichtetem Spaltleder oder synthetischem Kunstleder bleibt die atmungsaktive Oberflächenstruktur der Haut unberührt.
+                                    {{ $isGerman 
+                                        ? 'Jedes Meisterstück von Maison MEHAAJ entsteht in traditioneller Einzelfertigung nach strengen europäischen Handwerksrichtlinien. Wir verwenden ausschließlich naturbelassenes Vollnarbenleder aus kontrollierter europäischer Gerbung.' 
+                                        : 'Every Maison MEHAAJ creation is individually handcrafted according to strict European saddlery standards. We select exclusively full-grain bovine hides with untouched natural pores and zero synthetic PU coatings.' }}
                                 </p>
                                 <p>
-                                    Mit jedem Tragetag nimmt das Leder die Nuancen Ihres Alltags an und bildet jene seidig glänzende Bernsteinschicht (Patina), die echte Luxuslederwaren seit Jahrhunderten auszeichnet.
+                                    {{ $isGerman 
+                                        ? 'Mit jedem Tragetag nimmt das Leder die Nuancen Ihres Alltags an und bildet jene seidig glänzende Bernsteinschicht (Patina), die echte Luxuslederwaren seit Jahrhunderten auszeichnet.' 
+                                        : 'With every journey, the leather absorbs the character of your travels and matures into a luminous amber patina that defines true heirloom leathercraft.' }}
                                 </p>
                             @endif
                         </div>
                     </div>
 
-                    <!-- Genuine Leather Guarantee Card -->
-                    <div class="p-5 sm:p-6 rounded-3xl bg-stone-100/80 dark:bg-[#1A0307] border border-[#C5A16B]/40 flex items-start gap-4 text-stone-900 dark:text-white shadow-xs">
-                        <div class="w-11 h-11 rounded-2xl bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <div class="lg:col-span-4 p-6 sm:p-8 rounded-3xl text-white border border-[#C5A16B]/30 shadow-lg flex flex-col justify-between space-y-5" style="background: linear-gradient(145deg, #1E0308 0%, #0E0103 100%);">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-[#C5A16B]/35 text-[#E5C287] flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
                         </div>
-                        <div class="space-y-1.5 min-w-0">
-                            <span class="font-serif font-bold text-base text-stone-900 dark:text-white block">100% DIN-zertifiziertes Vollnarbenleder-Versprechen</span>
-                            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                Authentische Poren, feine Wachstumsfalten und subtile Farbnuancen sind kein Makel, sondern das unverkennbare Echtheitszertifikat erstklassiger Vollrindshäute. Keine zwei Exemplare unseres Ateliers sind jemals identisch.
+                        <div class="space-y-2">
+                            <h4 class="font-serif text-lg font-normal text-white">
+                                {{ $isGerman ? '100% DIN-Vollnarbenleder-Garantie' : '100% Full-Grain Authenticity Promise' }}
+                            </h4>
+                            <p class="text-xs text-white/75 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Authentische Poren, feine Wachstumsfalten und subtile Farbnuancen sind kein Makel, sondern das Echtheitszertifikat erstklassiger Vollrindshäute.' 
+                                    : 'Natural pores, subtle grain variations, and rich tonal depth are the unmistakable hallmark of genuine full-grain hides — no two creations are ever identical.' }}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tab 3: Leather Care Guide -->
-                <div x-show="activeTab === 'care'" x-cloak class="w-full max-w-6xl mx-auto space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 w-full">
-                        
-                        <!-- 1. Sanfte Reinigung -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="feather" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">Regelmäßig</span>
+                <!-- Tab 3: Leather Care Guide (Brand-New Numbered Editorial Cards with Crisp Inline SVG Icons) -->
+                <div x-show="activeTab === 'care'" x-cloak class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                    
+                    <!-- Care 01: Gentle Dusting -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
                                 </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">1. Sanftes Entstauben</h4>
-                                <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                    Wischen Sie Oberflächenstaub mit einem trockenen, weichen Baumwoll- oder Mikrofasertuch ohne Druck ab.
-                                </p>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">01 • {{ $isGerman ? 'Regelmäßig' : 'Routine' }}</span>
                             </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
-                                ✕ Keine Feuchttücher, Desinfektionsmittel oder chemische Seifen verwenden.
-                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? 'Sanftes Entstauben' : 'Gentle Dry Dusting' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Wischen Sie Oberflächenstaub mit einem trockenen, weichen Baumwoll- oder Mikrofasertuch ohne Druck ab.' 
+                                    : 'Wipe away surface dust gently with a dry, soft cotton or microfiber cloth without applying heavy pressure.' }}
+                            </p>
                         </div>
-
-                        <!-- 2. Nährbalsam -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="droplet" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">Alle 3–6 Monate</span>
-                                </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">2. Bienenwachs-Pflege</h4>
-                                <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                    Tragen Sie eine erbsengroße Menge farblosen Lederbalsams mit natürlichen Wachsen dünn auf, um die Fasern elastisch zu halten.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
-                                ✓ Bewahrt Glanz, Weichheit und schützt vor Versprödung über Generationen.
-                            </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
+                            {{ $isGerman ? '✕ Keine Feuchttücher oder chemischen Reiniger verwenden.' : '✕ Avoid wet wipes, alcohol sanitizers, or harsh soaps.' }}
                         </div>
-
-                        <!-- 3. Aufbewahrung -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="box" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">Staubschutz</span>
-                                </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">3. Atmungsaktive Lagerung</h4>
-                                <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                    Bewahren Sie das Meisterstück im mitgelieferten Baumwoll-Staubbeutel an einem trockenen, zimmertemperierten Ort auf.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-stone-500 dark:text-stone-400 font-medium">
-                                Vor direkter Heizungsluft und dauerhafter Sonneneinstrahlung schützen.
-                            </div>
-                        </div>
-
                     </div>
+
+                    <!-- Care 02: Beeswax Conditioning -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                                </div>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">02 • {{ $isGerman ? 'Alle 3–6 Monate' : 'Every 3–6 Mo' }}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? 'Bienenwachs-Pflege' : 'Organic Beeswax Balm' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Tragen Sie eine erbsengroße Menge farblosen Lederbalsams mit natürlichen Wachsen dünn auf, um die Fasern elastisch zu halten.' 
+                                    : 'Apply a pea-sized drop of neutral natural beeswax leather balm sparingly to nourish fibers and preserve suppleness.' }}
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                            {{ $isGerman ? '✓ Bewahrt Glanz, Weichheit und schützt über Generationen.' : '✓ Preserves natural sheen, elasticity, and heirloom patina.' }}
+                        </div>
+                    </div>
+
+                    <!-- Care 03: Breathable Storage -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                </div>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">03 • {{ $isGerman ? 'Lagerung' : 'Storage' }}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? 'Atmungsaktive Lagerung' : 'Breathable Dustbag Care' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Bewahren Sie das Meisterstück im mitgelieferten Baumwoll-Staubbeutel an einem trockenen, zimmertemperierten Ort auf.' 
+                                    : 'Store your creation inside the included cotton dustbag in a cool, dry place away from direct radiators or sunlight.' }}
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-stone-500 dark:text-stone-400 font-medium">
+                            {{ $isGerman ? 'Vor direkter Heizungsluft und Sonne schützen.' : 'Avoid plastic bags so natural leather can breathe.' }}
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Tab 4: Delivery & Returns (German Standard & Widerrufsbelehrung) -->
-                <div x-show="activeTab === 'shipping'" x-cloak class="w-full max-w-6xl mx-auto space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 w-full">
-                        
-                        <!-- 1. DHL Expressversand -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-xs border border-emerald-500/20">
-                                        <i data-lucide="truck" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-mono">1–2 Werktage</span>
+                <!-- Tab 4: Delivery & Returns (Brand-New Numbered Editorial Cards with Crisp Inline SVG Icons) -->
+                <div x-show="activeTab === 'shipping'" x-cloak class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                    
+                    <!-- Shipping 01: DHL Express -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                                 </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">Kostenfreier DHL Express</h4>
-                                <div class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 space-y-2 leading-relaxed font-light">
-                                    <p><strong>Deutschland &amp; Österreich:</strong> Zustellung innerhalb von 24–48 Stunden mit persönlicher Übergabe und lückenloser Sendungsverfolgung.</p>
-                                    <p><strong>Europäische Union &amp; Schweiz:</strong> 2–4 Werktage. Alle Sendungen innerhalb der EU sind 100% zoll- und abgabenfrei.</p>
-                                </div>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 font-semibold">1–2 {{ $isGerman ? 'Werktage' : 'Days' }}</span>
                             </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
-                                <span>Klimaneutraler Versand mit DHL GoGreen</span>
-                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? 'Kostenfreier DHL Express' : 'Complimentary DHL Express' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Deutschland & Österreich in 24–48h, EU & Schweiz in 2–4 Werktagen – vollständig versichert und 100% zollfrei innerhalb der EU.' 
+                                    : 'Germany & Austria in 24–48 hours; European Union & Switzerland in 2–4 business days — fully insured and 100% duty-free across the EU.' }}
+                            </p>
                         </div>
-
-                        <!-- 2. 30 Tage Rückgaberecht -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">30 Tage Frist</span>
-                                </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">30 Tage Rückgaberecht</h4>
-                                <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                    Sie können das ungetragene Meisterstück innerhalb von 30 Tagen nach Erhalt in Ruhe begutachten. Eine Rücksendung innerhalb Deutschlands ist für Sie vollkommen kostenfrei.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-stone-500 dark:text-stone-400">
-                                Unkompliziertes Retourenportal mit vorfrankiertem DHL-Etikett.
-                            </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                            {{ $isGerman ? '✓ Klimaneutraler Versand mit DHL GoGreen' : '✓ Climate-neutral dispatch via DHL GoGreen' }}
                         </div>
-
-                        <!-- 3. Gesetzliche Gewährleistung & Garantie -->
-                        <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex items-center justify-between mb-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">2 Jahre</span>
-                                </div>
-                                <h4 class="font-serif font-bold text-stone-900 dark:text-white text-base sm:text-lg mb-2">Atelier-Garantie</h4>
-                                <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-light">
-                                    Zusätzlich zur 24-monatigen gesetzlichen Gewährleistung sichert Maison MEHAAJ Ihnen eine handwerkliche Reparaturgarantie auf Nähte und Metallbeschläge zu.
-                                </p>
-                            </div>
-                            <div class="pt-3 border-t border-stone-100 dark:border-white/5 text-[11px] text-stone-500 dark:text-stone-400">
-                                München &amp; Frankfurt Reparatur-Service.
-                            </div>
-                        </div>
-
                     </div>
+
+                    <!-- Shipping 02: 30-Day Returns -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                </div>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">30 {{ $isGerman ? 'Tage' : 'Days' }}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? '30 Tage Rückgaberecht' : '30-Day EU Guarantee' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Begutachten Sie Ihr ungetragenes Meisterstück 30 Tage in Ruhe zu Hause. Rücksendungen innerhalb Deutschlands sind kostenfrei.' 
+                                    : 'Inspect your unworn creation in the comfort of your home for 30 days. Returns and exchanges within Germany are completely complimentary.' }}
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-stone-500 dark:text-stone-400 font-medium">
+                            {{ $isGerman ? 'Vorfrankiertes DHL-Retourenetikett inklusive.' : 'Prepaid DHL return label included.' }}
+                        </div>
+                    </div>
+
+                    <!-- Shipping 03: 2-Year Atelier Warranty -->
+                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+                                </div>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">2 {{ $isGerman ? 'Jahre' : 'Years' }}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
+                                {{ $isGerman ? 'Atelier-Garantie' : 'Atelier Craft Warranty' }}
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
+                                {{ $isGerman 
+                                    ? 'Zusätzlich zur gesetzlichen Gewährleistung garantieren wir 24 Monate handwerklichen Service auf Nähte und Metallbeschläge.' 
+                                    : 'Backed by a 24-month Maison craftsmanship warranty covering all saddle stitching, edge finishing, and solid brass hardware.' }}
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-stone-500 dark:text-stone-400 font-medium">
+                            {{ $isGerman ? 'München & Frankfurt Atelier-Service.' : 'Munich & Frankfurt Atelier Care Desk.' }}
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
         </div>
 
-        <!-- VERIFIZIERTE PATRON-BEWERTUNGEN (German Verified Client Feedback) -->
+        <!-- VERIFIED PATRON REVIEWS (Redesigned Editorial Strip) -->
         <div id="patron-reviews" class="mt-16 pt-12 border-t border-stone-200 dark:border-white/10">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A16B]/15 border border-[#C5A16B]/30 text-[#8A1A28] dark:text-[#E5C158] text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                        <i data-lucide="badge-check" class="w-4 h-4 text-[#C5A16B]"></i>
-                        <span>Verifizierte Käufer • DIN EN ISO Prüfberichte</span>
+                    <div class="inline-flex items-center gap-2 mb-2">
+                        <span class="w-6 h-px bg-[#C5A16B]"></span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-[#947137] dark:text-[#E5C287] font-semibold">
+                            {{ $isGerman ? 'Verifizierte Patrone • EU' : 'Verified Patrons • Europe' }}
+                        </span>
                     </div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-normal text-stone-900 dark:text-white tracking-tight">
                         {{ $isGerman ? 'Kundenstimmen & Atelier-Erfahrungen' : 'Verified Patron Reviews' }}

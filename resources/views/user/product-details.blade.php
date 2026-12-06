@@ -1,5 +1,10 @@
 @extends('user.layouts.app')
 
+@php
+    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $isGerman = ($rawLang === 'de');
+@endphp
+
 @section('title', $product['name'] . ' | Maison MEHAAJ Haute Maroquinerie')
 @section('meta_description', 'Handgefertigtes Meisterstück ' . $product['name'] . ' aus 100% DIN-zertifiziertem Vollnarbenleder. Klimaneutraler DHL Express Versand (1–2 Werktage) & 30 Tage Rückgaberecht.')
 @section('meta_keywords', $product['name'] . ', ' . $product['category_name'] . ', Vollnarbenleder, Luxuslederwaren, Maison MEHAAJ, DHL Express, Deutschland, Österreich, Schweiz')
@@ -661,56 +666,55 @@
 
                 <!-- VARIATION 3: Atelier Customization (Bespoke Monogramming & Hot-Stamping) -->
                 @if(!isset($product['is_monogrammable']) || $product['is_monogrammable'] || !empty($product['has_engraving']))
-                    <div class="pt-3 border-t border-stone-200 dark:border-white/10">
-                        <div class="flex items-center justify-between mb-2">
-                            <label class="block text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white font-mono flex items-center gap-1.5">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
-                                <span>Atelier-Personalisierung (Bespoke Monogram)</span>
+                    <div class="pt-4 border-t border-stone-200 dark:border-white/10">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <label class="text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                                <span>{{ $isGerman ? 'Atelier-Personalisierung' : 'Bespoke Monogramming' }}</span>
                             </label>
-                            <a href="{{ route('packaging') }}" target="_blank" class="text-[10px] text-tan-600 dark:text-gold hover:underline font-mono font-bold flex items-center gap-1">
-                                <span>Art of Gifting</span>
+                            <a href="{{ route('packaging') }}" target="_blank" class="text-[11px] text-[#947137] dark:text-[#E5C287] hover:underline font-medium flex items-center gap-1">
+                                <span>{{ $isGerman ? 'Die Kunst des Schenkens' : 'Art of Gifting' }}</span>
                                 <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
                             </a>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <button 
                                 type="button" 
                                 @click="customizationType = 'normal'"
-                                class="py-2.5 px-3 rounded-xl border text-xs font-semibold tracking-wider transition-all duration-200 flex items-center justify-center text-center cursor-pointer"
+                                class="py-3 px-4 rounded-xl border text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer"
                                 :class="customizationType === 'normal' 
                                     ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm ring-1 ring-[#C5A16B]/40' 
-                                    : 'bg-white dark:bg-[#1E0308] text-stone-900 dark:text-white border-stone-200 dark:border-white/10 hover:border-[#C5A16B]'"
+                                    : 'bg-white dark:bg-[#1E0308] text-stone-800 dark:text-white border-stone-200 dark:border-white/15 hover:border-[#C5A16B]'"
                             >
-                                Klassische Ausführung
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5" :class="customizationType === 'normal' ? 'text-[#E5C287]' : 'text-stone-400'"></i>
+                                <span>{{ $isGerman ? 'Klassische Ausführung' : 'Classic Finish' }}</span>
                             </button>
                             <button 
                                 type="button" 
                                 @click="customizationType = 'engraving'"
-                                class="py-2.5 px-3 rounded-xl border text-xs font-semibold tracking-wider transition-all duration-200 flex items-center justify-center text-center cursor-pointer"
+                                class="py-3 px-4 rounded-xl border text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer"
                                 :class="customizationType === 'engraving' 
                                     ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm ring-1 ring-[#C5A16B]/40' 
-                                    : 'bg-white dark:bg-[#1E0308] text-stone-900 dark:text-white border-stone-200 dark:border-white/10 hover:border-[#C5A16B]'"
+                                    : 'bg-white dark:bg-[#1E0308] text-stone-800 dark:text-white border-stone-200 dark:border-white/15 hover:border-[#C5A16B]'"
                             >
-                                <span class="flex items-center gap-1.5">
-                                    <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                    <span>Initialen-Prägung (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)</span>
-                                </span>
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
+                                <span>{{ $isGerman ? 'Initialen-Prägung' : 'Initial Embossing' }} (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)</span>
                             </button>
                         </div>
 
                         <!-- Live Engraving Input & Leather Plate Deboss Preview -->
                         <div x-show="customizationType === 'engraving'" x-cloak x-transition class="mt-3 p-4 rounded-2xl bg-gradient-to-b from-[#1C0308] to-[#120104] text-white border border-[#C5A16B]/50 shadow-xl space-y-3.5">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#C5A16B] flex items-center gap-1.5 font-mono">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-                                    <span>Echte Heißfolien- / Blindprägung</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E5C287] flex items-center gap-1.5">
+                                    <i data-lucide="award" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                                    <span>{{ $isGerman ? 'Echte Heißfolien- / Blindprägung' : 'Genuine Hot-Foil / Blind Debossing' }}</span>
                                 </span>
                                 <span class="text-xs font-serif font-bold text-white">
                                     <template x-if="engravingPrice > 0">
                                         <span>+ <span x-text="$store.cart ? $store.cart.formatPrice(engravingPrice) : '{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €'"></span></span>
                                     </template>
                                     <template x-if="engravingPrice == 0">
-                                        <span class="text-emerald-400 font-mono font-bold uppercase text-[10px] tracking-wider">Atelier-Komplimentär</span>
+                                        <span class="text-emerald-400 font-semibold uppercase text-[10px] tracking-wider">{{ $isGerman ? 'Atelier-Komplimentär' : 'Complimentary' }}</span>
                                     </template>
                                 </span>
                             </div>
@@ -813,52 +817,52 @@
                         </a>
                     @else
                         <!-- Quantity Stepper -->
-                        <div class="flex items-center justify-between">
-                            <label class="block text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white font-mono">
-                                Anzahl / Menge
+                        <div class="flex items-center justify-between pt-1">
+                            <label class="block text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white">
+                                {{ $isGerman ? 'Anzahl / Menge' : 'Quantity' }}
                             </label>
                             <div class="flex items-center border border-stone-300 dark:border-white/15 rounded-xl overflow-hidden bg-white dark:bg-[#1E0308] h-11 w-32 shadow-xs">
                                 <button 
                                     type="button" 
                                     @click="if(quantity > 1) quantity--" 
                                     class="w-10 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
-                                    aria-label="Anzahl verringern"
+                                    aria-label="{{ $isGerman ? 'Anzahl verringern' : 'Decrease quantity' }}"
                                 >
                                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <span class="flex-1 text-center font-bold font-mono text-sm text-stone-900 dark:text-white" x-text="quantity"></span>
+                                <span class="flex-1 text-center font-semibold text-sm text-stone-900 dark:text-white" x-text="quantity"></span>
                                 <button 
                                     type="button" 
                                     @click="quantity++" 
                                     class="w-10 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
-                                    aria-label="Anzahl erhöhen"
+                                    aria-label="{{ $isGerman ? 'Anzahl erhöhen' : 'Increase quantity' }}"
                                 >
                                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- 2 High-End German Ecommerce CTAs -->
-                        <div id="main-buy-actions" class="space-y-2.5 pt-1">
-                            <!-- CTA 1: IN DEN WARENKORB + Wishlist -->
-                            <div class="flex items-center gap-2">
+                        <!-- Production-Ready Luxury CTAs -->
+                        <div id="main-buy-actions" class="space-y-3 pt-2">
+                            <!-- CTA 1: ADD TO BAG + Wishlist -->
+                            <div class="flex items-center gap-2.5">
                                 <button 
                                     type="button" 
                                     @click="addToCart()" 
-                                    class="flex-1 h-13 px-6 bg-[#180205] hover:bg-[#25040A] text-white text-xs uppercase tracking-widest font-mono font-bold rounded-xl border border-[#C5A16B]/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 shadow-lg group cursor-pointer"
+                                    class="flex-1 h-14 px-6 bg-[#180205] hover:bg-[#2A040B] text-white text-xs uppercase tracking-[0.18em] font-bold rounded-xl border border-[#C5A16B]/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 shadow-lg group cursor-pointer"
                                 >
-                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C5A16B] group-hover:scale-110 transition-transform"></i>
-                                    <span>IN DEN WARENKORB</span>
+                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-[#E5C287] group-hover:scale-110 transition-transform"></i>
+                                    <span>{{ $isGerman ? 'IN DEN WARENKORB' : 'ADD TO BAG' }}</span>
                                 </button>
                                 
                                 <!-- Wishlist Heart Button -->
                                 <button 
                                     type="button" 
                                     @click="$store.wishlist.toggle(product)" 
-                                    class="w-13 h-13 rounded-xl border border-stone-300 dark:border-white/15 bg-white dark:bg-[#1E0308] flex items-center justify-center text-stone-900 dark:text-white hover:border-[#C5A16B] transition-all focus:outline-none shrink-0 cursor-pointer shadow-xs"
+                                    class="w-14 h-14 rounded-xl border border-stone-300 dark:border-white/15 bg-white dark:bg-[#1E0308] flex items-center justify-center text-stone-900 dark:text-white hover:border-[#C5A16B] transition-all focus:outline-none shrink-0 cursor-pointer shadow-xs"
                                     :class="$store.wishlist.has(product.id) ? 'border-[#C5A16B] bg-stone-100 dark:bg-white/10' : ''"
-                                    aria-label="Auf den Wunschzettel setzen"
-                                    title="Auf Wunschzettel merken"
+                                    aria-label="{{ $isGerman ? 'Auf den Wunschzettel setzen' : 'Save to wishlist' }}"
+                                    title="{{ $isGerman ? 'Auf Wunschzettel merken' : 'Save to wishlist' }}"
                                 >
                                     <i 
                                         data-lucide="heart" 
@@ -868,45 +872,45 @@
                                 </button>
                             </div>
 
-                            <!-- CTA 2: DIREKT ZUR KASSE -->
+                            <!-- CTA 2: BUY IT NOW -->
                             <button 
                                 type="button" 
                                 @click="buyNow()" 
-                                class="w-full h-12 px-6 bg-gradient-to-r from-[#C5A16B] to-[#D4AF37] hover:from-[#B8935D] hover:to-[#C5A16B] text-[#180205] text-xs uppercase tracking-widest font-mono font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                                class="w-full h-12 px-6 bg-gradient-to-r from-[#C5A16B] via-[#D4AF37] to-[#C5A16B] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.18em] font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md cursor-pointer"
                             >
-                                <span>DIREKT ZUR KASSE</span>
+                                <span>{{ $isGerman ? 'DIREKT ZUR KASSE' : 'BUY IT NOW' }}</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 text-[#180205]"></i>
                             </button>
 
-                            <!-- WhatsApp Atelier Concierge Button (German Atelier Hotline) -->
+                            <!-- WhatsApp Atelier Concierge Button -->
                             <a 
-                                href="https://wa.me/493089652410?text={{ urlencode('Guten Tag Maison MEHAAJ Atelier! Ich interessiere mich für das Meisterstück ' . $product['name'] . ' (' . number_format($product['price'], 2, ',', '.') . ' €). Link: ' . url()->current() . ' — Haben Sie eine persönliche Empfehlung zur Ausführung?') }}" 
+                                href="https://wa.me/493089652410?text={{ urlencode(($isGerman ? 'Guten Tag Maison MEHAAJ Atelier! Ich interessiere mich für das Meisterstück ' : 'Hello Maison MEHAAJ Atelier! I am interested in ') . $product['name'] . ' (' . number_format($product['price'], 2, ',', '.') . ' €). Link: ' . url()->current()) }}" 
                                 target="_blank"
                                 rel="noopener"
-                                class="w-full h-11 px-4 bg-white dark:bg-[#1E0308] hover:bg-stone-50 dark:hover:bg-white/5 text-stone-800 dark:text-stone-200 text-xs font-mono font-semibold tracking-wider rounded-xl shadow-xs border border-stone-200 dark:border-white/10 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
+                                class="w-full h-11 px-4 bg-white dark:bg-[#1E0308] hover:bg-stone-50 dark:hover:bg-white/5 text-stone-800 dark:text-stone-200 text-xs font-medium tracking-wide rounded-xl shadow-xs border border-stone-200 dark:border-white/10 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
                             >
                                 <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                                <span>Atelier-Beratung via WhatsApp (+49 30 8965 2410)</span>
+                                <span>{{ $isGerman ? 'Atelier-Beratung via WhatsApp (+49 30 8965 2410)' : 'Atelier Consultation via WhatsApp (+49 30 8965 2410)' }}</span>
                             </a>
                         </div>
                     @endif
                 </div>
 
-                <!-- German & European Accepted Payment Methods Pill Bar -->
-                <div class="p-3.5 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 space-y-2 shadow-xs">
-                    <div class="flex items-center justify-between text-[11px] font-mono text-stone-500 dark:text-stone-400">
-                        <span class="uppercase tracking-wider">Sichere EU-Zahlungsarten</span>
+                <!-- Clean Trust & SSL Strip -->
+                <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 space-y-2.5 shadow-xs">
+                    <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
+                        <span class="uppercase tracking-wider font-semibold">{{ $isGerman ? 'Sichere EU-Zahlungsarten' : 'Secure EU Checkout' }}</span>
                         <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
-                            <i data-lucide="lock" class="w-3 h-3"></i>
-                            <span>256-Bit SSL Verschlüsselt</span>
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>{{ $isGerman ? '256-Bit SSL Verschlüsselt' : '256-Bit SSL Encrypted' }}</span>
                         </span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-bold font-mono">Klarna. Rechnung</span>
-                        <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-bold font-mono">PayPal</span>
-                        <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-bold font-mono">Apple Pay</span>
-                        <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-bold font-mono">SEPA Lastschrift</span>
-                        <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-bold font-mono">Visa / Mastercard</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Klarna</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">PayPal</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Apple Pay</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">SEPA</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Visa / Mastercard</span>
                     </div>
                 </div>
 
@@ -1197,7 +1201,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <div class="w-12 h-12 rounded-2xl bg-[#C5A16B]/15 text-[#8A1A28] dark:text-[#E5C158] flex items-center justify-center shadow-xs border border-[#C5A16B]/30">
-                                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                        <i data-lucide="feather" class="w-6 h-6"></i>
                                     </div>
                                     <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 font-mono">Regelmäßig</span>
                                 </div>

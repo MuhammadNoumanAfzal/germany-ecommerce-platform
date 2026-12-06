@@ -119,40 +119,42 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
 
-        <!-- Overlaid Animated Content -->
-        <div class="absolute inset-0 z-20 w-full h-full flex items-center">
+        <!-- Overlaid Editorial Content -->
+        <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="max-w-2xl py-3 pb-20 sm:pb-4">
+                <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <!-- Tag / Badge with Mehaaj Crimson & Gold Glow -->
-                    <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>{{ __m('hero.badge', $currentLang ?? 'de') }}</span>
+                    <!-- Editorial Eyebrow Line -->
+                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                        <span class="w-8 h-px bg-[#E5C287]"></span>
+                        <span class="text-[#E5C287] text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-serif font-medium drop-shadow-sm">
+                            {{ __m('hero.badge', $currentLang ?? 'de') }}
                         </span>
                     </div>
 
-                    <!-- Clean Headline with Signature Tagline -->
-                    <h1 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        {{ __m('hero.title_1', $currentLang ?? 'de') }}
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_1', $currentLang ?? 'de') }}</span>
+                    <!-- Stacked Two-Line Luxury Headline -->
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.08] mb-4 sm:mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                        <span class="block">{{ __m('hero.title_1', $currentLang ?? 'de') }}</span>
+                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                            {{ __m('hero.subtitle_1', $currentLang ?? 'de') }}
+                        </span>
                     </h1>
 
-                    <!-- Clear Description -->
-                    <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
+                    <!-- Editorial Description -->
+                    <p class="text-xs sm:text-[14.5px] text-white/85 font-light leading-relaxed max-w-md lg:max-w-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] mb-7 sm:mb-8">
                         {{ __m('hero.desc_1', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-7 sm:mb-8">
                         <a 
                             href="{{ route('shop') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E2C269] to-[#C8A24A] hover:brightness-105 text-[#180205] text-[11px] sm:text-xs uppercase tracking-[0.18em] font-bold rounded-lg shadow-[0_6px_24px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 group active:scale-95"
                         >
                             <span>{{ __m('hero.explore', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
@@ -160,21 +162,21 @@
                         
                         <a 
                             href="{{ route('category', 'handbags') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-black/25 hover:bg-white/15 text-white text-[11px] sm:text-xs uppercase tracking-[0.18em] font-medium rounded-lg border border-white/35 hover:border-[#E5C287]/80 backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
                             {{ __m('hero.weekenders', $currentLang ?? 'de') }}
                         </a>
                     </div>
 
-                    <!-- Feature Row (Protected Pill) -->
-                    <div class="hidden sm:inline-flex flex-wrap items-center gap-3.5 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-ivory-200 shadow-md">
+                    <!-- Minimalist Editorial Trust Strip -->
+                    <div class="hidden sm:flex flex-wrap items-center gap-5 pt-4 border-t border-white/15 max-w-md text-[11.5px] text-white/85 tracking-wide">
                         <span class="flex items-center gap-2">
-                            <i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>{{ __m('hero.pill_1', $currentLang ?? 'de') }}</span>
                         </span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                        <span class="w-1 h-1 rounded-full bg-[#E5C287]/60"></span>
                         <span class="flex items-center gap-2">
-                            <i data-lucide="truck" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="truck" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>{{ __m('hero.pill_2', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
@@ -204,40 +206,42 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
 
-        <!-- Overlaid Animated Content -->
-        <div class="absolute inset-0 z-20 w-full h-full flex items-center">
+        <!-- Overlaid Editorial Content -->
+        <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="max-w-2xl py-3 pb-20 sm:pb-4">
+                <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <!-- Tag / Badge -->
-                    <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>{{ __m('hero.badge_2', $currentLang ?? 'de') }}</span>
+                    <!-- Editorial Eyebrow Line -->
+                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                        <span class="w-8 h-px bg-[#E5C287]"></span>
+                        <span class="text-[#E5C287] text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-serif font-medium drop-shadow-sm">
+                            {{ __m('hero.badge_2', $currentLang ?? 'de') }}
                         </span>
                     </div>
 
-                    <!-- Clean Headline -->
-                    <h2 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        {{ __m('hero.title_2', $currentLang ?? 'de') }}
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_2', $currentLang ?? 'de') }}</span>
+                    <!-- Stacked Two-Line Luxury Headline -->
+                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.08] mb-4 sm:mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                        <span class="block">{{ __m('hero.title_2', $currentLang ?? 'de') }}</span>
+                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                            {{ __m('hero.subtitle_2', $currentLang ?? 'de') }}
+                        </span>
                     </h2>
 
-                    <!-- Clear Description -->
-                    <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
+                    <!-- Editorial Description -->
+                    <p class="text-xs sm:text-[14.5px] text-white/85 font-light leading-relaxed max-w-md lg:max-w-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] mb-7 sm:mb-8">
                         {{ __m('hero.desc_2', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-7 sm:mb-8">
                         <a 
                             href="{{ route('category', 'handbags') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E2C269] to-[#C8A24A] hover:brightness-105 text-[#180205] text-[11px] sm:text-xs uppercase tracking-[0.18em] font-bold rounded-lg shadow-[0_6px_24px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 group active:scale-95"
                         >
                             <span>{{ __m('hero.discover_totes', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
@@ -245,21 +249,21 @@
                         
                         <a 
                             href="{{ route('shop') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-black/25 hover:bg-white/15 text-white text-[11px] sm:text-xs uppercase tracking-[0.18em] font-medium rounded-lg border border-white/35 hover:border-[#E5C287]/80 backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
                             {{ __m('hero.view_lookbook', $currentLang ?? 'de') }}
                         </a>
                     </div>
 
-                    <!-- Feature Row (Protected Pill) -->
-                    <div class="hidden sm:inline-flex flex-wrap items-center gap-3.5 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-ivory-200 shadow-md">
+                    <!-- Minimalist Editorial Trust Strip -->
+                    <div class="hidden sm:flex flex-wrap items-center gap-5 pt-4 border-t border-white/15 max-w-md text-[11.5px] text-white/85 tracking-wide">
                         <span class="flex items-center gap-2">
-                            <i data-lucide="feather" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="feather" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>{{ __m('hero.pill_texture', $currentLang ?? 'de') }}</span>
                         </span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                        <span class="w-1 h-1 rounded-full bg-[#E5C287]/60"></span>
                         <span class="flex items-center gap-2">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>{{ __m('hero.pill_mastercraft', $currentLang ?? 'de') }}</span>
                         </span>
                     </div>
@@ -289,40 +293,42 @@
             >
         </picture>
         
-        <!-- Directional Luxury Vignette Overlays (Brightened for vivid imagery) -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-50% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent sm:hidden pointer-events-none"></div>
-        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+        <!-- Directional Luxury Vignette Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 via-50% to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
 
-        <!-- Overlaid Animated Content -->
-        <div class="absolute inset-0 z-20 w-full h-full flex items-center">
+        <!-- Overlaid Editorial Content -->
+        <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="max-w-2xl py-3 pb-20 sm:pb-4">
+                <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <!-- Tag / Badge -->
-                    <div class="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-gold/40 text-gold-300 text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] font-serif shadow-lg">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse"></span>
-                            <span>{{ __m('hero.badge_3', $currentLang ?? 'de') }}</span>
+                    <!-- Editorial Eyebrow Line -->
+                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                        <span class="w-8 h-px bg-[#E5C287]"></span>
+                        <span class="text-[#E5C287] text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-serif font-medium drop-shadow-sm">
+                            {{ __m('hero.badge_3', $currentLang ?? 'de') }}
                         </span>
                     </div>
 
-                    <!-- Clean Headline -->
-                    <h2 class="font-serif text-2xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-[1.18] mb-3.5 sm:mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
-                        {{ __m('hero.title_3', $currentLang ?? 'de') }}
-                        <span class="italic font-light text-gold-300 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] block sm:inline">{{ __m('hero.subtitle_3', $currentLang ?? 'de') }}</span>
+                    <!-- Stacked Two-Line Luxury Headline -->
+                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.08] mb-4 sm:mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                        <span class="block">{{ __m('hero.title_3', $currentLang ?? 'de') }}</span>
+                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                            {{ __m('hero.subtitle_3', $currentLang ?? 'de') }}
+                        </span>
                     </h2>
 
-                    <!-- Clear Description -->
-                    <p class="text-xs sm:text-sm text-ivory-200/95 font-light leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] mb-6 sm:mb-8">
+                    <!-- Editorial Description -->
+                    <p class="text-xs sm:text-[14.5px] text-white/85 font-light leading-relaxed max-w-md lg:max-w-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] mb-7 sm:mb-8">
                         {{ __m('hero.desc_3', $currentLang ?? 'de') }}
                     </p>
 
                     <!-- CTAs -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-7 sm:mb-8">
                         <a 
                             href="{{ route('category', 'wallets') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-gradient-to-r from-gold-500 via-gold to-gold-400 hover:from-gold-400 hover:to-gold-300 text-espresso-950 text-[11px] sm:text-xs uppercase tracking-[0.16em] font-bold rounded-xl shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 group active:scale-95"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E2C269] to-[#C8A24A] hover:brightness-105 text-[#180205] text-[11px] sm:text-xs uppercase tracking-[0.18em] font-bold rounded-lg shadow-[0_6px_24px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 group active:scale-95"
                         >
                             <span>{{ __m('hero.shop_wallets', $currentLang ?? 'de') }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1"></i>
@@ -330,21 +336,21 @@
                         
                         <a 
                             href="{{ route('deals') }}" 
-                            class="px-5 py-2.5 sm:px-6 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold rounded-xl border border-white/30 hover:border-gold/60 backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 text-center"
+                            class="px-6 py-3 sm:px-7 sm:py-3.5 bg-black/25 hover:bg-white/15 text-white text-[11px] sm:text-xs uppercase tracking-[0.18em] font-medium rounded-lg border border-white/35 hover:border-[#E5C287]/80 backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-300 text-center"
                         >
                             {{ __m('hero.curated_sets', $currentLang ?? 'de') }}
                         </a>
                     </div>
 
-                    <!-- Feature Row (Protected Pill) -->
-                    <div class="hidden sm:inline-flex flex-wrap items-center gap-3.5 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] text-ivory-200 shadow-md">
+                    <!-- Minimalist Editorial Trust Strip -->
+                    <div class="hidden sm:flex flex-wrap items-center gap-5 pt-4 border-t border-white/15 max-w-md text-[11.5px] text-white/85 tracking-wide">
                         <span class="flex items-center gap-2">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>Certified RFID Security</span>
                         </span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                        <span class="w-1 h-1 rounded-full bg-[#E5C287]/60"></span>
                         <span class="flex items-center gap-2">
-                            <i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i>
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-[#E5C287]"></i>
                             <span>Hand-Burnished Wax Edges</span>
                         </span>
                     </div>

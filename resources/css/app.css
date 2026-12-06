@@ -400,7 +400,7 @@ html.dark header,
 html.dark header.sticky {
   background-color: #140105 !important;
   background-image: none !important;
-  border-color: rgba(197, 161, 107, 0.25) !important;
+  border-bottom: none !important;
   color: #FAF7F2 !important;
   width: 100% !important;
 }

@@ -120,10 +120,10 @@
             </div>
 
             <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE) -->
-            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
                 <a 
                     href="{{ route('home') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('home') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('home') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -145,7 +145,7 @@
                         :aria-expanded="collectionsOpen ? 'true' : 'false'"
                     >
                         <span 
-                            class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
+                            class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
                             :class="collectionsOpen || {{ request()->is('category*') ? 'true' : 'false' }} 
                                 ? ((isHome && !isScrolled) ? 'active drop-shadow-sm' : 'active') 
                                 : ((isHome && !isScrolled) ? 'text-white/90 drop-shadow-sm' : 'text-espresso-800 dark:text-ivory-200')"
@@ -312,7 +312,7 @@
 
                 <a 
                     href="{{ route('shop') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -322,7 +322,7 @@
 
                 <a 
                     href="{{ route('deals') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('deals*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('deals*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -332,7 +332,7 @@
 
                 <a 
                     href="{{ route('about') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('about') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('about') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -342,7 +342,7 @@
 
                 <a 
                     href="{{ route('packaging') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('packaging*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('packaging*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -352,7 +352,7 @@
 
                 <a 
                     href="{{ route('contact') }}" 
-                    class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('contact') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('contact') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"

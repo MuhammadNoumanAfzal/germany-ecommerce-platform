@@ -572,6 +572,7 @@
                                 height="500"
                                 loading="lazy"
                                 decoding="async"
+                                onerror="this.onerror=null;this.src='{{ asset('images/products/prod-reversible-belt.jpg') }}';"
                                 class="absolute inset-0 w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
                             >
                         </picture>
@@ -699,11 +700,19 @@
             </a>
         </div>
 
-        <!-- Product Grid (2-cols on mobile for seamless luxury browsing) -->
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
-            @foreach($bestsellers as $index => $product)
+        <!-- Product Grid (3 Flagship Products on Desktop) -->
+        @php
+            $flagshipItems = $bestsellers->take(3);
+            if ($flagshipItems->count() < 3) {
+                $existingIds = $flagshipItems->pluck('id')->all();
+                $extra = \App\Models\Product::whereNotIn('id', $existingIds)->take(3 - $flagshipItems->count())->get();
+                $flagshipItems = $flagshipItems->concat($extra);
+            }
+        @endphp
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+            @foreach($flagshipItems as $index => $product)
                 @php
-                    $delayClass = ['delay-75', 'delay-150', 'delay-225', 'delay-300'][$loop->index % 4];
+                    $delayClass = ['delay-75', 'delay-150', 'delay-225'][$loop->index % 3];
                 @endphp
                 <div class="reveal {{ $delayClass }}">
                     <x-user.components.product-card :product="$product" />
@@ -1076,9 +1085,17 @@
             </a>
         </div>
 
-        <!-- Product Grid (2-cols on mobile) -->
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
-            @foreach($newArrivals as $index => $product)
+        <!-- Product Grid (4 New Season Products on Desktop) -->
+        @php
+            $newSeasonItems = $newArrivals->take(4);
+            if ($newSeasonItems->count() < 4) {
+                $existingNewIds = $newSeasonItems->pluck('id')->all();
+                $extraNew = \App\Models\Product::whereNotIn('id', $existingNewIds)->latest()->take(4 - $newSeasonItems->count())->get();
+                $newSeasonItems = $newSeasonItems->concat($extraNew);
+            }
+        @endphp
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+            @foreach($newSeasonItems as $index => $product)
                 @php
                     $delayClass = ['delay-75', 'delay-150', 'delay-225', 'delay-300'][$loop->index % 4];
                 @endphp

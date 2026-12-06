@@ -180,25 +180,25 @@
         <div>
             <!-- Category Tag -->
             <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[9.5px] uppercase font-mono tracking-widest text-[#8A1A28] font-bold block truncate">
+                <span class="text-[9.5px] uppercase tracking-widest text-black font-bold block truncate">
                     {{ $product['category_name'] ?? $product['category'] }}
                     @if(!empty($product['subcategory_name']))
-                        <span class="text-stone-300 font-normal">/</span> {{ $product['subcategory_name'] }}
+                        <span class="text-stone-400 font-normal">/</span> {{ $product['subcategory_name'] }}
                     @endif
                 </span>
                 @if($isOutOfStock)
-                    <span class="text-[9.5px] font-bold font-mono text-rose-700 uppercase tracking-wider">
+                    <span class="text-[9.5px] font-bold text-rose-700 uppercase tracking-wider">
                         {{ $isGerman ? 'Vergriffen' : 'Sold Out' }}
                     </span>
                 @elseif($isOnDemand)
-                    <span class="text-[9.5px] font-bold font-mono text-amber-800 uppercase tracking-wider">
+                    <span class="text-[9.5px] font-bold text-amber-800 uppercase tracking-wider">
                         Bespoke
                     </span>
                 @endif
             </div>
 
             <!-- Title -->
-            <h3 class="font-serif text-[15px] sm:text-[16px] font-bold text-stone-900 group-hover:text-[#8A1A28] transition-colors line-clamp-1 mb-1.5 leading-snug">
+            <h3 class="font-serif text-[15px] sm:text-[16px] font-bold text-black group-hover:text-[#8A1A28] transition-colors line-clamp-1 mb-1.5 leading-snug">
                 <a href="{{ route('product.details', $product['slug']) }}">
                     {{ $product['name'] }}
                 </a>
@@ -214,7 +214,7 @@
                             title="{{ $c['name'] }}"
                         ></span>
                     @endforeach
-                    <span class="text-[10px] text-stone-400 font-mono">({{ count($product['colors']) }} {{ $isGerman ? 'Varianten' : 'Variants' }})</span>
+                    <span class="text-[10px] text-stone-800 font-medium">({{ count($product['colors']) }} {{ $isGerman ? 'Varianten' : 'Variants' }})</span>
                 </div>
             @endif
         </div>
@@ -223,15 +223,15 @@
         <div class="pt-2.5 border-t border-stone-100 flex flex-col gap-2 mt-auto">
             <div class="flex items-baseline justify-between gap-1">
                 <div class="flex flex-col">
-                    <span class="text-[9px] uppercase tracking-wider text-stone-400 font-mono leading-none mb-0.5">
+                    <span class="text-[9.5px] uppercase tracking-wider text-stone-800 font-medium leading-none mb-0.5">
                         {{ $isGerman ? 'Preis inkl. MwSt.' : 'Price incl. VAT' }}
                     </span>
                     <div class="flex items-baseline gap-1.5 flex-wrap">
-                        <span class="font-serif text-[16px] sm:text-[17px] font-bold text-[#1E0205] tracking-tight">
+                        <span class="font-serif text-[16px] sm:text-[17px] font-bold text-black tracking-tight">
                             {{ number_format($product['price'], 2, ',', '.') }} €
                         </span>
                         @if(!empty($product['original_price']))
-                            <span class="text-[11px] text-stone-400 line-through font-mono">
+                            <span class="text-[11px] text-stone-500 line-through">
                                 {{ number_format($product['original_price'], 2, ',', '.') }} €
                             </span>
                         @endif

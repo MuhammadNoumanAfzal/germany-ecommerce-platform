@@ -60,7 +60,7 @@
     }"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative bg-transparent" @click.outside="collectionsOpen = false">
-        <div class="flex items-center justify-between h-16 lg:h-20 transition-all duration-200">
+        <div class="flex items-center justify-between gap-3 xl:gap-6 h-16 lg:h-20 transition-all duration-200">
             
             <!-- Mobile Left Controls: Back Button on inner pages + Menu Toggle -->
             <div class="flex items-center gap-1 lg:hidden">
@@ -119,8 +119,8 @@
                 </a>
             </div>
 
-            <!-- Desktop Navigation Links (Clean, Balanced & Spaced) -->
-            <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+            <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE) -->
+            <nav class="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
                 <a 
                     href="{{ route('home') }}" 
                     class="nav-link-luxury text-[11px] xl:text-xs uppercase tracking-[0.15em] font-medium py-1.5 transition-colors duration-200"

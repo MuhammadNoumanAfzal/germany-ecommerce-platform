@@ -66,9 +66,9 @@ if (!function_exists('__m')) {
             ];
         }
 
-        $active = $lang ?: (isset($_COOKIE['mehaaj_lang']) ? $_COOKIE['mehaaj_lang'] : (request() ? request()->cookie('mehaaj_lang') : 'de'));
-        if (!in_array($active, ['de', 'nl', 'en'])) $active = 'de';
+        $active = $lang ?: (isset($_COOKIE['mehaaj_lang']) ? $_COOKIE['mehaaj_lang'] : (request() ? request()->cookie('mehaaj_lang') : 'en'));
+        if (!in_array($active, ['de', 'nl', 'en'])) $active = 'en';
 
-        return $translations[$key][$active] ?? $translations[$key]['de'] ?? $key;
+        return $translations[$key][$active] ?? $translations[$key]['en'] ?? $key;
     }
 }

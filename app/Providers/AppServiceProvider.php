@@ -49,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
                 $storeSettings = collect();
             }
 
-            // Resolve active language (default to German for Germany platform)
+            // Resolve active language (default to English)
             $userLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
             if (!$userLang) {
                 $googtrans = request()->cookie('googtrans') ?: ($_COOKIE['googtrans'] ?? null);
@@ -58,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
                 }
             }
             if (!in_array($userLang, ['de', 'nl', 'en'])) {
-                $userLang = 'de';
+                $userLang = 'en';
             }
 
             $view->with('storeSettings', $storeSettings);

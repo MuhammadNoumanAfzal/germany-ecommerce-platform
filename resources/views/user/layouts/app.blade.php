@@ -214,13 +214,13 @@
     
     @stack('styles')
 </head>
-<body class="antialiased bg-[#FAF8F5] dark:bg-[#120104] text-espresso-900 dark:text-[#FAF7F2] selection:bg-gold selection:text-white flex flex-col min-h-screen transition-colors duration-300">
+<body class="antialiased bg-[#FAF8F5] dark:bg-[#120104] text-espresso-900 dark:text-[#FAF7F2] selection:bg-gold selection:text-white flex flex-col min-h-screen overflow-x-hidden transition-colors duration-300">
     
     <!-- Main Navigation Bar -->
     <x-user.components.navbar />
 
     <!-- Main Page Content -->
-    <main class="flex-grow">
+    <main class="flex-grow overflow-x-hidden">
         @yield('content')
     </main>
 
@@ -528,11 +528,11 @@
             if (match && match[1] && ['de', 'nl', 'en'].indexOf(match[1].toLowerCase()) !== -1) {
                 return match[1].toLowerCase();
             }
-            return 'de';
+            return 'en';
         };
 
         window.setMehaajLanguage = function(langCode) {
-            if (!langCode || ['de', 'nl', 'en'].indexOf(langCode) === -1) langCode = 'de';
+            if (!langCode || ['de', 'nl', 'en'].indexOf(langCode) === -1) langCode = 'en';
             try {
                 localStorage.setItem('mehaaj_lang', langCode);
             } catch(e) {}

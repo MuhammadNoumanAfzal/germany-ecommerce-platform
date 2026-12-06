@@ -1416,6 +1416,7 @@
                         'comment' => 'Ordered the weekender holdall for my Munich–Zurich trips. The full-grain aroma, solid brass hardware, and velvet presentation box exceeded every expectation.',
                         'product_name' => 'The Grand Weekender Leather Holdall',
                         'author' => 'Dr. Lukas Hoffmann',
+                        'initials' => 'LH',
                         'customer_name' => 'Dr. Lukas Hoffmann',
                         'city' => 'Munich, Germany',
                         'location' => 'Munich, Germany',
@@ -1466,7 +1467,7 @@
                         <div class="pt-2.5 border-t border-[#EAE4DC] dark:border-white/10 flex items-center justify-between mt-auto">
                             <div class="flex items-center gap-2">
                                 <div class="w-7 h-7 rounded-full bg-gradient-to-br from-espresso-950 to-crimson-900 text-gold font-serif font-bold text-[11px] flex items-center justify-center border border-gold/30 shadow-xs flex-shrink-0">
-                                    {{ $t->initials ?: strtoupper(substr($t->author, 0, 2)) }}
+                                    {{ $t->initials ?? strtoupper(substr($t->author ?? 'MH', 0, 2)) }}
                                 </div>
                                 <div>
                                     <div class="font-serif text-xs font-bold text-black dark:text-ivory leading-tight">

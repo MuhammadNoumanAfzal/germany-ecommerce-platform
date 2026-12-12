@@ -138,7 +138,7 @@
                         </span>
                     </h1>
 
-                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide" style="margin-bottom: 28px;">
                         Luxury in your pocket.
                     </p>
 
@@ -194,13 +194,13 @@
                     </div>
 
                     <h2 class="font-serif font-normal tracking-tight text-white mb-6">
-                        <span class="block text-3xl sm:text-5xl leading-tight">Slim in Pocket.</span>
+                        <span class="block text-3xl sm:text-5xl leading-tight">Slim. Timeless. Crafted.</span>
                         <span class="block italic font-light text-2xl sm:text-4xl leading-snug" style="margin-top: 14px; color: #F0C978;">
-                            Heirloom in Hand.
+                            Pocket. Precision. Elegance.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide" style="margin-bottom: 28px;">
                         Luxury in your pocket.
                     </p>
 
@@ -256,13 +256,13 @@
                     </div>
 
                     <h2 class="font-serif font-normal tracking-tight text-white mb-6">
-                        <span class="block text-3xl sm:text-5xl leading-tight">Crafted for Journeys.</span>
+                        <span class="block text-3xl sm:text-5xl leading-tight">Travel. Heritage. Style.</span>
                         <span class="block italic font-light text-2xl sm:text-4xl leading-snug" style="margin-top: 14px; color: #F0C978;">
-                            Built for Legacy.
+                            Journey. Presence. Poise.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide" style="margin-bottom: 28px;">
                         Luxury in your pocket.
                     </p>
 

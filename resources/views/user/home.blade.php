@@ -151,7 +151,7 @@
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                         <a 
-                            href="{{ route('gifting') }}" 
+                            href="{{ route('art-of-gifting') }}" 
                             class="px-6 py-3.5 border border-white/35 bg-black/30 hover:bg-white/15 backdrop-blur-md text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-lg hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 active:scale-95"
                         >
                             <span>The Gifting Atelier</span>

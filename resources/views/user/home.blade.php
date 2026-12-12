@@ -104,14 +104,14 @@
         :class="currentSlide === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-mehaaj-burgundy.jpg') }}" 
+            src="{{ asset('images/hero/slide-mehaaj-burgundy-hd.jpg') }}" 
             alt="Maison MEHAAJ — Leather. Luxury. Legacy." 
             width="1920"
             height="1080"
             fetchpriority="high"
             loading="eager"
             decoding="sync"
-            class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
+            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
         >
         
         <!-- Rich Left-to-Right Editorial Scrim (Keeps model/bag vivid while text pops with 100% contrast) -->
@@ -161,19 +161,15 @@
         class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out"
         :class="currentSlide === 1 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
-        <picture class="absolute inset-0 w-full h-full pointer-events-none">
-            <source media="(max-width: 640px)" srcset="{{ asset('images/hero/slide-mehaaj-3-mobile.webp') }}" type="image/webp">
-            <source srcset="{{ asset('images/hero/slide-mehaaj-3.webp') }}" type="image/webp">
-            <img 
-                src="{{ asset('images/hero/slide-mehaaj-3.jpg') }}" 
-                alt="Maison MEHAAJ — Luxury in your pocket" 
-                width="1920"
-                height="1080"
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
-            >
-        </picture>
+        <img 
+            src="{{ asset('images/hero/slide-mehaaj-wallet-hd.jpg') }}" 
+            alt="Maison MEHAAJ — Luxury in your pocket" 
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
+        >
         
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
         <div class="absolute inset-0 sm:hidden pointer-events-none" style="background: linear-gradient(0deg, rgba(14, 2, 5, 0.78) 0%, rgba(14, 2, 5, 0.35) 55%, transparent 100%);"></div>

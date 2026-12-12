@@ -123,31 +123,38 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-5">
-                        <span class="w-8 h-px bg-[#F0C978]"></span>
-                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
                             MAISON MEHAAJ
                         </span>
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
                     </div>
 
-                    <h1 class="font-serif font-normal tracking-tight text-white mb-5">
+                    <h1 class="font-serif font-normal tracking-tight text-white mb-6">
                         <span class="block text-3xl sm:text-5xl leading-tight">Leather. Luxury. Legacy.</span>
-                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
+                        <span class="block italic font-light text-2xl sm:text-4xl leading-snug" style="margin-top: 14px; color: #F0C978;">
                             Feeling. Thinking. Fashion.
                         </span>
                     </h1>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
                         Luxury in your pocket.
                     </p>
 
-                    <div class="flex items-center">
+                    <div class="flex flex-wrap items-center gap-3.5">
                         <a 
                             href="{{ route('shop') }}" 
                             class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a 
+                            href="{{ route('gifting') }}" 
+                            class="px-6 py-3.5 border border-white/35 bg-black/30 hover:bg-white/15 backdrop-blur-md text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-lg hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 active:scale-95"
+                        >
+                            <span>The Gifting Atelier</span>
                         </a>
                     </div>
 
@@ -178,31 +185,38 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-5">
-                        <span class="w-8 h-px bg-[#F0C978]"></span>
-                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
                             MAISON MEHAAJ
                         </span>
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
                     </div>
 
-                    <h2 class="font-serif font-normal tracking-tight text-white mb-5">
+                    <h2 class="font-serif font-normal tracking-tight text-white mb-6">
                         <span class="block text-3xl sm:text-5xl leading-tight">Slim in Pocket.</span>
-                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
+                        <span class="block italic font-light text-2xl sm:text-4xl leading-snug" style="margin-top: 14px; color: #F0C978;">
                             Heirloom in Hand.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
                         Luxury in your pocket.
                     </p>
 
-                    <div class="flex items-center">
+                    <div class="flex flex-wrap items-center gap-3.5">
                         <a 
                             href="{{ route('category', 'wallets') }}" 
                             class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a 
+                            href="{{ route('deals') }}" 
+                            class="px-6 py-3.5 border border-white/35 bg-black/30 hover:bg-white/15 backdrop-blur-md text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-lg hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 active:scale-95"
+                        >
+                            <span>Exclusive Deals</span>
                         </a>
                     </div>
 
@@ -233,31 +247,38 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-5">
-                        <span class="w-8 h-px bg-[#F0C978]"></span>
-                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
                             MAISON MEHAAJ
                         </span>
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
                     </div>
 
-                    <h2 class="font-serif font-normal tracking-tight text-white mb-5">
+                    <h2 class="font-serif font-normal tracking-tight text-white mb-6">
                         <span class="block text-3xl sm:text-5xl leading-tight">Crafted for Journeys.</span>
-                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
+                        <span class="block italic font-light text-2xl sm:text-4xl leading-snug" style="margin-top: 14px; color: #F0C978;">
                             Built for Legacy.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
+                    <p class="font-serif italic text-lg sm:text-2xl text-white/95 tracking-wide mb-9">
                         Luxury in your pocket.
                     </p>
 
-                    <div class="flex items-center">
+                    <div class="flex flex-wrap items-center gap-3.5">
                         <a 
                             href="{{ route('shop') }}" 
                             class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                        <a 
+                            href="{{ route('about') }}" 
+                            class="px-6 py-3.5 border border-white/35 bg-black/30 hover:bg-white/15 backdrop-blur-md text-white text-xs uppercase tracking-[0.2em] font-semibold rounded-lg hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 active:scale-95"
+                        >
+                            <span>Our Story</span>
                         </a>
                     </div>
 

@@ -114,37 +114,37 @@
             class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
         >
         
-        <!-- Clean Left Editorial Vignette -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-45% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <!-- Rich Left-to-Right Editorial Scrim (Keeps model/bag vivid while text pops with 100% contrast) -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
+        <div class="absolute inset-0 sm:hidden pointer-events-none" style="background: linear-gradient(0deg, rgba(14, 2, 5, 0.78) 0%, rgba(14, 2, 5, 0.35) 55%, transparent 100%);"></div>
 
         <!-- Minimalist High-Fashion Content -->
         <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
-                        <span class="w-8 h-px bg-[#E5C287]"></span>
-                        <span class="text-[#E5C287] text-[11px] uppercase tracking-[0.28em] font-medium drop-shadow-sm">
+                    <div class="inline-flex items-center gap-3 mb-5">
+                        <span class="w-8 h-px bg-[#F0C978]"></span>
+                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
                             MAISON MEHAAJ
                         </span>
                     </div>
 
-                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[56px] font-normal tracking-tight text-white leading-[1.08] mb-3 drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-                        <span class="block">Leather. Luxury. Legacy.</span>
-                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                    <h1 class="font-serif font-normal tracking-tight text-white mb-5">
+                        <span class="block text-3xl sm:text-5xl leading-tight">Leather. Luxury. Legacy.</span>
+                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
                             Feeling. Thinking. Fashion.
                         </span>
                     </h1>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
                         Luxury in your pocket.
                     </p>
 
                     <div class="flex items-center">
                         <a 
                             href="{{ route('shop') }}" 
-                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-[0_8px_28px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
+                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -175,35 +175,35 @@
             >
         </picture>
         
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-45% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
+        <div class="absolute inset-0 sm:hidden pointer-events-none" style="background: linear-gradient(0deg, rgba(14, 2, 5, 0.78) 0%, rgba(14, 2, 5, 0.35) 55%, transparent 100%);"></div>
 
         <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
-                        <span class="w-8 h-px bg-[#E5C287]"></span>
-                        <span class="text-[#E5C287] text-[11px] uppercase tracking-[0.28em] font-medium drop-shadow-sm">
+                    <div class="inline-flex items-center gap-3 mb-5">
+                        <span class="w-8 h-px bg-[#F0C978]"></span>
+                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
                             MAISON MEHAAJ
                         </span>
                     </div>
 
-                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-[56px] font-normal tracking-tight text-white leading-[1.08] mb-3 drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-                        <span class="block">Slim in Pocket.</span>
-                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                    <h2 class="font-serif font-normal tracking-tight text-white mb-5">
+                        <span class="block text-3xl sm:text-5xl leading-tight">Slim in Pocket.</span>
+                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
                             Heirloom in Hand.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
                         Luxury in your pocket.
                     </p>
 
                     <div class="flex items-center">
                         <a 
                             href="{{ route('category', 'wallets') }}" 
-                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-[0_8px_28px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
+                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
@@ -230,35 +230,35 @@
             class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
         >
         
-        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 via-45% to-transparent pointer-events-none"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent sm:hidden pointer-events-none"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
+        <div class="absolute inset-0 sm:hidden pointer-events-none" style="background: linear-gradient(0deg, rgba(14, 2, 5, 0.78) 0%, rgba(14, 2, 5, 0.35) 55%, transparent 100%);"></div>
 
         <div class="absolute inset-0 z-20 w-full h-full flex items-center pt-16 lg:pt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div class="max-w-xl py-4 pb-20 sm:pb-6">
                     
-                    <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
-                        <span class="w-8 h-px bg-[#E5C287]"></span>
-                        <span class="text-[#E5C287] text-[11px] uppercase tracking-[0.28em] font-medium drop-shadow-sm">
+                    <div class="inline-flex items-center gap-3 mb-5">
+                        <span class="w-8 h-px bg-[#F0C978]"></span>
+                        <span class="text-[#F0C978] text-xs uppercase tracking-[0.28em] font-semibold">
                             MAISON MEHAAJ
                         </span>
                     </div>
 
-                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-[56px] font-normal tracking-tight text-white leading-[1.08] mb-3 drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-                        <span class="block">Crafted for Journeys.</span>
-                        <span class="block mt-1.5 italic font-light text-[#E5C287] text-2xl sm:text-4xl lg:text-[42px] leading-[1.15]">
+                    <h2 class="font-serif font-normal tracking-tight text-white mb-5">
+                        <span class="block text-3xl sm:text-5xl leading-tight">Crafted for Journeys.</span>
+                        <span class="block mt-3 italic font-light text-[#F0C978] text-2xl sm:text-4xl leading-snug">
                             Built for Legacy.
                         </span>
                     </h2>
 
-                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+                    <p class="font-serif italic text-base sm:text-lg text-white/90 tracking-wide mb-8">
                         Luxury in your pocket.
                     </p>
 
                     <div class="flex items-center">
                         <a 
                             href="{{ route('shop') }}" 
-                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-[0_8px_28px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
+                            class="px-7 py-3.5 bg-gradient-to-r from-[#D4AF37] via-[#E5C287] to-[#C8A24A] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.2em] font-bold rounded-lg shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 group active:scale-95"
                         >
                             <span>Explore Collection</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>

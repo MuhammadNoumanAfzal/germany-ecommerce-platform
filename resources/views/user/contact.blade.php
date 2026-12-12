@@ -72,113 +72,72 @@
 <div class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]">
 
     <!-- =========================================================================
-         SECTION 1: COMPACT EDITORIAL ATELIER MASTHEAD (DYNAMIC EN / DE)
+         SECTION 1: CLEAN EDITORIAL CONTACT HERO (VIVID HD PHOTO)
          ========================================================================= -->
-    <section class="relative bg-gradient-to-b from-[#180205] via-[#2A040B] to-[#180205] text-amber-50 py-8 sm:py-10 lg:py-12 overflow-hidden border-b border-[#C5A16B]/30">
+    <section class="relative bg-[#160205] text-white overflow-hidden flex items-center" style="min-height: 360px; padding: 72px 0;">
         
-        <!-- Subtle Ambient Glow -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(197,161,107,0.14)_0,transparent_55%)] pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(197,161,107,0.10)_0,transparent_50%)] pointer-events-none"></div>
+        <img 
+            src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" 
+            alt="Maison MEHAAJ Atelier Concierge" 
+            class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        >
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.84) 0%, rgba(14, 2, 5, 0.62) 55%, rgba(14, 2, 5, 0.42) 100%);"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 
                 <!-- Left Editorial Column (7 Cols) -->
-                <div class="lg:col-span-7 space-y-3.5 reveal-left">
+                <div class="lg:col-span-7 space-y-4 reveal-left">
                     
-                    <!-- Live Munich Status Badge -->
-                    <div 
-                        x-data="{ 
-                            cetTime: '',
-                            updateTime() {
-                                const now = new Date();
-                                const options = { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-                                this.cetTime = new Intl.DateTimeFormat([], options).format(now);
-                            }
-                        }" 
-                        x-init="updateTime(); setInterval(() => updateTime(), 1000)"
-                        class="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 shadow-xs"
-                    >
-                        <span class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#E5C287] font-serif font-bold">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span>{{ $isGerman ? 'München Atelier-Concierge' : 'Munich Atelier Concierge' }}</span>
+                    <div class="inline-flex items-center gap-3">
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
+                            {{ $isGerman ? 'ATELIER-CONCIERGE' : 'ATELIER CONCIERGE' }}
                         </span>
-                        <span class="text-amber-200/40 text-[10px]">•</span>
-                        <span class="text-[11px] text-amber-200/90 font-mono flex items-center gap-1">
-                            <i data-lucide="clock" class="w-3 h-3 text-[#C5A16B]"></i>
-                            <span x-text="cetTime || '09:00:00'"></span> {{ $isGerman ? 'Uhr MEZ (Live)' : 'CET (Live)' }}
-                        </span>
-                        <span class="text-amber-200/40 text-[10px] hidden sm:inline">•</span>
-                        <span class="text-[11px] text-emerald-400 font-medium hidden sm:inline">Online</span>
                     </div>
 
-                    <!-- Compact Headline -->
-                    <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight leading-tight drop-shadow-sm">
                         @if($isGerman)
-                            Direkter Dialog mit unserem <br class="hidden sm:inline">
-                            <span class="font-serif italic font-normal text-[#E5C287]">Münchner &amp; Frankfurter</span> Atelier.
+                            Unser <span class="italic font-light" style="color: #F0C978;">Münchner &amp; Frankfurter</span> Atelier.
                         @else
-                            Direct Dialogue With Our <br class="hidden sm:inline">
-                            <span class="font-serif italic font-normal text-[#E5C287]">Munich &amp; Frankfurt</span> Atelier.
+                            Our <span class="italic font-light" style="color: #F0C978;">Munich &amp; Frankfurt</span> Atelier.
                         @endif
                     </h1>
 
-                    <!-- Paragraph description -->
-                    <p class="text-xs sm:text-sm text-amber-100/85 font-light leading-relaxed max-w-xl">
+                    <p class="font-serif italic text-base sm:text-lg text-white/90 font-light max-w-xl">
                         {{ $isGerman 
-                            ? 'Von der individuellen Gürtelgrößen-Kalibrierung für Maßanzüge bis zur europaweiten DHL Express Sendungsverfolgung – unsere Feintäschner und Logistik-Experten in Deutschland stehen Ihnen zur Seite.' 
-                            : 'From bespoke reversible calfskin sizing calibrated to tailored suit trousers, to Pan-European DHL Express dispatch tracking — our master saddlers and logistics desk in Germany are at your service.' }}
+                            ? 'Persönliche Beratung für Maßanfertigungen, Pflege & europäischen Versand.' 
+                            : 'Personal consultation for bespoke sizing, leather care & European dispatch.' }}
                     </p>
 
-                    <!-- Direct Connect Pills Strip -->
+                    <!-- Clean Direct Connect Buttons -->
                     <div class="pt-2 flex flex-wrap items-center gap-2.5">
-                        
-                        <!-- WhatsApp VIP -->
                         <a 
-                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag%20Maison%20MEHAAJ%20Concierge,%20ich%20habe%20eine%20Anfrage%20zu%20einer%20Bestellung%20oder%20Gr%C3%B6%C3%9Fenberatung.' : 'Hello%20Maison%20MEHAAJ%20Concierge,%20I%20have%20an%20inquiry%20regarding%20an%20order%20or%20sizing%20consultation.' }}" 
+                            href="https://wa.me/{{ $waNumber }}?text={{ $isGerman ? 'Guten%20Tag%20Maison%20MEHAAJ%20Concierge,%20ich%20habe%20eine%20Anfrage.' : 'Hello%20Maison%20MEHAAJ%20Concierge,%20I%20have%20an%20inquiry.' }}" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1ea952] hover:brightness-110 text-white text-xs font-bold tracking-wide shadow-md transition-all flex items-center gap-2 active:scale-95 group"
+                            class="px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#25D366] to-[#1ea952] hover:brightness-110 text-white text-xs font-bold tracking-wide shadow-md transition-all flex items-center gap-2 active:scale-95"
                         >
-                            <i data-lucide="message-square" class="w-3.5 h-3.5 group-hover:scale-110 transition-transform"></i>
-                            <span>{{ $isGerman ? 'WhatsApp-Beratung' : 'WhatsApp Consultation' }}</span>
+                            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                            <span>{{ $isGerman ? 'WhatsApp' : 'WhatsApp' }}</span>
                         </a>
 
-                        <!-- Munich Telephone -->
                         <a 
                             href="tel:{{ $contactPhone }}" 
-                            class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 hover:border-[#C5A16B]/60 text-white text-xs font-semibold tracking-wide backdrop-blur-md transition-all flex items-center gap-2 active:scale-95"
+                            class="px-4 py-2.5 rounded-lg bg-black/35 hover:bg-white/15 border border-white/25 text-white text-xs font-semibold tracking-wide backdrop-blur-md transition-all flex items-center gap-2 active:scale-95"
                         >
-                            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                            <span class="font-mono">{{ $contactPhone }}</span>
+                            <i data-lucide="phone-call" class="w-3.5 h-3.5" style="color: #E5C287;"></i>
+                            <span>{{ $contactPhone }}</span>
                         </a>
 
-                        <!-- Direct Email -->
                         <a 
                             href="mailto:{{ $contactEmail }}" 
-                            class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 hover:border-[#C5A16B]/60 text-white text-xs font-semibold tracking-wide backdrop-blur-md transition-all flex items-center gap-2 active:scale-95"
+                            class="px-4 py-2.5 rounded-lg bg-black/35 hover:bg-white/15 border border-white/25 text-white text-xs font-semibold tracking-wide backdrop-blur-md transition-all flex items-center gap-2 active:scale-95"
                         >
-                            <i data-lucide="mail" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                            <i data-lucide="mail" class="w-3.5 h-3.5" style="color: #E5C287;"></i>
                             <span>{{ $contactEmail }}</span>
                         </a>
-
-                    </div>
-
-                    <!-- German Quality Pillars Bar -->
-                    <div class="pt-2 flex flex-wrap items-center gap-4 text-[11px] text-amber-200/80 font-medium">
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? 'Antwortgarantie' : 'Guaranteed Response' }} <strong class="text-white">&lt; 24h</strong></span>
-                        </span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? 'DHL Express Deutschland' : 'DHL Express Germany' }} <strong class="text-white">1–2 {{ $isGerman ? 'Tage' : 'Days' }}</strong></span>
-                        </span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? 'DSGVO-konform nach' : 'GDPR Compliant via' }} <strong class="text-white">Art. 13 &amp; 14</strong></span>
-                        </span>
                     </div>
 
                 </div>

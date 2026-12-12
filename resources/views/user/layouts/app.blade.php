@@ -14,9 +14,9 @@
     <meta name="author" content="Maison MEHAAJ Atelier">
     <!-- Canonical & Maison MEHAAJ Favicons -->
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    <link rel="shortcut icon" href="{{ asset('images/logo.png') }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/favicon-ma.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-ma.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/favicon-ma.png') }}">
     <meta name="theme-color" content="#180205">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -151,10 +151,15 @@
     <link rel="preload" as="image" href="{{ asset('images/hero/slide-mehaaj-1.webp') }}" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
     @endif
 
-    <!-- Preconnect & High-Performance Luxury E-Commerce Google Fonts (Playfair Display + DM Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+    <!-- Global Platform Font: Axiforma, Arial, sans-serif -->
+    <link rel="preconnect" href="https://fonts.cdnfonts.com">
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/axiforma">
+    <style>
+        html, body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, input, select, textarea,
+        .font-serif, .font-sans, .font-cinzel, .font-mono {
+            font-family: 'Axiforma', Arial, sans-serif !important;
+        }
+    </style>
 
     <!-- Critical Alpine Cloak Protection, Mobile Overflow Lock & Print Styling -->
     <style>

@@ -64,66 +64,39 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: ATELIER EDITORIAL MASTHEAD (AUTHENTIC LEATHER ATELIER BG)
+         SECTION 1: CLEAN EDITORIAL COLLECTION HERO (VIVID HD PHOTO)
          ========================================================================= -->
-    <header class="relative bg-[#160205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
+    <header class="relative bg-[#160205] text-white overflow-hidden reveal flex items-center" style="min-height: 360px; padding: 72px 0;">
         
-        <!-- Atmospheric Atelier Background Photography -->
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
-             style="background-image: url('{{ asset('images/brand/mehaaj-atelier-feature.jpg') }}'); opacity: 0.52;">
-        </div>
-
-        <!-- Balanced Velvet Maroon Vignette Overlay -->
-        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(20, 2, 5, 0.78) 0%, rgba(26, 3, 7, 0.60) 45%, rgba(18, 2, 5, 0.88) 100%), radial-gradient(ellipse at center, transparent 35%, rgba(18, 2, 5, 0.65) 90%);"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
+        <img 
+            src="{{ asset('images/hero/slide-mehaaj-burgundy-hd.jpg') }}" 
+            alt="Maison MEHAAJ Collection" 
+            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center pointer-events-none"
+        >
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.80) 0%, rgba(14, 2, 5, 0.50) 48%, rgba(14, 2, 5, 0.16) 100%);"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 
-                <div class="max-w-2xl space-y-3">
-                    <!-- Clean Hallmark Badge -->
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#E5C287] animate-pulse"></span>
-                        <span class="text-[10px] sm:text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                            Maison MEHAAJ
-                        </span>
-                        <span class="text-amber-200/40 text-[10px]">•</span>
-                        <span class="text-[10px] text-amber-200/90 font-mono">
-                            {{ $products->total() }} {{ $isGerman ? 'Meisterstücke' : 'Creations' }}
+                <div class="max-w-xl space-y-4">
+                    <div class="inline-flex items-center gap-3">
+                        <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
+                            MAISON MEHAAJ • {{ $products->total() }} {{ $isGerman ? 'Meisterstücke' : 'Creations' }}
                         </span>
                     </div>
 
-                    <!-- Clean Headline -->
-                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight drop-shadow-sm">
+                    <h1 class="font-serif text-3xl sm:text-5xl font-normal text-white tracking-tight leading-tight drop-shadow-sm">
                         @if($activeCategory !== 'all' && isset($categories[$activeCategory]))
-                            {{ $categories[$activeCategory]['name'] }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Kollektion' : 'Collection' }}</span>
+                            {{ $categories[$activeCategory]['name'] }} <span class="italic font-light" style="color: #F0C978;">{{ $isGerman ? 'Kollektion' : 'Collection' }}</span>
                         @else
-                            {{ $isGerman ? 'Europäische' : 'Handcrafted' }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Meisterstücke' : 'Masterpieces' }}</span>
+                            {{ $isGerman ? 'Europäische' : 'Handcrafted' }} <span class="italic font-light" style="color: #F0C978;">{{ $isGerman ? 'Meisterstücke' : 'Masterpieces' }}</span>
                         @endif
                     </h1>
 
-                    <!-- Clean, Concise One-Line Subtitle -->
-                    <p class="text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-xl">
-                        {{ $isGerman ? 'Handgefertigt aus zertifiziertem europäischem Vollnarbenleder.' : 'Handcrafted from certified European full-grain leather.' }}
+                    <p class="font-serif italic text-base sm:text-lg text-white/90 font-light">
+                        {{ $isGerman ? 'Zertifiziertes europäisches Vollnarbenleder.' : 'Certified European full-grain leather.' }}
                     </p>
-
-                    <!-- Minimal Trust Badges -->
-                    <div class="pt-1 flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] font-mono text-[#EBD9B4]">
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>DHL Express</span>
-                        </span>
-                        <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? '30 Tage Rückgaberecht' : '30-Day Returns' }}</span>
-                        </span>
-                        <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
-                        <span class="flex items-center gap-1.5">
-                            <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                            <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
-                        </span>
-                    </div>
                 </div>
 
                 <!-- Right Hallmark Seal -->

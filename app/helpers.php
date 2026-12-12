@@ -11,6 +11,7 @@ if (!function_exists('__m')) {
                 'nav.shop_all' => ['de' => 'Alle Meisterstücke', 'nl' => 'Alle Producten', 'en' => 'Shop All'],
                 'nav.deals' => ['de' => 'Angebote', 'nl' => 'Aanbiedingen', 'en' => 'Deals'],
                 'nav.about' => ['de' => 'Über Uns', 'nl' => 'Over Ons', 'en' => 'About'],
+                'nav.gifting' => ['de' => 'Geschenke', 'nl' => 'Cadeaus', 'en' => 'Gifting'],
                 'nav.our_story' => ['de' => 'Über Uns', 'nl' => 'Over Ons', 'en' => 'About'],
                 'nav.contact' => ['de' => 'Kontakt', 'nl' => 'Contact', 'en' => 'Contact'],
                 'nav.track_order' => ['de' => 'Sendungsverfolgung', 'nl' => 'Bestelling Volgen', 'en' => 'Track Order'],

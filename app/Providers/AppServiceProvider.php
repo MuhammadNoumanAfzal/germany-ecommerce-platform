@@ -49,10 +49,10 @@ class AppServiceProvider extends ServiceProvider
                 $storeSettings = collect();
             }
 
-            // Resolve active language (default to English)
-            $userLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+            // Resolve active language (default to English; check raw $_COOKIE first since JS sets unencrypted cookie)
+            $userLang = ($_COOKIE['mehaaj_lang'] ?? null) ?: request()->cookie('mehaaj_lang');
             if (!$userLang) {
-                $googtrans = request()->cookie('googtrans') ?: ($_COOKIE['googtrans'] ?? null);
+                $googtrans = ($_COOKIE['googtrans'] ?? null) ?: request()->cookie('googtrans');
                 if ($googtrans && preg_match('#/([^/]+)$#', $googtrans, $m)) {
                     $userLang = strtolower($m[1]);
                 }

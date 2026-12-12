@@ -66,66 +66,35 @@
     class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]"
 >
     <!-- =========================================================================
-         SECTION 1: ATELIER EDITORIAL MASTHEAD (AUTHENTIC LEATHER ATELIER BG)
+         SECTION 1: CLEAN EDITORIAL DEALS HERO (VIVID HD PHOTO)
          ========================================================================= -->
-    <header class="relative bg-[#160205] text-amber-50 py-12 sm:py-16 lg:py-20 border-b border-[#C5A16B]/30 overflow-hidden reveal">
+    <header class="relative bg-[#160205] text-white overflow-hidden reveal flex items-center" style="min-height: 360px; padding: 72px 0;">
         
-        <!-- Atmospheric Background Photography -->
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
-             style="background-image: url('{{ asset('images/brand/chronicle-artisan-bench.jpg') }}'); opacity: 0.52;">
-        </div>
-
-        <!-- Balanced Velvet Maroon Vignette Overlay -->
-        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(20, 2, 5, 0.78) 0%, rgba(26, 3, 7, 0.60) 45%, rgba(18, 2, 5, 0.88) 100%), radial-gradient(ellipse at center, transparent 35%, rgba(18, 2, 5, 0.65) 90%);"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
+        <img 
+            src="{{ asset('images/hero/slide-mehaaj-wallet-hd.jpg') }}" 
+            alt="Maison MEHAAJ Curated Sets" 
+            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center pointer-events-none"
+        >
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(14, 2, 5, 0.45) 0%, rgba(14, 2, 5, 0.55) 55%, rgba(14, 2, 5, 0.72) 100%);"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-2xl mx-auto space-y-3.5">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
                 
-                <!-- Hallmark Gold Badge -->
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-[#C5A16B]/40 shadow-xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E5C287] animate-pulse"></span>
-                    <span class="text-[10px] sm:text-[10.5px] uppercase tracking-widest text-[#E5C287] font-serif font-bold">
-                        Maison MEHAAJ
+                <div class="inline-flex items-center gap-3">
+                    <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                    <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
+                        MAISON MEHAAJ • {{ $deals->count() }} {{ $isGerman ? 'Kuratierte Sets' : 'Curated Sets' }}
                     </span>
-                    <span class="text-amber-200/40 text-[10px]">•</span>
-                    <span class="text-[10px] text-amber-200/90 font-mono">
-                        {{ $deals->count() }} {{ $isGerman ? 'Kuratierte Sets' : 'Curated Sets' }}
-                    </span>
+                    <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
                 </div>
 
-                <!-- Editorial Headline -->
-                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-tight drop-shadow-sm">
-                    {{ $isGerman ? 'Kuratierte Leder-Sets &' : 'Curated Leather Sets &' }} <span class="font-serif italic font-normal text-[#E5C287]">{{ $isGerman ? 'Atelier Deals' : 'Atelier Deals' }}</span>
+                <h1 class="font-serif text-3xl sm:text-5xl font-normal text-white tracking-tight leading-tight drop-shadow-sm">
+                    {{ $isGerman ? 'Kuratierte Sets &' : 'Curated Sets &' }} <span class="italic font-light" style="color: #F0C978;">{{ $isGerman ? 'Atelier Deals' : 'Atelier Deals' }}</span>
                 </h1>
 
-                <!-- Subtitle (Short & Clean) -->
-                <p class="text-xs sm:text-sm text-stone-200/90 font-light leading-relaxed max-w-xl mx-auto">
-                    {{ $isGerman ? 'Harmonisch aufeinander abgestimmte Meisterstücke im Vorteils-Set mit Luxus-Geschenkbox.' : 'Harmoniously paired leather masterpieces in bundled sets with luxury keepsake box.' }}
+                <p class="font-serif italic text-base sm:text-xl text-white/90 font-light max-w-xl mx-auto">
+                    {{ $isGerman ? 'Harmonisch abgestimmte Meisterstücke in Luxus-Geschenkboxen.' : 'Harmoniously paired masterpieces in luxury keepsake boxes.' }}
                 </p>
-
-                <!-- Trust Pillars -->
-                <div class="pt-1 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] font-mono text-[#EBD9B4]">
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="gift" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>{{ $isGerman ? 'Inkl. Geschenkbox' : 'Includes Keepsake Box' }}</span>
-                    </span>
-                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="truck" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>DHL Express</span>
-                    </span>
-                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
-                    </span>
-                    <span class="text-[#C5A16B]/40 hidden sm:inline">•</span>
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span>{{ $isGerman ? '30 Tage Rückgaberecht' : '30-Day Returns' }}</span>
-                    </span>
-                </div>
 
             </div>
         </div>

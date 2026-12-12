@@ -8,12 +8,19 @@
     <title>@yield('title', 'Maison Mehaaj Control Center | Haute Maroquinerie')</title>
 
     <!-- Official Brand Favicons -->
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon-48x48.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/favicon-ma.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-ma.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/favicon-ma.png') }}">
+
+    <!-- Global Platform Font: Axiforma, Arial, sans-serif -->
+    <link rel="preconnect" href="https://fonts.cdnfonts.com">
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/axiforma">
+    <style>
+        html, body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, input, select, textarea,
+        .font-serif, .font-sans, .font-cinzel, .font-mono {
+            font-family: 'Axiforma', Arial, sans-serif !important;
+        }
+    </style>
 
     <!-- Theme Initialization: Set theme classes on html before first render to prevent white flash -->
     <script>

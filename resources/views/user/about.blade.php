@@ -67,62 +67,39 @@
 <div class="bg-[#FAF7F2] min-h-screen text-stone-900 selection:bg-[#C5A16B]/30 selection:text-[#240307]">
 
     <!-- =========================================================================
-         SECTION 1: MINIMALIST LUXURY HERO
+         SECTION 1: MINIMALIST LUXURY HERO (VIVID PHOTOGRAPHY, ZERO CLUTTER)
          ========================================================================= -->
-    <section class="relative text-amber-50 py-10 sm:py-14 lg:py-16 overflow-hidden border-b border-[#C5A16B]/30 bg-[#180205]">
+    <section class="relative text-white overflow-hidden bg-[#160205] flex items-center" style="min-height: 380px; padding: 80px 0;">
         
-        <!-- High-Resolution Atelier Background Image with Luxury Overlay -->
+        <!-- High-Resolution Vivid Editorial Background -->
         <div class="absolute inset-0 z-0">
             <img 
-                src="{{ asset('images/brand/mehaaj-atelier-feature.webp') }}" 
-                alt="Maison MEHAAJ Atelier Background" 
-                class="w-full h-full object-cover object-center filter brightness-[0.40] contrast-125"
-                onerror="this.src='{{ asset('images/brand/artisan-craft.webp') }}'"
+                src="{{ asset('images/hero/slide-mehaaj-editorial.jpg') }}" 
+                alt="Maison MEHAAJ Atelier" 
+                class="w-full h-full object-cover object-center"
             >
-            <div class="absolute inset-0 bg-gradient-to-b from-[#180205]/95 via-[#260309]/85 to-[#180205]/95"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(197,161,107,0.18)_0,transparent_60%)] pointer-events-none"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_80%,rgba(197,161,107,0.12)_0,transparent_55%)] pointer-events-none"></div>
+            <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(14, 2, 5, 0.48) 0%, rgba(14, 2, 5, 0.56) 55%, rgba(14, 2, 5, 0.72) 100%);"></div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
             
-            <!-- Brand Hallmark Top Pill -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#C5A16B]/40 text-[#E5C287] text-[10px] uppercase tracking-[0.24em] font-serif font-bold mb-4 shadow-xs">
-                <span>◈</span>
-                <span>{{ $isGerman ? 'Über das Haus MEHAAJ • Feintäschnerkunst' : 'Maison MEHAAJ • Haute Maroquinerie' }}</span>
-                <span>◈</span>
+            <div class="inline-flex items-center gap-3 mb-5">
+                <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
+                    {{ $isGerman ? 'ÜBER MAISON MEHAAJ' : 'MAISON MEHAAJ' }}
+                </span>
+                <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
             </div>
 
-            <!-- Grand Brand Title -->
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight tracking-tight">
+            <h1 class="font-serif text-3xl sm:text-5xl font-normal text-white mb-4 leading-tight tracking-tight drop-shadow-sm">
                 {{ $isGerman ? 'Die Seele echter Lederkunst' : 'The Soul of True Leather Artistry' }}
             </h1>
 
-            <p class="font-serif text-sm sm:text-base lg:text-lg text-amber-100/90 font-light max-w-2xl mx-auto mb-6 leading-relaxed">
-                {{ $isGerman ? 'Europäische Handwerkskunst, erlesenes Vollnarbenleder und zeitlose Eleganz – gefertigt für Generationen.' : 'European craftsmanship, select full-grain leather, and timeless elegance — sculpted for generations.' }}
+            <p class="font-serif italic text-base sm:text-xl text-white/90 font-light max-w-xl mx-auto leading-relaxed">
+                {{ $isGerman ? 'Europäische Handwerkskunst, gefertigt für Generationen.' : 'European craftsmanship, sculpted for generations.' }}
             </p>
 
-            <!-- Sleek Minimalist Value Chips -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-2 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 text-xs sm:text-sm font-serif">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-white">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                    <span>{{ $isGerman ? '100% Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
-                </span>
-                <span class="hidden sm:inline text-[#C5A16B]">•</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-white">
-                    <i data-lucide="award" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                    <span>{{ $isGerman ? 'Meisterliche Handarbeit' : 'Artisanal Mastercraft' }}</span>
-                </span>
-                <span class="hidden sm:inline text-[#C5A16B]">•</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.06] border border-white/10 text-[#E5C287] font-semibold">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>{{ $isGerman ? 'Luxus in Ihrer Tasche' : 'Luxury in Your Pocket' }}</span>
-                </span>
-            </div>
-
         </div>
-
-        <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#C5A16B]/60 to-transparent"></div>
     </section>
 
 

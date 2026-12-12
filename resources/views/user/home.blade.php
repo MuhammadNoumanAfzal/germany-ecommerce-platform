@@ -104,14 +104,14 @@
         :class="currentSlide === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-mehaaj-burgundy-hd.jpg') }}" 
+            src="{{ asset('images/hero/slide-client-woman-tote.jpg') }}" 
             alt="Maison MEHAAJ — Leather. Luxury. Legacy." 
             width="1920"
             height="1080"
             fetchpriority="high"
             loading="eager"
             decoding="sync"
-            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
+            class="absolute inset-0 w-full h-full object-cover object-top"
         >
         
         <!-- Rich Left-to-Right Editorial Scrim (Keeps model/bag vivid while text pops with 100% contrast) -->
@@ -169,8 +169,8 @@
         :class="currentSlide === 1 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-mehaaj-wallet-hd.jpg') }}" 
-            alt="Maison MEHAAJ — Luxury in your pocket" 
+            src="{{ asset('images/hero/slide-client-artisan-workshop.jpg') }}" 
+            alt="Maison MEHAAJ — Master Leather Atelier Workshop" 
             width="1920"
             height="1080"
             loading="lazy"
@@ -231,13 +231,13 @@
         :class="currentSlide === 2 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-mehaaj-editorial.jpg') }}" 
-            alt="Maison MEHAAJ — Crafted for Journeys" 
+            src="{{ asset('images/hero/slide-client-german-street.jpg') }}" 
+            alt="Maison MEHAAJ — German Street Style Leathercraft" 
             width="1920"
             height="1080"
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover object-right sm:object-center"
+            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
         >
         
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
@@ -399,18 +399,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Header with Title, View All Link & Navigation Controls -->
-        <div class="flex items-center justify-between mb-2.5 sm:mb-3.5 reveal gap-3">
+        <div class="flex items-center justify-between mb-4 sm:mb-5 reveal gap-3">
             <div>
-                <div class="inline-flex items-center gap-1.5 mb-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E31B23] animate-pulse"></span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-gold-300">Curated Editions</span>
-                </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
                     The Leather Universes
                 </h2>
-                <p class="text-xs text-ivory-200/90 font-light mt-0.5 line-clamp-1 hidden sm:block">
-                    Explore sculpted silhouettes crafted for trans-continental journeys and pocket distinction.
-                </p>
             </div>
 
             <!-- Header Actions: View All Catalog & Navigation Arrows -->
@@ -659,18 +652,11 @@
 <section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#120104] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-2.5 sm:mb-3.5 reveal gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-5 reveal gap-2">
             <div>
-                <div class="inline-flex items-center gap-1.5 mb-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-crimson-700 dark:text-gold-400">Signature Edit</span>
-                </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 dark:text-ivory tracking-tight leading-tight">
                     The Flagship Edit
                 </h2>
-                <p class="text-xs text-black dark:text-ivory font-light mt-0.5 line-clamp-1">
-                    Silhouettes defining the Maison MEHAAJ ethos — quiet luxury, authentic hides, and heirloom craftsmanship.
-                </p>
             </div>
             <a 
                 href="{{ route('shop') }}" 
@@ -715,19 +701,12 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <!-- Section Header (Ultra-Compact & Crisp Black) -->
-        <div class="max-w-3xl mb-3 sm:mb-3.5 reveal">
-            <div class="inline-flex items-center gap-1.5 mb-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                <span class="text-[10.5px] uppercase tracking-[0.2em] font-bold text-crimson-700 dark:text-gold-400">Haute Maroquinerie • Atelier Series</span>
-            </div>
-            <h2 class="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold text-black dark:text-ivory tracking-tight leading-tight">
-                The Art of the Silhouette. 
-                <span class="italic font-light text-crimson-700 dark:text-gold-400">Travel Grandeur & Pocket Architecture.</span>
+        <!-- Section Header (Clean, Generous Spacing) -->
+        <div class="max-w-3xl mb-6 sm:mb-8 reveal">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-black dark:text-ivory tracking-tight" style="line-height: 1.3;">
+                The Art of the Silhouette.
+                <span class="block sm:inline italic font-light text-crimson-700 dark:text-gold-400 mt-1 sm:mt-0">Travel Grandeur &amp; Pocket Architecture.</span>
             </h2>
-            <p class="text-xs text-black dark:text-ivory font-normal mt-1 line-clamp-1">
-                Two iconic expressions of Maison MEHAAJ: tactile statement cowhide carryalls and the quiet intimacy of tailored pocket leathercraft.
-            </p>
         </div>
 
         <!-- Bento Composition (Compact & Proportionate) -->
@@ -875,162 +854,82 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            <!-- Left Column: Compelling Gift Narrative & Value Matrix -->
+            <!-- Left Column: Clean Gift Narrative & Value Matrix -->
             <div class="lg:col-span-7 reveal-left">
-                <!-- Brand Eyebrow Badge with Pulsing Crimson Jewel -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/45 border border-gold/40 text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-3.5 shadow-md backdrop-blur-md">
-                    <span class="w-2 h-2 rounded-full bg-[#E31B23] animate-pulse"></span>
-                    <span>Curated Atelier Pairing • Das Kontinentale Duett</span>
-                </div>
-
-                <!-- Headline with Editorial Contrast -->
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-white mb-3.5 tracking-tight leading-[1.12]">
-                    The Continental Travel <span class="italic font-serif font-light text-gold-300 block sm:inline">&amp; Pocket Duet.</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight" style="line-height: 1.25; margin-bottom: 18px;">
+                    The Continental Travel <span class="italic font-light text-gold-300 block sm:inline">&amp; Pocket Duet.</span>
                 </h2>
 
-                <p class="text-xs sm:text-sm text-ivory-200/90 font-light max-w-xl mb-6 leading-relaxed">
-                    The quintessential pairing for effortless European distinction. Unifying our celebrated Reversible Full-Grain Calfskin Belt with the RFID-Shielded Heritage Bifold — presented in an embossed rigid keepsake presentation box with complimentary priority insured dispatch.
+                <p class="text-sm text-ivory-200/90 font-light max-w-xl leading-relaxed" style="margin-bottom: 28px;">
+                    Reversible Full-Grain Calfskin Belt paired with our RFID-Shielded Heritage Bifold — presented in a rigid keepsake gift box.
                 </p>
 
-                <!-- Value Proposition Grid (Refined Dark Glassmorphic Architectural Cards) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 max-w-xl">
-                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                <!-- Value Proposition Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl" style="margin-bottom: 28px;">
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-4 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
                         <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i data-lucide="repeat" class="w-4 h-4 text-gold-300"></i>
                         </div>
                         <div>
                             <div class="font-semibold text-white">Dual-Tone Reversible Belt</div>
-                            <div class="text-[11px] text-ivory/70 mt-0.5">Formal Black to Cognac Brown in a 360° twist</div>
+                            <div class="text-[11px] text-ivory/70 mt-1">Formal Black to Cognac Brown in a 360° twist</div>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-4 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
                         <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i data-lucide="shield-check" class="w-4 h-4 text-gold-300"></i>
                         </div>
                         <div>
                             <div class="font-semibold text-white">RFID-Shielded Slim Bifold</div>
-                            <div class="text-[11px] text-ivory/70 mt-0.5">Ultra-slim 8mm suiting fit with certified bank protection</div>
+                            <div class="text-[11px] text-ivory/70 mt-1">Ultra-slim 8mm suiting fit with bank protection</div>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-4 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
                         <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i data-lucide="gift" class="w-4 h-4 text-gold-300"></i>
                         </div>
                         <div>
                             <div class="font-semibold text-white">Gold-Embossed Gift Box</div>
-                            <div class="text-[11px] text-ivory/70 mt-0.5">Rigid keepsake presentation case included complimentary</div>
+                            <div class="text-[11px] text-ivory/70 mt-1">Rigid keepsake presentation case included</div>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-3.5 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
+                    <div class="flex items-start gap-3 text-xs text-ivory/95 bg-black/35 hover:bg-black/50 backdrop-blur-md p-4 rounded-xl border border-white/10 hover:border-gold/50 transition-all duration-300 shadow-sm">
                         <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center flex-shrink-0 mt-0.5">
                             <i data-lucide="truck" class="w-4 h-4 text-gold-300"></i>
                         </div>
                         <div>
                             <div class="font-semibold text-white">Insured Priority Dispatch</div>
-                            <div class="text-[11px] text-ivory/70 mt-0.5">Express courier delivery with 30-day doorstep guarantee</div>
+                            <div class="text-[11px] text-ivory/70 mt-1">Express delivery with 30-day guarantee</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Action Button & Trust Seal -->
+                <!-- Action Button -->
                 <div class="flex flex-wrap items-center gap-4">
                     <a 
                         href="{{ route('deals') }}" 
-                        class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-gold via-gold-light to-gold hover:from-gold-light hover:to-gold text-espresso-950 text-xs font-serif font-bold uppercase tracking-widest rounded-xl shadow-[0_10px_25px_rgba(212,175,55,0.25)] hover:shadow-[0_12px_30px_rgba(212,175,55,0.4)] transition-all active:scale-95 group cursor-pointer"
+                        class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-gold via-gold-light to-gold hover:from-gold-light hover:to-gold text-espresso-950 text-xs font-bold uppercase tracking-widest rounded-xl shadow-[0_10px_25px_rgba(212,175,55,0.25)] hover:shadow-[0_12px_30px_rgba(212,175,55,0.4)] transition-all active:scale-95 group cursor-pointer"
                     >
-                        <span>Explore Curated Deals &amp; Pairings</span>
+                        <span>Explore Curated Deals</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                     </a>
-                    <span class="inline-flex items-center gap-2 text-xs text-gold-300/90 font-mono">
-                        <i data-lucide="badge-check" class="w-4 h-4 text-gold"></i>
-                        <span>Atelier Certified • Complimentary Gift Box Included</span>
-                    </span>
                 </div>
             </div>
 
-            <!-- Right Column: Elevated Luxury Dual-Piece Showcase Card with NEW High-Res Photography -->
+            <!-- Right Column: Pure Clean Editorial Photography (Zero Text, Zero Badges) -->
             <div class="lg:col-span-5 reveal-right">
-                <div class="relative bg-gradient-to-b from-black/65 via-black/45 to-black/80 rounded-2xl p-5 sm:p-6 border border-gold/40 shadow-2xl backdrop-blur-xl group overflow-hidden">
-                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
-
-                    <!-- Top Hallmark -->
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-[9.5px] font-mono uppercase font-bold text-gold-300 flex items-center gap-1.5">
-                            <i data-lucide="gift" class="w-3 h-3 text-gold"></i>
-                            <span>Präsentationsbox Inklusive</span>
-                        </span>
-                        <span class="text-[10.5px] font-mono font-bold tracking-widest text-ivory/60">
-                            Maison MEHAAJ
-                        </span>
-                    </div>
-
-                    <!-- Dual Product Visual Showcase with Crisp High-Resolution Imagery -->
-                    <div class="grid grid-cols-2 gap-3.5 mb-4">
-                        <!-- Product 1: High-Res Reversible Calfskin Belt -->
-                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/70 border border-white/10 group-hover:border-gold/40 transition-all duration-500 shadow-md">
-                            <picture>
-                                <source srcset="{{ asset('images/products/prod-reversible-belt.webp') }}" type="image/webp">
-                                <img 
-                                    src="{{ asset('images/products/prod-reversible-belt.jpg') }}" 
-                                    alt="Maison MEHAAJ Reversible Full-Grain Calfskin Belt" 
-                                    width="400"
-                                    height="500"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                                >
-                            </picture>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
-                            <div class="absolute top-2.5 left-2.5">
-                                <span class="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[8.5px] font-mono uppercase text-gold-300 border border-gold/30">
-                                    Piece 01
-                                </span>
-                            </div>
-                            <div class="absolute bottom-2.5 inset-x-2.5">
-                                <div class="text-[11px] font-serif font-bold text-white drop-shadow-sm">Reversible Belt</div>
-                                <div class="text-[9px] text-ivory/70 line-clamp-1">Dual-Tone Calfskin</div>
-                            </div>
-                        </div>
-
-                        <!-- Product 2: Suiting Architecture / Heritage Pocket Wallet -->
-                        <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/70 border border-white/10 group-hover:border-gold/40 transition-all duration-500 shadow-md">
-                            <picture>
-                                <source srcset="{{ asset('images/brand/mehaaj-pocket-wallet.webp') }}" type="image/webp">
-                                <img 
-                                    src="{{ asset('images/brand/mehaaj-pocket-wallet.jpg') }}" 
-                                    alt="Maison MEHAAJ Heritage Leather Wallet - Luxury in suiting pocket" 
-                                    width="400"
-                                    height="500"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                                >
-                            </picture>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
-                            <div class="absolute top-2.5 left-2.5">
-                                <span class="px-2 py-0.5 rounded bg-black/70 backdrop-blur-md text-[8.5px] font-mono uppercase text-gold-300 border border-gold/30">
-                                    Piece 02
-                                </span>
-                            </div>
-                            <div class="absolute bottom-2.5 inset-x-2.5">
-                                <div class="text-[11px] font-serif font-bold text-white drop-shadow-sm">Heritage Bifold</div>
-                                <div class="text-[9px] text-ivory/70 line-clamp-1">8mm Suiting Fit</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Box presentation description footer -->
-                    <div class="pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-ivory/85">
-                        <span class="flex items-center gap-2">
-                            <i data-lucide="package-check" class="w-4 h-4 text-gold"></i>
-                            <span class="text-xs font-light">Rigid Embossed Keepsake Case</span>
-                        </span>
-                        <span class="text-[10px] text-gold-300 font-mono font-bold uppercase tracking-wider bg-gold/10 px-2 py-0.5 rounded border border-gold/20">Ready to Gift</span>
-                    </div>
-                </div>
+                <a href="{{ route('deals') }}" class="block relative aspect-[4/3] rounded-2xl overflow-hidden border border-gold/35 shadow-2xl group">
+                    <img 
+                        src="{{ asset('images/brand/continental-duet-clean.jpg') }}" 
+                        alt="Maison MEHAAJ Reversible Belt & Heritage Bifold Pairing" 
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    >
+                </a>
             </div>
 
         </div>
@@ -1044,18 +943,11 @@
 <section class="pt-3 pb-5 sm:pt-3.5 sm:pb-5 lg:pt-4 lg:pb-6 bg-white dark:bg-[#120104] border-b border-[#EAE4DC] dark:border-[#C5A16B]/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-2.5 sm:mb-3.5 reveal gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-5 reveal gap-2">
             <div>
-                <div class="inline-flex items-center gap-1.5 mb-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-crimson-700 dark:text-gold-400">Latest Dispatches</span>
-                </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-950 dark:text-ivory tracking-tight leading-tight">
                     New Season Releases
                 </h2>
-                <p class="text-xs text-black dark:text-ivory font-light mt-0.5 line-clamp-1">
-                    Freshly crafted small-batch creations from our master leather bench.
-                </p>
             </div>
             <a 
                 href="{{ route('shop', ['sort' => 'latest']) }}" 
@@ -1101,19 +993,12 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <!-- Section Header: German Standards Protocol -->
-        <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9 reveal">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 border border-gold/40 text-gold-300 text-[10.5px] uppercase tracking-[0.25em] font-semibold mb-2.5 shadow-md backdrop-blur-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#E31B23] animate-pulse"></span>
-                <span>Deutsche Präzision • German Standards Protocol</span>
-            </div>
-            <h2 class="font-serif text-2xl sm:text-3xl lg:text-[38px] font-bold text-white tracking-tight leading-tight">
-                Engineered for Distinction. 
-                <span class="italic font-serif font-light text-gold-300">Certified for Europe.</span>
+        <!-- Section Header (Clean, Minimal) -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+                Engineered for Distinction.
+                <span class="italic font-light text-gold-300">Certified for Europe.</span>
             </h2>
-            <p class="text-xs sm:text-sm text-ivory-200/85 font-light mt-2 leading-relaxed max-w-xl mx-auto">
-                Maison MEHAAJ products adhere to rigorous German leathercraft benchmarks — zero synthetic fillers, precision millimeter tolerances, and insured trans-continental logistics.
-            </p>
         </div>
 
         <!-- 3 Compact & Elevated Luxury Architectural Pillars -->
@@ -1296,18 +1181,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <!-- Header with Rating Summary & All Reviews Action -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-6 reveal gap-3">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-7 reveal gap-3">
             <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-50 dark:bg-crimson-950/40 border border-crimson-200/60 dark:border-crimson-800/40 text-crimson-700 dark:text-gold-300 text-[10.5px] uppercase tracking-[0.2em] font-semibold mb-1.5 shadow-2xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimson-600 animate-pulse"></span>
-                    <span>Verified European Acclaim</span>
-                </div>
-                <h2 class="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold text-black dark:text-ivory tracking-tight leading-tight">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-black dark:text-ivory tracking-tight leading-tight">
                     The Voice of Discerning Patrons.
                 </h2>
-                <p class="text-xs sm:text-sm text-black/75 dark:text-ivory-300 font-light mt-1 max-w-xl leading-relaxed">
-                    Authentic evaluations from clients across Germany, Austria, and Switzerland experiencing Maison MEHAAJ craftsmanship.
-                </p>
             </div>
 
             <!-- Rating Trust Seal & All Reviews Link -->
@@ -1515,176 +1393,98 @@
             </a>
         </div>
 
-        <!-- 5 High-Fashion Editorial Frames (Single 5-Column Row on Desktop) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <!-- 5 Clean Photo-First Luxury Lookbook Frames (Single 5-Column Row on Desktop) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
             
-            <!-- Frame 1: Pocket Architecture in Motion -->
-            <div class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <!-- Frame 1: Pocket Wallets -->
+            <a href="{{ route('category', 'wallets') }}" class="reveal delay-75 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-900 shadow-xs hover:shadow-2xl transition-all duration-500 block">
                 <img 
                     src="{{ asset('images/brand/chronicle-pocket-architecture.webp') }}" 
-                    alt="Maison MEHAAJ 8mm Pocket Architecture in tailored European suit" 
+                    alt="Maison MEHAAJ Pocket Wallets" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
                     decoding="async" 
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 >
-                <!-- Subtle Gradient Vignette -->
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
-
-                <!-- Top Corner Hallmark -->
-                <div class="absolute top-3 left-3 z-10">
-                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        01 • POCKET ARCHITECTURE
-                    </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-medium text-white tracking-wide">Pocket Wallets</h3>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#E5C287] opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </div>
+            </a>
 
-                <!-- Bottom Caption -->
-                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        The 8mm Breast Pocket Slide
-                    </h3>
-                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        Calibrated for tailored European suiting with zero bulk.
-                    </p>
-                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>Munich & Berlin</span>
-                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Frame 2: Die Werkstatt / Master Artisan Bench -->
-            <div class="reveal delay-150 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <!-- Frame 2: Saddlery Craft -->
+            <a href="{{ route('about') }}" class="reveal delay-150 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-900 shadow-xs hover:shadow-2xl transition-all duration-500 block">
                 <img 
                     src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}" 
-                    alt="Master leather craftsman hand-burnishing edges" 
+                    alt="Maison MEHAAJ Saddlery Craft" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
                     decoding="async" 
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
-
-                <div class="absolute top-3 left-3 z-10">
-                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        02 • DIE WERKSTATT
-                    </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-medium text-white tracking-wide">Saddlery Craft</h3>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#E5C287] opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </div>
+            </a>
 
-                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        Ancestral Saddlery Mastery
-                    </h3>
-                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        Edges beveled & wax-burnished by hand for heirloom wear.
-                    </p>
-                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>Beeswax Sattlernaht</span>
-                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Frame 3: Hair-On Cowhide Travel Silhouettes -->
-            <div class="reveal delay-225 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <!-- Frame 3: Cowhide Duffles -->
+            <a href="{{ route('shop') }}" class="reveal delay-225 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-900 shadow-xs hover:shadow-2xl transition-all duration-500 block">
                 <img 
                     src="{{ asset('images/brand/chronicle-cowhide-duffle.webp') }}" 
-                    alt="Holstein Friesian & Brown Swiss cowhide duffle bags on travertine" 
+                    alt="Maison MEHAAJ Cowhide Duffles" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
                     decoding="async" 
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
-
-                <div class="absolute top-3 left-3 z-10">
-                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        03 • CONTINENTAL TRAVEL
-                    </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-medium text-white tracking-wide">Cowhide Duffles</h3>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#E5C287] opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </div>
+            </a>
 
-                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        Hair-On Cowhide Carryalls
-                    </h3>
-                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        100% authentic unclipped cowhide with solid palladium fittings.
-                    </p>
-                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>Unique Natural Pattern</span>
-                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Frame 4: Atelier Heritage & Fine Grain -->
-            <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <!-- Frame 4: Full-Grain Hides -->
+            <a href="{{ route('shop') }}" class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-900 shadow-xs hover:shadow-2xl transition-all duration-500 block">
                 <img 
                     src="{{ asset('images/brand/mehaaj-atelier-feature.webp') }}" 
-                    alt="Maison MEHAAJ Fine Full-Grain Leather Atelier Craft" 
+                    alt="Maison MEHAAJ Full-Grain Hides" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
                     decoding="async" 
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
-
-                <div class="absolute top-3 left-3 z-10">
-                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        04 • ATELIER HERITAGE
-                    </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-medium text-white tracking-wide">Full-Grain Hides</h3>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#E5C287] opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </div>
+            </a>
 
-                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        Full-Grain Vegetable Tanning
-                    </h3>
-                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        Rich organic hides that mature into a timeless personal patina.
-                    </p>
-                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>LWG Certified Hides</span>
-                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Frame 5: Couture Statement in Munich Gallery -->
-            <div class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-[#DFD5C7] dark:border-[#C5A16B]/20 shadow-xs hover:shadow-2xl transition-all duration-500">
+            <!-- Frame 5: Runway Edit -->
+            <a href="{{ route('shop') }}" class="reveal delay-300 group relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-900 shadow-xs hover:shadow-2xl transition-all duration-500 block">
                 <img 
                     src="{{ asset('images/brand/chronicle-couture-runway.webp') }}" 
-                    alt="Model in European gallery carrying Maison MEHAAJ monochrome tote" 
+                    alt="Maison MEHAAJ Runway Edit" 
                     width="400" 
                     height="500" 
                     loading="lazy" 
                     decoding="async" 
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
-
-                <div class="absolute top-3 left-3 z-10">
-                    <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest text-ivory font-mono">
-                        05 • COUTURE RUNWAY
-                    </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex items-center justify-between gap-2">
+                    <h3 class="font-serif text-sm sm:text-base font-medium text-white tracking-wide">Runway Edit</h3>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#E5C287] opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                 </div>
-
-                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-4.5 z-10">
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-white leading-tight">
-                        Monochrome Runway Edit
-                    </h3>
-                    <p class="text-[11px] text-ivory-200/90 font-light mt-0.5 line-clamp-1">
-                        Turning heads from Munich gallery openings to Zurich boulevards.
-                    </p>
-                    <div class="mt-2.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] text-gold-300 font-mono">
-                        <span>Autumn / Winter Edit</span>
-                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-gold"></i>
-                    </div>
-                </div>
-            </div>
+            </a>
 
         </div>
 

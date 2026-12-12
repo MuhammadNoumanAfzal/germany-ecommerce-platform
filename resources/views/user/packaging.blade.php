@@ -84,78 +84,39 @@
         }
     </style>
 
-    <!-- ======================= 1. HERO SECTION (MAJESTIC LUXURY HEIGHT & BALANCED BG) ======================= -->
-    <section class="packaging-hero-wrapper relative pt-24 pb-20 sm:pt-32 sm:pb-28 min-h-[460px] sm:min-h-[540px] flex items-center justify-center overflow-hidden">
+    <!-- ======================= 1. CLEAN LUXURY GIFTING HERO (VIVID PHOTO, MINIMAL TEXT) ======================= -->
+    <section class="packaging-hero-wrapper relative flex items-center justify-center overflow-hidden" style="min-height: 440px; padding: 90px 0;">
         
-        <!-- Atmospheric Background Photography (Lightened & Vivid) -->
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105 pointer-events-none"
-             style="background-image: url('{{ asset('images/packaging/hero-packaging.jpg') }}'); opacity: 0.72;">
-        </div>
+        <img 
+            src="{{ asset('images/packaging/hero-packaging.jpg') }}" 
+            alt="Maison MEHAAJ Luxury Gifting" 
+            class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        >
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(14, 2, 5, 0.42) 0%, rgba(14, 2, 5, 0.50) 55%, rgba(14, 2, 5, 0.68) 100%);"></div>
 
-        <!-- Balanced Velvet Maroon Vignette Overlay -->
-        <div class="packaging-hero-overlay absolute inset-0 pointer-events-none"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#C5A16B]/15 blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
             
-            <!-- Prestige Pill (Matching Website Font & Size) -->
-            <div class="reveal-init inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#180205]/85 backdrop-blur-md border border-[#C5A16B]/50 mb-4 sm:mb-5 shadow-md">
-                <i data-lucide="crown" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                <span class="text-[10px] sm:text-[10.5px] font-serif tracking-[0.2em] uppercase text-[#F3E5AB]">
-                    {{ $isGerman ? 'L\'Art d\'Offrir • Die Kunst des Schenkens' : 'L\'Art d\'Offrir • The Art of Gifting' }}
+            <div class="reveal-init inline-flex items-center gap-3 mb-5">
+                <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
+                <span class="text-xs uppercase tracking-[0.28em] font-semibold" style="color: #F0C978;">
+                    {{ $isGerman ? 'L\'ART D\'OFFRIR' : 'THE ART OF GIFTING' }}
                 </span>
+                <span class="block" style="width: 28px; height: 1px; background-color: #E5C287;"></span>
             </div>
 
-            <!-- Headline (Following Website Layout Font Size) -->
-            <h1 class="reveal-init delay-100 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-normal tracking-tight text-white leading-[1.2] max-w-3xl mx-auto hero-text-shadow">
+            <h1 class="reveal-init delay-100 font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white leading-tight hero-text-shadow">
                 @if($isGerman)
                     Unvergessliche Präsentation <br class="hidden sm:inline">
-                    <span class="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#FBE587] via-[#DDB05B] to-[#FDF0A6]">für höchste Ansprüche.</span>
+                    <span class="italic font-light" style="color: #F0C978;">für höchste Ansprüche.</span>
                 @else
                     An Unforgettable Presentation <br class="hidden sm:inline">
-                    <span class="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#FBE587] via-[#DDB05B] to-[#FDF0A6]">for the highest demands.</span>
+                    <span class="italic font-light" style="color: #F0C978;">for the highest demands.</span>
                 @endif
             </h1>
 
-            <!-- Streamlined, Punchy Subtitle -->
-            <p class="reveal-init delay-200 mt-3.5 text-xs sm:text-sm text-stone-200/95 max-w-lg mx-auto leading-relaxed font-light hero-text-shadow">
-                @if($isGerman)
-                    Handgefertigte Lederkreationen verdienen eine Präsentation von bleibendem Wert: Samtschatullen, echtes Siegelwachs und 24k Heißfolienprägung.
-                @else
-                    Handcrafted leather creations deserve a presentation of lasting value: velvet keepsake boxes, genuine sealing wax, and 24k hot foil stamping.
-                @endif
+            <p class="reveal-init delay-200 mt-4 font-serif italic text-base sm:text-xl text-white/90 max-w-xl mx-auto font-light hero-text-shadow">
+                {{ $isGerman ? 'Samtschatullen, echtes Siegelwachs und 24k Heißfolienprägung.' : 'Velvet keepsake boxes, genuine sealing wax, and 24k gold foil.' }}
             </p>
-
-            <!-- 4 Trust Pillars (Compact, Clean & 100% Readable) -->
-            <div class="reveal-init delay-300 mt-8 grid grid-cols-2 md:grid-cols-4 gap-2.5 max-w-2xl mx-auto text-left">
-                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="box" class="w-3 h-3 text-[#E5C287]"></i>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-medium text-white">{{ $isGerman ? 'FSC-Festeinband' : 'FSC Hardcover' }}</span>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-3 h-3 text-[#E5C287]"></i>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-medium text-white">{{ $isGerman ? 'Siegel-Wappen' : 'Wax Seal Crest' }}</span>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="feather" class="w-3 h-3 text-[#E5C287]"></i>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-medium text-white">{{ $isGerman ? 'Bütten-Kalligrafie' : 'Laid Calligraphy' }}</span>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-[#1A0206]/90 border border-[#C5A16B]/40 shadow-md flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-[#C5A16B]/20 flex items-center justify-center shrink-0">
-                        <i data-lucide="truck" class="w-3 h-3 text-[#E5C287]"></i>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-medium text-white">{{ $isGerman ? 'DHL Express' : 'DHL Express' }}</span>
-                </div>
-            </div>
         </div>
     </section>
 

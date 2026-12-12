@@ -88,42 +88,29 @@
                 </button>
             </div>
 
-            <!-- Brand Logo (Centered on Mobile, Left-aligned on Desktop) -->
+            <!-- Brand Logo (Metallic Gold MA Monogram Emblem + MEHAAJ Wordmark Everywhere) -->
             <div class="flex-shrink-0 flex items-center py-2">
-                <a href="{{ route('home') }}" class="group inline-flex items-center transition-all duration-300 hover:opacity-95 focus:outline-none" aria-label="Mehaaj Home">
-                    <!-- White Logo: Shown when transparent on Hero OR in Dark Mode -->
-                    <picture :class="(isHome && !isScrolled) ? 'inline-block' : 'hidden dark:inline-block'">
-                        @if(file_exists(public_path('images/logo-white.webp')))
-                            <source srcset="{{ asset('images/logo-white.webp') }}" type="image/webp">
-                        @endif
-                        <img 
-                            src="{{ asset('images/logo-white.png') }}" 
-                            alt="Mehaaj" 
-                            class="h-9 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] drop-shadow-sm"
-                            loading="eager"
-                        >
-                    </picture>
-
-                    <!-- Red Logo: Shown in Light Mode when scrolled or on inner pages -->
-                    <picture :class="(isHome && !isScrolled) ? 'hidden' : 'inline-block dark:hidden'">
-                        @if(file_exists(public_path('images/logo.webp')))
-                            <source srcset="{{ asset('images/logo.webp') }}" type="image/webp">
-                        @endif
-                        <img 
-                            src="{{ asset('images/logo.png') }}" 
-                            alt="Mehaaj" 
-                            class="h-9 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                            loading="eager"
-                        >
-                    </picture>
+                <a href="{{ route('home') }}" class="group inline-flex items-center gap-2.5 sm:gap-3 transition-all duration-300 hover:opacity-95 focus:outline-none notranslate" translate="no" aria-label="Maison MEHAAJ Home">
+                    <img 
+                        src="{{ asset('images/mehaaj-monogram-gold.png') }}" 
+                        alt="Maison MEHAAJ" 
+                        class="h-10 sm:h-11 lg:h-12 w-10 sm:w-11 lg:w-12 object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
+                        loading="eager"
+                    >
+                    <span 
+                        class="font-serif text-lg sm:text-xl tracking-[0.22em] font-semibold uppercase leading-none transition-colors"
+                        :class="(isHome && !isScrolled) ? 'text-white drop-shadow-sm' : 'text-[#26060E] dark:text-[#FAF7F2]'"
+                    >
+                        MEHAAJ
+                    </span>
                 </a>
             </div>
 
-            <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE) -->
-            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
+            <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE/NL) -->
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap notranslate" translate="no">
                 <a 
                     href="{{ route('home') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('home') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('home') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -145,7 +132,7 @@
                         :aria-expanded="collectionsOpen ? 'true' : 'false'"
                     >
                         <span 
-                            class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
+                            class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
                             :class="collectionsOpen || {{ request()->is('category*') ? 'true' : 'false' }} 
                                 ? ((isHome && !isScrolled) ? 'active drop-shadow-sm' : 'active') 
                                 : ((isHome && !isScrolled) ? 'text-white/90 drop-shadow-sm' : 'text-espresso-800 dark:text-ivory-200')"
@@ -287,7 +274,7 @@
 
                 <a 
                     href="{{ route('shop') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -297,7 +284,7 @@
 
                 <a 
                     href="{{ route('deals') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('deals*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('deals*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -307,7 +294,7 @@
 
                 <a 
                     href="{{ route('about') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('about') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('about') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -317,17 +304,17 @@
 
                 <a 
                     href="{{ route('packaging') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('packaging*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('packaging*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
-                    Gifting
+                    {{ __m('nav.gifting', $currentLang ?? 'en') }}
                 </a>
 
                 <a 
                     href="{{ route('contact') }}" 
-                    class="nav-link-luxury text-xs xl:text-[13px] uppercase tracking-[0.14em] font-medium py-1.5 transition-colors duration-200"
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
                         ? '{{ request()->routeIs('contact') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('contact') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
@@ -336,36 +323,40 @@
                 </a>
             </nav>
 
-            <!-- Right Action Icons (Uniform, Balanced Tactile Buttons) -->
-            <div class="flex items-center gap-1 sm:gap-2">
+            <!-- Right Action Icons (Clean Frosted Luxury Pill on Hero, Minimal on Scroll) -->
+            <div 
+                class="flex items-center gap-0.5 sm:gap-1 transition-all duration-300"
+                :class="(isHome && !isScrolled) ? 'rounded-full px-2 py-1 backdrop-blur-md border border-white/15 shadow-lg' : ''"
+                :style="(isHome && !isScrolled) ? 'background: rgba(18, 3, 6, 0.45);' : ''"
+            >
                 
                 <!-- Search Button -->
                 <button 
                     type="button" 
                     @click="searchOpen = !searchOpen" 
-                    class="w-10 h-10 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
-                    :class="(isHome && !isScrolled) ? 'text-white hover:text-gold-300 hover:bg-white/15 drop-shadow-sm' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
+                    class="w-9 h-9 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
+                    :class="(isHome && !isScrolled) ? 'text-white/95 hover:text-[#F0C978] hover:bg-white/10' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
                     aria-label="Search catalog"
                     title="Search"
                 >
-                    <i data-lucide="search" class="w-[19px] h-[19px]"></i>
+                    <i data-lucide="search" class="w-[18px] h-[18px]"></i>
                 </button>
 
                 <!-- Wishlist Icon with Dynamic Badge (Desktop & Tablet only) -->
                 <a 
                     href="{{ route('wishlist') }}" 
-                    class="relative w-10 h-10 rounded-full hidden md:flex items-center justify-center transition-colors focus:outline-none"
-                    :class="(isHome && !isScrolled) ? 'text-white hover:text-gold-300 hover:bg-white/15 drop-shadow-sm' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
+                    class="relative w-9 h-9 rounded-full hidden md:flex items-center justify-center transition-colors focus:outline-none"
+                    :class="(isHome && !isScrolled) ? 'text-white/95 hover:text-[#F0C978] hover:bg-white/10' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
                     aria-label="Wishlist"
                     title="Wishlist"
                 >
-                    <i data-lucide="heart" class="w-[19px] h-[19px]"></i>
+                    <i data-lucide="heart" class="w-[18px] h-[18px]"></i>
                     <span 
                         x-show="$store.wishlist.count > 0" 
                         x-text="$store.wishlist.count" 
                         x-cloak
-                        class="absolute top-1 right-1 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-white bg-chocolate-700 rounded-full ring-2"
-                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#140105]'"
+                        class="absolute inline-flex items-center justify-center px-1 text-[10px] font-bold text-white bg-chocolate-700 rounded-full shadow-sm"
+                        style="top: 1px; right: 1px; min-width: 17px; height: 17px; line-height: 1;"
                     ></span>
                 </a>
 
@@ -373,36 +364,42 @@
                 <button 
                     type="button" 
                     @click="$store.cart.isOpen = true" 
-                    class="relative w-10 h-10 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
-                    :class="(isHome && !isScrolled) ? 'text-white hover:text-gold-300 hover:bg-white/15 drop-shadow-sm' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
+                    class="relative w-9 h-9 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
+                    :class="(isHome && !isScrolled) ? 'text-white/95 hover:text-[#F0C978] hover:bg-white/10' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
                     aria-label="Shopping Bag"
                     title="Shopping Bag"
                 >
-                    <i data-lucide="shopping-bag" class="w-[19px] h-[19px]"></i>
+                    <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
                     <span 
                         x-show="$store.cart.count > 0" 
                         x-text="$store.cart.count" 
                         x-cloak
-                        class="absolute top-1 right-1 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-espresso-950 bg-gold rounded-full ring-2"
-                        :class="(isHome && !isScrolled) ? 'ring-black/40' : 'ring-white dark:ring-[#140105]'"
+                        class="absolute inline-flex items-center justify-center px-1 text-[10px] font-bold rounded-full shadow-sm"
+                        style="top: 1px; right: 1px; min-width: 17px; height: 17px; line-height: 1; background-color: #E5C287; color: #180205;"
                     ></span>
                 </button>
+
+                <!-- Subtle Vertical Divider (Desktop & Tablet) -->
+                <span 
+                    class="hidden md:block w-px h-4 mx-1"
+                    :class="(isHome && !isScrolled) ? 'bg-white/20' : 'bg-stone-200 dark:bg-white/15'"
+                ></span>
 
                 <!-- Theme Switcher Button (Desktop & Tablet only) -->
                 <button 
                     type="button" 
                     @click="$store.theme.toggle()" 
-                    class="w-10 h-10 rounded-full hidden md:flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
-                    :class="(isHome && !isScrolled) ? 'text-white hover:text-gold-300 hover:bg-white/15 drop-shadow-sm' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
+                    class="w-9 h-9 rounded-full hidden md:flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
+                    :class="(isHome && !isScrolled) ? 'text-white/95 hover:text-[#F0C978] hover:bg-white/10' : 'text-espresso-900 dark:text-ivory-200 hover:text-gold-600 dark:hover:text-gold hover:bg-ivory-100 dark:hover:bg-white/10'"
                     aria-label="Toggle light or dark theme"
                     :aria-label="$store.theme.current === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Atelier Theme'"
                     :title="$store.theme.current === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Atelier Theme'"
                 >
                     <span x-show="$store.theme.current === 'dark'" x-cloak>
-                        <i data-lucide="sun" class="w-[19px] h-[19px] text-gold"></i>
+                        <i data-lucide="sun" class="w-[18px] h-[18px] text-gold"></i>
                     </span>
                     <span x-show="$store.theme.current === 'light'" x-cloak>
-                        <i data-lucide="moon" class="w-[19px] h-[19px]" :class="(isHome && !isScrolled) ? 'text-white' : 'text-espresso-900'"></i>
+                        <i data-lucide="moon" class="w-[18px] h-[18px]" :class="(isHome && !isScrolled) ? 'text-white/95' : 'text-espresso-900'"></i>
                     </span>
                 </button>
 
@@ -410,11 +407,11 @@
                 <div 
                     x-data="{ 
                         langOpen: false,
-                        currentLang: window.getMehaajLanguage ? window.getMehaajLanguage() : 'de',
+                        currentLang: window.getMehaajLanguage ? window.getMehaajLanguage() : 'en',
                         languages: [
+                            { code: 'en', label: 'English', short: 'EN', flag: '🇬🇧', sub: 'International' },
                             { code: 'de', label: 'Deutsch', short: 'DE', flag: '🇩🇪', sub: 'Deutschland / Österreich' },
-                            { code: 'nl', label: 'Nederlands', short: 'NL', flag: '🇳🇱', sub: 'Nederland / België' },
-                            { code: 'en', label: 'English', short: 'EN', flag: '🇬🇧', sub: 'International' }
+                            { code: 'nl', label: 'Nederlands', short: 'NL', flag: '🇳🇱', sub: 'Nederland / België' }
                         ],
                         changeLang(code) {
                             this.currentLang = code;
@@ -431,16 +428,16 @@
                     <button 
                         type="button" 
                         @click="langOpen = !langOpen"
-                        class="h-9 px-2.5 rounded-full flex items-center gap-1.5 transition-colors focus:outline-none cursor-pointer border shadow-2xs"
+                        class="h-8 px-2.5 rounded-full flex items-center gap-1.5 transition-colors focus:outline-none cursor-pointer"
                         :class="(isHome && !isScrolled) 
-                            ? 'text-white border-white/20 hover:border-gold/50 hover:bg-white/15 drop-shadow-sm' 
-                            : 'text-stone-900 dark:text-[#FAF7F2] border-stone-200 dark:border-[#C5A16B]/30 hover:border-[#C5A16B] hover:bg-stone-100 dark:hover:bg-white/10'"
+                            ? 'text-white hover:bg-white/10' 
+                            : 'text-stone-900 dark:text-[#FAF7F2] border border-stone-200 dark:border-[#C5A16B]/30 hover:border-[#C5A16B] hover:bg-stone-100 dark:hover:bg-white/10'"
                         aria-label="Select Language"
-                        title="Language: German, Dutch, English"
+                        title="Language: English, German, Dutch"
                     >
-                        <i data-lucide="globe" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider" x-text="languages.find(l => l.code === currentLang)?.short || 'DE'">{{ strtoupper($currentLang ?? 'DE') }}</span>
-                        <i data-lucide="chevron-down" class="w-3 h-3 text-[#C5A16B] transition-transform duration-200" :class="langOpen ? 'rotate-180' : ''"></i>
+                        <i data-lucide="globe" class="w-3.5 h-3.5" style="color: #E5C287;"></i>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider" x-text="languages.find(l => l.code === currentLang)?.short || 'EN'">{{ strtoupper($currentLang ?? 'EN') }}</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3 transition-transform duration-200" style="color: #E5C287;" :class="langOpen ? 'rotate-180' : ''"></i>
                     </button>
 
                     <div 

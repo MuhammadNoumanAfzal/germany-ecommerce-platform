@@ -104,7 +104,7 @@
         :class="currentSlide === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-client-woman-tote.jpg') }}" 
+            src="{{ asset('images/hero/slide-client-woman-tote-v2.jpg') }}" 
             alt="Maison MEHAAJ — Leather. Luxury. Legacy." 
             width="1920"
             height="1080"

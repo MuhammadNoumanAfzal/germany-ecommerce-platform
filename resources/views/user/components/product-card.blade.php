@@ -251,7 +251,7 @@
                 href="{{ route('product.details', $product['slug']) }}" 
                 class="w-full py-2 px-2.5 rounded-xl bg-[#FAF8F5] hover:bg-[#1E0205] text-stone-800 hover:text-white border border-stone-200/90 hover:border-[#1E0205] text-[10px] sm:text-[11px] font-serif font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 group/btn shadow-2xs active:scale-[0.98]"
             >
-                <span>{{ $isGerman ? 'Meisterstück ansehen' : 'View Creation' }}</span>
+                <span>{{ $isGerman ? 'Details ansehen' : 'View Details' }}</span>
                 <i data-lucide="arrow-right" class="w-3 h-3 text-[#8A1A28] group-hover/btn:text-[#E5C287] transition-transform group-hover/btn:translate-x-0.5"></i>
             </a>
         </div>

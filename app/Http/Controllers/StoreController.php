@@ -290,20 +290,8 @@ class StoreController extends Controller
             abort(404, 'Category not found.');
         }
 
-        $category = $categories[$slug];
-        $products = $this->getProducts()->where('category', $slug);
-
-        $activeSubcategory = $request->input('subcategory', 'all');
-        if ($activeSubcategory !== 'all') {
-            $products = $products->where('subcategory_slug', $activeSubcategory);
-        }
-
-        $subcategories = \App\Models\Subcategory::where('category_id', $category['id'])
-            ->withCount('products')
-            ->orderBy('name')
-            ->get();
-
-        return view('user.category', compact('category', 'products', 'categories', 'subcategories', 'activeSubcategory'));
+        $request->merge(['category' => $slug]);
+        return $this->shop($request);
     }
 
     /**

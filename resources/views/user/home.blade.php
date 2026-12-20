@@ -312,26 +312,6 @@
                 </template>
             </div>
 
-            <!-- Prev / Next Sleek Arrow Buttons -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <button 
-                    type="button" 
-                    @click="prev()" 
-                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/50 hover:bg-gold hover:text-espresso-950 hover:border-gold flex items-center justify-center text-white transition-all active:scale-95 shadow-lg backdrop-blur-md cursor-pointer"
-                    aria-label="Previous Slide"
-                >
-                    <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </button>
-                <button 
-                    type="button" 
-                    @click="next()" 
-                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/50 hover:bg-gold hover:text-espresso-950 hover:border-gold flex items-center justify-center text-white transition-all active:scale-95 shadow-lg backdrop-blur-md cursor-pointer"
-                    aria-label="Next Slide"
-                >
-                    <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </button>
-            </div>
-
         </div>
     </div>
 </section>

@@ -1,0 +1,493 @@
+@php
+    $isEdit = isset($product) && $product->exists;
+    $existingColors = old('colors_json')
+        ? json_decode(old('colors_json'), true)
+        : ($isEdit && is_array($product->colors) ? $product->colors : []);
+    if (!is_array($existingColors)) $existingColors = [];
+
+    $existingSpecs = ($isEdit && is_array($product->specifications)) ? $product->specifications : [];
+    $existingSizesRaw = old('spec_sizes', $existingSpecs['Sizes'] ?? '');
+    $existingSizes = array_values(array_filter(array_map('trim', explode(',', $existingSizesRaw))));
+
+    $existingBoxes = old('eligible_boxes', ($isEdit && is_array($product->eligible_boxes)) ? $product->eligible_boxes : ['standard_box', 'velvet_maroon']);
+    if (!is_array($existingBoxes)) $existingBoxes = ['standard_box'];
+
+    $subcatsPayload = $subcategories->map(fn($s) => [
+        'id' => $s->id,
+        'category_id' => $s->category_id,
+        'name' => $s->name,
+    ])->values();
+@endphp
+
+<div
+    x-data="{
+        selectedCategory: '{{ old('category_id', $isEdit ? $product->category_id : ($categories->first()->id ?? '')) }}',
+        selectedSubcategory: '{{ old('subcategory_id', $isEdit ? $product->subcategory_id : '') }}',
+        allSubcategories: @js($subcatsPayload),
+        get filteredSubcategories() {
+            if (!this.selectedCategory) return [];
+            return this.allSubcategories.filter(s => String(s.category_id) === String(this.selectedCategory));
+        },
+        coverPreview: '{{ $isEdit && $product->image ? asset(ltrim($product->image, '/')) : '' }}',
+        galleryPreviews: [],
+        colors: @js($existingColors),
+        newColorName: '',
+        newColorHex: '#5C3317',
+        sizes: @js($existingSizes),
+        customSize: '',
+        sizePresets: ['One Size', 'S', 'M', 'L', 'XL', '85cm', '90cm', '95cm', '100cm', '105cm', '110cm'],
+        monogramEnabled: {{ old('is_monogrammable', $isEdit ? (int)$product->is_monogrammable : 0) ? 'true' : 'false' }},
+
+        onCoverChange(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            this.coverPreview = URL.createObjectURL(file);
+        },
+        onGalleryChange(e) {
+            this.galleryPreviews = Array.from(e.target.files).map(f => URL.createObjectURL(f));
+        },
+        addColor() {
+            const name = this.newColorName.trim();
+            if (!name) return;
+            this.colors.push({ name, hex: this.newColorHex });
+            this.newColorName = '';
+        },
+        removeColor(idx) {
+            this.colors.splice(idx, 1);
+        },
+        toggleSize(sz) {
+            const idx = this.sizes.indexOf(sz);
+            if (idx > -1) this.sizes.splice(idx, 1);
+            else this.sizes.push(sz);
+        },
+        addCustomSize() {
+            const sz = this.customSize.trim();
+            if (!sz || this.sizes.includes(sz)) return;
+            this.sizes.push(sz);
+            this.customSize = '';
+        },
+        validateBeforeSubmit(e) {
+            const form = e.target;
+            const name = form.querySelector('[name=name]')?.value.trim();
+            const price = form.querySelector('[name=price]')?.value;
+            const shortDesc = form.querySelector('[name=short_description]')?.value.trim();
+            if (!name || !price || !shortDesc || !this.selectedCategory) {
+                e.preventDefault();
+                if (window.Swal) {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'error',
+                        title: 'Please fill all required fields (*)',
+                        showConfirmButton: false,
+                        timer: 3500,
+                        timerProgressBar: true
+                    });
+                }
+            }
+        }
+    }"
+    class="space-y-6"
+>
+    @if($errors->any())
+        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50 text-xs text-rose-800 dark:text-rose-200">
+            <div class="font-bold mb-1 flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i>
+                <span>Please fix the following errors:</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-0.5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form
+        action="{{ $isEdit ? route('admin.products.update', $product) : route('admin.products.store') }}"
+        method="POST"
+        enctype="multipart/form-data"
+        @submit="validateBeforeSubmit($event)"
+        class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    >
+        @csrf
+        @if($isEdit)
+            @method('PUT')
+        @endif
+
+        <input type="hidden" name="colors_json" :value="JSON.stringify(colors)">
+        <input type="hidden" name="spec_sizes" :value="sizes.join(', ')">
+
+        <!-- ================= LEFT COLUMN (8 COLS) ================= -->
+        <div class="lg:col-span-8 space-y-6">
+
+            <!-- 1. Basic Information -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="package" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Product Details</h2>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                        Product Name <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                        value="{{ old('name', $isEdit ? $product->name : '') }}"
+                        placeholder="e.g. Imperial Full-Grain Bifold Wallet"
+                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                        Short Summary <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="short_description"
+                        required
+                        maxlength="500"
+                        value="{{ old('short_description', $isEdit ? $product->short_description : '') }}"
+                        placeholder="Concise 1-line luxury highlight shown under the title"
+                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                        Full Description
+                    </label>
+                    <textarea
+                        name="description"
+                        rows="4"
+                        placeholder="Describe craftsmanship, leather hide, stitching, and everyday utility..."
+                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
+                    >{{ old('description', $isEdit ? $product->description : '') }}</textarea>
+                </div>
+            </div>
+
+            <!-- 2. Product Media -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-5">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="image" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Product Media</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Cover Image -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-2">
+                            Primary Cover Image @if(!$isEdit)<span class="text-rose-500">*</span>@endif
+                        </label>
+                        <label class="flex flex-col items-center justify-center h-44 rounded-2xl border-2 border-dashed border-[#D8CEC0] dark:border-[#4A121C] bg-[#FAF8F5] dark:bg-[#24060C] hover:border-[#C5A16B] transition-colors cursor-pointer overflow-hidden relative">
+                            <template x-if="coverPreview">
+                                <img :src="coverPreview" alt="Cover preview" class="w-full h-full object-cover">
+                            </template>
+                            <template x-if="!coverPreview">
+                                <div class="text-center p-4">
+                                    <i data-lucide="upload-cloud" class="w-7 h-7 mx-auto text-[#C5A16B] mb-2"></i>
+                                    <span class="text-xs font-semibold text-stone-700 dark:text-stone-200 block">Click to upload cover photo</span>
+                                    <span class="text-[11px] text-stone-400">JPG, PNG or WEBP (Max 5MB)</span>
+                                </div>
+                            </template>
+                            <input type="file" name="image_file" accept="image/*" @change="onCoverChange($event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Gallery Images -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-2">
+                            Gallery Photos (Optional — Hover &amp; Detail Views)
+                        </label>
+                        <label class="flex flex-col items-center justify-center h-44 rounded-2xl border-2 border-dashed border-[#D8CEC0] dark:border-[#4A121C] bg-[#FAF8F5] dark:bg-[#24060C] hover:border-[#C5A16B] transition-colors cursor-pointer p-4 text-center">
+                            <i data-lucide="images" class="w-7 h-7 text-[#C5A16B] mb-2"></i>
+                            <span class="text-xs font-semibold text-stone-700 dark:text-stone-200">Select multiple gallery images</span>
+                            <span class="text-[11px] text-stone-400 mt-0.5">2nd photo shows on product card hover</span>
+                            <input type="file" name="gallery_files[]" accept="image/*" multiple @change="onGalleryChange($event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Live New Gallery Previews -->
+                <template x-if="galleryPreviews.length > 0">
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <template x-for="(src, i) in galleryPreviews" :key="i">
+                            <img :src="src" class="w-16 h-16 rounded-xl object-cover border border-stone-200">
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <!-- 3. Real E-Commerce Variations (Colors & Sizes) -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-6">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="layers" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Product Variations</h2>
+                </div>
+
+                <!-- Color Variants -->
+                <div class="space-y-3">
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200">
+                        Color Swatches
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <input
+                            type="color"
+                            x-model="newColorHex"
+                            class="w-10 h-10 rounded-xl border border-stone-200 cursor-pointer p-0.5 bg-white"
+                            title="Pick color swatch"
+                        >
+                        <input
+                            type="text"
+                            x-model="newColorName"
+                            @keydown.enter.prevent="addColor()"
+                            placeholder="Color name (e.g. Cognac Brown, Jet Black)"
+                            class="flex-1 min-w-[180px] px-3.5 py-2 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
+                        >
+                        <button
+                            type="button"
+                            @click="addColor()"
+                            class="px-4 py-2 rounded-xl bg-[#26060E] hover:bg-[#3B0A16] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                            <i data-lucide="plus" class="w-3.5 h-3.5 text-[#E5C287]"></i>
+                            <span>Add Color</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1" x-show="colors.length > 0">
+                        <template x-for="(c, idx) in colors" :key="idx">
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-[#2A0810] border border-[#E0D7CB] dark:border-[#4A121C] text-xs font-medium text-stone-800 dark:text-stone-100">
+                                <span class="w-3.5 h-3.5 rounded-full border border-black/15" :style="'background:' + (c.hex || '#4A2C2A')"></span>
+                                <span x-text="c.name"></span>
+                                <button type="button" @click="removeColor(idx)" class="text-stone-400 hover:text-rose-600 cursor-pointer">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </span>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Size Variants -->
+                <div class="space-y-3 pt-2 border-t border-[#F0EAE1] dark:border-[#2C080E]">
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200">
+                        Available Sizes
+                    </label>
+                    <div class="flex flex-wrap gap-2">
+                        <template x-for="preset in sizePresets" :key="preset">
+                            <button
+                                type="button"
+                                @click="toggleSize(preset)"
+                                class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer"
+                                :class="sizes.includes(preset)
+                                    ? 'bg-[#26060E] text-white border-[#26060E]'
+                                    : 'bg-[#FAF8F5] dark:bg-[#24060C] text-stone-700 dark:text-stone-300 border-[#E0D7CB] dark:border-[#4A121C] hover:border-[#C5A16B]'"
+                                x-text="preset"
+                            ></button>
+                        </template>
+                    </div>
+                    <div class="flex items-center gap-2 max-w-sm">
+                        <input
+                            type="text"
+                            x-model="customSize"
+                            @keydown.enter.prevent="addCustomSize()"
+                            placeholder="Add custom size (e.g. 115cm)"
+                            class="flex-1 px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
+                        >
+                        <button
+                            type="button"
+                            @click="addCustomSize()"
+                            class="px-3.5 py-2 rounded-xl border border-[#C5A16B] text-xs font-semibold text-[#801B2B] dark:text-[#E5C287] hover:bg-[#FAF6F0] cursor-pointer"
+                        >
+                            + Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Craft & Specifications -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="award" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Specifications</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Material</label>
+                        <input type="text" name="spec_material" value="{{ old('spec_material', $existingSpecs['Material'] ?? '100% Full-Grain European Leather') }}" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Hardware</label>
+                        <input type="text" name="spec_hardware" value="{{ old('spec_hardware', $existingSpecs['Hardware'] ?? 'Brushed Solid Brass') }}" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Dimensions</label>
+                        <input type="text" name="spec_dimensions" value="{{ old('spec_dimensions', $existingSpecs['Dimensions'] ?? '') }}" placeholder="e.g. 11.5 x 9.2 x 0.8 cm" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT COLUMN (4 COLS) ================= -->
+        <div class="lg:col-span-4 space-y-6">
+
+            <!-- 1. Category & Organization -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="folder-tree" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Organization</h2>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                        Category <span class="text-rose-500">*</span>
+                    </label>
+                    <select
+                        name="category_id"
+                        x-model="selectedCategory"
+                        @change="selectedSubcategory = ''"
+                        required
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white cursor-pointer"
+                    >
+                        <option value="">Select Category</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                        Subcategory
+                    </label>
+                    <select
+                        name="subcategory_id"
+                        x-model="selectedSubcategory"
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white cursor-pointer"
+                    >
+                        <option value="">Select Subcategory</option>
+                        <template x-for="sub in filteredSubcategories" :key="sub.id">
+                            <option :value="sub.id" :selected="String(sub.id) === String(selectedSubcategory)" x-text="sub.name"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">SKU</label>
+                        <input type="text" name="sku" value="{{ old('sku', $isEdit ? $product->sku : '') }}" placeholder="Auto" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Status</label>
+                        <select name="availability" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white cursor-pointer">
+                            <option value="in_stock" {{ old('availability', $isEdit ? $product->availability : 'in_stock') === 'in_stock' ? 'selected' : '' }}>In Stock</option>
+                            <option value="on_demand" {{ old('availability', $isEdit ? $product->availability : '') === 'on_demand' ? 'selected' : '' }}>Made to Order</option>
+                            <option value="out_of_stock" {{ old('availability', $isEdit ? $product->availability : '') === 'out_of_stock' ? 'selected' : '' }}>Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 pt-1">
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-200 cursor-pointer">
+                        <input type="checkbox" name="is_bestseller" value="1" {{ old('is_bestseller', $isEdit ? $product->is_bestseller : false) ? 'checked' : '' }} class="rounded border-stone-300 text-[#26060E]">
+                        <span>Bestseller</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-stone-200 cursor-pointer">
+                        <input type="checkbox" name="is_new" value="1" {{ old('is_new', $isEdit ? $product->is_new : true) ? 'checked' : '' }} class="rounded border-stone-300 text-[#26060E]">
+                        <span>New Arrival</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2. Pricing & Inventory -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="tag" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Pricing &amp; Stock</h2>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                            Price (€) <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" step="0.01" min="0" name="price" required value="{{ old('price', $isEdit ? $product->price : '') }}" placeholder="89.00" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                            Compare-at (€)
+                        </label>
+                        <input type="number" step="0.01" min="0" name="original_price" value="{{ old('original_price', $isEdit ? $product->original_price : '') }}" placeholder="119.00" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                            Stock Qty <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" min="0" name="stock_quantity" required value="{{ old('stock_quantity', $isEdit ? $product->stock_quantity : 15) }}" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
+                            Cost Price (€)
+                        </label>
+                        <input type="number" step="0.01" min="0" name="cost_price" value="{{ old('cost_price', $isEdit ? $product->cost_price : '') }}" placeholder="Optional" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Packaging & Personalization -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="gift" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Gifting &amp; Engraving</h2>
+                </div>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] cursor-pointer">
+                    <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Enable Initial Monogramming</span>
+                    <input type="checkbox" name="is_monogrammable" value="1" x-model="monogramEnabled" class="rounded border-stone-300 text-[#26060E]">
+                </label>
+
+                <div x-show="monogramEnabled" x-cloak>
+                    <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Monogram Fee (€)</label>
+                    <input type="number" step="0.01" min="0" name="monogram_price" value="{{ old('monogram_price', $isEdit ? $product->monogram_price : '12.00') }}" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white">
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <span class="block text-xs font-semibold text-stone-700 dark:text-stone-200">Eligible Gift Boxes</span>
+                    @foreach([
+                        'standard_box' => 'Signature Matte Box (Free)',
+                        'velvet_maroon' => 'Velvet Maroon Box (+€9.90)',
+                        'heirloom_wood' => 'Heirloom Walnut Box (+€19.90)',
+                    ] as $boxKey => $boxLabel)
+                        <label class="flex items-center gap-2.5 text-xs text-stone-700 dark:text-stone-200 cursor-pointer">
+                            <input type="checkbox" name="eligible_boxes[]" value="{{ $boxKey }}" {{ in_array($boxKey, $existingBoxes) ? 'checked' : '' }} class="rounded border-stone-300 text-[#26060E]">
+                            <span>{{ $boxLabel }}</span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-center gap-3">
+                <a
+                    href="{{ route('admin.products.index') }}"
+                    class="flex-1 py-3 px-4 rounded-xl border border-stone-300 dark:border-white/15 text-center text-xs uppercase tracking-wider font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-white/5 transition-colors"
+                >
+                    Cancel
+                </a>
+                <button
+                    type="submit"
+                    class="flex-[2] py-3 px-6 rounded-xl bg-[#26060E] hover:bg-[#3B0A16] text-white text-xs uppercase tracking-[0.18em] font-semibold shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                >
+                    <i data-lucide="check" class="w-4 h-4 text-[#E5C287]"></i>
+                    <span>{{ $isEdit ? 'Save Changes' : 'Publish Product' }}</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

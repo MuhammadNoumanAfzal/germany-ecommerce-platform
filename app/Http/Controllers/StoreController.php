@@ -67,7 +67,7 @@ class StoreController extends Controller
             });
         }
 
-        return collect(config('products.items', []));
+        return collect();
     }
 
     /**
@@ -102,7 +102,7 @@ class StoreController extends Controller
             return $result;
         }
 
-        return config('products.categories', []);
+        return [];
     }
 
     /**

@@ -352,6 +352,16 @@
             this.scrollContainer.addEventListener('scroll', () => this.updateScrollState(), { passive: true });
             this.startAutoPlay();
         },
+        activeTab: '{{ collect($categories)->keys()->first() ?? "all" }}',
+        setTab(slug) {
+            this.activeTab = slug;
+            this.$nextTick(() => {
+                if (this.scrollContainer) {
+                    this.scrollContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    setTimeout(() => this.updateScrollState(), 150);
+                }
+            });
+        },
         updateScrollState() {
             if (!this.scrollContainer) return;
             this.canScrollPrev = this.scrollContainer.scrollLeft > 15;
@@ -398,12 +408,39 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <!-- Header with Title, View All Link & Navigation Controls -->
-        <div class="flex items-center justify-between mb-4 sm:mb-5 reveal gap-3">
-            <div>
+        <!-- Header with Title, Men/Women Category Tabs & Navigation Controls -->
+        <div class="flex flex-wrap items-center justify-between mb-4 sm:mb-5 reveal gap-3">
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6">
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
                     The Leather Universes
                 </h2>
+
+                @if(!empty($categories))
+                    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-black/35 border border-white/15 backdrop-blur-md">
+                        @foreach($categories as $catSlug => $catItem)
+                            <button
+                                type="button"
+                                @click="setTab('{{ $catSlug }}')"
+                                class="px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer"
+                                :style="activeTab === '{{ $catSlug }}'
+                                    ? 'background: #E5C287; color: #180205;'
+                                    : 'color: rgba(255,255,255,0.8);'"
+                            >
+                                {{ $catItem['name'] }}
+                            </button>
+                        @endforeach
+                        <button
+                            type="button"
+                            @click="setTab('all')"
+                            class="px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer"
+                            :style="activeTab === 'all'
+                                ? 'background: #E5C287; color: #180205;'
+                                : 'color: rgba(255,255,255,0.8);'"
+                        >
+                            All
+                        </button>
+                    </div>
+                @endif
             </div>
 
             <!-- Header Actions: View All Catalog & Navigation Arrows -->
@@ -452,6 +489,7 @@
                     @endphp
                     <a 
                         href="{{ route('shop', ['category' => $subCatSlug, 'subcategory' => $sub->slug]) }}" 
+                        x-show="activeTab === 'all' || activeTab === '{{ $subCatSlug }}'"
                         x-data="{
                             rotX: 0,
                             rotY: 0,

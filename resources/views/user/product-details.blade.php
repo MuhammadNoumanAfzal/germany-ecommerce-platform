@@ -368,7 +368,8 @@
     @keydown.escape.window="lightboxOpen = false; sizeGuideOpen = false"
     @keydown.arrow-right.window="if (lightboxOpen) nextImage()"
     @keydown.arrow-left.window="if (lightboxOpen) prevImage()"
-    class="bg-white dark:bg-[#120104] text-stone-900 dark:text-[#FAF7F2] min-h-screen py-6 sm:py-8 lg:py-10 transition-colors duration-200"
+    class="bg-[#F7F5F0] dark:bg-[#120104] text-stone-900 dark:text-[#FAF7F2] min-h-screen py-6 sm:py-8 lg:py-10 transition-colors duration-200"
+    style="background-color: #F7F5F0;"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

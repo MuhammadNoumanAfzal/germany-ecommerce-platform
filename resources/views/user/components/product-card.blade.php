@@ -66,7 +66,7 @@
             <div class="flex items-center gap-1.5 mb-2">
                 <div class="flex items-center gap-0.5">
                     @for($s = 1; $s <= 5; $s++)
-                        <i data-lucide="star" class="w-3 h-3 {{ $s <= round($rating) ? 'fill-[#D4A44A] text-[#D4A44A]' : 'text-stone-300' }}"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5" style="{{ $s <= round($rating) ? 'fill: #D4A44A; color: #D4A44A;' : 'color: #D6D3D1;' }}"></i>
                     @endfor
                 </div>
                 <span class="text-[11px] font-semibold text-stone-800 dark:text-stone-200">{{ number_format($rating, 1) }}</span>
@@ -74,20 +74,20 @@
             </div>
 
             <!-- Category Eyebrow -->
-            <div class="text-[10px] uppercase tracking-[0.14em] text-stone-400 font-semibold mb-1 truncate">
+            <div class="text-[11px] uppercase tracking-[0.12em] font-semibold mb-1 truncate" style="color: #7D6B5D;">
                 {{ $catName }}@if($subName) / {{ $subName }}@endif
             </div>
 
-            <!-- Title -->
+            <!-- Crisp Readable Title -->
             <a href="{{ route('product.details', $p['slug']) }}" class="block">
-                <h3 class="font-serif text-[16px] font-medium text-[#1A0408] dark:text-white group-hover:text-[#801B2B] dark:group-hover:text-[#E5C287] transition-colors leading-snug line-clamp-1">
+                <h3 class="font-sans text-[15px] font-semibold text-[#1A0408] dark:text-white group-hover:text-[#801B2B] dark:group-hover:text-[#E5C287] transition-colors leading-snug line-clamp-1" style="letter-spacing: -0.01em;">
                     {{ $p['name'] }}
                 </h3>
             </a>
 
-            <!-- 1-Line Highlight -->
+            <!-- Readable 1-Line Highlight -->
             @if(!empty($p['short_description']))
-                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-1 font-normal">
+                <p class="mt-1 line-clamp-1 font-normal" style="font-size: 12.5px; color: #4B423C;">
                     {{ $p['short_description'] }}
                 </p>
             @endif

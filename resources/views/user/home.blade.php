@@ -624,16 +624,16 @@
             </a>
         </div>
 
-        <!-- Product Grid (4 Flagship Products on Desktop) -->
+        <!-- Product Grid (3 Flagship Products per Row on Desktop) -->
         @php
-            $flagshipItems = $bestsellers->take(4);
-            if ($flagshipItems->count() < 4) {
+            $flagshipItems = $bestsellers->take(3);
+            if ($flagshipItems->count() < 3) {
                 $existingIds = $flagshipItems->pluck('id')->all();
-                $extra = \App\Models\Product::whereNotIn('id', $existingIds)->take(4 - $flagshipItems->count())->get();
+                $extra = \App\Models\Product::whereNotIn('id', $existingIds)->take(3 - $flagshipItems->count())->get();
                 $flagshipItems = $flagshipItems->concat($extra);
             }
         @endphp
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
             @foreach($flagshipItems as $index => $product)
                 @php
                     $delayClass = ['delay-75', 'delay-150', 'delay-225', 'delay-300'][$loop->index % 4];
@@ -915,16 +915,16 @@
             </a>
         </div>
 
-        <!-- Product Grid (4 New Season Products on Desktop) -->
+        <!-- Product Grid (3 New Season Products per Row on Desktop) -->
         @php
-            $newSeasonItems = $newArrivals->take(4);
-            if ($newSeasonItems->count() < 4) {
+            $newSeasonItems = $newArrivals->take(3);
+            if ($newSeasonItems->count() < 3) {
                 $existingNewIds = $newSeasonItems->pluck('id')->all();
-                $extraNew = \App\Models\Product::whereNotIn('id', $existingNewIds)->latest()->take(4 - $newSeasonItems->count())->get();
+                $extraNew = \App\Models\Product::whereNotIn('id', $existingNewIds)->latest()->take(3 - $newSeasonItems->count())->get();
                 $newSeasonItems = $newSeasonItems->concat($extraNew);
             }
         @endphp
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
             @foreach($newSeasonItems as $index => $product)
                 @php
                     $delayClass = ['delay-75', 'delay-150', 'delay-225', 'delay-300'][$loop->index % 4];

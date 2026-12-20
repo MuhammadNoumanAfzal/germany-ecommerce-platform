@@ -609,7 +609,7 @@
                         </button>
 
                         <div x-show="mobileCollectionsOpen" class="pl-3 pr-1 py-2 space-y-4">
-                            @forelse($megaCategories as $cat)
+                            @forelse($navCategories as $cat)
                                 <div>
                                     <div class="flex items-center justify-between text-xs font-bold text-espresso-900 dark:text-ivory uppercase font-serif pb-1">
                                         <a href="{{ route('category', $cat->slug) }}" @click="mobileMenuOpen = false" class="hover:text-gold-600">{{ $cat->name }}</a>

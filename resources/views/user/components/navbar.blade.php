@@ -143,64 +143,42 @@
                                 x-transition:leave="transition ease-in duration-150"
                                 x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                 x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                                class="absolute left-0 top-full w-80 rounded-2xl shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] border overflow-hidden z-50 backdrop-blur-xl"
-                                :class="(isHome && !isScrolled)
-                                    ? 'border-[#C5A16B]/35 text-white'
-                                    : 'bg-white/95 dark:bg-[#1A0307]/95 border-stone-200/80 dark:border-[#C5A16B]/30 text-stone-900 dark:text-white'"
-                                :style="(isHome && !isScrolled) ? 'background: linear-gradient(160deg, rgba(26, 3, 7, 0.96) 0%, rgba(16, 2, 5, 0.98) 100%);' : ''"
+                                class="absolute left-0 top-full w-64 rounded-2xl shadow-[0_24px_60px_-15px_rgba(24,2,5,0.22)] border border-[#E5DDD0] overflow-hidden z-50 backdrop-blur-xl text-[#26060E]"
+                                style="background: rgba(255, 253, 250, 0.97);"
                             >
-                                <!-- Top Gold Accent Hairline -->
-                                <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #E5C287, transparent);"></div>
+                                <!-- Subtle Top Gold Hairline -->
+                                <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C5A16B, transparent);"></div>
 
-                                <!-- Category Eyebrow -->
-                                <div class="px-4 pt-3.5 pb-2 flex items-center justify-between">
-                                    <span class="text-[10px] uppercase tracking-[0.24em] font-semibold" style="color: #E5C287;">
-                                        {{ $navCat->name }} Atelier
-                                    </span>
-                                    <span class="text-[10px] opacity-50">
-                                        {{ $navCat->subcategories->count() }} Editions
-                                    </span>
-                                </div>
-
-                                <!-- Animated Subcategory Preview Items -->
-                                <div class="px-2.5 pb-2.5 space-y-1">
+                                <!-- Clean Animated Subcategory Items (No Descriptions) -->
+                                <div class="p-2 space-y-1">
                                     @foreach($navCat->subcategories as $sub)
                                         @php
                                             $subThumb = !empty($sub->image) ? $sub->image : 'images/brand/mehaaj-atelier-feature.webp';
                                         @endphp
                                         <a
                                             href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
-                                            class="group/item flex items-center gap-3 p-2 rounded-xl transition-all duration-200 hover:translate-x-1"
-                                            :class="(isHome && !isScrolled) ? 'hover:bg-white/[0.08]' : 'hover:bg-stone-100/90 dark:hover:bg-white/[0.07]'"
+                                            class="group/item flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE6] transition-all duration-200 hover:translate-x-1"
                                         >
-                                            <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-white/15 bg-black/20">
+                                            <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-stone-200/80 bg-stone-100">
                                                 <img
                                                     src="{{ asset($subThumb) }}"
                                                     alt="{{ $sub->name }}"
                                                     class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
                                                 >
                                             </div>
-                                            <div class="min-w-0 flex-1">
-                                                <div class="text-sm font-medium leading-tight truncate group-hover/item:text-[#E5C287] transition-colors">
-                                                    {{ $sub->name }}
-                                                </div>
-                                                @if($sub->description)
-                                                    <div class="text-[11px] opacity-60 truncate mt-0.5 font-light">
-                                                        {{ $sub->description }}
-                                                    </div>
-                                                @endif
-                                            </div>
-                                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 opacity-40 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" style="color: #E5C287;"></i>
+                                            <span class="text-sm font-medium text-[#26060E] group-hover/item:text-[#801B2B] transition-colors truncate flex-1">
+                                                {{ $sub->name }}
+                                            </span>
+                                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 text-[#B08A4F] opacity-50 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all"></i>
                                         </a>
                                     @endforeach
                                 </div>
 
-                                <!-- Bottom Explore Bar -->
-                                <div class="px-4 py-3 border-t flex items-center justify-between" :class="(isHome && !isScrolled) ? 'border-white/10 bg-black/30' : 'border-stone-100 dark:border-white/10 bg-stone-50/80 dark:bg-black/25'">
+                                <!-- Clean Bottom Explore Link -->
+                                <div class="px-4 py-2.5 border-t border-[#EFE8DC] bg-[#FAF6F0]">
                                     <a
                                         href="{{ route('category', $navCat->slug) }}"
-                                        class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.18em] font-semibold group/all"
-                                        style="color: #E5C287;"
+                                        class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.16em] font-semibold text-[#801B2B] hover:text-[#26060E] transition-colors group/all"
                                     >
                                         <span>Explore All {{ $navCat->name }}</span>
                                         <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-1"></i>

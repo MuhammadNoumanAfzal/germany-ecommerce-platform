@@ -880,66 +880,6 @@
                     </div>
                 </div>
 
-                <!-- ADD-ONS CROSS-SELL MODULE ("KOMPLETTEREN SIE IHR ENSEMBLE - 15% VORTEIL") -->
-                @if($addonsData->count() > 0)
-                    <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 shadow-sm space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white">
-                                {{ $isGerman ? 'Passend dazu • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Set-Vorteil' : 'Pair With • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Bundle Savings' }}
-                            </h4>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158]">
-                                {{ $isGerman ? 'Set-Vorteil' : 'Bundle Offer' }}
-                            </span>
-                        </div>
-
-                        <!-- Addons List with Checkboxes -->
-                        <div class="space-y-2 pt-1">
-                            <template x-for="(addon, index) in addons" :key="addon.id">
-                                <label class="flex items-center gap-3 p-2.5 rounded-xl border transition-all cursor-pointer select-none"
-                                       :class="addon.selected ? 'border-[#C5A16B] bg-[#C5A16B]/5 dark:bg-white/5 shadow-xs' : 'border-stone-200 dark:border-white/10 hover:border-[#C5A16B]/40 bg-white dark:bg-transparent'">
-                                    <input 
-                                        type="checkbox" 
-                                        x-model="addon.selected"
-                                        class="w-4 h-4 rounded text-[#180205] focus:ring-[#C5A16B] border-stone-300 accent-[#180205] cursor-pointer"
-                                    >
-                                    <div class="w-12 h-12 rounded-lg bg-stone-100 dark:bg-white/5 overflow-hidden shrink-0 border border-stone-200 dark:border-white/10">
-                                        <img :src="addon.image" :alt="addon.name" class="w-full h-full object-cover">
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-xs font-semibold text-stone-900 dark:text-white truncate" x-text="addon.name"></p>
-                                        <div class="flex items-baseline gap-2 mt-0.5">
-                                            <span class="text-xs font-mono font-bold text-[#8A1A28] dark:text-[#E5C158]">
-                                                <span x-text="$store.cart ? $store.cart.formatPrice(addon.price) : (addon.price + ' €')"></span>
-                                            </span>
-                                            <span class="text-[11px] font-mono text-stone-400 line-through">
-                                                <span x-text="$store.cart ? $store.cart.formatPrice(addon.original_price) : (addon.original_price + ' €')"></span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </label>
-                            </template>
-                        </div>
-
-                        <!-- Claim Offer Dynamic Button -->
-                        <button 
-                            type="button" 
-                            @click="claimAddonOffer()"
-                            :disabled="selectedAddons.length === 0"
-                            class="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-mono font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
-                            :class="selectedAddons.length > 0 
-                                ? 'bg-[#180205] hover:bg-[#25040A] text-white cursor-pointer active:scale-[0.98] border border-[#C5A16B]/40' 
-                                : 'bg-stone-200 dark:bg-white/10 text-stone-400 cursor-not-allowed'"
-                        >
-                            <span x-text="selectedAddons.length > 0 ? '{{ $isGerman ? 'Ausgewählte Artikel hinzufügen' : 'Add Selected Items' }}' : '{{ $isGerman ? 'Artikel oben auswählen' : 'Select an item above to add' }}'"></span>
-                            <template x-if="selectedAddons.length > 0">
-                                <span class="inline-flex items-center gap-1.5 ml-1">
-                                    <span>• <span x-text="$store.cart ? $store.cart.formatPrice(addonsTotalPrice) : (addonsTotalPrice + ' €')"></span></span>
-                                </span>
-                            </template>
-                        </button>
-                    </div>
-                @endif
-
                 <!-- GIFT SET / BUNDLE UPGRADE -->
                 @if(!empty($companionGiftSet))
                     <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-[#C5A16B]/30 shadow-xs space-y-3">
@@ -1006,6 +946,64 @@
             </div>
 
         </div>
+
+        <!-- FULL-WIDTH PAIR WITH / BUNDLE SAVINGS SECTION (ZERO EMPTY SPACE) -->
+        @if($addonsData->count() > 0)
+            <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <h4 class="font-serif text-lg font-medium text-stone-900 dark:text-white">
+                            {{ $isGerman ? 'Passend dazu • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Set-Vorteil' : 'Pair With • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Bundle Savings' }}
+                        </h4>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158]">
+                            {{ $isGerman ? 'Set-Vorteil' : 'Bundle Offer' }}
+                        </span>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        @click="claimAddonOffer()"
+                        :disabled="selectedAddons.length === 0"
+                        class="px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold transition-all inline-flex items-center justify-center gap-2 shrink-0"
+                        :class="selectedAddons.length > 0 
+                            ? 'bg-[#26060E] hover:bg-[#3B0A16] text-white cursor-pointer shadow-sm' 
+                            : 'bg-stone-100 dark:bg-white/10 text-stone-400 cursor-not-allowed'"
+                    >
+                        <span x-text="selectedAddons.length > 0 ? '{{ $isGerman ? 'Ausgewählte hinzufügen' : 'Add Selected Items' }}' : '{{ $isGerman ? 'Artikel auswählen' : 'Select an item to add' }}'"></span>
+                        <template x-if="selectedAddons.length > 0">
+                            <span>&middot; <span x-text="$store.cart ? $store.cart.formatPrice(addonsTotalPrice) : (addonsTotalPrice + ' €')"></span></span>
+                        </template>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    <template x-for="(addon, index) in addons" :key="addon.id">
+                        <label class="flex items-center gap-3.5 p-3 rounded-xl border transition-all cursor-pointer select-none"
+                               :class="addon.selected ? 'border-[#C5A16B] bg-[#FAF6F0] dark:bg-white/5 shadow-xs' : 'border-stone-200 dark:border-white/10 hover:border-[#C5A16B]/50 bg-white dark:bg-transparent'">
+                            <input 
+                                type="checkbox" 
+                                x-model="addon.selected"
+                                class="w-4 h-4 rounded text-[#26060E] focus:ring-[#C5A16B] border-stone-300 accent-[#26060E] cursor-pointer shrink-0"
+                            >
+                            <div class="w-14 h-14 rounded-lg bg-stone-100 dark:bg-white/5 overflow-hidden shrink-0 border border-stone-200 dark:border-white/10">
+                                <img :src="addon.image" :alt="addon.name" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-stone-900 dark:text-white truncate" x-text="addon.name"></p>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span class="text-sm font-semibold text-[#8A1A28] dark:text-[#E5C158]">
+                                        <span x-text="$store.cart ? $store.cart.formatPrice(addon.price) : (addon.price + ' €')"></span>
+                                    </span>
+                                    <span class="text-xs text-stone-400 line-through">
+                                        <span x-text="$store.cart ? $store.cart.formatPrice(addon.original_price) : (addon.original_price + ' €')"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </label>
+                    </template>
+                </div>
+            </div>
+        @endif
 
         <!-- Specifications, Narrative & Care Tabs (German Luxury Commerce Style) -->
         <div class="mt-14 pt-10 border-t border-stone-200 dark:border-white/10">

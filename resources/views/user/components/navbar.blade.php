@@ -107,219 +107,115 @@
             </div>
 
             <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE/NL) -->
-            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap notranslate" translate="no">
-                <a 
-                    href="{{ route('home') }}" 
-                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
-                    :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('home') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('home') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
-                >
-                    {{ __m('nav.home', $currentLang ?? 'de') }}
-                </a>
-
-                <!-- Scalable Mega-Menu with Zero-Glitch Hover & Click Support -->
-                <div 
-                    @mouseenter="openCollections()"
-                    @mouseleave="closeCollections()"
-                >
-                    <button 
-                        type="button" 
-                        @click="toggleCollections()"
-                        class="flex items-center py-6 focus:outline-none cursor-pointer"
-                        aria-label="Toggle collections menu"
-                        aria-expanded="false"
-                        :aria-expanded="collectionsOpen ? 'true' : 'false'"
+            @php
+                $navCategories = \App\Models\Category::with(['subcategories' => function($q) {
+                    $q->orderBy('name');
+                }])->orderBy('sort_order')->orderBy('id')->take(5)->get();
+            @endphp
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-6 whitespace-nowrap notranslate" translate="no">
+                @foreach($navCategories as $navCat)
+                    <div
+                        x-data="{ open: false }"
+                        @mouseenter="open = true"
+                        @mouseleave="open = false"
+                        class="relative"
                     >
-                        <span 
-                            class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 flex items-center gap-1.5 transition-colors duration-200"
-                            :class="collectionsOpen || {{ request()->is('category*') ? 'true' : 'false' }} 
-                                ? ((isHome && !isScrolled) ? 'active drop-shadow-sm' : 'active') 
-                                : ((isHome && !isScrolled) ? 'text-white/90 drop-shadow-sm' : 'text-espresso-800 dark:text-ivory-200')"
+                        <a
+                            href="{{ route('category', $navCat->slug) }}"
+                            class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-5 inline-flex items-center gap-1 transition-colors duration-200"
+                            :class="(isHome && !isScrolled)
+                                ? '{{ request()->is('category/' . $navCat->slug) || request('category') === $navCat->slug ? 'active drop-shadow-sm' : 'text-white/95 hover:text-[#F0C978] drop-shadow-sm' }}'
+                                : '{{ request()->is('category/' . $navCat->slug) || request('category') === $navCat->slug ? 'active' : 'text-espresso-800 dark:text-ivory-200 hover:text-espresso-950 dark:hover:text-[#F0C978]' }}'"
                         >
-                            <span>{{ __m('nav.collections', $currentLang ?? 'de') }}</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" :class="collectionsOpen ? 'rotate-180 text-[#F0C048]' : ''"></i>
-                        </span>
-                    </button>
-
-                    <!-- Full-Width Luxury Mega-Menu Dropdown (Maison MEHAAJ Velvet Maroon & Gold Theme) -->
-                    @php
-                        $megaCategories = \App\Models\Category::with(['subcategories'])->withCount('products')->orderByRaw('products_count DESC, sort_order ASC')->take(3)->get();
-                        $totalCreationsCount = \App\Models\Product::count();
-                        $spotlightProduct = \App\Models\Product::where('is_bestseller', true)->orWhere('is_new', true)->first() ?: \App\Models\Product::first();
-                    @endphp
-                    @php
-                        $isDeMenu = (($currentLang ?? 'en') === 'de');
-                    @endphp
-                    <div 
-                        x-show="collectionsOpen"
-                        x-cloak
-                        x-transition:enter="transition ease-out duration-200"
-                        x-transition:enter-start="opacity-0 translate-y-2 pointer-events-none"
-                        x-transition:enter-end="opacity-100 translate-y-0 pointer-events-auto"
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100 translate-y-0"
-                        x-transition:leave-end="opacity-0 translate-y-1"
-                        class="absolute top-full left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8 mt-2 rounded-3xl shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] z-50 overflow-hidden text-white border border-[#C5A16B]/30 whitespace-normal"
-                        style="background: linear-gradient(180deg, #1A0206 0%, #100104 100%);"
-                        @mouseenter="openCollections()"
-                        @mouseleave="closeCollections()"
-                    >
-                        <div class="p-6 lg:p-7 grid grid-cols-12 gap-6 items-stretch relative z-10">
-                            @if($megaCategories->isNotEmpty())
-                                <!-- Left 8 Cols: 3 Visual Luxury Category Cards -->
-                                <div class="col-span-8 grid grid-cols-3 gap-4">
-                                    @foreach($megaCategories as $cat)
-                                        @php
-                                            $catThumb = !empty($cat->image) ? $cat->image : match($cat->slug) {
-                                                'wallets' => 'images/brand/chronicle-pocket-architecture.webp',
-                                                'leather-belts', 'belts' => 'images/products/prod-reversible-belt.jpg',
-                                                default => 'images/brand/chronicle-artisan-bench.webp',
-                                            };
-                                        @endphp
-                                        <a href="{{ route('category', $cat->slug) }}" class="group flex flex-col justify-between rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#C5A16B]/50 p-3.5 transition-all duration-300 overflow-hidden">
-                                            <div>
-                                                <div class="aspect-[16/10] rounded-xl overflow-hidden bg-black/40 mb-3 border border-white/10">
-                                                    <img 
-                                                        src="{{ asset($catThumb) }}" 
-                                                        alt="{{ $cat->name }}" 
-                                                        onerror="this.onerror=null;this.src='{{ asset('images/brand/chronicle-artisan-bench.webp') }}';"
-                                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                                    >
-                                                </div>
-                                                <div class="flex items-center justify-between gap-2 mb-1">
-                                                    <h4 class="font-serif text-sm font-semibold text-white group-hover:text-[#E5C287] transition-colors truncate">
-                                                        {{ $cat->name }}
-                                                    </h4>
-                                                    @if($cat->products_count > 0)
-                                                        <span class="text-[10px] text-[#E5C287]/80 font-medium shrink-0">{{ $cat->products_count }}</span>
-                                                    @endif
-                                                </div>
-                                                <p class="text-[11px] text-white/60 font-light leading-relaxed line-clamp-2">
-                                                    {{ $cat->tagline ?: ($isDeMenu ? 'Handgefertigte Meisterstücke aus Vollnarbenleder.' : 'Handcrafted full-grain European leather creations.') }}
-                                                </p>
-                                            </div>
-                                            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10.5px] uppercase tracking-[0.16em] font-semibold text-[#E5C287] group-hover:text-white transition-colors">
-                                                <span>{{ $isDeMenu ? 'Kollektion ansehen' : 'Explore Edition' }}</span>
-                                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
-                                            </div>
-                                        </a>
-                                    @endforeach
-                                </div>
-
-                                <!-- Right 4 Cols: Featured Atelier Spotlight Card -->
-                                @if($spotlightProduct)
-                                    <div class="col-span-4 rounded-2xl bg-white/[0.05] border border-[#C5A16B]/30 p-4 flex flex-col justify-between">
-                                        <div>
-                                            <div class="flex items-center justify-between gap-2 mb-2">
-                                                <span class="text-[10px] uppercase tracking-[0.2em] text-[#E5C287] font-semibold">
-                                                    {{ $isDeMenu ? 'Atelier-Highlight' : 'Atelier Spotlight' }}
-                                                </span>
-                                                @if($spotlightProduct->badge)
-                                                    <span class="text-[9.5px] uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
-                                                        {{ $spotlightProduct->badge }}
-                                                    </span>
-                                                @endif
-                                            </div>
-                                            <h5 class="font-serif text-base font-semibold text-white mb-1 truncate">
-                                                {{ $spotlightProduct->name }}
-                                            </h5>
-                                            <p class="text-[11px] text-white/65 leading-relaxed line-clamp-1 mb-3 font-light">
-                                                {{ strip_tags($spotlightProduct->short_description ?: $spotlightProduct->tagline ?: ($isDeMenu ? 'Handgefertigtes Meisterstück aus Vollnarbenleder.' : 'Handcrafted full-grain leather creation.')) }}
-                                            </p>
-                                            @if($spotlightProduct->image)
-                                                <div class="aspect-[16/10] rounded-xl overflow-hidden bg-black/40 mb-3 border border-white/10">
-                                                    <img 
-                                                        src="{{ $spotlightProduct->image }}" 
-                                                        alt="{{ $spotlightProduct->name }}" 
-                                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                                                    >
-                                                </div>
-                                            @endif
-                                        </div>
-                                        <a 
-                                            href="{{ route('product.details', $spotlightProduct->slug) }}" 
-                                            class="w-full py-2.5 px-4 bg-gradient-to-r from-[#C5A16B] via-[#E5C287] to-[#C5A16B] hover:brightness-105 text-[#180205] text-[11px] uppercase tracking-[0.16em] font-bold rounded-xl text-center block transition-all shadow-md"
-                                        >
-                                            {{ $isDeMenu ? 'Ansehen' : 'View Creation' }} • {{ number_format($spotlightProduct->price, 2, ',', '.') }} €
-                                        </a>
-                                    </div>
-                                @endif
+                            <span>{{ $navCat->name }}</span>
+                            @if($navCat->subcategories->isNotEmpty())
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                             @endif
-                        </div>
+                        </a>
 
-                        <!-- Clean Bottom Reassurance Bar (Dynamic EN / DE) -->
-                        <div class="py-3.5 px-7 bg-black/45 border-t border-white/10 flex items-center justify-between text-[11.5px] text-white/75 relative z-10">
-                            <div class="flex items-center gap-6">
-                                <span class="flex items-center gap-2">
-                                    <i data-lucide="award" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                    <span>{{ $isDeMenu ? '100% DIN-Vollnarbenleder' : '100% Full-Grain Leather' }}</span>
-                                </span>
-                                <span class="flex items-center gap-2">
-                                    <i data-lucide="truck" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                    <span>{{ $isDeMenu ? 'Kostenloser DHL Express (DE & EU)' : 'Complimentary DHL Express (EU)' }}</span>
-                                </span>
-                                <span class="hidden xl:flex items-center gap-2">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                                    <span>{{ $isDeMenu ? '30 Tage EU-Rückgaberecht' : '30-Day EU Guarantee' }}</span>
-                                </span>
+                        @if($navCat->subcategories->isNotEmpty())
+                            <div
+                                x-show="open"
+                                x-cloak
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 translate-y-1"
+                                class="absolute left-0 top-full w-60 bg-white dark:bg-[#1A0307] rounded-xl shadow-2xl border border-stone-200/90 dark:border-[#C5A16B]/25 py-3 z-50"
+                            >
+                                @foreach($navCat->subcategories as $sub)
+                                    <a
+                                        href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
+                                        class="flex items-center justify-between px-5 py-2.5 text-sm text-stone-700 dark:text-stone-200 hover:text-[#26060E] dark:hover:text-[#F0C978] hover:bg-stone-50 dark:hover:bg-white/5 transition-colors font-normal"
+                                    >
+                                        <span>{{ $sub->name }}</span>
+                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-40"></i>
+                                    </a>
+                                @endforeach
+                                <div class="mt-2 pt-2 border-t border-stone-100 dark:border-white/10 px-5">
+                                    <a
+                                        href="{{ route('category', $navCat->slug) }}"
+                                        class="text-xs uppercase tracking-[0.14em] font-semibold text-[#801B2B] dark:text-[#E5C287] hover:underline inline-flex items-center gap-1"
+                                    >
+                                        <span>View All {{ $navCat->name }}</span>
+                                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
                             </div>
-                            <a href="{{ route('shop') }}" class="font-semibold text-[#E5C287] hover:text-white uppercase tracking-[0.15em] text-[11px] flex items-center gap-1.5 group">
-                                <span>{{ $isDeMenu ? "Alle Meisterstücke ({$totalCreationsCount})" : "All Creations ({$totalCreationsCount})" }}</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
-                            </a>
-                        </div>
+                        @endif
                     </div>
-                </div>
+                @endforeach
 
                 <a 
                     href="{{ route('shop') }}" 
                     class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('shop') && !request()->has('sort') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
+                        ? '{{ request()->routeIs('shop') && !request()->has('subcategory') ? 'active drop-shadow-sm' : 'text-white/95 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('shop') && !request()->has('subcategory') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
-                    {{ __m('nav.shop_all', $currentLang ?? 'de') }}
+                    {{ __m('nav.shop_all', $currentLang ?? 'en') }}
                 </a>
 
                 <a 
                     href="{{ route('deals') }}" 
                     class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('deals*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        ? '{{ request()->routeIs('deals*') ? 'active drop-shadow-sm' : 'text-white/95 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('deals*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
-                    {{ __m('nav.deals', $currentLang ?? 'de') }}
-                </a>
-
-                <a 
-                    href="{{ route('about') }}" 
-                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
-                    :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('about') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
-                        : '{{ request()->routeIs('about') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
-                >
-                    {{ __m('nav.about', $currentLang ?? 'de') }}
+                    {{ __m('nav.deals', $currentLang ?? 'en') }}
                 </a>
 
                 <a 
                     href="{{ route('packaging') }}" 
                     class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('packaging*') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        ? '{{ request()->routeIs('packaging*') ? 'active drop-shadow-sm' : 'text-white/95 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('packaging*') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
                     {{ __m('nav.gifting', $currentLang ?? 'en') }}
                 </a>
 
                 <a 
+                    href="{{ route('about') }}" 
+                    class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
+                    :class="(isHome && !isScrolled) 
+                        ? '{{ request()->routeIs('about') ? 'active drop-shadow-sm' : 'text-white/95 drop-shadow-sm' }}' 
+                        : '{{ request()->routeIs('about') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
+                >
+                    {{ __m('nav.about', $currentLang ?? 'en') }}
+                </a>
+
+                <a 
                     href="{{ route('contact') }}" 
                     class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-1.5 transition-colors duration-200"
                     :class="(isHome && !isScrolled) 
-                        ? '{{ request()->routeIs('contact') ? 'active drop-shadow-sm' : 'text-white/90 drop-shadow-sm' }}' 
+                        ? '{{ request()->routeIs('contact') ? 'active drop-shadow-sm' : 'text-white/95 drop-shadow-sm' }}' 
                         : '{{ request()->routeIs('contact') ? 'active' : 'text-espresso-800 dark:text-ivory-200' }}'"
                 >
-                    {{ __m('nav.contact', $currentLang ?? 'de') }}
+                    {{ __m('nav.contact', $currentLang ?? 'en') }}
                 </a>
             </nav>
 

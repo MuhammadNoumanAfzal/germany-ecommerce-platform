@@ -48,7 +48,14 @@ class SubcategoryController extends Controller
             'category_id' => 'required|exists:categories,id',
             'name' => 'required|string|max:100',
             'description' => 'nullable|string|max:255',
+            'image' => 'nullable|image|max:5120',
         ]);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $stored = $request->file('image')->store('subcategories', 'public');
+            $imagePath = 'storage/' . $stored;
+        }
 
         $slugBase = Str::slug($validated['name']);
         $slug = $slugBase;
@@ -63,6 +70,7 @@ class SubcategoryController extends Controller
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            'image' => $imagePath,
         ]);
 
         return redirect()->route('admin.subcategories.index')
@@ -75,7 +83,14 @@ class SubcategoryController extends Controller
             'category_id' => 'required|exists:categories,id',
             'name' => 'required|string|max:100',
             'description' => 'nullable|string|max:255',
+            'image' => 'nullable|image|max:5120',
         ]);
+
+        $imagePath = $subcategory->image;
+        if ($request->hasFile('image')) {
+            $stored = $request->file('image')->store('subcategories', 'public');
+            $imagePath = 'storage/' . $stored;
+        }
 
         $slug = $subcategory->slug;
         if (empty($slug) || $subcategory->name !== $validated['name']) {
@@ -93,6 +108,7 @@ class SubcategoryController extends Controller
             'name' => $validated['name'],
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            'image' => $imagePath,
         ]);
 
         return redirect()->route('admin.subcategories.index')

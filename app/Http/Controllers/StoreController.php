@@ -120,8 +120,9 @@ class StoreController extends Controller
 
         $newArrivals = $products->where('is_new', true)->take(4)->values();
         $testimonials = \App\Models\Review::where('status', 'published')->latest()->take(6)->get();
+        $subcategories = \App\Models\Subcategory::with('category')->orderBy('id')->get();
 
-        return view('user.home', compact('bestsellers', 'newArrivals', 'categories', 'testimonials'));
+        return view('user.home', compact('bestsellers', 'newArrivals', 'categories', 'subcategories', 'testimonials'));
     }
 
     /**
@@ -142,6 +143,18 @@ class StoreController extends Controller
             $catSlug = $request->input('category');
             if ($catSlug !== 'all') {
                 $products = $products->where('category', $catSlug);
+            }
+        }
+
+        // Filter by subcategory slug
+        if ($request->filled('subcategory')) {
+            $subSlug = $request->input('subcategory');
+            $subModel = \App\Models\Subcategory::where('slug', $subSlug)->first();
+            if ($subModel) {
+                $products = $products->filter(function ($p) use ($subModel) {
+                    return (isset($p['subcategory_id']) && (int)$p['subcategory_id'] === (int)$subModel->id)
+                        || (isset($p['subcategory_slug']) && $p['subcategory_slug'] === $subModel->slug);
+                });
             }
         }
 

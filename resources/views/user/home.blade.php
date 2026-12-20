@@ -445,13 +445,13 @@
                 x-ref="slider"
                 class="flex items-stretch gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scrollbar pb-3 pt-2 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
             >
-                @foreach($categories as $cat)
+                @foreach($subcategories ?? [] as $sub)
                     @php
-                        $catImg = !empty($cat['image']) ? $cat['image'] : 'images/categories/cat-' . $cat['slug'] . '.webp';
-                        $catWebp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $catImg);
+                        $subImg = !empty($sub->image) ? $sub->image : 'images/brand/mehaaj-atelier-feature.webp';
+                        $subCatSlug = $sub->category?->slug ?? 'all';
                     @endphp
                     <a 
-                        href="{{ route('category', $cat['slug']) }}" 
+                        href="{{ route('shop', ['category' => $subCatSlug, 'subcategory' => $sub->slug]) }}" 
                         x-data="{
                             rotX: 0,
                             rotY: 0,
@@ -480,47 +480,40 @@
                             : 'transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; will-change: transform;'"
                         class="snap-start flex-shrink-0 w-[220px] sm:w-[240px] md:w-[260px] lg:w-[calc(25%-15px)] h-[280px] sm:h-[300px] lg:h-[310px] rounded-2xl overflow-hidden relative shadow-lg hover:shadow-2xl group bg-espresso-950 flex flex-col justify-between p-4 sm:p-5 text-white"
                     >
-                        <!-- Background Product Image with Smooth Hover Zoom -->
-                        <picture>
-                            @if(file_exists(public_path($catWebp)))
-                                <source srcset="{{ asset($catWebp) }}" type="image/webp">
+                        <img 
+                            src="{{ asset($subImg) }}" 
+                            alt="{{ $sub->name }}" 
+                            width="400"
+                            height="500"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.onerror=null;this.src='{{ asset('images/brand/mehaaj-atelier-feature.webp') }}';"
+                            class="absolute inset-0 w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent z-10 pointer-events-none"></div>
+
+                        <div class="relative z-20 flex items-center justify-between w-full">
+                            @if($sub->category)
+                                <span class="px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md text-[10px] uppercase tracking-[0.16em] text-[#F0C978] font-medium">
+                                    {{ $sub->category->name }}
+                                </span>
                             @endif
-                            <img 
-                                src="{{ asset($catImg) }}" 
-                                alt="{{ $cat['name'] }}" 
-                                width="400"
-                                height="500"
-                                loading="lazy"
-                                decoding="async"
-                                onerror="this.onerror=null;this.src='{{ asset('images/products/prod-reversible-belt.jpg') }}';"
-                                class="absolute inset-0 w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-                            >
-                        </picture>
-
-                        <!-- Permanent Deep Gradient for Perfect Text Legibility -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-45% to-transparent z-10 pointer-events-none"></div>
-
-                        <!-- Hover Accent Glow Scrim -->
-                        <div class="absolute inset-0 bg-crimson-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
-
-                        <!-- Top Right Corner Subtle Icon on Hover (Zero piece numbers!) -->
-                        <div class="relative z-20 flex items-center justify-end w-full">
-                            <span class="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105 shadow-sm">
+                            <span class="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm ml-auto">
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-white"></i>
                             </span>
                         </div>
 
-                        <!-- Bottom Content Area -->
                         <div class="relative z-20">
-                            <h3 class="font-serif text-lg sm:text-xl font-bold text-white group-hover:text-gold-300 transition-colors duration-200 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] leading-tight mb-1">
-                                {{ $cat['name'] }}
+                            <h3 class="font-serif text-lg sm:text-xl font-medium text-white group-hover:text-gold-300 transition-colors duration-200 leading-tight mb-1">
+                                {{ $sub->name }}
                             </h3>
-                            
-                            <p class="text-xs text-ivory-200/90 font-light line-clamp-1 leading-snug drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
-                                {{ $cat['tagline'] }}
-                            </p>
-
-                            <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-300 group-hover:text-white transition-colors">
+                            @if($sub->description)
+                                <p class="text-xs text-ivory-200/85 font-light line-clamp-1 leading-snug">
+                                    {{ $sub->description }}
+                                </p>
+                            @endif
+                            <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-300 group-hover:text-white transition-colors">
                                 <span>Discover Edition</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold-400 transition-transform group-hover:translate-x-1"></i>
                             </div>

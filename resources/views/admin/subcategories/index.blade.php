@@ -254,7 +254,7 @@
             </button>
         </div>
 
-        <form action="{{ route('admin.subcategories.store') }}" method="POST" class="space-y-4">
+        <form action="{{ route('admin.subcategories.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-semibold mb-1">Parent Category <span class="text-rose-500">*</span></label>
@@ -273,6 +273,11 @@
             <div>
                 <label class="block text-xs font-semibold mb-1">Description (Optional)</label>
                 <textarea name="description" rows="2" placeholder="Brief notes on silhouette or cut..." class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold mb-1">Subcategory Image (Shown on Homepage)</label>
+                <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white cursor-pointer">
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE6DE] dark:border-[#2C2420]">
@@ -297,7 +302,7 @@
             </button>
         </div>
 
-        <form id="editSubcatForm" method="POST" class="space-y-4">
+        <form id="editSubcatForm" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             @method('PUT')
 
@@ -318,6 +323,11 @@
             <div>
                 <label class="block text-xs font-semibold mb-1">Description (Optional)</label>
                 <textarea id="edit_subcat_description" name="description" rows="2" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold mb-1">Subcategory Image (Optional — replace current)</label>
+                <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#3A2F29] text-espresso-900 dark:text-white cursor-pointer">
             </div>
 
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#ECE6DE] dark:border-[#2C2420]">

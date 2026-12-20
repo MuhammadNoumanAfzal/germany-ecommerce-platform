@@ -389,9 +389,10 @@
             <!-- Left 7 Cols: Sticky Editorial Gallery -->
             <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-24 lg:self-start">
                 
-                <!-- Main Product Photo Viewport -->
+                <!-- Main Product Photo Viewport (Compact & Crisp) -->
                 <div 
-                    class="relative aspect-[4/4.1] max-h-[560px] w-full rounded-3xl overflow-hidden bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
+                    class="relative aspect-square w-full rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
+                    style="max-height: 440px;"
                     @mouseenter="isZoomed = true"
                     @mouseleave="isZoomed = false"
                     @mousemove="handleMouseMove($event)"
@@ -883,11 +884,11 @@
                 @if($addonsData->count() > 0)
                     <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs uppercase tracking-wider font-extrabold text-stone-900 dark:text-white font-mono">
-                                Ergänzende Meisterstücke • {{ (int)($product['addon_discount_percent'] ?? 15) }}% Atelier-Vorteil
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-stone-900 dark:text-white">
+                                {{ $isGerman ? 'Passend dazu • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Set-Vorteil' : 'Pair With • ' . (int)($product['addon_discount_percent'] ?? 15) . '% Bundle Savings' }}
                             </h4>
-                            <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158]">
-                                Ensemble-Vorteil
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#C5A16B]/20 text-[#8A1A28] dark:text-[#E5C158]">
+                                {{ $isGerman ? 'Set-Vorteil' : 'Bundle Offer' }}
                             </span>
                         </div>
 
@@ -929,7 +930,7 @@
                                 ? 'bg-[#180205] hover:bg-[#25040A] text-white cursor-pointer active:scale-[0.98] border border-[#C5A16B]/40' 
                                 : 'bg-stone-200 dark:bg-white/10 text-stone-400 cursor-not-allowed'"
                         >
-                            <span>Ausgewählte Meisterstücke hinzufügen</span>
+                            <span x-text="selectedAddons.length > 0 ? '{{ $isGerman ? 'Ausgewählte Artikel hinzufügen' : 'Add Selected Items' }}' : '{{ $isGerman ? 'Artikel oben auswählen' : 'Select an item above to add' }}'"></span>
                             <template x-if="selectedAddons.length > 0">
                                 <span class="inline-flex items-center gap-1.5 ml-1">
                                     <span>• <span x-text="$store.cart ? $store.cart.formatPrice(addonsTotalPrice) : (addonsTotalPrice + ' €')"></span></span>
@@ -1172,76 +1173,43 @@
                     </div>
                 </div>
 
-                <!-- Tab 3: Leather Care Guide (Brand-New Numbered Editorial Cards with Crisp Inline SVG Icons) -->
-                <div x-show="activeTab === 'care'" x-cloak class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                <!-- Tab 3: Leather Care Guide (Clean, Easy-to-Read 3-Step Strip) -->
+                <div x-show="activeTab === 'care'" x-cloak class="bg-white dark:bg-[#1E0308] rounded-2xl border border-stone-200/80 dark:border-white/10 divide-y md:divide-y-0 md:divide-x divide-stone-100 dark:divide-white/10 grid grid-cols-1 md:grid-cols-3 shadow-xs">
                     
-                    <!-- Care 01: Gentle Dusting -->
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
-                        <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
-                                </div>
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">01 • {{ $isGerman ? 'Regelmäßig' : 'Routine' }}</span>
-                            </div>
-                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
-                                {{ $isGerman ? 'Sanftes Entstauben' : 'Gentle Dry Dusting' }}
-                            </h4>
-                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
-                                {{ $isGerman 
-                                    ? 'Wischen Sie Oberflächenstaub mit einem trockenen, weichen Baumwoll- oder Mikrofasertuch ohne Druck ab.' 
-                                    : 'Wipe away surface dust gently with a dry, soft cotton or microfiber cloth without applying heavy pressure.' }}
-                            </p>
-                        </div>
-                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
-                            {{ $isGerman ? '✕ Keine Feuchttücher oder chemischen Reiniger verwenden.' : '✕ Avoid wet wipes, alcohol sanitizers, or harsh soaps.' }}
-                        </div>
+                    <div class="p-6 space-y-2.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#947137] dark:text-[#E5C287]">01 &middot; {{ $isGerman ? 'Reinigung' : 'Daily Care' }}</span>
+                        <h4 class="font-serif text-lg font-medium text-stone-900 dark:text-white">
+                            {{ $isGerman ? 'Trocken abwischen' : 'Wipe with a Dry Cloth' }}
+                        </h4>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            {{ $isGerman 
+                                ? 'Staub einfach mit einem weichen, trockenen Tuch abwischen. Keine Feuchttücher oder Alkohol verwenden.' 
+                                : 'Simply wipe dust away with a soft, dry cloth. Avoid wet wipes, alcohol, or chemical cleaners.' }}
+                        </p>
                     </div>
 
-                    <!-- Care 02: Beeswax Conditioning -->
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
-                        <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                                </div>
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">02 • {{ $isGerman ? 'Alle 3–6 Monate' : 'Every 3–6 Mo' }}</span>
-                            </div>
-                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
-                                {{ $isGerman ? 'Bienenwachs-Pflege' : 'Organic Beeswax Balm' }}
-                            </h4>
-                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
-                                {{ $isGerman 
-                                    ? 'Tragen Sie eine erbsengroße Menge farblosen Lederbalsams mit natürlichen Wachsen dünn auf, um die Fasern elastisch zu halten.' 
-                                    : 'Apply a pea-sized drop of neutral natural beeswax leather balm sparingly to nourish fibers and preserve suppleness.' }}
-                            </p>
-                        </div>
-                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
-                            {{ $isGerman ? '✓ Bewahrt Glanz, Weichheit und schützt über Generationen.' : '✓ Preserves natural sheen, elasticity, and heirloom patina.' }}
-                        </div>
+                    <div class="p-6 space-y-2.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#947137] dark:text-[#E5C287]">02 &middot; {{ $isGerman ? 'Pflege' : 'Conditioning' }}</span>
+                        <h4 class="font-serif text-lg font-medium text-stone-900 dark:text-white">
+                            {{ $isGerman ? 'Lederbalsam nutzen' : 'Use Leather Balm' }}
+                        </h4>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            {{ $isGerman 
+                                ? 'Alle 3–6 Monate eine kleine Menge farblosen Lederbalsam auftragen, damit das Leder weich bleibt.' 
+                                : 'Every 3–6 months, apply a small amount of neutral leather balm to keep the leather soft and rich.' }}
+                        </p>
                     </div>
 
-                    <!-- Care 03: Breathable Storage -->
-                    <div class="bg-white dark:bg-[#1E0308] p-6 sm:p-7 rounded-3xl border border-stone-200/80 dark:border-white/10 shadow-xs hover:border-[#C5A16B]/50 transition-all flex flex-col justify-between space-y-5">
-                        <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="w-11 h-11 rounded-2xl bg-[#180205] text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/35">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                                </div>
-                                <span class="text-[11px] uppercase tracking-[0.2em] text-[#947137] dark:text-[#E5C287] font-semibold">03 • {{ $isGerman ? 'Lagerung' : 'Storage' }}</span>
-                            </div>
-                            <h4 class="font-serif text-lg font-semibold text-stone-900 dark:text-white mb-2">
-                                {{ $isGerman ? 'Atmungsaktive Lagerung' : 'Breathable Dustbag Care' }}
-                            </h4>
-                            <p class="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed">
-                                {{ $isGerman 
-                                    ? 'Bewahren Sie das Meisterstück im mitgelieferten Baumwoll-Staubbeutel an einem trockenen, zimmertemperierten Ort auf.' 
-                                    : 'Store your creation inside the included cotton dustbag in a cool, dry place away from direct radiators or sunlight.' }}
-                            </p>
-                        </div>
-                        <div class="pt-3.5 border-t border-stone-100 dark:border-white/10 text-[11px] text-stone-500 dark:text-stone-400 font-medium">
-                            {{ $isGerman ? 'Vor direkter Heizungsluft und Sonne schützen.' : 'Avoid plastic bags so natural leather can breathe.' }}
-                        </div>
+                    <div class="p-6 space-y-2.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#947137] dark:text-[#E5C287]">03 &middot; {{ $isGerman ? 'Lagerung' : 'Storage' }}</span>
+                        <h4 class="font-serif text-lg font-medium text-stone-900 dark:text-white">
+                            {{ $isGerman ? 'Im Stoffbeutel lagern' : 'Store in Dustbag' }}
+                        </h4>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            {{ $isGerman 
+                                ? 'Im mitgelieferten Baumwollbeutel an einem kühlen, trockenen Ort fern von direkter Sonne lagern.' 
+                                : 'Keep inside the included cotton dustbag in a cool, dry place away from direct sunlight or heat.' }}
+                        </p>
                     </div>
 
                 </div>

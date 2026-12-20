@@ -143,45 +143,47 @@
                                 x-transition:leave="transition ease-in duration-150"
                                 x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                 x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                                class="absolute left-0 top-full w-64 rounded-2xl shadow-[0_24px_60px_-15px_rgba(24,2,5,0.22)] border border-[#E5DDD0] overflow-hidden z-50 backdrop-blur-xl text-[#26060E]"
-                                style="background: rgba(255, 253, 250, 0.97);"
+                                class="absolute left-0 top-full rounded-2xl shadow-2xl border border-stone-200 overflow-hidden z-50"
+                                style="width: 290px; background: #FFFDF9; color: #1A0408;"
                             >
                                 <!-- Subtle Top Gold Hairline -->
-                                <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #C5A16B, transparent);"></div>
+                                <div class="w-full" style="height: 2px; background: linear-gradient(90deg, transparent, #C5A16B, transparent);"></div>
 
-                                <!-- Clean Animated Subcategory Items (No Descriptions) -->
-                                <div class="p-2 space-y-1">
+                                <!-- Clean Animated Subcategory Items (Guaranteed Dark Contrast) -->
+                                <div class="p-3 space-y-1.5">
                                     @foreach($navCat->subcategories as $sub)
                                         @php
                                             $subThumb = !empty($sub->image) ? $sub->image : 'images/brand/mehaaj-atelier-feature.webp';
                                         @endphp
                                         <a
                                             href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
-                                            class="group/item flex items-center gap-3 p-2 rounded-xl hover:bg-[#F5EFE6] transition-all duration-200 hover:translate-x-1"
+                                            class="group/item flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-stone-100 transition-all duration-200 hover:translate-x-1"
+                                            style="color: #1A0408;"
                                         >
-                                            <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-stone-200/80 bg-stone-100">
+                                            <div class="rounded-lg overflow-hidden shrink-0 border border-stone-200 bg-stone-100" style="width: 44px; height: 44px;">
                                                 <img
                                                     src="{{ asset($subThumb) }}"
                                                     alt="{{ $sub->name }}"
                                                     class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
                                                 >
                                             </div>
-                                            <span class="text-sm font-medium text-[#26060E] group-hover/item:text-[#801B2B] transition-colors truncate flex-1">
+                                            <span class="font-medium truncate flex-1" style="font-size: 15px; color: #1A0408;">
                                                 {{ $sub->name }}
                                             </span>
-                                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 text-[#B08A4F] opacity-50 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all"></i>
+                                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/item:translate-x-1" style="color: #9A743B;"></i>
                                         </a>
                                     @endforeach
                                 </div>
 
                                 <!-- Clean Bottom Explore Link -->
-                                <div class="px-4 py-2.5 border-t border-[#EFE8DC] bg-[#FAF6F0]">
+                                <div class="px-5 py-3.5 border-t border-stone-200" style="background: #F7F1E8;">
                                     <a
                                         href="{{ route('category', $navCat->slug) }}"
-                                        class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.16em] font-semibold text-[#801B2B] hover:text-[#26060E] transition-colors group/all"
+                                        class="w-full flex items-center justify-between uppercase tracking-[0.16em] font-semibold group/all"
+                                        style="font-size: 12px; color: #781D28;"
                                     >
                                         <span>Explore All {{ $navCat->name }}</span>
-                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-1"></i>
+                                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover/all:translate-x-1" style="color: #781D28;"></i>
                                     </a>
                                 </div>
                             </div>

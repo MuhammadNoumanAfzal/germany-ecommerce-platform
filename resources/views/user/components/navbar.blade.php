@@ -108,9 +108,14 @@
 
             <!-- Desktop Navigation Links (Clean, Balanced & Spaced for EN/DE/NL) -->
             @php
-                $navCategories = \App\Models\Category::with(['subcategories' => function($q) {
-                    $q->orderBy('name');
-                }])->orderBy('sort_order')->orderBy('id')->take(5)->get();
+                $navCategories = \App\Models\Category::with([
+                    'subcategories' => function($q) {
+                        $q->withCount('products')->orderBy('name');
+                    },
+                    'products' => function($q) {
+                        $q->orderByDesc('is_bestseller')->latest()->take(1);
+                    }
+                ])->withCount('products')->orderBy('sort_order')->orderBy('id')->take(5)->get();
             @endphp
             <nav class="hidden lg:flex items-center gap-5 xl:gap-6 whitespace-nowrap notranslate" translate="no">
                 @foreach($navCategories as $navCat)
@@ -134,6 +139,17 @@
                         </a>
 
                         @if($navCat->subcategories->isNotEmpty())
+                            @php
+                                $featuredProd = $navCat->products->first();
+                                $featuredImg = $featuredProd && !empty($featuredProd->image)
+                                    ? asset(ltrim($featuredProd->image, '/'))
+                                    : ($navCat->image ? asset(ltrim($navCat->image, '/')) : asset('images/brand/mehaaj-atelier-feature.webp'));
+                                $featuredTitle = $featuredProd ? $featuredProd->name : ($navCat->name . ' Signature Edit');
+                                $featuredSub = $featuredProd && !empty($featuredProd->short_description)
+                                    ? $featuredProd->short_description
+                                    : ($navCat->tagline ?: 'Handcrafted from full-grain European leather.');
+                                $featuredUrl = $featuredProd ? route('product.details', $featuredProd->slug) : route('category', $navCat->slug);
+                            @endphp
                             <div
                                 x-show="open"
                                 x-cloak
@@ -143,47 +159,84 @@
                                 x-transition:leave="transition ease-in duration-150"
                                 x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                                 x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-                                class="absolute left-0 top-full rounded-2xl shadow-2xl border border-stone-200 overflow-hidden z-50"
-                                style="width: 290px; background: #FFFDF9; color: #1A0408;"
+                                class="absolute left-0 top-full rounded-2xl shadow-2xl border overflow-hidden z-50 whitespace-normal"
+                                style="width: 680px; max-width: 92vw; background: #FCF9F4; border-color: #E5DDD0; color: #1A0408;"
                             >
-                                <!-- Subtle Top Gold Hairline -->
-                                <div class="w-full" style="height: 2px; background: linear-gradient(90deg, transparent, #C5A16B, transparent);"></div>
-
-                                <!-- Clean Animated Subcategory Items (Guaranteed Dark Contrast) -->
-                                <div class="p-3 space-y-1.5">
-                                    @foreach($navCat->subcategories as $sub)
-                                        @php
-                                            $subThumb = !empty($sub->image) ? $sub->image : 'images/brand/mehaaj-atelier-feature.webp';
-                                        @endphp
-                                        <a
-                                            href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
-                                            class="group/item flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-stone-100 transition-all duration-200 hover:translate-x-1"
-                                            style="color: #1A0408;"
-                                        >
-                                            <div class="rounded-lg overflow-hidden shrink-0 border border-stone-200 bg-stone-100" style="width: 44px; height: 44px;">
-                                                <img
-                                                    src="{{ asset($subThumb) }}"
-                                                    alt="{{ $sub->name }}"
-                                                    class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                                <div class="grid grid-cols-12">
+                                    <!-- Left 7 Cols: Explore Categories -->
+                                    <div class="col-span-7 p-6">
+                                        <div class="text-[11px] uppercase tracking-[0.18em] font-semibold mb-4" style="color: #8C7A6B;">
+                                            Explore Categories
+                                        </div>
+                                        <div class="divide-y" style="border-color: #ECE5DA;">
+                                            @foreach($navCat->subcategories as $sub)
+                                                @php
+                                                    $subThumb = !empty($sub->image) ? asset(ltrim($sub->image, '/')) : asset('images/brand/mehaaj-atelier-feature.webp');
+                                                @endphp
+                                                <a
+                                                    href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
+                                                    class="group/item flex items-center gap-3.5 py-3 px-2 -mx-2 rounded-xl hover:bg-[#F3ECE1]/70 transition-all duration-200"
+                                                    style="color: #1A0408;"
                                                 >
+                                                    <div class="rounded-xl overflow-hidden shrink-0 border border-stone-200 bg-stone-100" style="width: 50px; height: 50px;">
+                                                        <img
+                                                            src="{{ $subThumb }}"
+                                                            alt="{{ $sub->name }}"
+                                                            class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                                                        >
+                                                    </div>
+                                                    <div class="min-w-0 flex-1">
+                                                        <div class="font-semibold leading-snug truncate" style="font-size: 15px; color: #1A0408;">
+                                                            {{ $sub->name }}
+                                                        </div>
+                                                        <div class="text-xs truncate mt-0.5" style="color: #6E6259;">
+                                                            {{ $sub->description ? \Illuminate\Support\Str::limit($sub->description, 36) : $navCat->name . ' Edition' }} ({{ $sub->products_count }} {{ \Illuminate\Support\Str::plural('item', $sub->products_count) }})
+                                                        </div>
+                                                    </div>
+                                                    <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/item:translate-x-1" style="color: #8C6D46;"></i>
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <!-- Right 5 Cols: Seasonal Favorite -->
+                                    <div class="col-span-5 p-6 border-l flex flex-col justify-between" style="border-color: #ECE5DA; background: #FAF6EE;">
+                                        <div>
+                                            <div class="text-[11px] uppercase tracking-[0.18em] font-semibold mb-4" style="color: #8C7A6B;">
+                                                Seasonal Favorite
                                             </div>
-                                            <span class="font-medium truncate flex-1" style="font-size: 15px; color: #1A0408;">
-                                                {{ $sub->name }}
-                                            </span>
-                                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/item:translate-x-1" style="color: #9A743B;"></i>
-                                        </a>
-                                    @endforeach
+                                            <a href="{{ $featuredUrl }}" class="group/feat block">
+                                                <div class="rounded-xl overflow-hidden bg-stone-200 mb-3.5 border border-stone-200/80" style="aspect-ratio: 4/3;">
+                                                    <img
+                                                        src="{{ $featuredImg }}"
+                                                        alt="{{ $featuredTitle }}"
+                                                        class="w-full h-full object-cover transition-transform duration-500 group-hover/feat:scale-105"
+                                                    >
+                                                </div>
+                                                <div class="font-semibold leading-snug mb-1" style="font-size: 15px; color: #1A0408;">
+                                                    {{ $featuredTitle }}
+                                                </div>
+                                                <p class="text-xs leading-relaxed line-clamp-2 mb-3" style="color: #6E6259;">
+                                                    {{ $featuredSub }}
+                                                </p>
+                                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold" style="color: #7A542E;">
+                                                    <span>Shop the Collection</span>
+                                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover/feat:translate-x-1"></i>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <!-- Clean Bottom Explore Link -->
-                                <div class="px-5 py-3.5 border-t border-stone-200" style="background: #F7F1E8;">
+                                <!-- Bottom Full-Width Warm Sand Footer -->
+                                <div class="px-6 py-3.5 border-t text-center" style="border-color: #ECE5DA; background: #F3ECE1;">
                                     <a
                                         href="{{ route('category', $navCat->slug) }}"
-                                        class="w-full flex items-center justify-between uppercase tracking-[0.16em] font-semibold group/all"
-                                        style="font-size: 12px; color: #781D28;"
+                                        class="inline-flex items-center justify-center gap-2 text-xs font-semibold tracking-wide group/all"
+                                        style="color: #5C3A21;"
                                     >
-                                        <span>Explore All {{ $navCat->name }}</span>
-                                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover/all:translate-x-1" style="color: #781D28;"></i>
+                                        <span>Explore All {{ $navCat->name }}'s Handcrafted Creations ({{ $navCat->products_count }} {{ \Illuminate\Support\Str::plural('Item', $navCat->products_count) }})</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-1"></i>
                                     </a>
                                 </div>
                             </div>

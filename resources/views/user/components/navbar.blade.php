@@ -137,30 +137,73 @@
                             <div
                                 x-show="open"
                                 x-cloak
-                                x-transition:enter="transition ease-out duration-150"
-                                x-transition:enter-start="opacity-0 translate-y-1"
-                                x-transition:enter-end="opacity-100 translate-y-0"
-                                x-transition:leave="transition ease-in duration-100"
-                                x-transition:leave-start="opacity-100 translate-y-0"
-                                x-transition:leave-end="opacity-0 translate-y-1"
-                                class="absolute left-0 top-full w-60 bg-white dark:bg-[#1A0307] rounded-xl shadow-2xl border border-stone-200/90 dark:border-[#C5A16B]/25 py-3 z-50"
+                                x-transition:enter="transition ease-out duration-200"
+                                x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                                x-transition:leave="transition ease-in duration-150"
+                                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                                x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                                class="absolute left-0 top-full w-80 rounded-2xl shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] border overflow-hidden z-50 backdrop-blur-xl"
+                                :class="(isHome && !isScrolled)
+                                    ? 'border-[#C5A16B]/35 text-white'
+                                    : 'bg-white/95 dark:bg-[#1A0307]/95 border-stone-200/80 dark:border-[#C5A16B]/30 text-stone-900 dark:text-white'"
+                                :style="(isHome && !isScrolled) ? 'background: linear-gradient(160deg, rgba(26, 3, 7, 0.96) 0%, rgba(16, 2, 5, 0.98) 100%);' : ''"
                             >
-                                @foreach($navCat->subcategories as $sub)
-                                    <a
-                                        href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
-                                        class="flex items-center justify-between px-5 py-2.5 text-sm text-stone-700 dark:text-stone-200 hover:text-[#26060E] dark:hover:text-[#F0C978] hover:bg-stone-50 dark:hover:bg-white/5 transition-colors font-normal"
-                                    >
-                                        <span>{{ $sub->name }}</span>
-                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-40"></i>
-                                    </a>
-                                @endforeach
-                                <div class="mt-2 pt-2 border-t border-stone-100 dark:border-white/10 px-5">
+                                <!-- Top Gold Accent Hairline -->
+                                <div class="h-0.5 w-full" style="background: linear-gradient(90deg, transparent, #E5C287, transparent);"></div>
+
+                                <!-- Category Eyebrow -->
+                                <div class="px-4 pt-3.5 pb-2 flex items-center justify-between">
+                                    <span class="text-[10px] uppercase tracking-[0.24em] font-semibold" style="color: #E5C287;">
+                                        {{ $navCat->name }} Atelier
+                                    </span>
+                                    <span class="text-[10px] opacity-50">
+                                        {{ $navCat->subcategories->count() }} Editions
+                                    </span>
+                                </div>
+
+                                <!-- Animated Subcategory Preview Items -->
+                                <div class="px-2.5 pb-2.5 space-y-1">
+                                    @foreach($navCat->subcategories as $sub)
+                                        @php
+                                            $subThumb = !empty($sub->image) ? $sub->image : 'images/brand/mehaaj-atelier-feature.webp';
+                                        @endphp
+                                        <a
+                                            href="{{ route('shop', ['category' => $navCat->slug, 'subcategory' => $sub->slug]) }}"
+                                            class="group/item flex items-center gap-3 p-2 rounded-xl transition-all duration-200 hover:translate-x-1"
+                                            :class="(isHome && !isScrolled) ? 'hover:bg-white/[0.08]' : 'hover:bg-stone-100/90 dark:hover:bg-white/[0.07]'"
+                                        >
+                                            <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-white/15 bg-black/20">
+                                                <img
+                                                    src="{{ asset($subThumb) }}"
+                                                    alt="{{ $sub->name }}"
+                                                    class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+                                                >
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <div class="text-sm font-medium leading-tight truncate group-hover/item:text-[#E5C287] transition-colors">
+                                                    {{ $sub->name }}
+                                                </div>
+                                                @if($sub->description)
+                                                    <div class="text-[11px] opacity-60 truncate mt-0.5 font-light">
+                                                        {{ $sub->description }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0 opacity-40 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" style="color: #E5C287;"></i>
+                                        </a>
+                                    @endforeach
+                                </div>
+
+                                <!-- Bottom Explore Bar -->
+                                <div class="px-4 py-3 border-t flex items-center justify-between" :class="(isHome && !isScrolled) ? 'border-white/10 bg-black/30' : 'border-stone-100 dark:border-white/10 bg-stone-50/80 dark:bg-black/25'">
                                     <a
                                         href="{{ route('category', $navCat->slug) }}"
-                                        class="text-xs uppercase tracking-[0.14em] font-semibold text-[#801B2B] dark:text-[#E5C287] hover:underline inline-flex items-center gap-1"
+                                        class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.18em] font-semibold group/all"
+                                        style="color: #E5C287;"
                                     >
-                                        <span>View All {{ $navCat->name }}</span>
-                                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                        <span>Explore All {{ $navCat->name }}</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover/all:translate-x-1"></i>
                                     </a>
                                 </div>
                             </div>

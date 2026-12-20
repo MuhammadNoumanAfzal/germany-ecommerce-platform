@@ -151,13 +151,17 @@
     <link rel="preload" as="image" href="{{ asset('images/hero/slide-mehaaj-1.webp') }}" type="image/webp" media="(min-width: 641px)" fetchpriority="high">
     @endif
 
-    <!-- Global Platform Font: Axiforma, Arial, sans-serif -->
-    <link rel="preconnect" href="https://fonts.cdnfonts.com">
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/axiforma">
+    <!-- Luxury E-Commerce Typography: Playfair Display (Refined Serif Headings) + Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
     <style>
-        html, body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, input, select, textarea,
-        .font-serif, .font-sans, .font-cinzel, .font-mono {
-            font-family: 'Axiforma', Arial, sans-serif !important;
+        html, body, p, a, span, li, button, input, select, textarea, .font-sans {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        h1, h2, h3, h4, .font-serif, .font-cinzel {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-weight: 500;
         }
     </style>
 

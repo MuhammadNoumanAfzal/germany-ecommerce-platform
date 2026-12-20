@@ -12,6 +12,9 @@
     $existingBoxes = old('eligible_boxes', ($isEdit && is_array($product->eligible_boxes)) ? $product->eligible_boxes : ['standard_box', 'velvet_maroon']);
     if (!is_array($existingBoxes)) $existingBoxes = ['standard_box'];
 
+    $existingAddons = old('addon_product_ids', ($isEdit && is_array($product->addon_product_ids)) ? $product->addon_product_ids : []);
+    if (!is_array($existingAddons)) $existingAddons = [];
+
     $subcatsPayload = $subcategories->map(fn($s) => [
         'id' => $s->id,
         'category_id' => $s->category_id,
@@ -37,6 +40,7 @@
         customSize: '',
         sizePresets: ['One Size', 'S', 'M', 'L', 'XL', '85cm', '90cm', '95cm', '100cm', '105cm', '110cm'],
         monogramEnabled: {{ old('is_monogrammable', $isEdit ? (int)$product->is_monogrammable : 0) ? 'true' : 'false' }},
+        addonsEnabled: {{ old('has_addons', $isEdit ? (int)$product->has_addons : 0) ? 'true' : 'false' }},
 
         onCoverChange(e) {
             const file = e.target.files[0];
@@ -498,6 +502,56 @@
                             <span>{{ $boxLabel }}</span>
                         </label>
                     @endforeach
+                </div>
+            </div>
+
+            <!-- 4. Pair With / Bundle Add-Ons -->
+            <div class="bg-white dark:bg-[#1A0307] rounded-2xl border border-[#ECE6DE] dark:border-[#38070F] p-6 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5 pb-3 border-b border-[#F0EAE1] dark:border-[#2C080E]">
+                    <i data-lucide="layers" class="w-4 h-4 text-[#801B2B] dark:text-[#E5C287]"></i>
+                    <h2 class="text-sm font-bold text-espresso-950 dark:text-white uppercase tracking-wider">Pair With (Bundle Offer)</h2>
+                </div>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] cursor-pointer">
+                    <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Enable "Pair With" Add-Ons</span>
+                    <input type="checkbox" name="has_addons" value="1" x-model="addonsEnabled" class="rounded border-stone-300 text-[#26060E]">
+                </label>
+
+                <div x-show="addonsEnabled" x-cloak class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Bundle Discount (%)</label>
+                        <input
+                            type="number"
+                            min="0"
+                            max="80"
+                            name="addon_discount_percent"
+                            value="{{ old('addon_discount_percent', $isEdit ? ($product->addon_discount_percent ?? 15) : 15) }}"
+                            class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white"
+                        >
+                    </div>
+
+                    @if(isset($allProducts) && $allProducts->isNotEmpty())
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">Select Products to Pair</label>
+                            <div class="max-h-44 overflow-y-auto space-y-1.5 p-2 rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C]">
+                                @foreach($allProducts as $pItem)
+                                    @if(!$isEdit || $pItem->id !== $product->id)
+                                        <label class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-white dark:hover:bg-white/5 cursor-pointer text-xs text-stone-700 dark:text-stone-200">
+                                            <input
+                                                type="checkbox"
+                                                name="addon_product_ids[]"
+                                                value="{{ $pItem->id }}"
+                                                {{ in_array($pItem->id, $existingAddons) ? 'checked' : '' }}
+                                                class="rounded border-stone-300 text-[#26060E]"
+                                            >
+                                            <span class="truncate flex-1">{{ $pItem->name }}</span>
+                                            <span class="text-[11px] text-stone-400 shrink-0">{{ number_format($pItem->price, 0) }}€</span>
+                                        </label>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
 

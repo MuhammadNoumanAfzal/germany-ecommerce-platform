@@ -102,7 +102,7 @@
             <div>
                 <h3 class="font-cinzel text-sm font-bold text-[#FAF6F0]">Product Wizard Integration Active (Step 5)</h3>
                 <p class="text-xs text-[#E5DDD0]/80 mt-0.5">
-                    Har product create ya edit karte waqt <strong>Step 5: Packaging & Monogramming</strong> ke zariye aap har product ke liye specific boxes aur initial engraving enable kar sakte hain.
+                    Configure bespoke presentation boxes and initial monogram engraving per product in <strong>Step 5: Packaging &amp; Monogramming</strong> when creating or editing any creation.
                 </p>
             </div>
         </div>

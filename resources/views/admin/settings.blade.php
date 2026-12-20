@@ -41,7 +41,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Currency Code</label>
-                    <input type="text" name="currency_code" value="{{ $settings['currency_code'] ?? '' }}" placeholder="e.g., PKR" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500 font-mono">
+                    <input type="text" name="currency_code" value="{{ $settings['currency_code'] ?? '' }}" placeholder="e.g., EUR" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500 font-mono">
                 </div>
             </div>
         </div>
@@ -73,7 +73,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Complimentary Shipping Threshold (PKR)</label>
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Complimentary Shipping Threshold (EUR)</label>
                     <input type="number" name="free_shipping_threshold" value="{{ $settings['free_shipping_threshold'] ?? '' }}" placeholder="e.g., 0 for all free, or 5000" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500 font-mono">
                 </div>
             </div>
@@ -96,7 +96,7 @@
                     <input 
                         type="text" 
                         name="delivery_timeline_metro" 
-                        value="{{ $settings['delivery_timeline_metro'] ?? '24–48 Hours (Lahore, Karachi, Islamabad, Rawalpindi)' }}" 
+                        value="{{ $settings['delivery_timeline_metro'] ?? '1–2 Business Days (Munich, Berlin, Frankfurt, Hamburg)' }}" 
                         placeholder="e.g. 24–48 Hours (Major Cities)" 
                         class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"
                     >
@@ -109,7 +109,7 @@
                     <input 
                         type="text" 
                         name="delivery_timeline_other" 
-                        value="{{ $settings['delivery_timeline_other'] ?? '2–3 Business Days (Faisalabad, Multan, Sialkot, Peshawar & nationwide)' }}" 
+                        value="{{ $settings['delivery_timeline_other'] ?? '2–4 Business Days (Austria, Switzerland & European Union)' }}" 
                         placeholder="e.g. 2–3 Business Days (All other cities)" 
                         class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"
                     >
@@ -122,8 +122,8 @@
                     <input 
                         type="text" 
                         name="delivery_courier_partners" 
-                        value="{{ $settings['delivery_courier_partners'] ?? 'Dispatched via TCS, Leopards & Trax with real-time SMS tracking updates.' }}" 
-                        placeholder="e.g. Dispatched via TCS / Leopards with SMS tracking." 
+                        value="{{ $settings['delivery_courier_partners'] ?? 'Dispatched via DHL Express with insured tracking across Germany & the EU.' }}" 
+                        placeholder="e.g. Dispatched via DHL Express with insured tracking." 
                         class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"
                     >
                 </div>
@@ -146,8 +146,8 @@
                     <input 
                         type="text" 
                         name="exchange_policy_days" 
-                        value="{{ $settings['exchange_policy_days'] ?? '7-Day Size & Model Exchange' }}" 
-                        placeholder="e.g. 7-Day Size & Model Exchange" 
+                        value="{{ $settings['exchange_policy_days'] ?? '30-Day EU Return & Exchange Guarantee' }}" 
+                        placeholder="e.g. 30-Day EU Return & Exchange Guarantee" 
                         class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white focus:outline-hidden focus:border-tan-500"
                     >
                 </div>
@@ -178,7 +178,7 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gold/15 text-gold-700 dark:text-gold border border-gold/30">
-                        Pakistan Gateways
+                        European Gateways
                     </span>
                 </div>
             </div>
@@ -360,12 +360,12 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Maison Velvet Maroon Box Fee (€ / PKR)</label>
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Maison Velvet Maroon Box Fee (€)</label>
                     <input type="text" name="gift_box_velvet_price" value="{{ $settings['gift_box_velvet_price'] ?? '9.90' }}" placeholder="9.90" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Heirloom Wooden Box Fee (€ / PKR)</label>
+                    <label class="block text-xs font-semibold text-espresso-900 dark:text-white mb-1.5">Heirloom Wooden Box Fee (€)</label>
                     <input type="text" name="gift_box_wood_price" value="{{ $settings['gift_box_wood_price'] ?? '19.90' }}" placeholder="19.90" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#FAF8F5] dark:bg-[#241D1A] border border-[#E0D7CB] dark:border-[#382D27] text-espresso-900 dark:text-white font-mono">
                 </div>
 

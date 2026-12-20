@@ -169,7 +169,7 @@
         :class="currentSlide === 1 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-client-artisan-workshop.jpg') }}" 
+            src="{{ asset('images/hero/slide-client-artisan-workshop-v2.jpg') }}" 
             alt="Maison MEHAAJ — Master Leather Atelier Workshop" 
             width="1920"
             height="1080"
@@ -231,13 +231,13 @@
         :class="currentSlide === 2 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
-            src="{{ asset('images/hero/slide-client-german-street.jpg') }}" 
+            src="{{ asset('images/hero/slide-client-german-street-v2.jpg') }}" 
             alt="Maison MEHAAJ — German Street Style Leathercraft" 
             width="1920"
             height="1080"
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
+            class="absolute inset-0 w-full h-full object-cover object-top"
         >
         
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(14, 2, 5, 0.88) 0%, rgba(14, 2, 5, 0.62) 38%, rgba(14, 2, 5, 0.16) 62%, transparent 82%);"></div>
@@ -526,60 +526,6 @@
                             </div>
                         </div>
                     </a>
-                @endforeach
-
-                @php
-                    $existingCatSlugs = collect($categories)->pluck('slug')->map(fn($s) => strtolower($s))->all();
-                    $extraUniverses = [
-                        [
-                            'slug' => 'travel-duffles',
-                            'name' => 'Travel Duffles',
-                            'tagline' => 'Cabin-approved hair-on cowhide & full-grain weekenders.',
-                            'image' => 'images/brand/chronicle-cowhide-duffle.webp',
-                        ],
-                        [
-                            'slug' => 'handbags',
-                            'name' => 'Handbags & Totes',
-                            'tagline' => 'Architectural luxury silhouettes for daily distinction.',
-                            'image' => 'images/brand/chronicle-couture-runway.webp',
-                        ],
-                    ];
-                @endphp
-                @foreach($extraUniverses as $extraCat)
-                    @if(!in_array($extraCat['slug'], $existingCatSlugs))
-                        <a 
-                            href="{{ route('category', $extraCat['slug']) }}" 
-                            class="snap-start flex-shrink-0 w-[220px] sm:w-[240px] md:w-[260px] lg:w-[calc(25%-15px)] h-[280px] sm:h-[300px] lg:h-[310px] rounded-2xl overflow-hidden relative shadow-md hover:shadow-2xl border border-[#EAE4DC] dark:border-white/10 group bg-espresso-950 flex flex-col justify-between p-4 sm:p-5 text-white"
-                        >
-                            <img 
-                                src="{{ asset($extraCat['image']) }}" 
-                                alt="{{ $extraCat['name'] }}" 
-                                width="400"
-                                height="500"
-                                loading="lazy"
-                                decoding="async"
-                                class="absolute inset-0 w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-45% to-transparent z-10 pointer-events-none"></div>
-                            <div class="relative z-20 flex items-center justify-end w-full">
-                                <span class="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm">
-                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-white"></i>
-                                </span>
-                            </div>
-                            <div class="relative z-20">
-                                <h3 class="font-serif text-lg sm:text-xl font-bold text-white group-hover:text-gold-300 transition-colors duration-200 leading-tight mb-1">
-                                    {{ $extraCat['name'] }}
-                                </h3>
-                                <p class="text-xs text-ivory-200/90 font-light line-clamp-1 leading-snug">
-                                    {{ $extraCat['tagline'] }}
-                                </p>
-                                <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold-300 group-hover:text-white transition-colors">
-                                    <span>Discover Edition</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold-400 transition-transform group-hover:translate-x-1"></i>
-                                </div>
-                            </div>
-                        </a>
-                    @endif
                 @endforeach
 
                 <!-- Atelier Archive Card: Complete Collection (With 3D Tilt Effect) -->

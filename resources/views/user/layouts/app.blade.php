@@ -163,6 +163,14 @@
             font-family: 'Playfair Display', Georgia, serif !important;
             font-weight: 500;
         }
+        html:not(.dark) body,
+        html:not(.dark) main,
+        html:not(.dark) .bg-\[\#FAF7F2\],
+        html:not(.dark) .bg-\[\#FAF8F5\],
+        html:not(.dark) .bg-\[\#FAF9F6\],
+        html:not(.dark) .bg-ivory {
+            background-color: #F7F5F0 !important;
+        }
     </style>
 
     <!-- Critical Alpine Cloak Protection, Mobile Overflow Lock & Print Styling -->

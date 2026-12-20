@@ -767,102 +767,93 @@
                             <span>Benachrichtigen, sobald verfügbar</span>
                         </a>
                     @else
-                        <!-- Quantity Stepper -->
-                        <div class="flex items-center justify-between pt-1">
-                            <label class="block text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white">
-                                {{ $isGerman ? 'Anzahl / Menge' : 'Quantity' }}
-                            </label>
-                            <div class="flex items-center border border-stone-300 dark:border-white/15 rounded-xl overflow-hidden bg-white dark:bg-[#1E0308] h-11 w-32 shadow-xs">
-                                <button 
-                                    type="button" 
-                                    @click="if(quantity > 1) quantity--" 
-                                    class="w-10 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
-                                    aria-label="{{ $isGerman ? 'Anzahl verringern' : 'Decrease quantity' }}"
-                                >
-                                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <span class="flex-1 text-center font-semibold text-sm text-stone-900 dark:text-white" x-text="quantity"></span>
-                                <button 
-                                    type="button" 
-                                    @click="quantity++" 
-                                    class="w-10 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
-                                    aria-label="{{ $isGerman ? 'Anzahl erhöhen' : 'Increase quantity' }}"
-                                >
-                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Production-Ready Luxury CTAs -->
-                        <div id="main-buy-actions" class="space-y-3 pt-2">
-                            <!-- CTA 1: ADD TO BAG + Wishlist -->
+                        <!-- Compact Aligned Luxury Buy Controls -->
+                        <div id="main-buy-actions" class="space-y-2.5 pt-2">
+                            <!-- Row 1: Quantity Stepper + ADD TO BAG + Wishlist (All Inline) -->
                             <div class="flex items-center gap-2.5">
+                                <div class="flex items-center border border-stone-300 dark:border-white/15 rounded-xl overflow-hidden bg-white dark:bg-[#1E0308] h-12 w-28 shrink-0">
+                                    <button 
+                                        type="button" 
+                                        @click="if(quantity > 1) quantity--" 
+                                        class="w-9 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
+                                        aria-label="{{ $isGerman ? 'Anzahl verringern' : 'Decrease quantity' }}"
+                                    >
+                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <span class="flex-1 text-center font-semibold text-sm text-stone-900 dark:text-white" x-text="quantity"></span>
+                                    <button 
+                                        type="button" 
+                                        @click="quantity++" 
+                                        class="w-9 h-full flex items-center justify-center text-stone-900 dark:text-white hover:bg-stone-100 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
+                                        aria-label="{{ $isGerman ? 'Anzahl erhöhen' : 'Increase quantity' }}"
+                                    >
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+
                                 <button 
                                     type="button" 
                                     @click="addToCart()" 
-                                    class="flex-1 h-14 px-6 bg-[#180205] hover:bg-[#2A040B] text-white text-xs uppercase tracking-[0.18em] font-bold rounded-xl border border-[#C5A16B]/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 shadow-lg group cursor-pointer"
+                                    class="flex-1 h-12 px-5 bg-[#180205] hover:bg-[#2A040B] text-white text-xs uppercase tracking-[0.16em] font-bold rounded-xl border border-[#C5A16B]/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md group cursor-pointer"
                                 >
-                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-[#E5C287] group-hover:scale-110 transition-transform"></i>
-                                    <span>{{ $isGerman ? 'IN DEN WARENKORB' : 'ADD TO BAG' }}</span>
+                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-[#E5C287]"></i>
+                                    <span>{{ $isGerman ? 'In den Warenkorb' : 'Add to Bag' }}</span>
                                 </button>
                                 
-                                <!-- Wishlist Heart Button -->
                                 <button 
                                     type="button" 
                                     @click="$store.wishlist.toggle(product)" 
-                                    class="w-14 h-14 rounded-xl border border-stone-300 dark:border-white/15 bg-white dark:bg-[#1E0308] flex items-center justify-center text-stone-900 dark:text-white hover:border-[#C5A16B] transition-all focus:outline-none shrink-0 cursor-pointer shadow-xs"
+                                    class="w-12 h-12 rounded-xl border border-stone-300 dark:border-white/15 bg-white dark:bg-[#1E0308] flex items-center justify-center text-stone-900 dark:text-white hover:border-[#C5A16B] transition-all focus:outline-none shrink-0 cursor-pointer"
                                     :class="$store.wishlist.has(product.id) ? 'border-[#C5A16B] bg-stone-100 dark:bg-white/10' : ''"
                                     aria-label="{{ $isGerman ? 'Auf den Wunschzettel setzen' : 'Save to wishlist' }}"
                                     title="{{ $isGerman ? 'Auf Wunschzettel merken' : 'Save to wishlist' }}"
                                 >
                                     <i 
                                         data-lucide="heart" 
-                                        class="w-5 h-5 transition-all" 
+                                        class="w-4.5 h-4.5 transition-all" 
                                         :class="$store.wishlist.has(product.id) ? 'fill-[#C5A16B] text-[#C5A16B] scale-110' : 'text-stone-700 dark:text-stone-300 hover:text-[#C5A16B]'"
                                     ></i>
                                 </button>
                             </div>
 
-                            <!-- CTA 2: BUY IT NOW -->
-                            <button 
-                                type="button" 
-                                @click="buyNow()" 
-                                class="w-full h-12 px-6 bg-gradient-to-r from-[#C5A16B] via-[#D4AF37] to-[#C5A16B] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.18em] font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-md cursor-pointer"
-                            >
-                                <span>{{ $isGerman ? 'DIREKT ZUR KASSE' : 'BUY IT NOW' }}</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 text-[#180205]"></i>
-                            </button>
+                            <!-- Row 2: BUY IT NOW + WhatsApp Consultation Side-by-Side -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <button 
+                                    type="button" 
+                                    @click="buyNow()" 
+                                    class="h-11 px-5 bg-gradient-to-r from-[#C5A16B] via-[#D4AF37] to-[#C5A16B] hover:brightness-105 text-[#180205] text-xs uppercase tracking-[0.16em] font-bold rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                                >
+                                    <span>{{ $isGerman ? 'Direkt kaufen' : 'Buy It Now' }}</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#180205]"></i>
+                                </button>
 
-                            <!-- WhatsApp Atelier Concierge Button -->
-                            <a 
-                                href="https://wa.me/493089652410?text={{ urlencode(($isGerman ? 'Guten Tag Maison MEHAAJ Atelier! Ich interessiere mich für das Meisterstück ' : 'Hello Maison MEHAAJ Atelier! I am interested in ') . $product['name'] . ' (' . number_format($product['price'], 2, ',', '.') . ' €). Link: ' . url()->current()) }}" 
-                                target="_blank"
-                                rel="noopener"
-                                class="w-full h-11 px-4 bg-white dark:bg-[#1E0308] hover:bg-stone-50 dark:hover:bg-white/5 text-stone-800 dark:text-stone-200 text-xs font-medium tracking-wide rounded-xl shadow-xs border border-stone-200 dark:border-white/10 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
-                            >
-                                <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                                <span>{{ $isGerman ? 'Atelier-Beratung via WhatsApp (+49 30 8965 2410)' : 'Atelier Consultation via WhatsApp (+49 30 8965 2410)' }}</span>
-                            </a>
+                                <a 
+                                    href="https://wa.me/493089652410?text={{ urlencode(($isGerman ? 'Guten Tag Maison MEHAAJ Atelier! Ich interessiere mich für das Meisterstück ' : 'Hello Maison MEHAAJ Atelier! I am interested in ') . $product['name'] . ' (' . number_format($product['price'], 2, ',', '.') . ' €). Link: ' . url()->current()) }}" 
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="h-11 px-4 bg-white dark:bg-[#1E0308] hover:bg-stone-50 dark:hover:bg-white/5 text-stone-800 dark:text-stone-200 text-xs font-medium rounded-xl border border-stone-200 dark:border-white/10 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
+                                >
+                                    <svg class="w-4 h-4 fill-[#25D366] shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                    <span>{{ $isGerman ? 'WhatsApp Beratung' : 'WhatsApp Concierge' }}</span>
+                                </a>
+                            </div>
                         </div>
                     @endif
                 </div>
 
-                <!-- Clean Trust & SSL Strip -->
-                <div class="p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 space-y-2.5 shadow-xs">
-                    <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
-                        <span class="uppercase tracking-wider font-semibold">{{ $isGerman ? 'Sichere EU-Zahlungsarten' : 'Secure EU Checkout' }}</span>
-                        <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                            <span>{{ $isGerman ? '256-Bit SSL Verschlüsselt' : '256-Bit SSL Encrypted' }}</span>
-                        </span>
-                    </div>
+                <!-- Compact Inline Payment & SSL Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-200/80 dark:border-white/10 text-[11px] text-stone-500 dark:text-stone-400">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Klarna</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">PayPal</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Apple Pay</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">SEPA</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 text-[11px] font-medium">Visa / Mastercard</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 font-medium">Klarna</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 font-medium">PayPal</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 font-medium">Apple Pay</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 font-medium">SEPA</span>
+                        <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 font-medium">Visa / MC</span>
                     </div>
+                    <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>SSL</span>
+                    </span>
                 </div>
 
                 <!-- GIFT SET / BUNDLE UPGRADE -->

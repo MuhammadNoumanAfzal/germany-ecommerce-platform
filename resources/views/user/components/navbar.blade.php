@@ -162,9 +162,9 @@
                                 class="absolute left-0 top-full rounded-2xl shadow-2xl border overflow-hidden z-50 whitespace-normal"
                                 style="width: 680px; max-width: 92vw; background: #FCF9F4; border-color: #E5DDD0; color: #1A0408;"
                             >
-                                <div class="grid grid-cols-12">
-                                    <!-- Left 7 Cols: Explore Categories -->
-                                    <div class="col-span-7 p-6">
+                                <div style="display: grid; grid-template-columns: 1.35fr 1fr;">
+                                    <!-- Left Column: Explore Categories -->
+                                    <div class="p-6" style="min-width: 0;">
                                         <div class="text-[11px] uppercase tracking-[0.18em] font-semibold mb-4" style="color: #8C7A6B;">
                                             Explore Categories
                                         </div>
@@ -190,7 +190,7 @@
                                                             {{ $sub->name }}
                                                         </div>
                                                         <div class="text-xs truncate mt-0.5" style="color: #6E6259;">
-                                                            {{ $sub->description ? \Illuminate\Support\Str::limit($sub->description, 36) : $navCat->name . ' Edition' }} ({{ $sub->products_count }} {{ \Illuminate\Support\Str::plural('item', $sub->products_count) }})
+                                                            {{ $sub->description ? \Illuminate\Support\Str::limit($sub->description, 32) : $navCat->name . ' Edition' }} ({{ $sub->products_count }} {{ \Illuminate\Support\Str::plural('item', $sub->products_count) }})
                                                         </div>
                                                     </div>
                                                     <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/item:translate-x-1" style="color: #8C6D46;"></i>
@@ -199,14 +199,14 @@
                                         </div>
                                     </div>
 
-                                    <!-- Right 5 Cols: Seasonal Favorite -->
-                                    <div class="col-span-5 p-6 border-l flex flex-col justify-between" style="border-color: #ECE5DA; background: #FAF6EE;">
+                                    <!-- Right Column: Seasonal Favorite -->
+                                    <div class="p-6 border-l flex flex-col justify-between" style="min-width: 0; border-color: #ECE5DA; background: #FAF6EE;">
                                         <div>
                                             <div class="text-[11px] uppercase tracking-[0.18em] font-semibold mb-4" style="color: #8C7A6B;">
                                                 Seasonal Favorite
                                             </div>
                                             <a href="{{ $featuredUrl }}" class="group/feat block">
-                                                <div class="rounded-xl overflow-hidden bg-stone-200 mb-3.5 border border-stone-200/80" style="aspect-ratio: 4/3;">
+                                                <div class="rounded-xl overflow-hidden bg-stone-200 mb-3.5 border border-stone-200/80" style="width: 100%; height: 185px;">
                                                     <img
                                                         src="{{ $featuredImg }}"
                                                         alt="{{ $featuredTitle }}"

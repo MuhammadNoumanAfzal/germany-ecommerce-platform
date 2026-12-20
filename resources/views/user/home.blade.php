@@ -411,8 +411,8 @@
         <!-- Header with Title, Men/Women Category Tabs & Navigation Controls -->
         <div class="flex flex-wrap items-center justify-between mb-4 sm:mb-5 reveal gap-3">
             <div class="flex flex-wrap items-center gap-4 sm:gap-6">
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
-                    The Leather Universes
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-white tracking-tight leading-tight">
+                    Signature Collections
                 </h2>
 
                 @if(!empty($categories))
@@ -533,7 +533,7 @@
 
                         <div class="relative z-20 flex items-center justify-between w-full">
                             @if($sub->category)
-                                <span class="px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md text-[10px] uppercase tracking-[0.16em] text-[#F0C978] font-medium">
+                                <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.18em] font-semibold backdrop-blur-md shadow-sm" style="background: rgba(20, 2, 5, 0.80); color: #F0C978; border: 1px solid rgba(229, 194, 135, 0.45);">
                                     {{ $sub->category->name }}
                                 </span>
                             @endif

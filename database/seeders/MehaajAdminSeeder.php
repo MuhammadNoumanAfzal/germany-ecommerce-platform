@@ -23,7 +23,7 @@ class MehaajAdminSeeder extends Seeder
             ]
         );
 
-        // 2. 3 Top-Level Categories with 3 Subcategories each (0 Products)
+        // 2. Men & Women Categories with Bags, Wallets, Belts, Accessories (0 Products)
         $structure = [
             [
                 'name' => 'Men',
@@ -33,21 +33,27 @@ class MehaajAdminSeeder extends Seeder
                 'sort_order' => 1,
                 'subcategories' => [
                     [
+                        'name' => 'Bags',
+                        'slug' => 'men-bags',
+                        'description' => 'Crossbody, Messenger, Travel & Laptop bags.',
+                        'image' => 'images/brand/chronicle-cowhide-duffle.webp',
+                    ],
+                    [
                         'name' => 'Wallets',
                         'slug' => 'men-wallets',
-                        'description' => 'Slim full-grain bifold & RFID pocket wallets.',
+                        'description' => 'Bi-fold, Mini, 8mm Slim & Organizer wallets.',
                         'image' => 'images/brand/chronicle-pocket-architecture.webp',
                     ],
                     [
                         'name' => 'Belts',
                         'slug' => 'men-belts',
-                        'description' => 'Reversible calfskin & solid brass dress belts.',
+                        'description' => 'Handmade, Hair-On & Official dress belts.',
                         'image' => 'images/products/prod-reversible-belt.jpg',
                     ],
                     [
                         'name' => 'Accessories',
                         'slug' => 'men-accessories',
-                        'description' => 'Handcrafted keycases, cardholders & folios.',
+                        'description' => 'Keychains, Card Holders & Passport Covers.',
                         'image' => 'images/brand/chronicle-artisan-bench.webp',
                     ],
                 ],
@@ -60,48 +66,27 @@ class MehaajAdminSeeder extends Seeder
                 'sort_order' => 2,
                 'subcategories' => [
                     [
-                        'name' => 'Handbags & Totes',
-                        'slug' => 'women-handbags-totes',
-                        'description' => 'Structured hair-on cowhide & calfskin totes.',
+                        'name' => 'Bags',
+                        'slug' => 'women-bags',
+                        'description' => 'Totes, Crossbody, Handbags & Travel bags.',
                         'image' => 'images/brand/chronicle-couture-runway.webp',
                     ],
                     [
                         'name' => 'Wallets',
                         'slug' => 'women-wallets',
-                        'description' => 'Refined continental & compact leather wallets.',
+                        'description' => 'Long Wallets, Mini Wallets & Organizers.',
                         'image' => 'images/brand/mehaaj-atelier-feature.webp',
                     ],
                     [
-                        'name' => 'Card Cases',
-                        'slug' => 'women-card-cases',
-                        'description' => 'Minimalist everyday luxury cardholders.',
+                        'name' => 'Belts',
+                        'slug' => 'women-belts',
+                        'description' => 'Handmade, Hair-On & Tailored leather belts.',
                         'image' => 'images/brand/continental-duet-clean.jpg',
                     ],
-                ],
-            ],
-            [
-                'name' => 'Travel',
-                'slug' => 'travel',
-                'tagline' => 'Cabin-approved cowhide duffles & continental weekenders.',
-                'image' => 'images/brand/chronicle-cowhide-duffle.webp',
-                'sort_order' => 3,
-                'subcategories' => [
                     [
-                        'name' => 'Cowhide Duffles',
-                        'slug' => 'travel-cowhide-duffles',
-                        'description' => 'Authentic hair-on cowhide weekender carryalls.',
-                        'image' => 'images/brand/chronicle-cowhide-duffle.webp',
-                    ],
-                    [
-                        'name' => 'Weekenders',
-                        'slug' => 'travel-weekenders',
-                        'description' => 'Full-grain leather overnight travel bags.',
-                        'image' => 'images/hero/slide-mehaaj-editorial.jpg',
-                    ],
-                    [
-                        'name' => 'Passport Holders',
-                        'slug' => 'travel-passport-holders',
-                        'description' => 'Hand-stitched European travel document wallets.',
+                        'name' => 'Accessories',
+                        'slug' => 'women-accessories',
+                        'description' => 'Keychains, Card Holders & Passport Covers.',
                         'image' => 'images/hero/slide-client-artisan-workshop-v2.jpg',
                     ],
                 ],

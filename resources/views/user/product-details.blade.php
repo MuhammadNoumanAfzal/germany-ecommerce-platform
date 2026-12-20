@@ -368,7 +368,7 @@
     @keydown.escape.window="lightboxOpen = false; sizeGuideOpen = false"
     @keydown.arrow-right.window="if (lightboxOpen) nextImage()"
     @keydown.arrow-left.window="if (lightboxOpen) prevImage()"
-    class="bg-[#FAF7F2] dark:bg-[#120104] text-stone-900 dark:text-[#FAF7F2] min-h-screen py-6 sm:py-8 lg:py-10 transition-colors duration-200"
+    class="bg-white dark:bg-[#120104] text-stone-900 dark:text-[#FAF7F2] min-h-screen py-6 sm:py-8 lg:py-10 transition-colors duration-200"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -467,22 +467,6 @@
                         @endforeach
                     </div>
                 @endif
-
-                <!-- Clean 3-Column Assurance Strip Beneath Gallery -->
-                <div class="hidden sm:grid grid-cols-3 gap-3 pt-1">
-                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
-                        <i data-lucide="award" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
-                        <span>{{ $isGerman ? 'DIN EN ISO 14931' : 'Full-Grain Certified' }}</span>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
-                        <span>{{ $isGerman ? 'DHL Express 1–2 Tage' : 'DHL Express 1–2 Days' }}</span>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-white/10 flex items-center gap-2.5 text-[11px] text-stone-700 dark:text-stone-300">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#B38D4F] shrink-0"></i>
-                        <span>{{ $isGerman ? '30 Tage Rückgabe' : '30-Day EU Returns' }}</span>
-                    </div>
-                </div>
             </div>
 
             <!-- Right 5 Cols: Clean Modern Flagship Buy Column -->
@@ -917,31 +901,6 @@
                         </button>
                     </div>
                 @endif
-
-                <!-- German Quality & Commerce Guarantees (3-Column Reassurance) -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-4 rounded-2xl bg-white dark:bg-[#1E0308] border border-stone-200 dark:border-white/10 text-xs text-stone-900 dark:text-stone-200 shadow-xs">
-                    <div class="flex items-start gap-2.5">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                        <div>
-                            <span class="font-bold block font-mono">DHL Express</span>
-                            <span class="text-[11px] text-stone-500 dark:text-stone-400">1–2 Werktage Tracking</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2.5">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                        <div>
-                            <span class="font-bold block font-mono">30 Tage Retoure</span>
-                            <span class="text-[11px] text-stone-500 dark:text-stone-400">EU-weit kostenlos</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-2.5">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-[#C5A16B] flex-shrink-0 mt-0.5"></i>
-                        <div>
-                            <span class="font-bold block font-mono">2 Jahre Garantie</span>
-                            <span class="text-[11px] text-stone-500 dark:text-stone-400">Auf Nähte &amp; Leder</span>
-                        </div>
-                    </div>
-                </div>
 
             </div>
 

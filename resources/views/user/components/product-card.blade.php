@@ -1,258 +1,144 @@
 @props(['product'])
 
 @php
-    $rawLang = request()->cookie('mehaaj_lang') ?: ($_COOKIE['mehaaj_lang'] ?? null);
+    $p = is_array($product) ? $product : $product->toArray();
+    $rawLang = ($_COOKIE['mehaaj_lang'] ?? null) ?: request()->cookie('mehaaj_lang');
     $isGerman = ($rawLang === 'de');
 
-    $isOutOfStock = ($product['availability'] ?? '') === 'out_of_stock' || (isset($product['in_stock']) && !$product['in_stock']);
-    $isOnDemand = ($product['availability'] ?? '') === 'on_demand';
+    $primaryImg = !empty($p['image']) ? asset(ltrim($p['image'], '/')) : asset('images/brand/mehaaj-atelier-feature.webp');
+    $gallery = is_array($p['gallery'] ?? null) ? $p['gallery'] : [];
+    $hoverImg = count($gallery) > 1 ? asset(ltrim($gallery[1], '/')) : null;
 
-    $productJson = json_encode([
-        'id' => $product['id'],
-        'name' => $product['name'],
-        'price' => $product['price'],
-        'original_price' => $product['original_price'] ?? null,
-        'image' => $product['image'],
-        'category' => $product['category'],
-        'category_name' => $product['category_name'] ?? '',
-        'slug' => $product['slug'],
-        'colors' => $product['colors'] ?? [],
-        'availability' => $product['availability'] ?? ($isOutOfStock ? 'out_of_stock' : ($isOnDemand ? 'on_demand' : 'in_stock')),
-        'in_stock' => !$isOutOfStock,
-        'lead_time' => $product['lead_time'] ?? null,
-        'allowed_payment_methods' => $product['allowed_payment_methods'] ?? 'all',
-        'custom_shipping_charge' => $product['custom_shipping_charge'] ?? null,
-        'is_free_shipping' => !empty($product['is_free_shipping']),
-        'weight_kg' => $product['weight_kg'] ?? null
-    ]);
+    $price = (float)($p['price'] ?? 0);
+    $origPrice = !empty($p['original_price']) ? (float)$p['original_price'] : null;
+    $discountPct = ($origPrice && $origPrice > $price) ? (int)round((($origPrice - $price) / $origPrice) * 100) : 0;
+
+    $rating = (float)($p['rating'] ?? 5.0);
+    $reviewsCount = (int)($p['reviews_count'] ?? 0);
+    $colors = is_array($p['colors'] ?? null) ? $p['colors'] : [];
+    $catName = strtoupper($p['category_name'] ?? ($p['category'] ?? 'COLLECTION'));
+    $subName = !empty($p['subcategory_name']) ? strtoupper($p['subcategory_name']) : null;
 @endphp
 
-<div 
-    x-data="{ 
-        product: {{ $productJson }},
-        isHovered: false,
-        rotX: 0,
-        rotY: 0,
-        isTilting: false,
-        onMove(e) {
-            if (window.matchMedia('(hover: none)').matches) return;
-            const rect = $el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const cx = rect.width / 2;
-            const cy = rect.height / 2;
-            this.rotX = ((y - cy) / cy) * -5;
-            this.rotY = ((x - cx) / cx) * 5;
-            this.isTilting = true;
-        },
-        onLeave() {
-            this.rotX = 0;
-            this.rotY = 0;
-            this.isTilting = false;
-            this.isHovered = false;
-        }
-    }" 
-    @mousemove="onMove($event)"
-    @mouseenter="isHovered = true"
-    @mouseleave="onLeave()"
-    :style="isTilting 
-        ? `transform: perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px) scale(1.015); transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;` 
-        : 'transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;'"
-    class="group relative flex flex-col bg-white rounded-2xl border {{ $isOutOfStock ? 'border-stone-200 opacity-95' : 'border-stone-200/90 hover:border-[#C5A16B]/50' }} overflow-hidden shadow-xs hover:shadow-[0_12px_35px_rgba(0,0,0,0.08)] hover:z-20 h-full will-change-transform transition-all"
->
-    <!-- Image & Badges Container -->
-    <div class="relative w-full aspect-square bg-[#FAF8F5] overflow-hidden">
-        <!-- Badges -->
-        <div class="absolute top-3 left-3 z-10 pointer-events-none">
-            @if($isOutOfStock)
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#1E0205]/90 text-stone-200 border-stone-600/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-                    {{ $isGerman ? 'Ausverkauft' : 'Sold Out' }}
-                </span>
-            @elseif($isOnDemand)
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[9.5px] uppercase font-mono tracking-wider font-bold border rounded-full backdrop-blur-md shadow-xs bg-[#38050E]/90 text-[#E5C287] border-[#C5A16B]/50">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    {{ $isGerman ? 'Maßanfertigung' : 'Bespoke Order' }}
-                </span>
-            @elseif(!empty($product['badge']))
-                <x-user.components.product-badge :badge="$product['badge']" />
-            @endif
-        </div>
-
-        <!-- Wishlist Button -->
-        <button 
-            type="button"
-            @click.stop="$store.wishlist.toggle(product)"
-            class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-stone-200 flex items-center justify-center text-stone-800 transition-all duration-200 hover:scale-110 hover:bg-white shadow-xs focus:outline-none"
-            aria-label="Auf Wunschliste setzen"
-            :aria-label="$store.wishlist.has(product.id) ? 'Von Wunschliste entfernen' : 'Auf Wunschliste setzen'"
-        >
-            <i 
-                data-lucide="heart" 
-                class="w-4 h-4 transition-colors duration-200"
-                :class="$store.wishlist.has(product.id) ? 'fill-red-600 text-red-600' : 'text-stone-600 hover:text-[#8A1A28]'"
-            ></i>
-        </button>
-
-        <!-- Product Image Link -->
-        <a href="{{ route('product.details', $product['slug']) }}" class="block w-full h-full relative" aria-label="View {{ $product['name'] }} details">
-            @php
-                $mainWebp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $product['image']);
-            @endphp
-            <picture>
-                @if(file_exists(public_path($mainWebp)))
-                    <source srcset="{{ asset($mainWebp) }}" type="image/webp">
-                @endif
-                <img 
-                    src="{{ asset($product['image']) }}" 
-                    alt="{{ $product['name'] }} - Handcrafted Full-Grain Leather by Zunash Pakistan" 
-                    width="400"
-                    height="400"
+<div class="group bg-white dark:bg-[#1A0307] rounded-2xl border border-[#EAE2D6] dark:border-[#C5A16B]/20 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+    
+    <!-- Compact Square Product Photo -->
+    <div class="relative aspect-square w-full overflow-hidden bg-[#F2EDE4] dark:bg-black/30">
+        <a href="{{ route('product.details', $p['slug']) }}" class="block w-full h-full">
+            <img
+                src="{{ $primaryImg }}"
+                alt="{{ $p['name'] }}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            >
+            @if($hoverImg)
+                <img
+                    src="{{ $hoverImg }}"
+                    alt="{{ $p['name'] }}"
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105 {{ $isOutOfStock ? 'grayscale-[20%] opacity-85' : '' }}"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 >
-            </picture>
-            <!-- Secondary Image Hover Transition (Gallery 2nd image or curated detail fallback) -->
-            @if(!$isOutOfStock)
-                @php
-                    $hoverSrc = (!empty($product['gallery']) && count($product['gallery']) > 1)
-                        ? $product['gallery'][1]
-                        : match($product['category'] ?? '') {
-                            'handbags', 'travel-duffles' => 'images/brand/chronicle-cowhide-duffle.webp',
-                            'wallets' => 'images/brand/chronicle-pocket-architecture.webp',
-                            default => 'images/brand/chronicle-artisan-bench.webp',
-                        };
-                    $hoverWebp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $hoverSrc);
-                @endphp
-                <picture>
-                    @if(file_exists(public_path($hoverWebp)))
-                        <source srcset="{{ asset($hoverWebp) }}" type="image/webp">
-                    @endif
-                    <img 
-                        src="{{ asset($hoverSrc) }}" 
-                        alt="{{ $product['name'] }} - Atelier Craftsmanship Detail Angle" 
-                        width="400"
-                        height="400"
-                        loading="lazy"
-                        decoding="async"
-                        class="absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"
-                    >
-                </picture>
-            @endif
-
-            @if($isOutOfStock)
-                <div class="absolute inset-0 bg-espresso-950/20 flex items-center justify-center pointer-events-none">
-                    <span class="px-3 py-1 rounded bg-espresso-950/90 text-ivory text-[10px] uppercase tracking-widest font-bold border border-white/20 shadow-md">
-                        Temporarily Sold Out
-                    </span>
-                </div>
             @endif
         </a>
 
-        <!-- Quick Action Button Overlay (Slide Up on Hover) -->
-        <div class="absolute inset-x-3 bottom-3 z-10 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
-            @if($isOutOfStock)
-                <a 
-                    href="{{ route('product.details', $product['slug']) }}"
-                    class="w-full py-2 px-3 bg-[#180205]/95 backdrop-blur-sm text-stone-200 text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:bg-[#35040B] transition-all flex items-center justify-center gap-1.5 border border-stone-700"
-                >
-                    <i data-lucide="bell" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>{{ $isGerman ? 'Benachrichtigen' : 'Notify Me' }}</span>
-                </a>
-            @elseif($isOnDemand)
-                <a 
-                    href="{{ route('product.details', $product['slug']) }}"
-                    class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-[#E5C287] text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
-                >
-                    <i data-lucide="hammer" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>{{ $isGerman ? 'Maßanfertigung' : 'Bespoke Order' }}</span>
-                </a>
-            @else
-                <button 
-                    type="button" 
-                    @click.stop="$store.cart.addItem(product)"
-                    aria-label="{{ $isGerman ? 'In den Warenkorb' : 'Add to Bag' }}"
-                    class="w-full py-2 px-3 bg-gradient-to-r from-[#180205] via-[#35040B] to-[#180205] backdrop-blur-sm text-white text-[11px] uppercase tracking-widest font-semibold rounded-xl shadow-lg hover:from-[#2A040B] hover:to-[#2A040B] active:scale-95 transition-all flex items-center justify-center gap-1.5 border border-[#C5A16B]/40"
-                >
-                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#E5C287]"></i>
-                    <span>{{ $isGerman ? 'In den Warenkorb' : 'Add to Bag' }}</span>
-                </button>
-            @endif
-        </div>
+        @if(!empty($p['badge']))
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] uppercase tracking-[0.14em] font-semibold text-white backdrop-blur-md" style="background: rgba(34, 16, 12, 0.82);">
+                {{ $p['badge'] }}
+            </span>
+        @endif
+
+        <button
+            type="button"
+            @click.prevent="$store.wishlist && $store.wishlist.toggle({ id: {{ $p['id'] }}, name: @js($p['name']), slug: @js($p['slug']), price: {{ $price }}, image: @js($primaryImg) })"
+            class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-stone-700 flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
+            aria-label="Save to wishlist"
+        >
+            <i data-lucide="heart" class="w-4 h-4" :class="$store.wishlist && $store.wishlist.has({{ $p['id'] }}) ? 'fill-[#801B2B] text-[#801B2B]' : ''"></i>
+        </button>
     </div>
 
-    <!-- Product Details -->
-    <div class="p-3.5 sm:p-4 flex flex-col flex-grow justify-between bg-white">
+    <!-- Clean Card Details -->
+    <div class="p-4 flex-1 flex flex-col justify-between">
         <div>
-            <!-- Category Tag -->
-            <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[9.5px] uppercase tracking-widest text-black font-bold block truncate">
-                    {{ $product['category_name'] ?? $product['category'] }}
-                    @if(!empty($product['subcategory_name']))
-                        <span class="text-stone-400 font-normal">/</span> {{ $product['subcategory_name'] }}
-                    @endif
-                </span>
-                @if($isOutOfStock)
-                    <span class="text-[9.5px] font-bold text-rose-700 uppercase tracking-wider">
-                        {{ $isGerman ? 'Vergriffen' : 'Sold Out' }}
-                    </span>
-                @elseif($isOnDemand)
-                    <span class="text-[9.5px] font-bold text-amber-800 uppercase tracking-wider">
-                        Bespoke
-                    </span>
-                @endif
+            <!-- Stars & Review Count -->
+            <div class="flex items-center gap-1.5 mb-2">
+                <div class="flex items-center gap-0.5">
+                    @for($s = 1; $s <= 5; $s++)
+                        <i data-lucide="star" class="w-3 h-3 {{ $s <= round($rating) ? 'fill-[#D4A44A] text-[#D4A44A]' : 'text-stone-300' }}"></i>
+                    @endfor
+                </div>
+                <span class="text-[11px] font-semibold text-stone-800 dark:text-stone-200">{{ number_format($rating, 1) }}</span>
+                <span class="text-[11px] text-stone-400">({{ $reviewsCount }} {{ $isGerman ? 'Bewertungen' : 'reviews' }})</span>
+            </div>
+
+            <!-- Category Eyebrow -->
+            <div class="text-[10px] uppercase tracking-[0.14em] text-stone-400 font-semibold mb-1 truncate">
+                {{ $catName }}@if($subName) / {{ $subName }}@endif
             </div>
 
             <!-- Title -->
-            <h3 class="font-serif text-[15px] sm:text-[16px] font-bold text-black group-hover:text-[#8A1A28] transition-colors line-clamp-1 mb-1.5 leading-snug">
-                <a href="{{ route('product.details', $product['slug']) }}">
-                    {{ $product['name'] }}
-                </a>
-            </h3>
+            <a href="{{ route('product.details', $p['slug']) }}" class="block">
+                <h3 class="font-serif text-[16px] font-medium text-[#1A0408] dark:text-white group-hover:text-[#801B2B] dark:group-hover:text-[#E5C287] transition-colors leading-snug line-clamp-1">
+                    {{ $p['name'] }}
+                </h3>
+            </a>
 
-            <!-- Color Swatches preview if available -->
-            @if(!empty($product['colors']))
-                <div class="flex items-center gap-1.5 mb-2">
-                    @foreach($product['colors'] as $c)
-                        <span 
-                            class="w-2.5 h-2.5 rounded-full border border-black/20 shadow-xs inline-block" 
-                            style="background-color: {{ $c['hex'] }};" 
-                            title="{{ $c['name'] }}"
+            <!-- 1-Line Highlight -->
+            @if(!empty($p['short_description']))
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-1 font-normal">
+                    {{ $p['short_description'] }}
+                </p>
+            @endif
+
+            <!-- Color Swatches -->
+            @if(count($colors) > 0)
+                <div class="flex items-center gap-1.5 mt-3">
+                    @foreach(array_slice($colors, 0, 3) as $c)
+                        <span
+                            class="w-4 h-4 rounded-full border border-stone-300 shadow-2xs"
+                            style="background: {{ $c['hex'] ?? '#4A2C2A' }};"
+                            title="{{ $c['name'] ?? '' }}"
                         ></span>
                     @endforeach
-                    <span class="text-[10px] text-stone-800 font-medium">({{ count($product['colors']) }} {{ $isGerman ? 'Varianten' : 'Variants' }})</span>
+                    <span class="text-[11px] text-stone-400 ml-0.5">
+                        ({{ count($colors) }} {{ \Illuminate\Support\Str::plural('Variant', count($colors)) }})
+                    </span>
                 </div>
             @endif
         </div>
 
-        <!-- Price & Details Button Section -->
-        <div class="pt-2.5 border-t border-stone-100 flex flex-col gap-2 mt-auto">
-            <div class="flex items-baseline justify-between gap-1">
-                <div class="flex flex-col">
-                    <span class="text-[9.5px] uppercase tracking-wider text-stone-800 font-medium leading-none mb-0.5">
-                        {{ $isGerman ? 'Preis inkl. MwSt.' : 'Price incl. VAT' }}
+        <!-- Bottom Price, Dynamic % OFF Badge & Dark Velvet CTA -->
+        <div class="mt-4 pt-3 border-t border-stone-100 dark:border-white/10 space-y-3">
+            <div>
+                <div class="flex items-center flex-wrap gap-2">
+                    <span class="text-base font-bold text-[#1A0408] dark:text-white">
+                        €{{ number_format($price, 2, '.', ',') }}
                     </span>
-                    <div class="flex items-baseline gap-1.5 flex-wrap">
-                        <span class="font-serif text-[16px] sm:text-[17px] font-bold text-black tracking-tight">
-                            {{ number_format($product['price'], 2, ',', '.') }} €
+                    @if($origPrice && $origPrice > $price)
+                        <span class="text-xs text-stone-400 line-through">
+                            €{{ number_format($origPrice, 2, '.', ',') }}
                         </span>
-                        @if(!empty($product['original_price']))
-                            <span class="text-[11px] text-stone-500 line-through">
-                                {{ number_format($product['original_price'], 2, ',', '.') }} €
-                            </span>
-                        @endif
-                    </div>
+                    @endif
+                    @if($discountPct > 0)
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white" style="background: #9B3C2B;">
+                            -{{ $discountPct }}% OFF
+                        </span>
+                    @endif
+                </div>
+                <div class="text-[11px] text-stone-400 mt-0.5">
+                    {{ $isGerman ? 'Inkl. MwSt.' : 'Incl. VAT' }}
                 </div>
             </div>
 
-            <!-- Details Button - Full Width Touch Target -->
-            <a 
-                href="{{ route('product.details', $product['slug']) }}" 
-                class="w-full py-2 px-2.5 rounded-xl bg-[#FAF8F5] hover:bg-[#1E0205] text-stone-800 hover:text-white border border-stone-200/90 hover:border-[#1E0205] text-[10px] sm:text-[11px] font-serif font-bold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 group/btn shadow-2xs active:scale-[0.98]"
+            <a
+                href="{{ route('product.details', $p['slug']) }}"
+                class="w-full py-2.5 px-4 rounded-lg text-[11px] uppercase tracking-[0.16em] font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 hover:brightness-115 active:scale-[0.98]"
+                style="background: #2B070E;"
             >
                 <span>{{ $isGerman ? 'Details ansehen' : 'View Details' }}</span>
-                <i data-lucide="arrow-right" class="w-3 h-3 text-[#8A1A28] group-hover/btn:text-[#E5C287] transition-transform group-hover/btn:translate-x-0.5"></i>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#E5C287] transition-transform group-hover:translate-x-0.5"></i>
             </a>
         </div>
     </div>

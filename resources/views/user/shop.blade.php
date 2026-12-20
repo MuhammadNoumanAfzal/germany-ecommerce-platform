@@ -182,82 +182,9 @@
          ========================================================================= -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-3">
         @if(count($products) > 0)
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 sm:gap-x-6 sm:gap-y-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 @foreach($products as $item)
-                    @php
-                        $p = is_array($item) ? $item : $item->toArray();
-                        $primaryImg = !empty($p['image']) ? asset(ltrim($p['image'], '/')) : asset('images/brand/mehaaj-atelier-feature.webp');
-                        $gallery = is_array($p['gallery'] ?? null) ? $p['gallery'] : [];
-                        $hoverImg = count($gallery) > 1 ? asset(ltrim($gallery[1], '/')) : null;
-                    @endphp
-                    <div class="group flex flex-col">
-                        <!-- Pure Borderless Rounded Photo -->
-                        <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#EAE5DC] mb-3.5">
-                            <a href="{{ route('product.details', $p['slug']) }}" class="block w-full h-full">
-                                <img
-                                    src="{{ $primaryImg }}"
-                                    alt="{{ $p['name'] }}"
-                                    loading="lazy"
-                                    class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                                >
-                                @if($hoverImg)
-                                    <img
-                                        src="{{ $hoverImg }}"
-                                        alt="{{ $p['name'] }}"
-                                        loading="lazy"
-                                        class="absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                                    >
-                                @endif
-                            </a>
-
-                            @if(!empty($p['badge']))
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] uppercase tracking-[0.14em] font-semibold text-white backdrop-blur-md" style="background: rgba(24, 16, 14, 0.78);">
-                                    {{ $p['badge'] }}
-                                </span>
-                            @endif
-
-                            <!-- Clean Circular Wishlist Button -->
-                            <button
-                                type="button"
-                                @click.prevent="$store.wishlist && $store.wishlist.toggle({ id: {{ $p['id'] }}, name: @js($p['name']), slug: @js($p['slug']), price: {{ (float)$p['price'] }}, image: @js($primaryImg) })"
-                                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-700 flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
-                                aria-label="Save to wishlist"
-                            >
-                                <i data-lucide="heart" class="w-4 h-4" :class="$store.wishlist && $store.wishlist.has({{ $p['id'] }}) ? 'fill-[#801B2B] text-[#801B2B]' : ''"></i>
-                            </button>
-                        </div>
-
-                        <!-- Minimalist Editorial Info Directly on Alabaster Canvas -->
-                        <a href="{{ route('product.details', $p['slug']) }}" class="space-y-1 block">
-                            <h3 class="font-serif text-base sm:text-[17px] font-medium text-[#1A0408] group-hover:text-[#801B2B] transition-colors leading-snug line-clamp-1">
-                                {{ $p['name'] }}
-                            </h3>
-                            @if(!empty($p['short_description']))
-                                <p class="text-xs text-stone-500 font-normal line-clamp-1">
-                                    {{ $p['short_description'] }}
-                                </p>
-                            @endif
-                            <div class="pt-1 flex items-center justify-between gap-2">
-                                <div class="flex items-baseline gap-2">
-                                    <span class="text-sm font-semibold text-[#1A0408]">
-                                        {{ number_format((float)$p['price'], 2, ',', '.') }} €
-                                    </span>
-                                    @if(!empty($p['original_price']) && (float)$p['original_price'] > (float)$p['price'])
-                                        <span class="text-xs text-stone-400 line-through">
-                                            {{ number_format((float)$p['original_price'], 2, ',', '.') }} €
-                                        </span>
-                                    @endif
-                                </div>
-                                @if(!empty($p['colors']) && is_array($p['colors']))
-                                    <div class="flex items-center gap-1">
-                                        @foreach(array_slice($p['colors'], 0, 3) as $c)
-                                            <span class="w-3 h-3 rounded-full border border-black/15" style="background: {{ $c['hex'] ?? '#4A2C2A' }};" title="{{ $c['name'] ?? '' }}"></span>
-                                        @endforeach
-                                    </div>
-                                @endif
-                            </div>
-                        </a>
-                    </div>
+                    <x-user.components.product-card :product="$item" />
                 @endforeach
             </div>
 

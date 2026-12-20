@@ -159,14 +159,43 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 dark:text-stone-200 mb-1.5">
-                        Full Description
+                        Full Description (Rich Text Editor)
                     </label>
-                    <textarea
-                        name="description"
-                        rows="4"
-                        placeholder="Describe craftsmanship, leather hide, stitching, and everyday utility..."
-                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-[#FAF8F5] dark:bg-[#24060C] border border-[#E0D7CB] dark:border-[#4A121C] text-stone-900 dark:text-white focus:outline-none focus:border-[#C5A16B]"
-                    >{{ old('description', $isEdit ? $product->description : '') }}</textarea>
+                    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+                    <div class="rounded-xl overflow-hidden border border-[#E0D7CB] dark:border-[#4A121C] bg-white dark:bg-[#24060C]">
+                        <div id="quill-description-editor" style="min-height: 180px;" class="text-sm text-stone-900 dark:text-white">{!! old('description', $isEdit ? $product->description : '') !!}</div>
+                    </div>
+                    <input type="hidden" name="description" id="description_hidden" value="{{ old('description', $isEdit ? $product->description : '') }}">
+                    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const editorEl = document.getElementById('quill-description-editor');
+                            const hiddenInput = document.getElementById('description_hidden');
+                            if (editorEl && window.Quill) {
+                                const quill = new Quill(editorEl, {
+                                    theme: 'snow',
+                                    placeholder: 'Describe craftsmanship, full-grain hide, stitching, and everyday utility...',
+                                    modules: {
+                                        toolbar: [
+                                            [{ header: [2, 3, false] }],
+                                            ['bold', 'italic', 'underline'],
+                                            [{ list: 'ordered' }, { list: 'bullet' }],
+                                            ['clean']
+                                        ]
+                                    }
+                                });
+                                quill.on('text-change', function() {
+                                    hiddenInput.value = quill.root.innerHTML;
+                                });
+                                const form = editorEl.closest('form');
+                                if (form) {
+                                    form.addEventListener('submit', function() {
+                                        hiddenInput.value = quill.root.innerHTML;
+                                    });
+                                }
+                            }
+                        });
+                    </script>
                 </div>
             </div>
 

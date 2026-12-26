@@ -1053,10 +1053,12 @@
         >
             <!-- Top Logo & Brand Identity (Mehaaj Luxury Leather Emblem) -->
             <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between">
-                <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-start gap-1 group">
-                    <x-user.components.logo height="h-8" />
-                    <span class="text-[7.5px] font-bold tracking-[0.2em] uppercase text-white/75 pl-0.5">
-                        MAISON MEHAAJ CONTROL CENTER
+                <a href="{{ route('admin.dashboard') }}" class="block group">
+                    <div class="flex items-center">
+                        <x-user.components.logo height="h-8" />
+                    </div>
+                    <span class="block mt-1.5 text-[8px] font-semibold tracking-[0.22em] uppercase text-white/70 pl-0.5">
+                        ADMIN CONTROL CENTER
                     </span>
                 </a>
 

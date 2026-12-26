@@ -20,13 +20,13 @@
          SECTION 1: DARK LUXURY CONCIERGE HERO + 3 QUICK ACTION CARDS (GERMANY)
          ========================================================================= -->
     <div class="relative bg-[#160205] text-white py-14 sm:py-20 overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-20">
+        <div class="absolute inset-0 z-0">
             <img
                 src="{{ asset('images/brand/chronicle-artisan-bench.webp') }}"
                 alt="Maison MEHAAJ Atelier"
                 class="w-full h-full object-cover"
             >
-            <div class="absolute inset-0 bg-[#160205]/85"></div>
+            <div class="absolute inset-0" style="background: rgba(18, 3, 6, 0.78);"></div>
         </div>
         <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(197,161,107,0.16) 0%, transparent 70%);"></div>
 
@@ -48,13 +48,14 @@
             </p>
 
             <!-- 3 Clean Quick Action Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto text-left" style="gap: 1.25rem;">
                 <!-- WhatsApp -->
                 <a
                     href="https://wa.me/{{ $waNumber }}?text={{ urlencode($isGerman ? 'Guten Tag Maison MEHAAJ Concierge, ich habe eine Anfrage.' : 'Hello Maison MEHAAJ Concierge, I would like assistance.') }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="p-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 hover:border-[#C5A16B]/60 transition-all group flex items-center gap-3.5"
+                    class="p-4 rounded-xl backdrop-blur-md transition-all group flex items-center gap-3.5"
+                    style="background: rgba(18, 3, 6, 0.62); border: 1px solid rgba(255, 255, 255, 0.2);"
                 >
                     <div class="w-10 h-10 rounded-full bg-[#25D366]/20 text-[#25D366] flex items-center justify-center flex-shrink-0">
                         <i data-lucide="message-circle" class="w-5 h-5"></i>
@@ -64,32 +65,33 @@
                             <span>WhatsApp</span>
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         </div>
-                        <span class="text-xs text-white/75 block">{{ $contactPhone }}</span>
+                        <span class="text-xs text-white/80 block">{{ $contactPhone }}</span>
                     </div>
                 </a>
 
                 <!-- Email -->
                 <a
                     href="mailto:{{ $contactEmail }}"
-                    class="p-4 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 hover:border-[#C5A16B]/60 transition-all group flex items-center gap-3.5"
+                    class="p-4 rounded-xl backdrop-blur-md transition-all group flex items-center gap-3.5"
+                    style="background: rgba(18, 3, 6, 0.62); border: 1px solid rgba(255, 255, 255, 0.2);"
                 >
                     <div class="w-10 h-10 rounded-full bg-[#C5A16B]/20 text-[#E5C287] flex items-center justify-center flex-shrink-0">
                         <i data-lucide="mail" class="w-5 h-5"></i>
                     </div>
                     <div class="min-w-0">
                         <span class="text-white text-sm font-bold block">{{ $isGerman ? 'E-Mail Concierge' : 'Email Concierge' }}</span>
-                        <span class="text-xs text-white/75 block truncate">{{ $contactEmail }}</span>
+                        <span class="text-xs text-white/80 block truncate">{{ $contactEmail }}</span>
                     </div>
                 </a>
 
                 <!-- Hours / Munich -->
-                <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center gap-3.5">
+                <div class="p-4 rounded-xl backdrop-blur-md flex items-center gap-3.5" style="background: rgba(18, 3, 6, 0.62); border: 1px solid rgba(255, 255, 255, 0.2);">
                     <div class="w-10 h-10 rounded-full bg-white/15 text-[#E5C287] flex items-center justify-center flex-shrink-0">
                         <i data-lucide="map-pin" class="w-5 h-5"></i>
                     </div>
                     <div>
                         <span class="text-white text-sm font-bold block">{{ $isGerman ? 'Atelier München' : 'Munich Atelier' }}</span>
-                        <span class="text-xs text-white/75 block">Maximilianstraße 35</span>
+                        <span class="text-xs text-white/80 block">Maximilianstraße 35</span>
                     </div>
                 </div>
             </div>

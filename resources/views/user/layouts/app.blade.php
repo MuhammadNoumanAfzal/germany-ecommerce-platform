@@ -219,11 +219,37 @@
     @php
         $freeShippingThreshold = (int) \App\Models\StoreSetting::get('free_shipping_threshold', 5000);
         $currencySymbol = \App\Models\StoreSetting::get('currency_symbol', 'Rs.');
+        $validProductIds = \App\Models\Product::pluck('id')->map(fn($id) => (string) $id)->values()->all();
     @endphp
     <script>
         window.BYZUNASH_FREE_SHIPPING_THRESHOLD = {{ $freeShippingThreshold }};
         window.BYZUNASH_CURRENCY_SYMBOL = "{{ $currencySymbol }}";
         (function() {
+            // Auto-clean stale cart & wishlist items that no longer exist in DB
+            try {
+                const validIds = new Set(@json($validProductIds));
+                const rawCart = localStorage.getItem('byzunash_cart');
+                if (rawCart) {
+                    const parsed = JSON.parse(rawCart);
+                    if (Array.isArray(parsed)) {
+                        const cleaned = parsed.filter(item => item && validIds.has(String(item.id)));
+                        if (cleaned.length !== parsed.length) {
+                            localStorage.setItem('byzunash_cart', JSON.stringify(cleaned));
+                        }
+                    }
+                }
+                const rawWish = localStorage.getItem('byzunash_wishlist');
+                if (rawWish) {
+                    const parsedW = JSON.parse(rawWish);
+                    if (Array.isArray(parsedW)) {
+                        const cleanedW = parsedW.filter(item => item && validIds.has(String(item.id ?? item)));
+                        if (cleanedW.length !== parsedW.length) {
+                            localStorage.setItem('byzunash_wishlist', JSON.stringify(cleanedW));
+                        }
+                    }
+                }
+            } catch (e) {}
+
             const saved = localStorage.getItem('byzunash_theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             if (saved === 'dark' || (!saved && prefersDark)) {
@@ -293,139 +319,123 @@
                 @php
                     $isCartDe = (($currentLang ?? 'en') === 'de');
                 @endphp
-                <!-- Drawer Header (Maison MEHAAJ Luxury Theme) -->
-                <div class="px-5 py-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#180205] via-[#240307] to-[#180205] border-b border-[#C5A16B]/30 flex items-center justify-between flex-shrink-0 text-white">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-[#C5A16B]/20 text-[#E5C287] flex items-center justify-center border border-[#C5A16B]/40 shadow-xs">
-                            <i data-lucide="shopping-bag" class="w-4 h-4 text-[#E5C287]"></i>
-                        </div>
-                        <div>
-                            <h2 id="cart-drawer-title" class="font-serif text-sm sm:text-base font-bold text-white tracking-wide">
-                                {{ $isCartDe ? 'Atelier-Warenkorb' : 'Atelier Shopping Bag' }}
-                            </h2>
-                            <span class="text-[10.5px] text-amber-200/80 block -mt-0.5">
-                                <span x-text="$store.cart.count" class="font-bold text-white"></span> {{ $isCartDe ? 'Meisterstück(e) ausgewählt' : 'creation(s) selected' }}
-                            </span>
-                        </div>
+                <!-- Minimal Luxury Drawer Header -->
+                <div class="px-6 py-5 bg-white dark:bg-[#160205] border-b border-stone-200/80 dark:border-white/10 flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-baseline gap-2">
+                        <h2 id="cart-drawer-title" class="font-serif text-lg font-semibold text-stone-900 dark:text-white tracking-tight">
+                            {{ $isCartDe ? 'Warenkorb' : 'Shopping Bag' }}
+                        </h2>
+                        <span class="text-xs text-stone-400 font-medium" x-text="'(' + $store.cart.count + ')'"></span>
                     </div>
                     <button 
                         type="button" 
                         @click="$store.cart.isOpen = false" 
-                        class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-amber-100 flex items-center justify-center transition-all hover:rotate-90 focus:outline-none shadow-xs cursor-pointer"
+                        class="w-8 h-8 rounded-full hover:bg-stone-100 dark:hover:bg-white/10 text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
                         aria-label="{{ $isCartDe ? 'Warenkorb schließen' : 'Close shopping bag' }}"
                     >
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <!-- DHL Express Free Delivery Banner -->
-                <div class="px-5 py-2.5 bg-[#FAF7F2] border-b border-stone-200 text-xs flex-shrink-0">
-                    <div class="flex items-center gap-2 text-stone-900 font-medium">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#8A1A28] flex-shrink-0"></i>
-                        <span class="text-[11px] text-stone-700">
-                            @if($isCartDe)
-                                <strong>Kostenloser DHL Express Versand</strong> innerhalb Deutschlands &amp; der EU (1–2 Werktage).
-                            @else
-                                <strong>Complimentary DHL Express</strong> across Germany &amp; the European Union (1–2 Days).
-                            @endif
-                        </span>
-                    </div>
+                <!-- Sleek 1-Line Delivery Bar -->
+                <div class="px-6 py-2.5 bg-stone-50 dark:bg-white/[0.03] border-b border-stone-200/70 dark:border-white/10 flex items-center gap-2 flex-shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 flex-shrink-0"></span>
+                    <span class="text-[11px] text-stone-600 dark:text-stone-300">
+                        @if($isCartDe)
+                            Kostenloser <strong class="text-stone-900 dark:text-white font-semibold">DHL Express</strong> Versand (1–2 Werktage)
+                        @else
+                            Complimentary <strong class="text-stone-900 dark:text-white font-semibold">DHL Express</strong> across Germany &amp; EU (1–2 Days)
+                        @endif
+                    </span>
                 </div>
 
-                <!-- Cart Items List (Scrollable, Clean Modern Cards) -->
-                <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 scrollbar-thin bg-white">
+                <!-- Cart Items List -->
+                <div class="flex-1 overflow-y-auto px-6 divide-y divide-stone-100 dark:divide-white/10 scrollbar-thin bg-white dark:bg-[#160205]">
                     
                     <!-- Empty State -->
                     <template x-if="$store.cart.items.length === 0">
-                        <div class="py-14 text-center px-4">
-                            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#FAF7F2] border border-[#C5A16B]/30 flex items-center justify-center text-[#8A1A28] shadow-xs">
-                                <i data-lucide="shopping-bag" class="w-7 h-7 text-[#8A1A28]"></i>
+                        <div class="py-20 text-center px-4">
+                            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-stone-100 dark:bg-white/5 flex items-center justify-center text-stone-400">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                             </div>
-                            <h3 class="font-serif text-base font-bold text-stone-900 mb-1.5">
-                                {{ $isCartDe ? 'Ihr Warenkorb ist noch leer' : 'Your shopping bag is empty' }}
+                            <h3 class="font-serif text-base font-semibold text-stone-900 dark:text-white mb-1">
+                                {{ $isCartDe ? 'Ihr Warenkorb ist leer' : 'Your bag is empty' }}
                             </h3>
-                            <p class="text-xs text-stone-600 max-w-xs mx-auto mb-6 leading-relaxed font-light">
+                            <p class="text-xs text-stone-500 dark:text-stone-400 max-w-[230px] mx-auto mb-6 leading-relaxed">
                                 {{ $isCartDe 
-                                    ? 'Entdecken Sie handgefertigte Meisterstücke aus echtem Vollnarbenleder, gefertigt für ein ganzes Leben.' 
-                                    : 'Discover handcrafted full-grain European leather creations, sculpted to accompany a lifetime.' }}
+                                    ? 'Entdecken Sie handgefertigte Lederwaren aus unserem Atelier.' 
+                                    : 'Explore handcrafted full-grain leather pieces from our atelier.' }}
                             </p>
                             <a 
                                 href="{{ route('shop') }}" 
                                 @click="$store.cart.isOpen = false" 
-                                class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-[#240307] to-[#3E0610] text-white text-xs uppercase tracking-widest font-semibold rounded-xl hover:from-[#35040B] hover:to-[#4A0714] transition-all shadow-md border border-[#C5A16B]/40 cursor-pointer"
+                                class="inline-flex items-center justify-center px-6 py-2.5 bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-[11px] uppercase tracking-[0.15em] font-semibold rounded-lg hover:bg-stone-800 transition-colors cursor-pointer"
                             >
-                                {{ $isCartDe ? 'Kollektion entdecken' : 'Explore Collection' }}
+                                {{ $isCartDe ? 'Kollektion ansehen' : 'Explore Collection' }}
                             </a>
                         </div>
                     </template>
 
-                    <!-- Item Cards -->
+                    <!-- Clean Minimalist Item Rows -->
                     <template x-for="item in $store.cart.items" :key="item.key">
-                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] hover:bg-[#F5F0E8] border border-stone-200/90 transition-all flex items-start gap-3.5 group shadow-xs">
+                        <div class="py-4 flex items-start gap-4">
                             
                             <!-- Thumbnail -->
                             <img 
                                 :src="item.image" 
                                 :alt="item.name" 
-                                class="w-20 h-22 object-cover rounded-xl bg-white border border-stone-200 shadow-xs flex-shrink-0 group-hover:scale-102 transition-transform"
+                                class="w-[72px] h-[84px] object-cover rounded-lg bg-stone-50 border border-stone-200/80 flex-shrink-0"
                             >
 
                             <!-- Details -->
-                            <div class="flex-1 min-w-0">
-                                
-                                <div class="flex items-start justify-between gap-1">
-                                    <h4 class="font-serif text-xs sm:text-sm font-bold text-stone-900 truncate leading-snug" x-text="item.name"></h4>
-                                    <!-- Remove Button -->
-                                    <button 
-                                        type="button" 
-                                        @click="$store.cart.removeItem(item.key)" 
-                                        class="w-6 h-6 rounded-full bg-white hover:bg-red-50 text-stone-400 hover:text-red-600 border border-stone-200 flex items-center justify-center transition-colors flex-shrink-0 shadow-2xs cursor-pointer"
-                                        aria-label="{{ $isCartDe ? 'Artikel entfernen' : 'Remove item' }}"
-                                        title="{{ $isCartDe ? 'Artikel entfernen' : 'Remove item' }}"
-                                    >
-                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    </button>
+                            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[84px]">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2">
+                                        <h4 class="text-[13px] font-semibold text-stone-900 dark:text-white leading-snug line-clamp-2" x-text="item.name"></h4>
+                                        <button 
+                                            type="button" 
+                                            @click="$store.cart.removeItem(item.key)" 
+                                            class="text-stone-400 hover:text-red-600 p-1 -mr-1 -mt-0.5 transition-colors flex-shrink-0 cursor-pointer"
+                                            aria-label="{{ $isCartDe ? 'Entfernen' : 'Remove item' }}"
+                                        >
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Variant & Monogram -->
+                                    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500 dark:text-stone-400" x-show="item.variant || item.engraved_name">
+                                        <span x-show="item.variant" x-text="item.variant"></span>
+                                        <span x-show="item.variant && item.engraved_name">·</span>
+                                        <span class="text-[#8A1A28] dark:text-amber-300 font-medium" x-show="item.engraved_name">
+                                            {{ $isCartDe ? 'Gravur:' : 'Monogram:' }} <strong x-text="item.engraved_name"></strong>
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <!-- Variant & Engraving Pills -->
-                                <div class="mt-1 flex flex-wrap gap-1" x-show="item.variant || item.engraved_name">
-                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold text-stone-800 bg-white border border-stone-200 shadow-2xs" x-show="item.variant" x-text="item.variant"></span>
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold text-[#8A1A28] bg-amber-50 border border-amber-300/60 shadow-2xs" x-show="item.engraved_name">
-                                        <span>{{ $isCartDe ? 'Gravur:' : 'Monogram:' }}</span> <strong x-text="item.engraved_name"></strong>
-                                    </span>
-                                </div>
-
-                                <!-- Price (Euros) -->
-                                <div class="mt-1.5 flex items-baseline gap-2">
-                                    <span class="font-serif text-sm font-bold text-stone-900" x-text="$store.cart.formatPrice(item.price * item.quantity)"></span>
-                                    <span class="text-[10px] text-stone-500 font-light" x-show="item.quantity > 1" x-text="'({{ $isCartDe ? 'je' : 'each' }} ' + $store.cart.formatPrice(item.price) + ')'"></span>
-                                </div>
-
-                                <!-- Quantity Controls & Hallmark -->
-                                <div class="mt-2.5 flex items-center justify-between">
-                                    <div class="h-7 rounded-lg bg-white border border-stone-300 shadow-xs flex items-center overflow-hidden">
+                                <!-- Bottom Row: Qty + Price -->
+                                <div class="mt-3 flex items-center justify-between">
+                                    <div class="inline-flex items-center h-7 rounded-md border border-stone-200 dark:border-white/15 bg-stone-50/70 dark:bg-white/5">
                                         <button 
                                             type="button" 
                                             @click="$store.cart.updateQuantity(item.key, item.quantity - 1)" 
-                                            class="w-7 h-full flex items-center justify-center hover:bg-stone-100 text-stone-800 transition-colors focus:outline-none cursor-pointer"
+                                            class="w-7 h-full flex items-center justify-center text-stone-600 dark:text-stone-300 hover:text-stone-900 disabled:opacity-35 cursor-pointer"
                                             :disabled="item.quantity <= 1"
                                             aria-label="Decrease quantity"
                                         >
                                             <i data-lucide="minus" class="w-3 h-3"></i>
                                         </button>
-                                        <span class="w-7 text-center text-xs font-bold text-stone-900" x-text="item.quantity"></span>
+                                        <span class="w-6 text-center text-xs font-semibold text-stone-900 dark:text-white tabular-nums" x-text="item.quantity"></span>
                                         <button 
                                             type="button" 
                                             @click="$store.cart.updateQuantity(item.key, item.quantity + 1)" 
-                                            class="w-7 h-full flex items-center justify-center hover:bg-stone-100 text-stone-800 transition-colors focus:outline-none cursor-pointer"
+                                            class="w-7 h-full flex items-center justify-center text-stone-600 dark:text-stone-300 hover:text-stone-900 cursor-pointer"
                                             aria-label="Increase quantity"
                                         >
                                             <i data-lucide="plus" class="w-3 h-3"></i>
                                         </button>
                                     </div>
-                                    <span class="text-[10px] text-stone-500">{{ $isCartDe ? '100% Vollnarbenleder' : '100% Full-Grain' }}</span>
+                                    <span class="text-sm font-semibold text-stone-900 dark:text-white tabular-nums" x-text="$store.cart.formatPrice(item.price * item.quantity)"></span>
                                 </div>
-
                             </div>
 
                         </div>
@@ -433,58 +443,47 @@
 
                 </div>
 
-                <!-- Drawer Footer (Subtotals & Checkout) -->
-                <div x-show="$store.cart.items.length > 0" class="p-5 sm:p-6 pb-6 sm:pb-8 bg-[#FAF8F5] border-t border-stone-200 space-y-3.5 shadow-2xl flex-shrink-0">
+                <!-- Clean Compact Footer -->
+                <div x-show="$store.cart.items.length > 0" class="px-6 py-5 bg-stone-50/90 dark:bg-[#120104] border-t border-stone-200/80 dark:border-white/10 space-y-4 flex-shrink-0">
                     
-                    <div class="space-y-1.5 text-xs text-stone-800">
-                        <div class="flex justify-between">
-                            <span class="text-stone-600">{{ $isCartDe ? 'Warenwert (inkl. 19% MwSt.)' : 'Subtotal (incl. 19% VAT)' }}</span>
-                            <span class="font-semibold text-stone-900" x-text="$store.cart.formatPrice($store.cart.subtotal)"></span>
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between text-stone-500 dark:text-stone-400">
+                            <span>{{ $isCartDe ? 'Zwischensumme' : 'Subtotal' }}</span>
+                            <span class="font-medium text-stone-900 dark:text-white tabular-nums" x-text="$store.cart.formatPrice($store.cart.subtotal)"></span>
                         </div>
-                        <div class="flex justify-between text-emerald-700 font-semibold" x-show="$store.cart.discount > 0">
-                            <span>{{ $isCartDe ? 'Aktionsrabatt' : 'Discount' }}</span>
-                            <span x-text="'- ' + $store.cart.formatPrice($store.cart.discount)"></span>
+                        <div class="flex justify-between text-emerald-700 font-medium" x-show="$store.cart.discount > 0">
+                            <span>{{ $isCartDe ? 'Rabatt' : 'Discount' }}</span>
+                            <span class="tabular-nums" x-text="'- ' + $store.cart.formatPrice($store.cart.discount)"></span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-stone-600">{{ $isCartDe ? 'DHL Express (Deutschland & EU)' : 'DHL Express (Germany & EU)' }}</span>
-                            <span class="font-bold text-emerald-700">{{ $isCartDe ? 'Kostenlos' : 'Free' }}</span>
+                        <div class="flex justify-between text-stone-500 dark:text-stone-400">
+                            <span>{{ $isCartDe ? 'DHL Express Versand' : 'DHL Express Shipping' }}</span>
+                            <span class="font-semibold text-emerald-700">{{ $isCartDe ? 'Kostenlos' : 'Free' }}</span>
                         </div>
-                        <div class="pt-2 border-t border-stone-200 flex justify-between text-base font-bold text-stone-950 font-serif">
-                            <span>{{ $isCartDe ? 'Gesamtsumme' : 'Total' }}</span>
-                            <span class="text-[#8A1A28] font-bold" x-text="$store.cart.formatPrice($store.cart.total)"></span>
+                        <div class="pt-2.5 mt-1 border-t border-stone-200 dark:border-white/10 flex items-baseline justify-between">
+                            <div>
+                                <span class="text-sm font-semibold text-stone-900 dark:text-white">{{ $isCartDe ? 'Gesamt' : 'Total' }}</span>
+                                <span class="text-[10px] text-stone-400 ml-1">{{ $isCartDe ? 'inkl. 19% MwSt.' : 'incl. 19% VAT' }}</span>
+                            </div>
+                            <span class="text-base font-bold text-stone-950 dark:text-white tabular-nums" x-text="$store.cart.formatPrice(Math.max(0, $store.cart.subtotal - $store.cart.discount))"></span>
                         </div>
-                        <p class="text-[10px] text-stone-500 text-right">
-                            {{ $isCartDe ? 'Enthält 19% gesetzliche MwSt.' : 'Includes 19% statutory VAT' }} (<span x-text="$store.cart.formatPrice($store.cart.vatAmount)"></span>)
-                        </p>
                     </div>
 
-                    <!-- Action Buttons with Luxury Styling -->
-                    <div class="space-y-2 pt-1">
+                    <div class="space-y-2">
                         <a 
                             href="{{ route('checkout') }}" 
                             @click="$store.cart.isOpen = false" 
-                            class="w-full py-3.5 px-4 bg-gradient-to-r from-[#240307] via-[#4A0714] to-[#240307] hover:from-[#35040B] hover:to-[#35040B] text-white text-xs uppercase tracking-widest font-bold rounded-xl text-center block transition-all shadow-md border border-[#C5A16B]/40 flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
+                            class="w-full py-3 px-4 bg-[#240307] hover:bg-[#3A050D] text-white text-xs uppercase tracking-[0.15em] font-semibold rounded-lg text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                         >
-                            <span>{{ $isCartDe ? 'Sicher zur Kasse gehen' : 'Proceed to Checkout' }}</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 text-[#E5C287]"></i>
+                            <span>{{ $isCartDe ? 'Zur Kasse' : 'Checkout' }}</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
-
                         <a 
                             href="{{ route('cart') }}" 
                             @click="$store.cart.isOpen = false" 
-                            class="w-full py-2.5 px-4 bg-white hover:bg-stone-100 text-stone-800 text-xs uppercase tracking-widest font-semibold rounded-xl text-center block transition-colors border border-stone-300 shadow-2xs"
+                            class="w-full py-1.5 text-center block text-[11px] font-medium text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors"
                         >
-                            {{ $isCartDe ? 'Warenkorb bearbeiten' : 'View Shopping Bag' }}
+                            {{ $isCartDe ? 'Warenkorb ansehen' : 'View full bag' }}
                         </a>
-                    </div>
-
-                    <!-- Reassurance Footer Note -->
-                    <div class="pt-1 text-center text-[10px] text-stone-600 flex items-center justify-center gap-3">
-                        <span class="flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3 text-[#C5A16B]"></i> DHL Express</span>
-                        <span>•</span>
-                        <span class="flex items-center gap-1"><i data-lucide="rotate-ccw" class="w-3 h-3 text-[#C5A16B]"></i> {{ $isCartDe ? '30 Tage Rückgaberecht' : '30-Day Returns' }}</span>
-                        <span>•</span>
-                        <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-[#C5A16B]"></i> SSL 256-Bit</span>
                     </div>
 
                 </div>

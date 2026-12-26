@@ -117,7 +117,7 @@
                     }
                 ])->withCount('products')->orderBy('sort_order')->orderBy('id')->take(5)->get();
             @endphp
-            <nav class="hidden lg:flex items-center gap-5 xl:gap-6 whitespace-nowrap notranslate" translate="no">
+            <nav class="hidden lg:flex items-center whitespace-nowrap notranslate" translate="no" style="gap: 2.5rem;">
                 @foreach($navCategories as $navCat)
                     <div
                         x-data="{ open: false }"

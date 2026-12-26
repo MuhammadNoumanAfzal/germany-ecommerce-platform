@@ -1026,20 +1026,16 @@
         <!-- ======================= LEFT SIDEBAR ======================= -->
         <aside 
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#1E0308] border-r border-[#ECE6DE] dark:border-[#4A0E17] transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-xs"
+            style="background-color: #0E4B3B !important; color: #FFFFFF !important;"
+            class="fixed inset-y-0 left-0 z-50 w-64 border-r border-white/15 transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-lg"
         >
             <!-- Top Logo & Brand Identity (Mehaaj Luxury Leather Emblem) -->
-            <div class="px-5 py-4 border-b border-[#ECE6DE] dark:border-[#4A0E17] flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between">
                 <a href="{{ route('admin.dashboard') }}" class="flex flex-col items-start gap-1 group">
-                    <img 
-                        src="{{ asset('images/logo.png') }}" 
-                        alt="Maison Mehaaj" 
-                        class="dark:hidden h-9 w-auto max-w-[175px] object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
-                    >
                     <img 
                         src="{{ asset('images/logo-white.png') }}" 
                         alt="Maison Mehaaj" 
-                        class="hidden dark:block h-9 w-auto max-w-[175px] object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
+                        class="h-9 w-auto max-w-[175px] object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-300"
                     >
                     <span class="text-[7.5px] font-bold tracking-[0.2em] uppercase text-gold-600 dark:text-gold-400 pl-0.5">
                         MAISON MEHAAJ CONTROL CENTER

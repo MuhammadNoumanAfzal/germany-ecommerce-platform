@@ -1053,13 +1053,8 @@
         >
             <!-- Top Logo & Brand Identity (Mehaaj Luxury Leather Emblem) -->
             <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between">
-                <a href="{{ route('admin.dashboard') }}" class="block group">
-                    <div class="flex items-center">
-                        <x-user.components.logo height="h-8" />
-                    </div>
-                    <span class="block mt-1.5 text-[8px] font-semibold tracking-[0.22em] uppercase text-white/70 pl-0.5">
-                        ADMIN CONTROL CENTER
-                    </span>
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center">
+                    <x-user.components.logo height="h-8" />
                 </a>
 
                 <button @click="sidebarOpen = false" class="lg:hidden text-gray-400 hover:text-gray-600" aria-label="Close sidebar">
@@ -2251,10 +2246,29 @@
         }
         html.dark .bg-white,
         html.theme-slate .bg-white,
-        html.theme-blackish .bg-white {
+        html.theme-blackish .bg-white,
+        html.dark .dark\:bg-\[\#140B10\],
+        html.dark .dark\:bg-\[\#160D12\],
+        html.dark .dark\:bg-\[\#1A0E14\],
+        html.dark .dark\:bg-\[\#1E0308\],
+        html.dark .dark\:bg-\[\#1C1412\],
+        html.dark .dark\:bg-\[\#161B22\],
+        html.dark .dark\:bg-slate-800,
+        html.dark .dark\:bg-slate-900,
+        html.theme-blackish [class*="rounded-2xl"][class*="border"] {
             background-color: #131920 !important;
-            border-color: #1F2933 !important;
+            border-color: #232C36 !important;
             color: #F8FAFC !important;
+        }
+        html.dark input, html.dark select, html.dark textarea,
+        html.theme-blackish input, html.theme-blackish select, html.theme-blackish textarea {
+            background-color: #0E1319 !important;
+            border-color: #26303B !important;
+            color: #F8FAFC !important;
+        }
+        html.dark [class*="border-"],
+        html.theme-blackish [class*="border-"] {
+            border-color: #232C36 !important;
         }
         html.dark h1, html.dark h2, html.dark h3, html.dark h4,
         html.dark label, html.dark th, html.dark td,

@@ -73,47 +73,47 @@
                             DEFAULT: '#4A0E17',
                         },
                         espresso: {
-                            50: '#FDF8F6',
-                            100: '#F2E8E4',
-                            200: '#E4CFCA',
-                            300: '#C8A8A0',
-                            400: '#946B63',
-                            700: '#4A0E17',
-                            800: '#330810',
-                            900: '#1E0308', // Velvet Maroon Card
-                            950: '#120104', // Obsidian Velvet Maroon Canvas
-                            DEFAULT: '#1E0308',
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#64748B',
+                            700: '#1E293B',
+                            800: '#0F5C48',
+                            900: '#108A68', // KB Daftar Primary Emerald Button
+                            950: '#111827', // Crisp Dark Charcoal Heading
+                            DEFAULT: '#108A68',
                         },
                         tan: {
-                            50: '#FDF9F5',
-                            100: '#F8EFE6',
-                            200: '#EED9C5',
-                            300: '#DFC0A1',
-                            400: '#C99E74',
-                            500: '#B07D4E', // Warm Cognac Tan
-                            600: '#976239', // Burnished Saddle
-                            700: '#7A4B27',
-                            800: '#5E361A',
-                            DEFAULT: '#976239',
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#108A68', // KB Daftar Emerald
+                            600: '#0D7356', // Deep Emerald Hover
+                            700: '#0E4B3B', // Forest Emerald Sidebar
+                            800: '#0A3B2E',
+                            DEFAULT: '#108A68',
                         },
                         gold: {
-                            50: '#FBF9F2',
-                            100: '#F5F0DF',
-                            200: '#E9DDBC',
-                            300: '#DAC694',
-                            400: '#C5A16B', // Signature Maison Mehaaj Antique Gold
-                            500: '#B38D4F',
-                            600: '#947137',
-                            700: '#735425',
-                            DEFAULT: '#C5A16B',
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            300: '#6EE7B7',
+                            400: '#10B981', // Crisp Emerald Accent
+                            500: '#108A68',
+                            600: '#0D7356',
+                            700: '#0E4B3B',
+                            DEFAULT: '#108A68',
                         },
                         ivory: {
-                            50: '#FCFAF5', // Warm Luxury Pearl Creme
-                            DEFAULT: '#F7F4ED',
-                            100: '#F7F4ED',
-                            200: '#F2EDE4',
-                            300: '#E5DDD0',
-                            400: '#DFD5C4',
+                            50: '#FFFFFF',
+                            DEFAULT: '#F8FAFC',
+                            100: '#F8FAFC',
+                            200: '#F1F5F9',
+                            300: '#E5E7EB',
+                            400: '#D1D5DB',
                         }
                     },
                     fontFamily: {
@@ -159,6 +159,41 @@
         }
         .font-serif {
             font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        }
+
+        /* KB Daftar Forest Emerald + Crisp White Admin Theme */
+        html.theme-creme, html.theme-creme body {
+            background-color: #F8FAFC !important;
+            color: #111827 !important;
+        }
+        html.theme-creme aside {
+            background-color: #0E4B3B !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-creme aside a,
+        html.theme-creme aside button,
+        html.theme-creme aside span,
+        html.theme-creme aside p,
+        html.theme-creme aside div {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        html.theme-creme aside a:hover,
+        html.theme-creme aside button:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-creme aside [class*="border-"] {
+            border-color: rgba(255, 255, 255, 0.14) !important;
+        }
+        html.theme-creme aside [class*="bg-[#FAF8F5]"],
+        html.theme-creme aside [class*="bg-white"],
+        html.theme-creme aside [class*="bg-ivory"] {
+            background-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        html.theme-creme header {
+            background-color: #FFFFFF !important;
+            border-bottom: 1px solid #E5E7EB !important;
         }
 
         /* Completely hide scrollbars across all browsers while keeping smooth scrollable functionality */

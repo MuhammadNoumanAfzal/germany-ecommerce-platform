@@ -5,6 +5,7 @@
 @section('content')
 
 <div class="space-y-6" x-data="{
+    activeView: (window.location.hash === '#add-subcategory' || {{ $errors->any() ? 'true' : 'false' }}) ? 'form' : 'table',
     mode: 'create',
     editId: null,
     formAction: '{{ route('admin.subcategories.store') }}',
@@ -12,6 +13,10 @@
     name: '{{ old('name') }}',
     description: '{{ old('description') }}',
     previewUrl: '',
+    openCreate() {
+        this.resetForm();
+        this.activeView = 'form';
+    },
     startEdit(sub) {
         this.mode = 'edit';
         this.editId = sub.id;
@@ -21,7 +26,7 @@
         this.description = sub.description || '';
         this.previewUrl = sub.image_url || '';
         if (this.$refs.fileInput) this.$refs.fileInput.value = '';
-        this.$refs.subFormCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.activeView = 'form';
     },
     resetForm() {
         this.mode = 'create';
@@ -33,11 +38,16 @@
         this.previewUrl = '';
         if (this.$refs.fileInput) this.$refs.fileInput.value = '';
     },
+    backToTable() {
+        this.resetForm();
+        this.activeView = 'table';
+        if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    },
     onFileChange(e) {
         const file = e.target.files[0];
         if (file) this.previewUrl = URL.createObjectURL(file);
     }
-}">
+}" @hashchange.window="activeView = (window.location.hash === '#add-subcategory') ? 'form' : 'table'">
 
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -49,14 +59,20 @@
                 Organize product lines under your parent categories.
             </p>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white self-start sm:self-center shadow-xs">
-            <i data-lucide="git-branch" class="w-4 h-4 text-[#108A68]"></i>
-            <span>{{ $totalSubcategories }} {{ Str::plural('Subcategory', $totalSubcategories) }}</span>
+        <div class="flex items-center gap-2.5 self-start sm:self-center">
+            <button type="button" x-show="activeView === 'table'" @click="openCreate()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#108A68] hover:bg-[#0D7356] text-white font-semibold text-xs shadow-xs active:scale-95 transition-all cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add New Subcategory</span>
+            </button>
+            <button type="button" x-show="activeView === 'form'" x-cloak @click="backToTable()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-semibold text-xs hover:bg-slate-50 transition-all cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back to Subcategories</span>
+            </button>
         </div>
     </div>
 
-    <!-- Clean Inline Create / Edit Subcategory Form (No Popup) -->
-    <div x-ref="subFormCard" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+    <!-- Clean Inline Create / Edit Subcategory Form (Shown ONLY in Form View) -->
+    <div x-show="activeView === 'form'" x-cloak x-ref="subFormCard" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900/50">
             <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-[#108A68] text-white flex items-center justify-center shadow-xs">
@@ -178,8 +194,8 @@
         </form>
     </div>
 
-    <!-- Search & Filter Bar -->
-    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 shadow-xs">
+    <!-- Search & Filter Bar (Shown ONLY in Table View) -->
+    <div x-show="activeView === 'table'" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 shadow-xs">
         <form action="{{ route('admin.subcategories.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-3">
             <div class="relative flex-1">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -211,8 +227,8 @@
         </form>
     </div>
 
-    <!-- Proper Clean Subcategories Table -->
-    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+    <!-- Proper Clean Subcategories Table (Shown ONLY in Table View) -->
+    <div x-show="activeView === 'table'" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
         @if($subcategories->count() > 0)
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">

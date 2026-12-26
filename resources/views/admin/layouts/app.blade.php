@@ -191,8 +191,12 @@
         }
         html.theme-creme aside [class*="bg-[#FAF8F5]"],
         html.theme-creme aside [class*="bg-white"],
-        html.theme-creme aside [class*="bg-ivory"] {
-            background-color: rgba(255, 255, 255, 0.12) !important;
+        html.theme-creme aside [class*="bg-ivory"],
+        html.theme-creme aside [class*="bg-tan-"],
+        html.theme-creme aside [class*="bg-amber-"],
+        html.theme-creme aside [class*="bg-[#F"] {
+            background-color: rgba(255, 255, 255, 0.16) !important;
+            color: #FFFFFF !important;
         }
         html.theme-creme header {
             background-color: #FFFFFF !important;

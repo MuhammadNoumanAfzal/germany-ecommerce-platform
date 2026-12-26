@@ -81,7 +81,7 @@
             this.stopAutoplay();
             this.autoplayTimer = setInterval(() => {
                 this.next();
-            }, 8500);
+            }, 4000);
         },
         stopAutoplay() {
             if (this.autoplayTimer) {
@@ -90,7 +90,7 @@
             }
         }
     }"
-    x-init="setTimeout(() => { startAutoplay(); }, 4000)"
+    x-init="setTimeout(() => { startAutoplay(); }, 1000)"
     @mouseenter="stopAutoplay()"
     @mouseleave="startAutoplay()"
     @touchstart.passive="handleTouchStart($event)"

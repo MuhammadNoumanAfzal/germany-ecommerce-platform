@@ -98,6 +98,32 @@
     class="relative w-full overflow-hidden bg-espresso-950 text-ivory select-none mehaaj-hero-slider"
     style="min-height: 620px; height: clamp(620px, 88vh, 900px);"
 >
+    <style>
+        @media (max-width: 767px) {
+            .mehaaj-hero-slider img.object-cover {
+                object-position: 78% 22% !important;
+            }
+            .mehaaj-hero-slider .z-20.flex.items-center {
+                align-items: flex-end !important;
+                padding-top: 0 !important;
+            }
+            .mehaaj-hero-slider .z-20 .pb-20 {
+                padding-bottom: 3.25rem !important;
+            }
+            .mehaaj-hero-slider h1,
+            .mehaaj-hero-slider h2 {
+                margin-bottom: 0.75rem !important;
+            }
+            .mehaaj-hero-slider p {
+                font-size: 0.95rem !important;
+                margin-bottom: 1rem !important;
+            }
+            .mehaaj-hero-slider .z-20 a {
+                padding: 0.65rem 1.1rem !important;
+                font-size: 11px !important;
+            }
+        }
+    </style>
     <!-- ================= SLIDE 1: BURGUNDY COAT & COWHIDE DUFFLE (LCP HERO) ================= -->
     <div 
         class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10 pointer-events-auto"

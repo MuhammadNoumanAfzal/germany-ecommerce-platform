@@ -96,7 +96,7 @@
     @touchstart.passive="handleTouchStart($event)"
     @touchend.passive="handleTouchEnd($event)"
     class="relative w-full overflow-hidden bg-espresso-950 text-ivory select-none mehaaj-hero-slider"
-    style="min-height: 540px; height: clamp(540px, 86vh, 900px);"
+    style="min-height: 620px; height: clamp(620px, 88vh, 900px);"
 >
     <!-- ================= SLIDE 1: BURGUNDY COAT & COWHIDE DUFFLE (LCP HERO) ================= -->
     <div 

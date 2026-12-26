@@ -96,7 +96,7 @@
     @touchstart.passive="handleTouchStart($event)"
     @touchend.passive="handleTouchEnd($event)"
     class="relative w-full overflow-hidden bg-espresso-950 text-ivory select-none mehaaj-hero-slider"
-    style="min-height: 620px; height: clamp(620px, 88vh, 900px);"
+    style="min-height: 540px; height: clamp(540px, 86vh, 900px);"
 >
     <!-- ================= SLIDE 1: BURGUNDY COAT & COWHIDE DUFFLE (LCP HERO) ================= -->
     <div 
@@ -165,7 +165,8 @@
 
     <!-- ================= SLIDE 2: SIGNATURE POCKET WALLET EDITORIAL ================= -->
     <div 
-        class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out"
+        x-cloak
+        class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 pointer-events-none"
         :class="currentSlide === 1 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 
@@ -227,7 +228,8 @@
 
     <!-- ================= SLIDE 3: UNIQUE SUNLIT EUROPEAN EDITORIAL ================= -->
     <div 
-        class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out"
+        x-cloak
+        class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 z-0 pointer-events-none"
         :class="currentSlide === 2 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'"
     >
         <img 

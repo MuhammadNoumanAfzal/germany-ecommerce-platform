@@ -11,7 +11,7 @@ class AdminOnlySeeder extends Seeder
     public function run(): void
     {
         Admin::updateOrCreate(
-            ['email' => 'admin@mehaj.com'],
+            ['email' => 'admin@mehaaj.de'],
             [
                 'name' => 'Maison MEHAAJ Admin',
                 'password' => Hash::make('password'),

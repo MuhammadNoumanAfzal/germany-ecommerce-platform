@@ -78,12 +78,12 @@
     <!-- ======================= 1.1 EXECUTIVE SALES, FULFILLMENT & PROFIT AUDIT ======================= -->
     <div 
         x-data="{ 
-            openAudit: localStorage.getItem('mehaaj_audit_collapsed') !== 'true',
+            openAudit: localStorage.getItem('mehaaj_audit_open') === 'true',
             showCustom: {{ $timeframe === 'custom' ? 'true' : 'false' }},
             openReports: false,
             toggleAudit() {
                 this.openAudit = !this.openAudit;
-                localStorage.setItem('mehaaj_audit_collapsed', !this.openAudit ? 'true' : 'false');
+                localStorage.setItem('mehaaj_audit_open', this.openAudit ? 'true' : 'false');
             }
         }"
         class="rounded-2xl bg-white dark:bg-[#1E0308] border border-[#ECE6DE] dark:border-[#4A0E17] p-3.5 sm:p-4 shadow-xs w-full min-w-0 space-y-3"
@@ -116,22 +116,22 @@
             <div class="flex items-center gap-2 flex-wrap">
                 <!-- Timeframe Quick Filter Buttons (Single Row) -->
                 <div class="inline-flex rounded-xl bg-[#FAF8F5] dark:bg-[#140105] p-1 border border-[#E0D7CB] dark:border-[#4A0E17] text-xs font-semibold">
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'today']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'today' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'today']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'today' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Daily
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'yesterday']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'yesterday' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'yesterday']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'yesterday' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Yesterday
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_week']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_week' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_week']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_week' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         7 Days
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_month']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_month' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_month']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_month' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Monthly
                     </a>
-                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_year']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_year' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <a href="{{ route('admin.dashboard', ['timeframe' => 'this_year']) }}" class="px-2.5 py-1 rounded-lg transition-colors {{ $timeframe === 'this_year' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         Yearly
                     </a>
-                    <button type="button" @click="showCustom = !showCustom" class="px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 {{ $timeframe === 'custom' ? 'bg-[#7B1123] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
+                    <button type="button" @click="showCustom = !showCustom" class="px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1 {{ $timeframe === 'custom' ? 'bg-[#108A68] text-white font-bold shadow-xs' : 'text-gray-600 dark:text-[#DFD5C4] hover:text-[#FAF7F2]' }}">
                         <i data-lucide="calendar" class="w-3 h-3"></i>
                         <span>Custom</span>
                     </button>

@@ -360,7 +360,7 @@
             this.scrollContainer.addEventListener('scroll', () => this.updateScrollState(), { passive: true });
             this.startAutoPlay();
         },
-        activeTab: '{{ collect($categories)->keys()->first() ?? "all" }}',
+        activeTab: 'all',
         setTab(slug) {
             this.activeTab = slug;
             this.$nextTick(() => {
@@ -424,29 +424,29 @@
                 </h2>
 
                 @if(!empty($categories))
-                    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-black/35 border border-white/15 backdrop-blur-md">
+                    <div class="inline-flex items-center gap-1 p-1.5 rounded-full bg-black/35 border border-white/15 backdrop-blur-md">
+                        <button
+                            type="button"
+                            @click="setTab('all')"
+                            class="text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap"
+                            :style="activeTab === 'all'
+                                ? 'background: #E5C287; color: #180205; border-radius: 9999px; padding: 6px 18px;'
+                                : 'color: rgba(255,255,255,0.85); border-radius: 9999px; padding: 6px 18px;'"
+                        >
+                            All
+                        </button>
                         @foreach($categories as $catSlug => $catItem)
                             <button
                                 type="button"
                                 @click="setTab('{{ $catSlug }}')"
-                                class="px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer"
+                                class="text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap"
                                 :style="activeTab === '{{ $catSlug }}'
-                                    ? 'background: #E5C287; color: #180205;'
-                                    : 'color: rgba(255,255,255,0.8);'"
+                                    ? 'background: #E5C287; color: #180205; border-radius: 9999px; padding: 6px 18px;'
+                                    : 'color: rgba(255,255,255,0.85); border-radius: 9999px; padding: 6px 18px;'"
                             >
                                 {{ $catItem['name'] }}
                             </button>
                         @endforeach
-                        <button
-                            type="button"
-                            @click="setTab('all')"
-                            class="px-3.5 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 cursor-pointer"
-                            :style="activeTab === 'all'
-                                ? 'background: #E5C287; color: #180205;'
-                                : 'color: rgba(255,255,255,0.8);'"
-                        >
-                            All
-                        </button>
                     </div>
                 @endif
             </div>
@@ -522,8 +522,8 @@
                         @mousemove="onMove($event)"
                         @mouseleave="onLeave()"
                         :style="isHovering 
-                            ? `transform: perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px) scale(1.015); transition: transform 0.15s ease-out, box-shadow 0.25s ease; will-change: transform;` 
-                            : 'transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; will-change: transform;'"
+                            ? `isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); transform: perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px) scale(1.015); transition: transform 0.15s ease-out, box-shadow 0.25s ease; will-change: transform;` 
+                            : 'isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; will-change: transform;'"
                         class="snap-start flex-shrink-0 w-[220px] sm:w-[240px] md:w-[260px] lg:w-[calc(25%-15px)] h-[280px] sm:h-[300px] lg:h-[310px] rounded-2xl overflow-hidden relative shadow-lg hover:shadow-2xl group bg-espresso-950 flex flex-col justify-between p-4 sm:p-5 text-white"
                     >
                         <img 

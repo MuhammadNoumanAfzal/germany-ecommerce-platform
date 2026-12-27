@@ -127,7 +127,7 @@
                     >
                         <a
                             href="{{ route('category', $navCat->slug) }}"
-                            class="nav-link-luxury text-sm uppercase tracking-[0.12em] font-medium py-5 inline-flex items-center gap-1 transition-colors duration-200"
+                            class="text-sm uppercase tracking-[0.12em] font-medium py-5 inline-flex items-center gap-1 transition-colors duration-200"
                             :class="(isHome && !isScrolled)
                                 ? '{{ request()->is('category/' . $navCat->slug) || request('category') === $navCat->slug ? 'active drop-shadow-sm' : 'text-white/95 hover:text-[#F0C978] drop-shadow-sm' }}'
                                 : '{{ request()->is('category/' . $navCat->slug) || request('category') === $navCat->slug ? 'active' : 'text-espresso-800 dark:text-ivory-200 hover:text-espresso-950 dark:hover:text-[#F0C978]' }}'"

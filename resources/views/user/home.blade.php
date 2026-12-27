@@ -540,9 +540,10 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent z-10 pointer-events-none"></div>
 
                         <div class="relative z-20 mt-auto">
-                            <h3 class="font-serif text-xl sm:text-2xl font-medium text-white group-hover:text-gold-300 transition-colors duration-200 leading-tight drop-shadow-sm">
-                                {{ $sub->name }}
-                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 group-hover:text-white transition-colors drop-shadow-sm">
+                                <span>Discover Edition</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold-400 transition-transform group-hover:translate-x-1"></i>
+                            </span>
                         </div>
                     </a>
                 @endforeach

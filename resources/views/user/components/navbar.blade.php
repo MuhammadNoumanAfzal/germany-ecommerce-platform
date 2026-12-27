@@ -49,7 +49,7 @@
         isHome: {{ request()->routeIs('home') ? 'true' : 'false' }}
     }" 
     @scroll.window="isScrolled = (window.pageYOffset > 25)"
-    class="transition-all duration-300 w-full inset-x-0 z-40 no-print print:hidden notranslate border-0"
+    class="{{ request()->routeIs('home') ? 'fixed top-0 left-0 right-0 bg-transparent text-white' : 'sticky top-0 left-0 right-0 bg-white/95 dark:bg-[#140105]/95 text-espresso-900 dark:text-[#FAF7F2]' }} transition-all duration-300 w-full inset-x-0 z-40 no-print print:hidden notranslate border-0"
     style="border-bottom: none;"
     translate="no"
     :class="{

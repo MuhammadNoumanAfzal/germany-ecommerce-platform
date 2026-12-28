@@ -110,20 +110,22 @@
         </div>
 
         <!-- Bottom Price, Dynamic % OFF Badge & Dark Velvet CTA -->
-        <div class="mt-4 pt-3 border-t border-stone-100 dark:border-white/10 space-y-3">
+        <div class="mt-3 pt-3 border-t border-stone-100 dark:border-white/10 space-y-3">
             <div>
-                <div class="flex items-center flex-wrap gap-2">
-                    <span class="text-base font-bold text-[#1A0408] dark:text-white">
-                        €{{ number_format($price, 2, '.', ',') }}
-                    </span>
-                    @if($origPrice && $origPrice > $price)
-                        <span class="text-xs text-stone-400 line-through">
-                            €{{ number_format($origPrice, 2, '.', ',') }}
+                <div class="flex items-center justify-between gap-2" style="min-height: 28px;">
+                    <div class="flex items-baseline gap-1.5 min-w-0">
+                        <span class="text-base font-bold text-[#1A0408] dark:text-white whitespace-nowrap">
+                            €{{ number_format($price, 2, '.', ',') }}
                         </span>
-                    @endif
+                        @if($origPrice && $origPrice > $price)
+                            <span class="text-xs text-stone-400 line-through whitespace-nowrap">
+                                €{{ number_format($origPrice, 2, '.', ',') }}
+                            </span>
+                        @endif
+                    </div>
                     @if($discountPct > 0)
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white" style="background: #9B3C2B;">
-                            -{{ $discountPct }}% OFF
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider text-white shrink-0" style="background: #9B3C2B;">
+                            -{{ $discountPct }}%
                         </span>
                     @endif
                 </div>

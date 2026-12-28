@@ -171,6 +171,15 @@
         html:not(.dark) .bg-ivory {
             background-color: #F7F5F0 !important;
         }
+        /* Sleek, Compact Product Buy Buttons */
+        #main-buy-actions button,
+        #main-buy-actions a {
+            height: 40px !important;
+            padding-top: 0.45rem !important;
+            padding-bottom: 0.45rem !important;
+            font-size: 0.8125rem !important;
+            border-radius: 0.5rem !important;
+        }
     </style>
 
     <!-- Critical Alpine Cloak Protection, Mobile Overflow Lock & Print Styling -->
@@ -212,6 +221,15 @@
                 size: A4 portrait;
                 margin: 8mm 10mm 8mm 10mm;
             }
+        }
+        /* Sleek, Compact Product Buy Buttons */
+        #main-buy-actions button,
+        #main-buy-actions a {
+            height: 40px !important;
+            padding-top: 0.45rem !important;
+            padding-bottom: 0.45rem !important;
+            font-size: 0.8125rem !important;
+            border-radius: 0.5rem !important;
         }
     </style>
 
@@ -323,6 +341,15 @@
             border-radius: 0.5rem !important;
             line-height: 1.25 !important;
         }
+        /* Sleek, Compact Product Buy Buttons */
+        #main-buy-actions button,
+        #main-buy-actions a {
+            height: 40px !important;
+            padding-top: 0.45rem !important;
+            padding-bottom: 0.45rem !important;
+            font-size: 0.8125rem !important;
+            border-radius: 0.5rem !important;
+        }
     </style>
     
     @stack('styles')
@@ -412,7 +439,7 @@
                 </div>
 
                 <!-- Cart Items List -->
-                <div class="flex-1 overflow-y-auto px-6 divide-y divide-stone-100 dark:divide-white/10 scrollbar-thin bg-white dark:bg-[#160205]">
+                <div class="flex-1 overflow-y-auto overflow-x-hidden px-6 divide-y divide-stone-100 dark:divide-white/10 scrollbar-thin bg-white dark:bg-[#160205]">
                     
                     <!-- Empty State -->
                     <template x-if="$store.cart.items.length === 0">
@@ -446,7 +473,8 @@
                             <img 
                                 :src="item.image" 
                                 :alt="item.name" 
-                                class="w-[72px] h-[84px] object-cover rounded-lg bg-stone-50 border border-stone-200/80 flex-shrink-0"
+                                class="rounded-lg bg-stone-50 border border-stone-200/80 flex-shrink-0"
+                                style="width: 72px; height: 84px; min-width: 72px; object-fit: cover;"
                             >
 
                             <!-- Details -->
@@ -534,7 +562,8 @@
                         <a 
                             href="{{ route('checkout') }}" 
                             @click="$store.cart.isOpen = false" 
-                            class="w-full py-3 px-4 bg-[#240307] hover:bg-[#3A050D] text-white text-xs uppercase tracking-[0.15em] font-semibold rounded-lg text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                            class="w-full py-3 px-4 text-xs uppercase tracking-[0.15em] font-semibold rounded-lg text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                            style="background: #240307; color: #FFFFFF;"
                         >
                             <span>{{ $isCartDe ? 'Zur Kasse' : 'Checkout' }}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>

@@ -399,10 +399,10 @@
             <!-- Left 7 Cols: Sticky Editorial Gallery -->
             <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-24 lg:self-start">
                 
-                <!-- Main Product Photo Viewport (Natural Fit — Zero Gaps, Zero Cropping) -->
+                <!-- Main Product Photo Viewport (Natural Fit — Zero Gaps, Never Too Tall) -->
                 <div 
-                    class="relative w-full rounded-2xl overflow-hidden border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
-                    style="max-width: 480px; margin-left: auto; margin-right: auto; background: #F7F4EE;"
+                    class="relative w-full rounded-2xl overflow-hidden border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all flex items-center justify-center"
+                    style="max-width: 480px; max-height: 440px; margin-left: auto; margin-right: auto; background: #F7F4EE;"
                     @mouseenter="isZoomed = true"
                     @mouseleave="isZoomed = false"
                     @mousemove="handleMouseMove($event)"
@@ -414,8 +414,7 @@
                         :src="activeImage" 
                         alt="{{ $product['name'] }} - Maison MEHAAJ" 
                         class="w-full h-auto block transition-transform duration-150 ease-out will-change-transform"
-                        style="max-height: 460px; object-fit: contain;"
-                        :style="isZoomed ? `transform-origin: ${zoomX}% ${zoomY}%; transform: scale(2.1);` : 'transform-origin: center center; transform: scale(1);'"
+                        :style="isZoomed ? `max-height: 440px; object-fit: contain; transform-origin: ${zoomX}% ${zoomY}%; transform: scale(2.1);` : 'max-height: 440px; object-fit: contain; transform-origin: center center; transform: scale(1);'"
                     >
 
                     <!-- Expand Lightbox Button -->
@@ -458,17 +457,37 @@
 
                 <!-- Minimalist Thumbnails Strip -->
                 @if(!empty($product['gallery']) && count($product['gallery']) > 1)
-                    <div class="flex items-center gap-3 overflow-x-auto pb-1 pt-1 scrollbar-none">
+                    <div class="flex items-center gap-2.5 overflow-x-auto pb-1 pt-1" style="max-width: 480px; margin-left: auto; margin-right: auto; scrollbar-width: none; -ms-overflow-style: none;">
                         @foreach($product['gallery'] as $idx => $img)
                             <button 
                                 type="button" 
                                 @click="setActiveImage('{{ $img }}', {{ $idx }})" 
-                                class="relative w-20 h-20 rounded-2xl overflow-hidden border-2 flex-shrink-0 transition-all duration-200 focus:outline-none group/thumb bg-white dark:bg-[#1E0308] cursor-pointer"
+                                class="relative w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all duration-200 focus:outline-none group/thumb bg-white dark:bg-[#1E0308] cursor-pointer"
                                 :class="activeImage === '{{ $img }}' ? 'border-[#C5A16B] shadow-md ring-2 ring-[#C5A16B]/25' : 'border-stone-200 dark:border-white/10 opacity-70 hover:opacity-100'"
                             >
                                 <img src="{{ $img }}" alt="{{ $product['name'] }} {{ $idx + 1 }}" class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
                             </button>
                         @endforeach
+                    </div>
+                @endif
+
+                <!-- Product Video Player (If Uploaded or Linked) -->
+                @php
+                    $prodVideoUrl = $product['video_url'] ?? \App\Models\Product::where('slug', $product['slug'] ?? '')->value('video_url');
+                @endphp
+                @if(!empty($prodVideoUrl))
+                    <div class="rounded-2xl overflow-hidden border border-stone-200 dark:border-white/10 bg-black shadow-sm" style="max-width: 480px; margin-left: auto; margin-right: auto;">
+                        @if(str_contains($prodVideoUrl, 'youtube.com') || str_contains($prodVideoUrl, 'youtu.be'))
+                            @php
+                                preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $prodVideoUrl, $ytMatch);
+                                $ytId = $ytMatch[1] ?? null;
+                            @endphp
+                            @if($ytId)
+                                <iframe src="https://www.youtube.com/embed/{{ $ytId }}" class="w-full" style="aspect-ratio: 16/9;" allowfullscreen loading="lazy"></iframe>
+                            @endif
+                        @else
+                            <video src="{{ str_starts_with($prodVideoUrl, 'http') ? $prodVideoUrl : asset(ltrim($prodVideoUrl, '/')) }}" controls playsinline preload="metadata" class="w-full max-h-[340px] object-contain bg-black"></video>
+                        @endif
                     </div>
                 @endif
             </div>

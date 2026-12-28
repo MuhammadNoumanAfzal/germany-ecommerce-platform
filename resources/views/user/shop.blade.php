@@ -37,7 +37,7 @@
         @php
             $catSlugLower = strtolower($activeCatObj['slug'] ?? '');
             $isWomenCat = str_contains($catSlugLower, 'women') || str_contains($catSlugLower, 'damen');
-            $catHeroImg = asset($isWomenCat ? 'images/hero/cat-hero-women.jpg' : 'images/hero/cat-hero-men.jpg') . '?v=20261228';
+            $catHeroImg = asset($isWomenCat ? 'images/hero/cat-hero-women.jpg' : 'images/hero/cat-hero-men.jpg') . '?v=20261228b';
             $catHeroTagline = !empty($activeCatObj['tagline'])
                 ? $activeCatObj['tagline']
                 : ($isGerman ? 'Handgefertigt aus 100% europäischem Vollnarbenleder.' : 'Handcrafted from 100% full-grain European leather.');

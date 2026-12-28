@@ -527,17 +527,18 @@
                         class="snap-start flex-shrink-0 w-[220px] sm:w-[240px] md:w-[260px] lg:w-[calc(25%-15px)] h-[280px] sm:h-[300px] lg:h-[310px] rounded-2xl overflow-hidden relative shadow-lg hover:shadow-2xl group bg-espresso-950 flex flex-col justify-between p-4 sm:p-5 text-white"
                     >
                         <img 
-                            src="{{ asset($subImg) }}" 
+                            src="{{ asset(ltrim($subImg, '/')) }}" 
                             alt="{{ $sub->name }}" 
                             width="400"
                             height="500"
-                            loading="lazy"
-                            decoding="async"
+                            loading="eager"
+                            decoding="sync"
                             onerror="this.onerror=null;this.src='{{ asset('images/brand/mehaaj-atelier-feature.webp') }}';"
                             class="absolute inset-0 w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                            style="z-index: 1;"
                         >
 
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent z-10 pointer-events-none"></div>
+                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(14, 2, 5, 0.78) 0%, rgba(14, 2, 5, 0.14) 45%, transparent 100%); z-index: 2;"></div>
 
                         <div class="relative z-20 mt-auto">
                             <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 group-hover:text-white transition-colors drop-shadow-sm">

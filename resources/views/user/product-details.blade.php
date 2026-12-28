@@ -399,9 +399,10 @@
             <!-- Left 7 Cols: Sticky Editorial Gallery -->
             <div class="lg:col-span-7 space-y-4 lg:sticky lg:top-24 lg:self-start">
                 
-                <!-- Main Product Photo Viewport (Compact & Crisp) -->
+                <!-- Main Product Photo Viewport (Compact, Uncropped & Crisp) -->
                 <div 
-                    class="relative aspect-square w-full max-h-[360px] sm:max-h-[440px] rounded-2xl overflow-hidden bg-white dark:bg-[#1E0308] border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
+                    class="relative aspect-square w-full rounded-2xl overflow-hidden border border-stone-200/80 dark:border-[#C5A16B]/25 shadow-sm group select-none cursor-crosshair transition-all"
+                    style="max-width: 460px; max-height: 440px; margin-left: auto; margin-right: auto; background: #F7F4EE;"
                     @mouseenter="isZoomed = true"
                     @mouseleave="isZoomed = false"
                     @mousemove="handleMouseMove($event)"
@@ -412,7 +413,7 @@
                     <img 
                         :src="activeImage" 
                         alt="{{ $product['name'] }} - Maison MEHAAJ" 
-                        class="w-full h-full object-cover object-center transition-transform duration-150 ease-out will-change-transform"
+                        class="w-full h-full object-contain object-center transition-transform duration-150 ease-out will-change-transform"
                         :style="isZoomed ? `transform-origin: ${zoomX}% ${zoomY}%; transform: scale(2.1);` : 'transform-origin: center center; transform: scale(1);'"
                     >
 
@@ -626,38 +627,36 @@
                 <!-- VARIATION 3: Atelier Customization (Bespoke Monogramming & Hot-Stamping) -->
                 @if(!isset($product['is_monogrammable']) || $product['is_monogrammable'] || !empty($product['has_engraving']))
                     <div class="pt-4 border-t border-stone-200 dark:border-white/10">
-                        <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center justify-between mb-2">
                             <label class="text-xs uppercase tracking-[0.14em] font-semibold text-stone-900 dark:text-white flex items-center gap-2">
                                 <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
                                 <span>{{ $isGerman ? 'Atelier-Personalisierung' : 'Bespoke Monogramming' }}</span>
                             </label>
-                            <a href="{{ route('packaging') }}" target="_blank" class="text-[11px] text-[#947137] dark:text-[#E5C287] hover:underline font-medium flex items-center gap-1">
-                                <span>{{ $isGerman ? 'Die Kunst des Schenkens' : 'Art of Gifting' }}</span>
-                                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                            </a>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <button 
                                 type="button" 
                                 @click="customizationType = 'normal'"
-                                class="py-3 px-4 rounded-xl border text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer"
+                                class="py-2 px-3 rounded-lg border text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                                style="height: 38px;"
                                 :class="customizationType === 'normal' 
-                                    ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm ring-1 ring-[#C5A16B]/40' 
+                                    ? 'bg-[#180205] text-white border-[#C5A16B] shadow-xs' 
                                     : 'bg-white dark:bg-[#1E0308] text-stone-800 dark:text-white border-stone-200 dark:border-white/15 hover:border-[#C5A16B]'"
                             >
-                                <i data-lucide="check-circle" class="w-3.5 h-3.5" :class="customizationType === 'normal' ? 'text-[#E5C287]' : 'text-stone-400'"></i>
-                                <span>{{ $isGerman ? 'Klassische Ausführung' : 'Classic Finish' }}</span>
+                                <i data-lucide="check-circle" class="w-3.5 h-3.5 shrink-0" :class="customizationType === 'normal' ? 'text-[#E5C287]' : 'text-stone-400'"></i>
+                                <span>{{ $isGerman ? 'Klassisch' : 'Classic Finish' }}</span>
                             </button>
                             <button 
                                 type="button" 
                                 @click="customizationType = 'engraving'"
-                                class="py-3 px-4 rounded-xl border text-xs font-semibold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer"
+                                class="py-2 px-3 rounded-lg border text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                                style="height: 38px;"
                                 :class="customizationType === 'engraving' 
-                                    ? 'bg-[#180205] text-white border-[#C5A16B] shadow-sm ring-1 ring-[#C5A16B]/40' 
+                                    ? 'bg-[#180205] text-white border-[#C5A16B] shadow-xs' 
                                     : 'bg-white dark:bg-[#1E0308] text-stone-800 dark:text-white border-stone-200 dark:border-white/15 hover:border-[#C5A16B]'"
                             >
-                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#C5A16B]"></i>
-                                <span>{{ $isGerman ? 'Initialen-Prägung' : 'Initial Embossing' }} (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)</span>
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 shrink-0 text-[#C5A16B]"></i>
+                                <span>{{ $isGerman ? 'Prägung' : 'Embossing' }} (+{{ number_format((float)($product['engraving_price'] ?? 0), 2, ',', '.') }} €)</span>
                             </button>
                         </div>
 

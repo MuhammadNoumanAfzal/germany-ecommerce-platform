@@ -42,12 +42,12 @@
                 ? $activeCatObj['tagline']
                 : ($isGerman ? 'Handgefertigt aus 100% europäischem Vollnarbenleder.' : 'Handcrafted from 100% full-grain European leather.');
         @endphp
-        <section class="relative w-full overflow-hidden flex items-center" style="min-height: 320px; max-height: 380px; background: #180205;">
+        <section class="relative w-full overflow-hidden flex items-center" style="min-height: 480px; height: clamp(480px, 64vh, 620px); background: #180205;">
             <img
                 src="{{ $catHeroImg }}"
                 alt="{{ $pageHeading }}"
                 class="absolute inset-0 w-full h-full object-cover"
-                style="object-position: center 18%;"
+                style="object-position: center 20%;"
             >
             <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16, 2, 6, 0.88) 0%, rgba(16, 2, 6, 0.56) 46%, rgba(16, 2, 6, 0.14) 100%);"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">

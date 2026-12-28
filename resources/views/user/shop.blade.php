@@ -31,6 +31,47 @@
     style="background-color: #F7F5F0;"
 >
     <!-- =========================================================================
+         0. EDITORIAL CATEGORY HERO BANNER (MEN / HERREN & WOMEN / DAMEN)
+         ========================================================================= -->
+    @if($activeCatObj)
+        @php
+            $catSlugLower = strtolower($activeCatObj['slug'] ?? '');
+            $isWomenCat = str_contains($catSlugLower, 'women') || str_contains($catSlugLower, 'damen');
+            $catHeroImg = !empty($activeCatObj['image'])
+                ? asset(ltrim($activeCatObj['image'], '/'))
+                : asset($isWomenCat ? 'images/hero/slide-client-woman-tote-v2.jpg' : 'images/hero/slide-client-man-wallet-v2.jpg');
+            $catHeroTagline = !empty($activeCatObj['tagline'])
+                ? $activeCatObj['tagline']
+                : ($isGerman ? 'Handgefertigt aus 100% europäischem Vollnarbenleder.' : 'Handcrafted from 100% full-grain European leather.');
+        @endphp
+        <section class="relative w-full overflow-hidden flex items-center" style="min-height: 250px; max-height: 310px; background: #180205;">
+            <img
+                src="{{ $catHeroImg }}"
+                alt="{{ $pageHeading }}"
+                class="absolute inset-0 w-full h-full object-cover"
+                style="object-position: center 22%;"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16, 2, 6, 0.88) 0%, rgba(16, 2, 6, 0.62) 48%, rgba(16, 2, 6, 0.22) 100%);"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2.5 mb-3">
+                        <span class="block" style="width: 22px; height: 1px; background-color: #E5C287;"></span>
+                        <span class="text-xs uppercase tracking-[0.22em] font-semibold" style="color: #F0C978;">
+                            {{ $activeCatObj['name'] }} {{ $isGerman ? 'KOLLEKTION' : 'COLLECTION' }}
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight leading-tight">
+                        {{ $pageHeading }}
+                    </h1>
+                    <p class="mt-2.5 text-white/85 text-sm sm:text-base font-normal leading-relaxed">
+                        {{ $catHeroTagline }}
+                    </p>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <!-- =========================================================================
          1. EDITORIAL COLLECTION HEADER (CLEAN LUXURY REFERENCE LAYOUT)
          ========================================================================= -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-5">

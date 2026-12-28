@@ -37,22 +37,20 @@
         @php
             $catSlugLower = strtolower($activeCatObj['slug'] ?? '');
             $isWomenCat = str_contains($catSlugLower, 'women') || str_contains($catSlugLower, 'damen');
-            $catHeroImg = !empty($activeCatObj['image'])
-                ? asset(ltrim($activeCatObj['image'], '/'))
-                : asset($isWomenCat ? 'images/hero/slide-client-woman-tote-v2.jpg' : 'images/hero/slide-client-man-wallet-v2.jpg');
+            $catHeroImg = asset($isWomenCat ? 'images/hero/cat-hero-women.jpg' : 'images/hero/cat-hero-men.jpg') . '?v=20261228';
             $catHeroTagline = !empty($activeCatObj['tagline'])
                 ? $activeCatObj['tagline']
                 : ($isGerman ? 'Handgefertigt aus 100% europäischem Vollnarbenleder.' : 'Handcrafted from 100% full-grain European leather.');
         @endphp
-        <section class="relative w-full overflow-hidden flex items-center" style="min-height: 250px; max-height: 310px; background: #180205;">
+        <section class="relative w-full overflow-hidden flex items-center" style="min-height: 320px; max-height: 380px; background: #180205;">
             <img
                 src="{{ $catHeroImg }}"
                 alt="{{ $pageHeading }}"
                 class="absolute inset-0 w-full h-full object-cover"
-                style="object-position: center 22%;"
+                style="object-position: center 18%;"
             >
-            <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16, 2, 6, 0.88) 0%, rgba(16, 2, 6, 0.62) 48%, rgba(16, 2, 6, 0.22) 100%);"></div>
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+            <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16, 2, 6, 0.88) 0%, rgba(16, 2, 6, 0.56) 46%, rgba(16, 2, 6, 0.14) 100%);"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
                 <div class="max-w-xl">
                     <div class="inline-flex items-center gap-2.5 mb-3">
                         <span class="block" style="width: 22px; height: 1px; background-color: #E5C287;"></span>
@@ -63,7 +61,7 @@
                     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight leading-tight">
                         {{ $pageHeading }}
                     </h1>
-                    <p class="mt-2.5 text-white/85 text-sm sm:text-base font-normal leading-relaxed">
+                    <p class="mt-3 text-white/85 text-sm sm:text-base font-normal leading-relaxed">
                         {{ $catHeroTagline }}
                     </p>
                 </div>
@@ -95,10 +93,12 @@
         <!-- Title + Right Filter/Sort/Price Pills -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E6DFD3]">
             <div>
-                <h1 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A0408] tracking-tight leading-tight">
-                    {{ $pageHeading }}
-                </h1>
-                <p class="text-sm text-stone-500 mt-1.5 font-normal">
+                @if(!$activeCatObj)
+                    <h1 class="font-serif text-3xl sm:text-4xl font-normal text-[#1A0408] tracking-tight leading-tight">
+                        {{ $pageHeading }}
+                    </h1>
+                @endif
+                <p class="text-sm text-stone-500 {{ !$activeCatObj ? 'mt-1.5' : '' }} font-normal">
                     {{ $products->total() }} {{ $isGerman ? 'handgefertigte Stücke — aus europäischem Vollnarbenleder.' : 'Masterpiece Creations — Hand-stitched in limited batches from full-grain heritage leather.' }}
                 </p>
             </div>
